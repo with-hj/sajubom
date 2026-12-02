@@ -34,8 +34,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Yeon+Sung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="./styles.css?v=80">
-<link rel="stylesheet" href="./book.css?v=80">
+<link rel="stylesheet" href="./styles.css?v=81">
+<link rel="stylesheet" href="./book.css?v=81">
 <!-- v75 · 포트원(PortOne) V2 브라우저 SDK — 테스트 결제창(KG이니시스 V2) -->
 <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
 <script>window.__errs=[];addEventListener('error',function(e){__errs.push(e.message||String(e))});addEventListener('unhandledrejection',function(e){__errs.push('promise:'+e.reason)});</script>
@@ -366,7 +366,7 @@
         <table class="tbl lr-tbl">
           <tr><th>가격</th><td><s style="color:#A99A86">99,000원</s> → <b>23,800원</b> · 1부 <span style="display:inline-block;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px;margin-left:4px">76% 할인</span><br><span style="font-size:12px;color:#8A7A63">테마별 풀이(3,900원)를 결제하셨다면<br>그 금액을 뺀 <b style="white-space:nowrap">19,900원</b>에 받으실 수 있습니다.</span></td></tr>
           <tr><th>제공 방식</th><td>화면에서 바로 열람 · 책자형 PDF 소장본으로 저장</td></tr>
-          <tr><th>제공 시점</th><td>결제 완료 <b>즉시</b> 전체 리포트 열람 · PDF 소장본 저장</td></tr>
+          <tr><th>제공 시점</th><td>결제 완료 <b>즉시</b> 전체 리포트 열람 · PDF 소장본 저장<br><span style="font-size:12px;color:#8A7A63">결제 후 <b style="white-space:nowrap">30일간</b> 열람 및 PDF 다운로드 가능</span></td></tr>
           <tr><th>결제</th><td>신청 화면에서 바로 결제합니다. 결제가 끝나면 기다림 없이 열립니다.</td></tr>
           <tr><th>개인정보</th><td>이름·생년월일·출생지는 리포트 생성에만 사용합니다. 신청 내역은 이 기기에만 저장되고 외부로 전송되지 않습니다.</td></tr>
           <tr><th>환불 기준</th><td>열람을 시작하기 전에는 전액 환불됩니다. 열람을 시작한 뒤에는 디지털 콘텐츠 특성상 환불이 어렵습니다.</td></tr>
@@ -544,9 +544,12 @@
 <footer class="ft">
   <div class="wrap">
     <div class="ft-disc">사주명리 기반의 참고 해석입니다.<br>의학적 진단·법률·투자 판단을 대신하지 않습니다.</div>
+    <!-- v81 · KG이니시스 심사 — 서비스 제공기간(제공완료 최대일정) · 민원책임운영 고지를 같은 9px 밀집형으로 -->
     <div class="ft-biz">
       <p>상호 스앤빅(간이과세자) <i>|</i> 사업자번호 870-17-02481 <i>|</i> 통신판매업 제2026-화성병점-2471호</p>
       <p>대표 황효진 <i>|</i> 경기도 화성시 병점구 효행로 1068 <i>|</i> 010-2621-0110 <i>|</i> <a href="mailto:sajutome@gmail.com">sajutome@gmail.com</a></p>
+      <p>서비스 제공기간: 결제 즉시 제공 (결제 후 30일간 열람 및 PDF 다운로드 가능)</p>
+      <p>모든 거래에 대한 책임과 환불, 민원 등의 처리는 ‘스앤빅’에서 진행합니다.<br>민원담당자 : 황효진 (010-2621-0110)</p>
     </div>
     <!-- v73 · 정책 링크 (PG 심사 대응) — 관리자 바로 위, 한 줄 -->
     <div class="ft-legal">
@@ -663,8 +666,10 @@
   <h4>제5조 (서비스의 내용과 제공 절차)</h4>
   <p>① 테마별 풀이 — 이용자가 생년월일·출생시간·성별 등을 입력하면 해당 테마(총운, 애정, 결혼, 임신·자녀, 재물 등)의 풀이를 화면에서 열람할 수 있습니다. 결제 후 ‘전체 풀이 보기’를 누르면 전체 내용이 열립니다.</p>
   <p>② 인생사주 리포트 — 결제를 마치면 화면에서 책자형 PDF 리포트 전체를 바로 열람하실 수 있고, 소장본으로 저장하실 수 있습니다.</p>
-  <p>③ 신청 내용이 사실과 다르거나 원국 확인이 어려운 경우 이메일로 추가 확인을 요청할 수 있습니다.</p>
-  <p>④ 서비스는 사주명리 이론에 근거한 참고 해석이며, 제6조에서 정한 범위를 넘어 특정한 결과를 보장하지 않습니다.</p>
+  <p>③ 유료 콘텐츠는 <b>결제 즉시 제공</b>되며, 제공기간은 <b>결제일로부터 30일</b>입니다. 그동안 화면 열람과 PDF 다운로드를 하실 수 있고, 기간이 지난 뒤에는 받으신 PDF 소장본으로 보관해 주세요.</p>
+  <p>④ 신청 내용이 사실과 다르거나 원국 확인이 어려운 경우 이메일로 추가 확인을 요청할 수 있습니다.</p>
+  <p>⑤ 서비스는 사주명리 이론에 근거한 참고 해석이며, 제6조에서 정한 범위를 넘어 특정한 결과를 보장하지 않습니다.</p>
+  <p>⑥ 회사는 서비스 제공과 환불·민원 처리의 책임을 지며, 모든 거래에 대한 책임과 환불, 민원 등의 처리는 ‘스앤빅’에서 진행합니다. 민원담당자 : 황효진 (010-2621-0110)</p>
 
   <h4>제6조 (면책 — 참고 해석)</h4>
   <p>① 서비스가 제공하는 모든 풀이는 사주명리 이론에 기반한 <b>참고 해석</b>입니다. 의학적 진단이나 치료, 법률 자문, 투자·금융 판단을 대신하지 않습니다.</p>
@@ -818,8 +823,8 @@
 
   <h4>1. 서비스 제공기간</h4>
   <ul class="lg-ul">
-    <li><b>테마별 풀이(3,900원)</b> — 결제 완료 <b>즉시</b> 화면에서 열람하실 수 있으며, 별도의 배송은 없습니다.</li>
-    <li><b>인생사주 리포트(23,800원 / 테마별 풀이 결제 시 19,900원)</b> — 결제 완료 <b>즉시</b> 화면에서 리포트 전체를 열람하실 수 있고, 책자형 PDF 소장본으로 저장하실 수 있습니다. 별도의 배송은 없습니다.</li>
+    <li><b>테마별 풀이(3,900원)</b> — 결제 완료 <b>즉시</b> 화면에서 열람하실 수 있으며, 결제일로부터 <b>30일간</b> 다시 열람하실 수 있습니다. 별도의 배송은 없습니다.</li>
+    <li><b>인생사주 리포트(23,800원 / 테마별 풀이 결제 시 19,900원)</b> — 결제 완료 <b>즉시</b> 화면에서 리포트 전체를 열람하실 수 있고, 책자형 PDF 소장본으로 저장하실 수 있습니다. 결제일로부터 <b>30일간</b> 열람 및 PDF 다운로드가 가능하며, 별도의 배송은 없습니다.</li>
   </ul>
 
   <h4>2. 청약철회 가능 기간</h4>
@@ -979,18 +984,18 @@
   </div>
 </div>
 
-<script src="./engine.js?v=80"></script>
-<script src="./deep-core.js?v=80"></script>
-<script src="./content.js?v=80"></script>
-<script src="./content-deep.js?v=80"></script>
-<script src="./content-general.js?v=80"></script>
-<script src="./content-love.js?v=80"></script>
-<script src="./content-marriage.js?v=80"></script>
-<script src="./content-baby.js?v=80"></script>
-<script src="./content-wealth.js?v=80"></script>
-<script src="./content-daeun10.js?v=80"></script>
-<script src="./book.js?v=80"></script>
-<script src="./book-more.js?v=80"></script>
-<script src="./app.js?v=80"></script>
+<script src="./engine.js?v=81"></script>
+<script src="./deep-core.js?v=81"></script>
+<script src="./content.js?v=81"></script>
+<script src="./content-deep.js?v=81"></script>
+<script src="./content-general.js?v=81"></script>
+<script src="./content-love.js?v=81"></script>
+<script src="./content-marriage.js?v=81"></script>
+<script src="./content-baby.js?v=81"></script>
+<script src="./content-wealth.js?v=81"></script>
+<script src="./content-daeun10.js?v=81"></script>
+<script src="./book.js?v=81"></script>
+<script src="./book-more.js?v=81"></script>
+<script src="./app.js?v=81"></script>
 </body>
 </html>
