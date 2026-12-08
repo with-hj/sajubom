@@ -917,9 +917,11 @@ function renderResult(R,input){
   h+='</div>';
 
   /* ---------- v45 : 장 목차 탭 · 1~2장 무료 · 3장부터 첫 문장 + 핵심 가림 ---------- */
-  var FREE=(FREE_BY_TAB[input.tab]!=null?FREE_BY_TAB[input.tab]:FREE_CH);
-  FREE_CUR=FREE;
   var bodies=[], i, total=chapters.length, lockedTotal=0;
+  var VIP_TRIAL=vipTrial();   /* v83 · 지인용 무료 체험 링크 */
+  var FREE=(FREE_BY_TAB[input.tab]!=null?FREE_BY_TAB[input.tab]:FREE_CH);
+  if(VIP_TRIAL) FREE=total;   /* 체험 탭에서는 3장부터도 잠그지 않는다 */
+  FREE_CUR=FREE;
   for(i=0;i<total;i++){
     var body='';
     try{ body=chapters[i].body(R,c,input,name); }
@@ -930,7 +932,8 @@ function renderResult(R,input){
   window.__chapters=chapters;
   lockedTotal=Math.max(0,total-FREE);
   h+=chapterTabs(chapters,FREE);
-  if(FREE>0) h+='<div class="free-flag"><b>무료로 읽는 '+Math.min(FREE,total)+'장</b> · 사주 원국과 첫 풀이</div>';
+  if(VIP_TRIAL) h+='<div class="free-flag"><b>무료 체험 링크</b> · '+total+'장 전체를 결제 없이 읽습니다</div>';
+  else if(FREE>0) h+='<div class="free-flag"><b>무료로 읽는 '+Math.min(FREE,total)+'장</b> · 사주 원국과 첫 풀이</div>';
   for(i=0;i<Math.min(FREE,total);i++) h+=chapterSection(chapters,i,bodies[i],false,total);
   if(lockedTotal>0){
     window.__pwInfo={total:total,tab:T.name};
@@ -952,6 +955,11 @@ var FREE_CH=2;
 /* v76 · 모든 3,900원 테마(신년운세 포함)는 1~2장만 무료 — 3장부터 잠근다 */
 var FREE_BY_TAB={};
 var FREE_CUR=FREE_CH;   /* 이번 결과에서 무료로 여는 장 수 (chapterSection이 참조) */
+/* v83 · 지인용 무료 체험 링크 — 판단은 vip.js가 한다 (?vip=hj1208 · 2026-12-15 23:59 KST까지).
+   테스트가 끝나면 이 함수와 참조 네 곳, index.html의 vip.js 한 줄, vip.js 파일만 지우면 된다. */
+function vipTrial(){
+  try{ return !!(window.SAJUBOM_VIP&&window.SAJUBOM_VIP.active()); }catch(e){ return false; }
+}
 var ICON_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6.5A2.5 2.5 0 0 0 4 12.5v7A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 17.5 10H17V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>';
 
 function shortTitle(t){
@@ -1129,7 +1137,7 @@ function bindChapterUI(total){
    ===================================================================== */
 var PG_STORE='store-c8e476ea-fb1d-4f0e-8a47-ede1b790ffe2';
 var PG_CHANNEL='channel-key-bbb6cc64-49e6-4757-bd6d-688b835898c4';
-var PG_VER='80';
+var PG_VER='83';
 function pgReady(){ return !!(window.PortOne&&typeof window.PortOne.requestPayment==='function'); }
 function pgPayId(kind){ return 'sajubom-'+kind+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7); }
 /* 모바일 리디렉션으로 돌아올 주소 — 대문(gate)은 건너뛰고 바로 결과를 다시 그린다 */
@@ -1416,6 +1424,12 @@ var PW_HOOK={
 /* v78 · 결과 맨 아래 업셀 카드 : 지금 보고 있는 테마 이름을 그대로 부르고, 안내 금액은 실제 결제액과 맞춘다 */
 function rdMoreMarkup(T,locked){
   var tn=esc(T.name), paid=themeCredit();
+  if(vipTrial()){
+    return '<div class="panel" id="rdMore" style="margin-top:18px;text-align:center">'+
+      '<h3 style="font-size:17px">'+tn+'의 남은 장도<br>모두 열려 있습니다</h3>'+
+      '<p class="ph up-copy" style="margin-bottom:14px">지인용 무료 체험 링크로 보시는 중입니다.<br>인생사주 리포트도 결제 없이 전체 열람·PDF 저장이 됩니다.</p>'+
+      '<button type="button" class="btn btn-gold btn-block" data-goto-pdf>📜 인생사주 리포트 보기</button></div>';
+  }
   var h='<div class="panel" id="rdMore" style="margin-top:18px;text-align:center">';
   h+='<h3 style="font-size:17px">'+(locked?'한 장면이 아닌,<br>평생을 읽어보시겠어요':'여기까지가 '+tn+'의 결입니다')+'</h3>';
   h+='<p class="ph up-copy" style="margin-bottom:8px"><span class="pnw">'+tn+' 풀이는 <b>3,900원</b>.</span><br>'+
@@ -1535,6 +1549,12 @@ function openFastConfirm(){
   var box=$('#lzFast');
   if(!box) return;
   fastPay=true;
+  if(vipTrial()){   /* v83 · 체험 탭에서는 이 상자도 결제 문구를 쓰지 않는다 */
+    var ftg=$('#lzFast .fast-tag'); if(ftg) ftg.textContent='지인용 무료 체험 링크';
+    var fh3=$('#lzFast .fast-top h3'); if(fh3) fh3.innerHTML='인생사주 리포트<br>전체 열람하기';
+    var fpr=$('#lzFast .lr-price'); if(fpr) fpr.innerHTML='<b>0원</b><span>무료 체험 · 결제 없음</span>';
+    var fgo=$('#lzFastGo'); if(fgo) fgo.textContent='무료로 리포트 열기';
+  }
   try{ $('#pdfSteps').style.display='none'; }catch(e){}
   var f=$('#pdfForm'); if(f) f.style.display='none';
   var done=$('#pdfDone'); if(done){ done.classList.remove('on'); done.innerHTML=''; }
@@ -1729,6 +1749,43 @@ function payRowsHTML(o){
   }
   return h;
 }
+/* v83 · 지인용 무료 체험 — 포트원 결제창 없이 접수하고 바로 리포트를 연다 */
+function vipPayStep(p,o){
+  o.price=0; o.trial=true;
+  $$('.step-body').forEach(function(x){ x.classList.remove('on'); });
+  try{ $('#pdfSteps').style.display='none'; }catch(e){}
+  var fb=$('#lzFast'); if(fb) fb.classList.remove('on');
+  function row(k,v){ return '<div class="pay-row"><span>'+k+'</span><b>'+v+'</b></div>'; }
+  p.classList.add('on');
+  p.innerHTML='<div class="pay-box fade-in">'+
+    '<div class="pay-tag">무료 체험 링크</div>'+
+    '<h3>사주봄 인생사주 리포트</h3>'+
+    '<p class="pay-sub">지인용 무료 체험으로 접속했습니다. 결제창 없이 전체를 열람하고 PDF로 저장하실 수 있습니다.</p>'+
+    '<div class="pay-rows">'+
+      row('신청자',esc(o.name)+' · '+(o.gender==='f'?'여성':'남성'))+
+      row('생년월일',String(o.date).replace(/-/g,'.')+(o.hasTime?' '+hourLabel(o.hourIndex):' 시간 모름'))+
+      row('받는 곳',esc(o.email||'-'))+
+      row('상품','인생사주 리포트 · A4 책자형 PDF')+
+      '<div class="pay-row total"><span>결제 금액</span><b>0원<span class="sub">무료 체험 · 결제되지 않습니다</span></b></div>'+
+    '</div>'+
+    '<button type="button" class="btn btn-gold btn-block" data-vip-open>무료로 리포트 열기</button>'+
+    '<button type="button" class="btn btn-line btn-block" id="payBack" style="margin-top:8px">이전으로</button>'+
+    '<p class="pay-note">테스트 기간에만 열리는 링크입니다.</p>'+
+    '</div>';
+  tidyText(p);
+  var go=p.querySelector('[data-vip-open]');
+  if(go) go.addEventListener('click',function(){ o.payMode='vip'; o.price=0; completePayment(); });
+  var back=$('#payBack');
+  if(back) back.addEventListener('click',function(){
+    p.classList.remove('on'); p.innerHTML='';
+    var from=o.from||'form'; pendingOrder=null;
+    if(from==='fast'){ openFastConfirm(); return; }
+    fastPay=false;
+    var f=$('#pdfForm'); if(f) f.style.display='';
+    gotoPdf(4);
+  });
+  try{ var py=p.getBoundingClientRect().top+window.pageYOffset-130; window.scrollTo({top:py<0?0:py,behavior:'smooth'}); }catch(e){}
+}
 function showPayStep(o){
   revealLifePanel();
   pendingOrder=o;
@@ -1736,6 +1793,7 @@ function showPayStep(o){
   try{ $('#pdfSteps').style.display='none'; }catch(e){}
   var fb=$('#lzFast'); if(fb) fb.classList.remove('on');
   var p=$('#pdfPay'); if(!p) return;
+  if(vipTrial()){ vipPayStep(p,o); return; }   /* v83 · 지인용 무료 체험 — 결제창 없이 */
   var needContact=!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(o.email||''))||!pgPhone(o.phone);
   p.classList.add('on');
   p.innerHTML='<div class="pay-box fade-in">'+
@@ -1766,6 +1824,7 @@ function showPayStep(o){
 }
 function onLifePay(host){
   var o=pendingOrder; if(!o) return;
+  if(vipTrial()){ o.payMode='vip'; o.price=0; completePayment(); return; }   /* v83 · 안전망 */
   var ck=$('[data-pay-consent]',host);
   if(!ADMIN_OK&&!(ck&&ck.checked)){ payErr(host,'약관과 환불 제한 동의에 체크해 주세요.'); return; }
   if(ADMIN_OK){ o.payMode='admin'; completePayment(); return; }
@@ -1783,7 +1842,7 @@ function onLifePay(host){
 }
 function completePayment(){
   var o=pendingOrder; if(!o) return;
-  o.status='결제완료'; o.paidAt=new Date().toISOString();
+  o.status=(o.payMode==='vip')?'무료 체험':'결제완료'; o.paidAt=new Date().toISOString();
   try{
     var list=JSON.parse(localStorage.getItem('cl_orders')||'[]');
     list.unshift(o); localStorage.setItem('cl_orders',JSON.stringify(list));
@@ -1801,8 +1860,8 @@ function showDone(order){
   if(!d) return;
   d.classList.add('on');
   lastOrder=order;
-  d.innerHTML='<div class="done-box fade-in"><div class="ok">✓</div><h3>결제 및 접수가 완료되었습니다</h3>'+
-    '<div class="num">접수번호 '+order.id+' · '+(order.payMode==='admin'?'관리자 접수':'결제 완료 '+won(order.price||23800))+'</div>'+
+  d.innerHTML='<div class="done-box fade-in"><div class="ok">✓</div><h3>'+(order.payMode==='vip'?'리포트가 준비되었습니다':'결제 및 접수가 완료되었습니다')+'</h3>'+
+    '<div class="num">접수번호 '+order.id+' · '+(order.payMode==='vip'?'무료 체험 · 결제 없음':(order.payMode==='admin'?'관리자 접수':'결제 완료 '+won(order.price||23800)))+'</div>'+
     '<p>'+esc(b.name)+' 님의 인생사주 리포트가 완성되었습니다. 지금 바로 전체를 펼쳐보고 PDF 소장본으로 저장하실 수 있습니다.</p>'+
     '<button type="button" class="btn btn-gold btn-block" style="margin-top:14px" data-cust-view>내 인생사주 리포트 보기</button>'+
     '<button type="button" class="btn btn-verm btn-block" style="margin-top:8px" data-cust-pdf>PDF 파일 다운로드</button>'+
