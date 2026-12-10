@@ -452,7 +452,7 @@ function pillarPages(){
       (function(){ var gm=d.gmHits.filter(function(x){return x.pos===df.name;}); return gm.length?'<p>이 기둥은 <b>비어 있는 자리</b>입니다 — 이 자리의 것은 늦게 채워지거나 마음처럼 남지 않습니다. 그래서 '+df.range.split(' · ')[1]+'의 일은 구두 약속보다 <b>기록</b>이 남아야 합니다.</p>':''; })()+
       '<p>'+S.BR_INNER[b]+' 이 글자가 놓인 자리는 '+df.range.split(' · ')[1]+'의 시기입니다. 그래서 이 시기에 '+S.GOD_KEY[g]+'의 성향이 삶의 방식으로 굳어집니다.</p>'+
       '<p>'+UNSUNG_MEAN[unsung(R.dStem,b)]+'</p>'+
-      callout('이 기둥을 쓰는 법','<p>'+df.name+'는 '+S.GOD_KEY[g]+'의 자리입니다. '+S.STRENGTH_TXT[R.strength].out+' 이 재료를 '+df.range.split(' · ')[1]+'에 어떻게 썼는지가 지금의 습관이 되었습니다.</p>');
+      callout('이 기둥을 쓰는 법','<p>'+df.name+'는 '+S.GOD_KEY[g]+'의 자리입니다. 여덟 글자 전체의 힘은 <b>1장 총평</b>에서 봤으니, 여기서는 이 자리만 봅니다. 이 재료를 '+df.range.split(' · ')[1]+'에 어떻게 썼는지가 지금의 습관이 되었습니다.</p>');
     chapter(df.key,'07-'+(i+1),df.name+' · '+df.range,gzP(s,b)+' · '+g);
     push(page('07 / PILLARS',body,{spread:true}));
   });
