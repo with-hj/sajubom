@@ -396,14 +396,14 @@ mark.hl-key{
   color:inherit;font-weight:700;padding:1px 3px;border-radius:2px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
-/* 장 끝의 결론 상자 — 상자 안 문장도 형광펜으로 긋는다 */
-.ch-key span{
-  font-weight:700;
+/* 장 끝의 결론 상자 — 상자 안 문장도 굵게, 형광펜으로 긋는다 */
+.ch-bd .ch-key span,.ch-key span{
+  font-weight:700 !important;
   background:linear-gradient(180deg,transparent 14%,#F7E9A0 14%,#F7E9A0 92%,transparent 92%);
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
   padding:1px 3px;border-radius:2px;
 }
-.ch-key span b,.ch-key span strong{font-weight:800}
+.ch-bd .ch-key span b,.ch-key span b,.ch-key span strong{font-weight:800 !important}
 @media print{
   mark.hl-key,.ch-key span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }.ch-key span{font-size:15.5px;line-height:1.8}
