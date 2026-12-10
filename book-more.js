@@ -25,7 +25,8 @@ function page(label,body,opt){
 function push(h){ B.pages.push(h); }
 function chapter(key,no,title,sub){ B.chapters.push({key:key,no:no,title:title,sub:sub,page:B.pages.length+1}); }
 function secLabel(no,label){ return '<div class="sec-label"><span>'+no+'</span>'+label+'</div>'; }
-function callout(t,b){ return '<div class="callout"><div class="ct">'+t+'</div>'+b+'</div>'; }
+var KEY_CT=/한 줄|결론|첫 문장|쓰는 법|사용법|태도|채우는 법|점검|규칙|순서|막는 방법|귀인을 기다리지/;
+function callout(t,b){ return '<div class="callout'+(KEY_CT.test(t)?' key':'')+'"><div class="ct">'+t+'</div>'+b+'</div>'; }
 
 var DAEUN_GROUP={
  '비겁':'내 힘을 쓰는 10년입니다. 자존심과 독립심이 앞에 서고, 동료·경쟁자와의 관계가 삶의 중심이 됩니다. 이 10년에 남는 것은 <b>내 이름으로 만든 것</b>입니다.',
@@ -96,7 +97,7 @@ function daeunCycle(i){
         var ag=d.from+'~'+d.to+'세에는 ';
         return (hard.length? ag+'그중 '+hard.join('·')+' 자리와 부딪히니 그 자리의 일은 한 번 더 확인하게 됩니다. ':(good.length? ag+'그중 '+good.join('·')+' 자리와 잘 맞아 사람을 통해 일이 풀립니다. ':ag+'내 사주 안에서 크게 부딪히는 자리가 없어, 흐름이 한결 편합니다. ')); })()+
       ((el===S.deep(R).yong||brEl===S.deep(R).yong)?'<b>지금 내게 필요한 기운</b>이 걸린 <b>'+KEY+'</b>의 10년이라, 막혀 있던 일이 풀립니다.':((el===S.deep(R).gisin||brEl===S.deep(R).gisin)?'<b>조심해야 할 기운</b>이 걸린 <b>'+KEY+'</b>의 10년이라, 벌이기보다 지키는 쪽이 남습니다.':'필요한 기운도 조심할 기운도 걸리지 않은 <b>'+KEY+'</b>의 10년이라, 심은 만큼 거둡니다.'))+'</p>'+
-    callout('이 10년의 한 줄','<p>이 10년은 <b>'+S.GOD_KEY[g]+'</b>입니다. 손에 남는 것은 '+D10.keep+' — 서두르지 않으면 이 한 가지가 다음 10년을 받쳐 줍니다.</p>'),{spread:true}));
+    callout('이 10년의 한 줄','<p>이 10년은 <b>'+S.GOD_KEY[g]+'</b>입니다. 손에 남는 것은 '+D10.keep+'.</p>'),{spread:true}));
   /* B */
   var years='';
   for(var y=R.y+d.from;y<=R.y+d.to;y++){
@@ -122,7 +123,7 @@ function daeunCycle(i){
     (D10.todo&&D10.todo.length?D10.todo:['오늘 할 일 하나를 정해 끝내기','도와줄 사람에게 먼저 말 걸기','큰 결정은 하루 뒤에 하기']).map(function(t){return '<li>'+t+'</li>';}).join('')+'</ol>'+
     '<h3>조심할 해</h3><p>'+riskYears(R,d)+'</p>'+
     '<h3>이 10년의 몸</h3><p>'+d.from+'~'+d.to+'세에는 특히 <b>'+S.EL_DEEP[el].part+'</b> 쪽이 먼저 피로를 알립니다 — '+S.EL_DEEP[el].habit+'.</p>'+
-    callout('이 10년을 남기는 법','<p><b>'+D10.keep+'</b> — '+D10.closing+'</p>'),{spread:true}));
+    callout('이 10년을 남기는 법','<p>'+D10.closing+'</p>'),{spread:true}));
 }
 function riskYears(R,d){
   var out=[];
@@ -157,7 +158,7 @@ function seunPages(){
       '<p class="lead">'+S.SEUN_DEEP[g]+'</p>'+
       '<div style="margin:2mm 0 4mm"><span class="tag">'+g+'</span><span class="tag navy">'+grp+'</span><span class="tag navy">'+(S.relChip?S.relChip(S.monthTag(S.branchRel(R.dBranch,b))):rel)+'</span><span class="tag soft">'+S.SEUN_KEY[g]+'</span></div>'+
       '<h3>이 해의 기운</h3><p>'+S.SEUN_EL[S.BR_EL[b]]+'</p>'+
-      '<p>'+S.GROUP_MEAN[grp]+' '+y+'년에는 이 기운이 한 해의 재료로 한 번 더 들어와, '+g+'의 일이 눈에 띄게 많아집니다.</p>'+
+      '<p>'+S.GROUP_MEAN[grp]+' '+y+'년에는 이 기운이 한 해의 재료로 한 번 더 들어와, '+S.GOD_KEY[g]+'의 일이 눈에 띄게 많아집니다.</p>'+
       '<h3>내 사주와의 관계</h3><p>'+y+'년은 타고난 내 자리 '+brS(R.dBranch)+'와 '+
         (diff===6?'부딪히는 해라 이사·이직·관계 변화가 겹치기 쉬우니, 큰 결정은 3개월 단위로 나눠 확인하세요.':(diff===0?'같은 기운이 다시 도는 해라, 미뤄둔 일이 다시 올라오고 예전 선택을 되풀이할 기회도 옵니다.':((diff===4||diff===8)?'잘 맞는 해라, 사람을 거치면 일이 빨라집니다. 혼자 밀지 마세요.':'잔잔한 해라, 판이 급하게 바뀌지 않으니 정한 방향으로 쌓아가기 좋습니다.')))+'</p>',{spread:true}));
     /* B: 영역 + 월 */
@@ -495,7 +496,7 @@ function answerFor(kind,R,c,q){
     var yl=[];
     for(var i6=0;i6<Math.min(3,R.seun.length);i6++){
       var s6=R.seun[i6], gg6=S.tenGod(R.dStem,s6.idx%10);
-      yl.push('<li><b>'+s6.year+'년 '+gzP(s6.idx%10,s6.idx%12)+'('+gg6+')</b> — '+S.SEUN_DEEP[gg6]+'</li>');
+      yl.push('<li><b>'+s6.year+'년 '+gzP(s6.idx%10,s6.idx%12)+' · '+gg6+'</b> — '+S.SEUN_DEEP[gg6]+'</li>');
     }
     h+='<p class="lead">한 가지로 답하기 어려운 질문이라, 이 사주의 <b>중심</b>과 <b>지금의 대운</b>에서 순서를 잡았습니다. 결론은 <b>'+c.topGrp+'을 쓰는 일을 먼저 정하고, '+S.EL_KO[c.yongEl]+'을 채우는 생활을 그 위에 얹는 것</b>입니다.</p>';
     h+='<p>이 사주는 <b>'+c.topGodInGrp+'</b>이 중심이고 필요한 기운은 '+elK(c.yongEl)+'입니다. '+S.GOD_KEY[c.topGodInGrp]+'의 방식으로 살 때 가장 편안하고, '+S.EL_DEEP[c.yongEl].habit+'이 그 힘을 받쳐줍니다.</p>';
@@ -578,7 +579,7 @@ function appendPages(){
     '<h3>1주 — 관찰</h3><p>이번 주에는 아무것도 바꾸지 않습니다. 대신 아침에 눈뜨자마자 몸의 상태를 세 단어로 적고, 저녁에 “오늘 에너지가 가장 오래 간 시간”을 한 줄로 남기세요. 이 사주는 느낌을 말로 옮길 때 스스로를 조금 다르게 읽습니다. 기록이 쌓이면 그것이 교정이 됩니다.</p>'+
     '<h3>2주 — 하나만 바꾸기</h3><p>필요한 기운은 '+S.EL_KO[c.yongEl]+'입니다. 색은 '+d.color+', 방위는 '+d.dir+'. 새로 사지 말고 있던 것의 자리를 옮기는 것으로 시작하세요 — '+d.space+'. 식탁에는 '+d.food+'를 한 번 올려보고, 몸이 어떻게 반응하는지만 확인하면 충분합니다.</p>'+
     '<h3>3주 — 경계 세우기</h3><p>이 사주의 중심별인 '+c.topGodInGrp+'은 힘이 되는 동시에 과해지기 쉬운 자리입니다. 이번 주에는 거절 한 번, 결정 미루기 한 번을 일부러 해보세요. 미루는 연습은 게으름이 아니라 판단의 정확도를 올리는 일입니다.</p>'+
-    '<h3>4주 — 다시 읽기</h3><p>1주에 적은 세 단어를 다시 펼쳐보세요. 같은 조건에서 몸이 편해졌다면 그 선택이 이 사주에 맞는 것이고, 오히려 무거워졌다면 다른 장을 다시 읽을 때입니다. 서른 날이 지나면 3장(오행)과 6장(격국·용신)을 다시 펼쳐 보시길 권합니다. 처음 읽을 때와 다르게 읽히는 문장이 반드시 있습니다.</p>'+
+    '<h3>4주 — 다시 읽기</h3><p>1주에 적은 세 단어를 다시 펼쳐보세요. 같은 조건에서 몸이 편해졌다면 그 선택이 이 사주에 맞는 것이고, 오히려 무거워졌다면 다른 장을 다시 읽을 때입니다. 서른 날이 지나면 3장(다섯 기운)과 6장(필요한 기운)을 다시 펼쳐 보시길 권합니다. 처음 읽을 때와 다르게 읽히는 문장이 반드시 있습니다.</p>'+
     '<p class="note">※ 이 부록은 명리 상징을 생활 습관으로 옮긴 제안입니다. 질병의 진단·치료를 대신하지 않습니다.</p>',{spread:true}));
 
 

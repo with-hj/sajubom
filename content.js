@@ -11,6 +11,12 @@ function P(t){return '<p>'+t+'</p>';}
 function H(t){return '<h4>'+t+'</h4>';}
 function UL(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';}
 function K(a,b){return '<div class="ch-key"><b>'+a+'</b><span>'+b+'</span></div>';}
+/* v84 · 핵심 결론 문장 — 굵은 글씨 + 연한 노랑 형광펜 */
+function hl(t){return '<mark class="hl-key">'+t+'</mark>';}
+/* 자리 이름을 생활의 말로 — 년지 → 태어난 해 자리 */
+var POS_WORD={'년지':'태어난 해 자리','월지':'태어난 달 자리','일지':'나의 자리','시지':'태어난 시간 자리',
+  '년주':'태어난 해 자리','월주':'태어난 달 자리','일주':'나의 자리','시주':'태어난 시간 자리'};
+function posW(s){ return POS_WORD[s]||s; }
 function elB(i){return '<b style="color:'+S.EL_COLOR[i]+'">'+S.EL_KO[i]+'('+S.EL_HAN[i]+')</b>';}
 function stemB(s){return '<b>'+S.STEM_KO[s]+'('+S.STEM_HAN[s]+')</b>';}
 function brB(b){return '<b>'+S.BR_KO[b]+'('+S.BR_HAN[b]+')</b>';}
@@ -134,9 +140,9 @@ function pillarDetail(R){
 var REL_WORD2={'육합':'어울림','삼합':'큰 어울림','방합':'한쪽으로 모임','충':'부딪힘','형':'얽힘','파':'끊김','해':'어긋남','원진':'서운함','동일':'같은 글자','무난':'무난함'};
 function facts(R){
   var d=S.deep(R), c=d.c;
-  var rel=d.branchRels.length?d.branchRels.map(function(r){return (REL_WORD2[r.type]||r.type)+'('+r.a+'·'+r.b+')';}).join(' · '):'없음';
-  var sal=d.sals.length?d.sals.map(function(s){return s.name+'('+s.pos+')';}).join(' · '):'없음';
-  var gm=d.gmHits.length?d.gmHits.map(function(x){return x.pos;}).join('·')+' 자리가 비어 있음':'비어 있는 자리 없음';
+  var rel=d.branchRels.length?d.branchRels.map(function(r){return (REL_WORD2[r.type]||r.type)+'('+posW(r.a)+'·'+posW(r.b)+')';}).join(' · '):'없음';
+  var sal=d.sals.length?d.sals.map(function(s){return s.name+'('+posW(s.pos)+')';}).join(' · '):'없음';
+  var gm=d.gmHits.length?d.gmHits.map(function(x){return posW(x.pos)+'가';}).join('·')+' 비어 있음':'비어 있는 자리 없음';
   return '<div class="ch-key" style="margin:2px 0 12px"><b>이 풀이가 본 것</b><span>'+
     gzP(R.dStem,R.dBranch)+'일주 · 기운은 '+(R.strength==='강'?'강한 편':(R.strength==='약'?'약한 편':'고른 편'))+
     ' · 채우면 좋은 기운 '+S.EL_KO[d.yong]+' · 조심할 기운 '+S.EL_KO[d.gisin]+'<br>기둥 사이 '+rel+' · '+gm+' · 타고난 표시 '+sal+'</span></div>';
@@ -160,7 +166,7 @@ function luckMonths(R,n){
 }
 
 /* helpers를 다른 파일에서도 쓰도록 노출 */
-window.CH={P:P,H:H,UL:UL,K:K,elB:elB,stemB:stemB,brB:brB,bj:bj,sj:sj,bp:bp,sp:sp,n2:n2,ctx:ctx,marryOf:marryOf,
+window.CH={P:P,H:H,UL:UL,K:K,hl:hl,posW:posW,elB:elB,stemB:stemB,brB:brB,bj:bj,sj:sj,bp:bp,sp:sp,n2:n2,ctx:ctx,marryOf:marryOf,
   kidOf:kidOf,noKids:noKids,singleOf:singleOf,pillars:pillars,elMeter:elMeter,godTable:godTable,
   seunTable:seunTable,monthsBlock:monthsBlock,daeunTable:daeunTable,gaewunBlock:gaewunBlock,
   riskyMonths:riskyMonths,riskyMonthsText:riskyMonthsText,elCount:elCount,yearOfStar:yearOfStar,

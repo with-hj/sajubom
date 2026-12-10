@@ -1538,7 +1538,7 @@ function monthFlow(R,c,kind,n,introTxt){
     var rl=MONTH_REL_TIPS[tag]||MONTH_REL_TIPS['무난'];
     var rt=(tag==='무난'?'':rl[(i+mp.branch)%rl.length]);
     if(rt&&rt===lastRel&&rl.length>1) rt=rl[(i+mp.branch+1)%rl.length];
-    var bn=MONTH_BRANCH_NOTE[mp.branch]||'';
+    var bn='';   /* v84 · 달마다 같은 문장이 모든 탭에 되풀이되던 자리 — 걷어냈다 */
     lastTip=tip; lastRel=rt;
     h+='<div class="rb-yr"><div class="yh"><span class="y">'+mo.y+'.'+num2(mo.m)+'</span><b>'+gzP(mp.stem,mp.branch)+'</b>'+
        '<span class="g">'+g+' · '+tag+'</span></div>'+

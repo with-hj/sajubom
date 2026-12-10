@@ -112,7 +112,7 @@ function mo3(R,c,input,name){
   } else {
     h+='<p>앞으로 12개월은 재성·인성·관성이 도는 달이 뚜렷하지 않습니다. 달을 고르기보다 <b>분기마다 한 번</b> 정산하는 리듬이 맞습니다.</p>';
   }
-  h+=monthsBlock(R,c,'wealth',12,'앞으로 12개월, 돈이 움직이는 달을 그대로 짚었습니다.');
+  /* v84 · 같은 12개월 표가 ‘12개월의 재물’ 장에 또 있어 여기서는 걷어냈다 */
   return h+K('한 줄','재성이 들어오는 해에는 <b>계약과 정산을 그해 안에</b> 끝내세요. 미루면 다음 해의 기신이 그것을 지웁니다.');
 }
 function mo4(R,c,input,name){
@@ -249,7 +249,6 @@ function jb2(R,c,input,name){
     ? '앞으로 다섯 해 중 <b>'+gwan.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 그 해입니다. '+gwan[0].why
     : '앞으로 다섯 해에는 관성이 세운으로 뚜렷하게 들어오지 않습니다. 이때는 <b>준비의 시기</b>로 보는 편이 맞습니다.')+'</p>';
   h+='<p>지금 대운은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b>입니다. '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]==='관성'?'대운까지 관성이라 <b>자리가 실제로 바뀌는 10년</b>입니다. 세운이 관성인 해는 그중에서도 문이 크게 열립니다.':'대운은 관성이 아니라, 세운이 관성인 해에 <b>한 번의 창</b>이 열리는 구조입니다. 그 해를 놓치면 다음 대운까지 기다려야 합니다.')+'</p>';
-  h+=seunTable(R,c,5);
   h+=H('달로 보는 창');
   var now=new Date(), tops=[];
   for(var k=0;k<8;k++){
@@ -259,7 +258,6 @@ function jb2(R,c,input,name){
     if(mr.grp==='관성'||mr.rels.some(function(r){return r.type==='육합';})) tops.push({y:yy,m:mm,r:mr});
   }
   h+='<p>'+(tops.length?tops.slice(0,4).map(function(o){return '<b>'+o.y+'.'+n2(o.m)+'</b>('+o.r.gz+'·'+o.r.g+')';}).join(', ')+' — 서류·면접·협상에 힘이 실리는 달입니다.':'앞으로 8개월은 관성이나 합이 걸리는 달이 뚜렷하지 않습니다. 면접은 분기 초에 몰아 잡으세요.')+'</p>';
-  h+=monthsBlock(R,c,'wealth',6,'이직·면접에 힘이 실리는 달입니다.');
   return h+K('한 줄','옮기는 <b>해</b>를 기다리되, 준비는 <b>지금</b> 시작하세요.');
 }
 function jb3(R,c,input,name){
@@ -472,7 +470,6 @@ function jb8(R,c,input,name){
   }
   h+='<p>'+(tops.length?tops.slice(0,4).map(function(o){ return '<b>'+o.y+'.'+n2(o.m)+'</b>('+o.r.gz+'·'+o.r.g+')'; }).join(', ')+' — 이 달들은 서류 마감과 면접에 힘이 실립니다. 지원은 이 달의 <b>초순</b>에 넣으세요.':'앞으로 10개월은 관성·인성이나 합이 걸리는 달이 뚜렷하지 않습니다. 지원은 분기 초에 몰아 잡고, 나머지 달은 준비에 쓰세요.')+'</p>';
   h+='<p>반대로 '+risky(R,c,6)+'</p>';
-  h+=monthsBlock(R,c,'wealth',6,'앞으로 6개월, 지원과 면접의 달입니다.');
   return h+K('한 줄','합격은 <b>자리가 열리는 해</b>에 <b>서류가 준비돼 있는 사람</b>에게 옵니다.');
 }
 function jb9(R,c,input,name){
@@ -490,7 +487,6 @@ function jb9(R,c,input,name){
   ]);
   h+=H('승진이 늦어지는 때');
   h+='<p>'+risky(R,c,6)+' 이 달에는 큰 결정보다 <b>기록과 정리</b>에 쓰세요.</p>';
-  h+=monthsBlock(R,c,'wealth',6,'앞으로 6개월, 평가와 자리의 달입니다.');
   return h+K('한 줄','승진은 <b>실력</b>이 아니라 <b>기록된 실력</b>으로 옵니다.');
 }
 

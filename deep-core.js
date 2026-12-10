@@ -341,17 +341,19 @@ function interHTML(R){
 }
 function gongmangText(R){
   var d=deepOf(R), gm=d.gmDay;
-  var head='사주를 세는 방식으로 보면, '+ganzhiOf(R.dIdx)+'일주에서는 <b>'+BR_KO[gm[0]]+'('+BR_HAN[gm[0]]+')·'+BR_KO[gm[1]]+'('+BR_HAN[gm[1]]+')</b> 두 글자가 비어 있습니다.';
-  if(!d.gmHits.length) return head+' 다행히 이 사주의 기둥에는 그 두 글자가 없어, 생활이 흔들리는 자리는 크지 않습니다.';
-  var t=d.gmHits.map(function(x){ return x.pos+' '+BR_KO[x.br]+'('+BR_HAN[x.br]+')'; }).join(', ');
-  var lastBr=d.gmHits[d.gmHits.length-1].br;
+  var pairs='<b>'+BR_KO[gm[0]]+'('+BR_HAN[gm[0]]+')·'+BR_KO[gm[1]]+'('+BR_HAN[gm[1]]+')</b>';
+  /* 일주를 기준으로 본 ‘비어 있는 글자’만 문장에 쓴다(년주 기준과 섞이면 앞뒤가 어긋난다) */
+  var hits=d.gmHits.filter(function(x){ return x.from==='\uC77C\uC8FC'; });
+  if(!hits.length)
+    return '이 사주에서 <b>비어 있는 글자</b>는 '+pairs+'인데, 여덟 글자에는 그 두 글자가 들어 있지 않습니다. 그래서 비어 있는 자리 때문에 흔들리는 일은 크지 않습니다.';
+  var t=hits.map(function(x){ return x.pos+' '+BR_KO[x.br]+'('+BR_HAN[x.br]+')'; }).join(', ');
   var gods=d.gmGods.map(function(g){ return g.god; });
   var mean='비어 있는 자리는 “없다”가 아니라 <b>그 자리의 일이 늦게 채워지거나, 마음처럼 남지 않는</b> 자리입니다.';
   if(gods.indexOf('정인')>=0||gods.indexOf('편인')>=0)
     mean+=' 특히 배움·문서의 기운이 빈 자리라 <b>서류·계약·등기</b>에서 한 번 더 확인해야 합니다. 구두 약속이 문서로 남지 않으면 나중에 증명하기 어렵습니다.';
   if(gods.indexOf('정재')>=0||gods.indexOf('편재')>=0)
     mean+=' 돈의 기운이 빈 자리라 <b>들어온 돈이 손에 오래 남지 않습니다</b>. 받을 것은 그 자리에서 확정하세요.';
-  return head+' 이 사주는 '+t+j(BR_KO[lastBr],'이가')+' 비어 있는 자리입니다'+(gods.length?'('+gods.join('·')+' 자리)':'')+'. '+mean;
+  return '이 사주에서 <b>비어 있는 글자</b>는 '+pairs+'이고, 그 기운이 <b>'+t+'</b> 자리에 걸려 있습니다. '+mean;
 }
 function sinsalHTML(R){
   var d=deepOf(R);
@@ -414,7 +416,8 @@ function yearRead(R,y){
   var bits=[];
   bits.push(y+'년 '+ganzhiOf(ix)+' — '+stT(s)+j(STEM_KO[s],'은는')+' '+elTxt(sel)+'의 기운으로 <b>'+g+'</b>, '+brT(b)+j(BR_KO[b],'은는')+' '+elTxt(bel)+'의 기운으로 <b>'+S.tenGod(R.dStem,(S.BR_MAIN?S.BR_MAIN[b]:[9,5,0,1,4,2,3,5,6,7,4,8][b]))+'</b>입니다.');
   if(rels.length){ var POSN={'년주':'태어난 해','월주':'태어난 달','일주':'나','시주':'태어난 시간'};
-    bits.push('내 사주에서는 '+rels.map(function(r){ var pn=POSN[r.pos]||'다른'; return pn+(pn==='나'?'':' 자리')+'와 '+r.type; }).join(', ')+'으로 만납니다.'); }
+    var RWY={'육합':'어울림','삼합':'큰 어울림','방합':'한쪽으로 모임','충':'부딪힘','형':'얽힘','파':'끊김','해':'어긋남','원진':'서운함','동일':'같은 글자'};
+    bits.push('내 사주에서는 '+rels.map(function(r){ var pn=POSN[r.pos]||'다른'; return pn+(pn==='나'?'':' 자리')+'와 '+(RWY[r.type]||r.type); }).join(', ')+'으로 만납니다.'); }
   else bits.push('내 사주 안에서 크게 부딪히는 자리는 없습니다.');
   bits.push(yong?'용신 '+EL_KO[d.yong]+j(EL_KO[d.yong],'이가')+' 직접 들어와 막힌 것이 풀리는 해입니다.':(hee?'희신 '+EL_KO[d.heesin]+j(EL_KO[d.heesin],'이가')+' 들어와 용신을 받쳐줍니다.':(gi?'기신 '+EL_KO[d.gisin]+j(EL_KO[d.gisin],'이가')+' 들어오는 해라 벌인 일이 늦게 정리됩니다.':(gu?'구신 '+EL_KO[d.gusin]+j(EL_KO[d.gusin],'이가')+' 들어와 애쓴 만큼 남지 않기 쉬운 해입니다.':'용신도 기신도 직접 들어오지 않아 평소의 구조가 그대로 이어집니다.'))));
   if(isGong) bits.push('이 해의 '+brT(b)+j(BR_KO[b],'은는')+' 비어 있는 자리라 약속이 미뤄지거나 문서가 늦어질 수 있습니다.');
@@ -679,6 +682,8 @@ var PLAIN_WORDS=[
   ['\uC815\uAD00','질서의 기운'],            /* 정관 */
   ['\uD3B8\uC778','몰입의 기운'],            /* 편인 */
   ['\uC815\uC778','품는 기운'],             /* 정인 */
+  ['\uB300\uC6B4','10년 흐름'],            /* 대운 */
+  ['\uC6D0\uAD6D','여덟 글자'],            /* 원국 */
   ['\uC138\uC6B4','한 해의 기운'],          /* 세운 */
   ['\uC721\uD569','어울림'],               /* 육합 */
   ['\uC0BC\uD569','큰 어울림'],            /* 삼합 */
@@ -688,7 +693,7 @@ var PLAIN_WORDS=[
 ];
 /* v78 · 사주 용어를 일상어로 바꾸면서 생기는 조사 오류(‘기운가’, ‘편라’)를 바로잡는다 */
 var JOSA_HARD=['기운','흐름','틀','결','어울림','서운함','문','편'];
-var JOSA_SOFT=['자리','표시'];
+var JOSA_SOFT=['자리','표시','여덟 글자','중심 글자'];
 function fixJosa(t){
   for(var i=0;i<JOSA_HARD.length;i++){
     var w=JOSA_HARD[i];
@@ -720,6 +725,7 @@ var PLAIN_JOSA=[
 ];
 var PLAIN_PHRASES=[
   /* v78 · ‘일지’를 한꺼번에 바꾸면서 생긴 ‘내 나의 자리’·‘두 사람의 나의 자리’를 막는다 */
+  ['평생 대운','평생의 10년 지도'],
   ['내 일지','내 자리'],
   ['두 사람의 일지','두 자리'],
   ['일지·일간','타고난 자리와 중심 글자'],
@@ -745,6 +751,7 @@ function plainPass(html){
     var w0=PLAIN_WORDS[i][0];
     /* ‘상관없이’처럼 다른 뜻으로 쓰이는 말은 건드리지 않는다 */
     if(w0==='\uC0C1\uAD00') t=t.replace(/\uC0C1\uAD00(?![\uC5C6\uC788])/g,PLAIN_WORDS[i][1]);
+    else if(w0==='\uD3B8\uC778') t=t.replace(/\uD3B8\uC778(?![\uAC00\uC9C0\uC9C0])/g,PLAIN_WORDS[i][1]);
     else t=t.split(w0).join(PLAIN_WORDS[i][1]);
   }
   for(var j=0;j<PLAIN_JOSA.length;j++){
@@ -760,24 +767,35 @@ function plainPass(html){
      — 낱말 안에서 우연히 겹치는 경우(정해지지만)를 피하려고 앞뒤를 확인한다 */
   t=t.replace(/무난(?![가-힣])/g,'잔잔한 흐름');
   /* 오행·명리 — 처음 보는 사람에게는 뜻이 바로 서지 않는 말 */
+  t=t.replace(/사주명리/g,'사주');
   t=t.replace(/오행/g,'다섯 기운').replace(/명리/g,'사주');
   t=t.replace(/간지/g,'글자');
   t=t.replace(/십성/g,'기운');
   t=t.replace(/천간충/g,'위 글자끼리 부딪힘');
   t=t.replace(/천간합/g,'위 글자끼리 어울림');
   t=t.replace(/천간/g,'위 글자');
+  t=t.replace(/위 글자이/g,'위 글자가').replace(/위 글자은/g,'위 글자는').replace(/위 글자을/g,'위 글자를').replace(/위 글자과/g,'위 글자와');
   t=t.replace(/(^|[^가-힣])지지/g,'$1아래 글자');
   t=t.replace(/(^|[^가-힣])기둥/g,'$1자리');
   /* 부딪힘·어울림 — ‘충’, ‘합’ 한 글자만 던지지 않는다 (충분·합의 같은 낱말은 건드리지 않게 앞뒤를 확인) */
   t=t.replace(/충\(/g,'부딪힘(').replace(/합\(/g,'어울림(');
   t=t.replace(/(^|[^가-힣])충(?=이|을|은|과|의|으로|이라|입니다|[\s,.·])/g,'$1부딪힘');
   t=t.replace(/(^|[^가-힣])합(?=이|을|은|과|의|으로|이라|입니다|[\s,.·])/g,'$1어울림');
+  /* 표 안에 홀로 놓인 표시 — ‘재능의 기운 충’을 ‘재능의 기운 부딪힘’으로 */
+  t=t.replace(/(^|[^가-힣])충(?=<)/g,'$1부딪힘');
+  t=t.replace(/(^|[^가-힣])합(?=<)/g,'$1어울림');
+  t=t.replace(/(^|[^가-힣])동일(?=<)/g,'$1겹침');
   /* 달·해의 관계 표시 — ‘해(害)’ 같은 한자를 그대로 두지 않는다 */
   t=t.replace(/해\(害\)/g,'마음이 상하는 자리').replace(/파\(破\)/g,'관계가 흔들리는 자리');
   t=t.replace(/형\(刑\)/g,'서로 예민해지는 자리').replace(/충\(沖\)/g,'부딪히는 자리').replace(/합\(合\)/g,'어울리는 자리');
   t=t.replace(/(^|[^가-힣])년주/g,'$1태어난 해');
   t=t.replace(/(^|[^가-힣])월주/g,'$1태어난 달');
   t=t.replace(/(^|[^가-힣])시주/g,'$1태어난 시간');
+  /* 받침 없는 말로 바뀐 자리 이름의 조사를 바로잡는다 (태어난 달과·태어난 해와) */
+  t=t.replace(/태어난 해(과|은|을|이)(?![가-힣])/g,function(m,p){return '태어난 해'+({'과':'와','은':'는','을':'를','이':'가'}[p]);});
+  t=t.replace(/나의 자리(과|은|을|이)(?![가-힣])/g,function(m,p){return '나의 자리'+({'과':'와','은':'는','을':'를','이':'가'}[p]);});
+  t=t.replace(/태어난 달(와|는|를|가)(?![가-힣])/g,function(m,p){return '태어난 달'+({'와':'과','는':'은','를':'을','가':'이'}[p]);});
+  t=t.replace(/태어난 시간(와|는|를|가)(?![가-힣])/g,function(m,p){return '태어난 시간'+({'와':'과','는':'은','를':'을','가':'이'}[p]);});
   /* ‘결으로 살 때’는 ‘결로 살 때’가 맞다 (받침 ㄹ 뒤에는 ‘로’) */
   t=t.replace(/결으로/g,'결로').replace(/별으로/g,'별로');
   /* 바꾼 말에 붙은 조사를 바로잡는다 (기운가 → 기운이, 편라 → 편이라) */
@@ -793,7 +811,14 @@ S.fixPost=function(html){
              '을':jong?'을':'를','를':jong?'을':'를','과':jong?'과':'와','와':jong?'과':'와'};
     return '('+h+')'+map[p];
   });
-  return plainPass(out);
+  out=plainPass(out);
+  /* 마지막 안전장치 — 자리 이름이 바뀐 뒤 조사가 어긋난 자리를 바로잡는다 */
+  out=out.replace(/태어난 달는/g,'태어난 달은').replace(/태어난 달를/g,'태어난 달을').replace(/태어난 달가/g,'태어난 달이')
+         .replace(/태어난 시간는/g,'태어난 시간은').replace(/태어난 시간를/g,'태어난 시간을').replace(/태어난 시간가/g,'태어난 시간이')
+         .replace(/태어난 해은/g,'태어난 해는').replace(/태어난 해을/g,'태어난 해를').replace(/태어난 해이/g,'태어난 해가')
+         .replace(/일주는/g,'나의 자리는').replace(/일주가/g,'나의 자리가')
+         .replace(/중심 글자이/g,'중심 글자가').replace(/중심 글자을/g,'중심 글자를').replace(/중심 글자은/g,'중심 글자는').replace(/중심 글자과/g,'중심 글자와');
+  return out;
 };
 S.plainText=plainPass;
 

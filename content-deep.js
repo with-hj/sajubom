@@ -6,7 +6,7 @@
 (function(){
 'use strict';
 var S=window.SJ, C=window.CH;
-var P=C.P,H=C.H,UL=C.UL,K=C.K,elMeter=C.elMeter,gaewunBlock=C.gaewunBlock,
+var P=C.P,H=C.H,UL=C.UL,K=C.K,hl=C.hl,
     seunTable=C.seunTable,daeunTable=C.daeunTable,godTable=C.godTable;
 window.DEEP=window.DEEP||{};
 
@@ -50,138 +50,16 @@ var FOCUS={
 };
 function focusOf(input){ return FOCUS[(input&&input.theme)||'general']||FOCUS.general; }
 
-/* ---------------- 1. 일주 · 십이운성 · 신살 ---------------- */
-var STAGE12=['장생','목욕','관대','임관','제왕','쇠','병','사','묘','절','태','양'];
-var STAGE_POS={0:11,1:5,2:2,3:9,4:2,5:9,6:5,7:0,8:8,9:3};
-var STAGE_TXT={
-  '장생':'무언가를 처음 시작할 때 가장 밝은 자리예요. 낯선 곳에서도 배우는 태도가 좋아, 사람들이 먼저 손을 내밉니다.',
-  '목욕':'감정이 물결처럼 오르내리는 자리예요. 좋아하면 크게 좋아하고, 그 온도가 생활의 리듬까지 흔듭니다.',
-  '관대':'예복을 갖춰 입는 자리예요. 사람 앞에 설 때 기운이 살아나고, 맡은 역할을 해내면서 자존감이 채워집니다.',
-  '임관':'내 자리를 맡은 자리예요. 내 힘으로 밥을 버는 뿌리가 있고, 그 뿌리가 곧 자존심입니다. 누가 알아봐 주지 않아도 스스로 해냅니다.',
-  '제왕':'기세가 정점에 선 자리예요. 밀어붙이는 힘이 세고, 그 힘을 어디에 쓸지가 평생의 과제가 됩니다.',
-  '쇠':'힘을 덜어내는 자리예요. 예전처럼 무리하지 않고, 요령과 노련함으로 일을 굴리는 쪽으로 바뀝니다.',
-  '병':'속으로 돌보는 자리예요. 겉으로 티내지 않고 챙기는 손이 좋아, 가까운 사람들이 조용히 기대게 됩니다.',
-  '사':'끝을 아는 자리예요. 마무리와 정리에 강하고, 끝난 일에 미련을 두기보다 다음을 준비합니다.',
-  '묘':'창고에 넣어두는 자리예요. 속마음을 쉽게 꺼내지 않고, 모아둔 것을 필요한 순간에 씁니다.',
-  '절':'끊고 다시 시작하는 자리예요. 관계든 일이든 정리해야 다음이 열리는 결이라, 미련이 오래 남지 않습니다.',
-  '태':'무언가를 품는 자리예요. 겉으로 드러나기 전에 안에서 오래 키우는 힘이 있고, 시작이 느린 대신 오래갑니다.',
-  '양':'자라나는 자리예요. 작은 것도 매일 조금씩 키우는 결이라, 시간이 지나면 남들이 놀랄 만큼 벌어져 있습니다.'
-};
-var STAGE_HINT={
-  '장생':'시작하는 사람에게 기회가 옵니다.',
-  '목욕':'감정이 움직일 때 결심이 섭니다.',
-  '관대':'사람 앞에 서야 힘이 납니다.',
-  '임관':'스스로 벌어야 마음이 놓입니다.',
-  '제왕':'밀어붙여야 판이 열립니다.',
-  '쇠':'줄여야 오래 갑니다.',
-  '병':'돌봐야 관계가 남습니다.',
-  '사':'정리해야 다음이 열립니다.',
-  '묘':'모아야 쓰임이 생깁니다.',
-  '절':'끊어야 새로 시작됩니다.',
-  '태':'품어야 자랍니다.',
-  '양':'매일 조금씩 키워야 완성됩니다.'
-};
-var SAL_DOHWA={2:3,6:3,10:3,8:9,0:9,4:9,5:6,9:6,1:6,11:0,3:0,7:0};
-var SAL_YEOKMA={2:8,6:8,10:8,8:2,0:2,4:2,5:11,9:11,1:11,11:5,3:5,7:5};
-var SAL_HWAGAE={2:10,6:10,10:10,8:4,0:4,4:4,5:1,9:1,1:1,11:7,3:7,7:7};
-var CHEONUL={0:[1,7],4:[1,7],6:[1,7],1:[0,8],5:[0,8],2:[11,9],3:[11,9],8:[5,3],9:[5,3],7:[2,6]};
-
-function stageOf(R){ return S.stage12(R.dStem,R.dBranch); }
-function chartBranches(R){
-  var out=[R.yIdx%12,R.mIdx%12,R.dBranch];
-  if(R.hIdxP!=null) out.push(R.hIdxP%12);
-  return out;
-}
-function chIlju(R,c,input,name){
-  var st=stageOf(R), il=S.ILJU[R.dIdx], brs=chartBranches(R);
-  var dayB=R.dBranch, has=function(b){return brs.indexOf(b)>=0;};
-  var sal=[];
-  if(has(SAL_DOHWA[dayB])) sal.push('도화');
-  if(has(SAL_YEOKMA[dayB])) sal.push('역마');
-  if(has(SAL_HWAGAE[dayB])) sal.push('화개');
-  var cu=(CHEONUL[R.dStem]||[]);
-  var hasCheon=cu.some(function(b){return has(b);});
-
-  var h='<p>여덟 글자에서 <b>일주</b>는 하늘의 글자 하나와 땅의 글자 하나, 딱 두 글자입니다. 그런데 이 두 글자가 그 사람의 절반을 설명합니다. 하늘의 글자는 본바탕이고, 땅의 글자는 그 본바탕이 실제로 앉는 자리예요. '+name+' 님의 일주는 <b>'+C.gzP(R.dStem,R.dBranch)+'</b>, '+il[0]+'의 자리입니다.</p>';
-  h+='<p>'+il[1]+' 그래서 이 사람을 한 문장으로 줄이면 <b>'+il[2]+'</b>이 남습니다. 오래 알아갈수록 이 문장이 점점 정확해집니다.</p>';
-
-  h+=H('본바탕과 자리, 두 층으로 읽기');
-  h+='<p>일간 <b>'+S.STEM_KO[R.dStem]+'('+S.STEM_HAN[R.dStem]+')</b>'+S.josaP(S.STEM_KO[R.dStem],'은는')+' '+S.DAY_MASTER[R.dStem][0]+'의 기운입니다. '+S.DAY_MASTER[R.dStem][1]+'</p>';
-  h+='<p>그 아래 일지 <b>'+S.BR_KO[R.dBranch]+'('+S.BR_HAN[R.dBranch]+')</b>'+S.josaP(S.BR_KO[R.dBranch],'은는')+' 그 기운이 놓이는 생활의 자리예요. '+S.BR_INNER[R.dBranch]+'</p>';
-  h+='<p>두 층이 겹치는 곳에서 이 사람의 습관이 만들어집니다. 혼자 있을 때는 조용한데 사람이 들어오면 갑자기 말이 많아진다든지, 결정은 빠른데 마음이 정리되는 데는 며칠이 걸린다든지 하는 식이에요. 그 간격을 알면 자기 자신에게 덜 놀라게 됩니다.</p>';
-
-  h+=H('일지가 일간에게 주는 십이운성 — '+st);
-  h+='<p>'+STAGE_TXT[st]+'</p>';
-  h+='<p>이 자리는 편안함을 느끼는 방식이기도 합니다. 같은 성취를 해도 <b>'+st+'</b>의 결에서는 '+stageHint(st)+' 그래서 이 자리에서 회복이 시작됩니다.</p>';
-
-  h+=H('신살 — 타고난 표시');
-  h+=S.sinsalHTML(R);
-  h+='<p>신살은 좋고 나쁨이 아니라 <b>표시</b>입니다. 표시를 알아두면 같은 성질을 살릴지 눌러둘지 고를 수 있어요.</p>';
-  h+='<p>'+S.gongmangText(R)+'</p>';
-
-  h+=H('이 일주가 반복하는 장면');
-  h+='<p>'+il[2]+'이 강점으로 나올 때는 사람들이 이 사람을 그 자리에 세웁니다. 반대로 같은 결이 과해지면 '+(c.grp['비겁']>=2?'혼자 다 하려는 쪽으로':'말없이 참는 쪽으로')+' 기웁니다. 그 순간이 언제인지 알아차리는 것만으로도 절반은 정리됩니다.</p>';
-  return h+K('한 줄','이 사주는 <b>'+il[2]+'</b>으로 사람을 남기고, 그 대신 <b>'+st+'</b>의 자리에서 회복합니다.');
-}
-function stageHint(st){ return STAGE_HINT[st]||'천천히 쌓아야 완성됩니다.'; }
-
-/* ---------------- 2. 오행의 저울 ---------------- */
-var EL_TIME=[['아침 5~11시','해가 뜨는 시간. 시작과 약속을 여기에 두면 힘이 실립니다.'],
- ['한낮 11~15시','열이 가장 높은 시간. 사람을 만나고 말해야 하는 일에 맞습니다.'],
- ['오후 15~19시','기운이 땅으로 내려오는 시간. 정리와 마무리에 어울립니다.'],
- ['저녁 19~23시','결실을 거두는 시간. 계산과 정산, 관계의 정리에 좋습니다.'],
- ['밤 23~3시','물이 깊어지는 시간. 생각과 휴식, 혼자만의 몫입니다.']];
-function chElem(R,c,input,name){
-  var most=c.mostI, least=c.leastI, y=c.yongEl;
-  var h='<p>오행의 저울은 이 사주가 <b>어느 쪽으로 기울어 태어났는지</b>를 보여줍니다. 균형이 맞는 사주는 드물고, 대부분은 한쪽이 두텁고 다른 쪽이 얇습니다. 중요한 건 균형 자체가 아니라, 기운이 어디로 몰려 있고 어디가 비어 있는지 아는 일이에요.</p>';
-  h+=elMeter(R);
-  var zero=[];
-  for(var i=0;i<5;i++) if(R.count[i]===0) zero.push(S.EL_KO[i]);
-  h+='<p>가장 두터운 기운은 <b>'+iko(most)+'('+S.EL_HAN[most]+')</b> '+R.pct[most].toFixed(1)+'%, 가장 얇은 기운은 <b>'+iko(least)+'('+S.EL_HAN[least]+')</b> '+R.pct[least].toFixed(1)+'%입니다.'+(zero.length?' 여덟 글자 안에 <b>'+zero.join('·')+'</b>'+(zero.length===1?j(zero[0],'은는'):'은(는)')+' 아예 들어오지 않았습니다.':' 다섯 기운이 모두 최소한 하나씩은 자리를 잡고 있습니다.')+'</p>';
-
-  h+=H('넘치는 기운 — '+iko(most));
-  h+='<p>'+S.EL_DEEP[most].over+'</p>';
-  h+='<p>이 기운은 이 사주의 <b>엔진</b>입니다. 힘을 내야 할 때 실제로 여기서 나옵니다. 문제는 그 힘을 언제 끄는지를 모른다는 점이에요. 넘치는 기운은 쉬라는 신호를 늦게 알아듣습니다.</p>';
-
-  h+=H('모자란 기운 — '+iko(least));
-  h+='<p>'+S.EL_DEEP[least].under+'</p>';
-  h+='<p>이 기운은 타고나지 않은 게 아니라 <b>재료가 적게 들어온 것</b>입니다. 그래서 다른 사람에게서는 쉽게 보이는데 나에게만 어려운 일이 생깁니다. 그 자리를 무리해서 흉내 내기보다, 그 기운을 가진 사람과 환경을 곁에 두는 쪽이 효율적이에요.</p>';
-
-  h+=H('기운이 도는 순서');
-  var gen=(most+1)%5, ctrl=(most+2)%5;
-  h+='<p>가장 두터운 <b>'+iko(most)+'</b>'+j(iko(most),'은는')+' <b>'+iko(gen)+'</b>'+j(iko(gen),'을를')+' 키우고, <b>'+iko(ctrl)+'</b>'+j(iko(ctrl),'을를')+' 누릅니다. 그래서 이 사주는 '+(R.strength==='강'?'기운이 넘쳐 밖으로 뻗으려는 힘이 강합니다. 억누르기보다 일과 표현으로 풀어내야 몸이 편합니다.':(R.strength==='약'?'기운을 받쳐줄 뿌리가 얇습니다. 크게 벌이기보다 나를 도와주는 사람과 자리를 먼저 확보하는 쪽이 오래 갑니다.':'크게 치우치지 않아 어느 자리에서든 자기 몫을 해냅니다. 대신 스스로를 밀어붙이는 힘은 약해서, 마감과 약속이 필요합니다.'))+'</p>';
-  h+='<p>이 구조를 알면 사람을 볼 때도 편해집니다. '+iko(most)+j(iko(most),'이가')+' 강한 사람은 '+iko(gen)+' 쪽 사람과 일할 때 성과가 나고, '+iko(ctrl)+' 쪽 사람과는 애정이 있어도 오래 부딪힙니다. 내 사주에서 넘치는 기운은 상대에게도 그대로 나가기 때문입니다.</p>';
-  h+='<p>태어난 달이 '+iko(S.BR_EL[R.mIdx%12])+'의 계절이라는 점도 함께 봐야 합니다. 계절의 기운은 사주 전체의 온도를 정합니다. 같은 글자라도 여름에 태어난 사람과 겨울에 태어난 사람은 쓰는 방식이 다릅니다.</p>';
-  var need=iko(y);
-  h+='<p>이 사주에 필요한 기운은 <b>'+need+'('+S.EL_HAN[y]+')</b>입니다. '+(R.strength==='약'?'나를 낳아주는 인성의 기운으로 뿌리를 보강하는 것이 먼저입니다.':(R.strength==='강'?'넘치는 힘을 밖으로 흘려보내는 식상의 기운이 약이 됩니다.':'비어 있는 쪽을 채우는 것이 가장 효율적인 보완입니다.'))+'</p>';
-
-  h+=H('생활에서 드러나는 방식');
+/* ---------------- 1. 이 사주의 바탕 ---------------- */
+/* v84 · 일주·오행·개운을 장 셋으로 나눠 같은 말을 세 번 하던 자리를 한 장으로 합쳤다.
+   탭마다 한 번만 붙고, 테마에 따라 마지막 문단만 달라진다. */
+function chBase(R,c,input,name){
+  var il=S.ILJU[R.dIdx], most=c.mostI, least=c.leastI, y=c.yongEl;
+  var h='<p>'+name+' 님의 중심 글자는 <b>'+C.gzP(R.dStem,R.dBranch)+'</b>입니다. '+il[1]+' 한 문장으로 줄이면 <b>'+il[2]+'</b>이 남습니다.</p>';
+  h+='<p>다섯 기운 가운데 <b>'+iko(most)+'</b>'+j(iko(most),'이가')+' 가장 많고 <b>'+iko(least)+'</b>'+j(iko(least),'이가')+' 가장 적습니다. 그래서 이 사주는 <b>'+S.EL_DEEP[least].part+'</b> 쪽에서 먼저 지치고, '+iko(most)+'의 힘으로 버팁니다. 몸의 이야기는 뒤에서 한 번 더 다룹니다.</p>';
+  h+='<p>생활에서 조금씩 채우면 편해지는 기운은 <b>'+iko(y)+'</b>입니다. '+S.EL_DEEP[y].color+' 계열 소품 하나와 '+S.EL_DEEP[y].habit.split(',')[0]+'. 이 두 가지만 해도 1년 뒤 몸과 마음이 달라집니다.</p>';
   h+='<p>'+focusOf(input).elem+'</p>';
-  return h+K('한 줄','이 사주의 저울은 <b>'+iko(most)+'</b> 쪽으로 기울어 있고, <b>'+need+'</b>'+j(need,'을를')+' 채울 때 가장 편안해집니다.');
-}
-
-/* ---------------- 3. 개운 처방 ---------------- */
-function chGaewun(R,c,input,name){
-  var y=c.yongEl, d=S.EL_DEEP[y];
-  var h='<p>개운(補運)은 운을 바꾸는 일이 아니라 <b>기운이 덜 막히게 만드는 일</b>입니다. 사주는 바뀌지 않지만, 같은 사주를 어떤 환경에서 쓰느냐에 따라 결과는 꽤 달라집니다.</p>';
-  h+='<p>이 사주에 필요한 기운은 <b>'+iko(y)+'('+S.EL_HAN[y]+')</b>입니다. 아래 처방은 그 기운을 생활의 재료로 바꾼 것입니다. 전부 할 필요는 없고, 지금 사는 자리에서 할 수 있는 것 두세 개면 충분해요.</p>';
-  h+=gaewunBlock(R,c);
-  h+=H('시간으로 채우기');
-  h+='<p>'+EL_TIME[y][0]+j(EL_TIME[y][0],'이가')+' 이 사주에 가장 잘 맞는 시간대입니다. '+EL_TIME[y][1]+' 반대로 '+EL_TIME[(y+2)%5][0]+'에는 중요한 결정을 피하세요. 같은 판단도 시간에 따라 무게가 달라집니다.</p>';
-  h+=H('사람으로 채우기');
-  h+='<p>'+iko(y)+'의 기운을 타고난 사람은 <b>'+S.EL_PERSON[y]+'</b>입니다. 말수가 적어도 오래 보면 편안해지는 사람, 함께 있으면 이상하게 일이 풀리는 사람이 이 유형이에요. 반대로 '+iko(c.mostI)+'의 기운이 강한 사람과 오래 경쟁하면 잘해도 지칩니다.</p>';
-  h+='<p>올해는 그런 사람과의 자리를 일부러 하나 더 만드는 것이 좋습니다. 사람을 만나는 일은 시간을 쓰는 일이지만, 이 사주에서는 그 시간이 곧 운을 채우는 재료가 됩니다.</p>';
-  h+=H('피해야 할 것');
-  h+='<p>개운은 더하는 일만이 아닙니다. 이미 넘치는 <b>'+iko(c.mostI)+'</b>'+j(iko(c.mostI),'을를')+' 더 쌓는 습관을 하나 줄이는 것이 같은 크기의 효과를 냅니다. '+S.EL_DEEP[c.mostI].item+j(S.EL_DEEP[c.mostI].item,'을를')+' 더 사 모으거나, '+S.EL_DEEP[c.mostI].part+j(S.EL_DEEP[c.mostI].part,'을를')+' 혹사시키는 일이 여기에 해당합니다.</p>';
-  h+='<p>그리고 기운이 좋지 않은 날의 큰 결정을 피하세요. 이 사주는 몸이 먼저 신호를 보내는데, 그 신호를 무시하고 밀어붙이면 결정의 질이 떨어집니다. 하루만 미뤄도 판단이 달라집니다.</p>';
-  h+=H('오늘부터 할 수 있는 세 가지');
-  h+=UL([
-    '<b>'+d.color+'</b> 계열을 하나 들이기 — 옷·가방·다이어리처럼 매일 눈에 닿는 것으로',
-    '<b>'+d.habit.split(',')[0]+'</b> — 일주일에 세 번만 지켜도 달라집니다',
-    '<b>'+d.food.split('·')[0]+'</b>을 한 끼에 한 번 — 몸이 먼저 반응합니다'
-  ]);
-  h+='<p>'+focusOf(input).gaewun+'</p>';
-  return h+K('한 줄','이 사주의 개운은 <b>'+iko(y)+'</b>'+j(iko(y),'을를')+' 매일 조금씩 채우는 일입니다.');
+  return h+K('한 줄',hl('이 사주는 '+iko(most)+'의 힘으로 버티고, '+iko(y)+'을 채울 때 가장 편안해집니다.'));
 }
 
 /* ---------------- 4. 앞으로 10년 ---------------- */
@@ -189,18 +67,17 @@ function chDecade(R,c,input,name){
   var dn=R.daeun[R.curDaeun], st=dn.idx%10, god=S.tenGod(R.dStem,st);
   var nx=R.daeun[R.curDaeun+1]||null;
   var remain=Math.max(1,dn.to-R.age+1);
-  var h='<p>사주의 그릇은 태어날 때 정해지지만, 그 그릇을 언제 쓰는지는 <b>대운</b>이 정합니다. 이 사주는 <b>'+(R.forward?'순행':'역행')+'</b>으로 흐르고, 대운수는 <b>'+R.daeunSu+'</b>입니다. 지금은 <b>'+dn.from+'~'+dn.to+'세</b>의 '+god+' 대운, 그중 <b>'+remain+'년</b>이 남아 있습니다.</p>';
-  h+='<p>'+S.GOD_DAEUN[god]+' 이 10년을 한 단어로 줄이면 <b>'+S.DAEUN_KEY[god]+'</b>입니다. 그래서 지금 하는 선택은 「무엇을 얻을까」보다 <b>「무엇을 쌓을까」</b>로 물어야 답이 잘 나옵니다.</p>';
-  h+=H('아홉 구간 — 평생의 지도');
-  var tbl=daeunTable(R,c);
-  h+=tbl;
+  var h='<p>타고난 그릇은 바뀌지 않지만, 그 그릇을 언제 쓰는지는 10년마다 바뀌는 큰 흐름이 정합니다. 이 사주는 <b>'+R.daeunSu+'세</b>에 첫 흐름을 시작해 10년마다 판이 한 번씩 바뀌고, 지금은 <b>'+dn.from+'~'+dn.to+'세</b> 구간, 그중 <b>'+remain+'년</b>이 남았습니다.</p>';
+  h+='<p>'+S.GOD_DAEUN[god]+' 이 10년을 한 단어로 줄이면 <b>'+S.DAEUN_KEY[god]+'</b>입니다. 그래서 지금 하는 선택은 「무엇을 얻을까」보다 '+hl('「무엇을 쌓을까」로 물어야 답이 잘 나옵니다.')+'</p>';
+  h+=H('10년마다 바뀌는 큰 흐름');
+  h+=daeunTable(R,c);
   if(nx){
     var ngod=S.tenGod(R.dStem,nx.idx%10);
-    h+=H('다음 대운 — '+nx.from+'~'+nx.to+'세 · '+ngod);
-    h+='<p>'+S.GOD_DAEUN[ngod]+' 지금 대운에서 쌓은 것이 다음 대운에서 쓰입니다. 대운은 경계에서 뚝 끊기지 않고 <b>2~3년 전부터</b> 미리 움직이기 때문에, '+(nx.from-3)+'세 무렵부터는 새 판에 몸을 담가 두는 편이 좋습니다.</p>';
+    h+=H('다음 흐름 — '+nx.from+'~'+nx.to+'세 · '+S.DAEUN_KEY[ngod]);
+    h+='<p>'+S.GOD_DAEUN[ngod]+' 지금 쌓은 것이 다음 10년에서 쓰입니다. 흐름은 경계에서 뚝 끊기지 않고 <b>2~3년 전부터</b> 미리 움직이기 때문에, '+(nx.from-3)+'세 무렵부터는 새 판에 몸을 담가 두는 편이 좋습니다.</p>';
   }
-  h+=H('다섯 해의 날씨 — 세운');
-  h+='<p>대운이 방향이라면 세운은 그해의 날씨입니다. 같은 10년 안에서도 해마다 강조되는 기운이 달라서, 무엇을 시작하고 무엇을 미룰지가 정해집니다.</p>';
+  h+=H('다섯 해의 날씨');
+  h+='<p>10년이 방향이라면 한 해는 그날의 날씨입니다. 같은 10년 안에서도 해마다 강조되는 기운이 달라서, 무엇을 시작하고 무엇을 미룰지가 정해집니다.</p>';
   h+=seunTable(R,c,5);
   h+=H('전환점 세 곳');
   var rows=[], i;
@@ -211,7 +88,7 @@ function chDecade(R,c,input,name){
   }
   if(!rows.length) rows.push({y:R.seun[0].year,g:S.tenGod(R.dStem,R.seun[0].idx%10),tag:'무난'});
   h+=UL(rows.slice(0,3).map(function(o){
-    return '<b>'+o.y+'년('+o.g+(o.tag!=='무난'?'·'+o.tag:'')+')</b> — '+(o.tag==='충'?'일지와 부딪히는 해입니다. 이사·이직·관계의 변화가 겹치면 결정을 반년 늦추세요.':(o.tag==='합'?'사람과 일이 묶이는 해입니다. 계약·동업·소개가 이때 들어오면 잡는 쪽이 좋습니다.':S.SEUN_DEEP[o.g]||'해마다 다른 날씨가 옵니다.'))
+    return '<b>'+o.y+'년('+o.g+(o.tag!=='무난'?'·'+o.tag:'')+')</b> — '+(o.tag==='충'?'나의 자리와 부딪히는 해입니다. 이사·이직·관계의 변화가 겹치면 결정을 반년 늦추세요.':(o.tag==='합'?'사람과 일이 묶이는 해입니다. 계약·동업·소개가 이때 들어오면 잡는 쪽이 좋습니다.':S.SEUN_DEEP[o.g]||'해마다 다른 날씨가 옵니다.'))
   }));
   h+='<p>전환점은 좋고 나쁨이 아니라 <b>속도를 바꾸는 지점</b>입니다. 이 세 해에는 새로 벌이기보다 이미 가진 것을 정리하는 데 시간을 쓰면, 다음 구간에서 훨씬 편하게 출발합니다.</p>';
   return h+K('한 줄','지금은 <b>'+S.DAEUN_KEY[god]+'</b>의 10년, 다음은 <b>'+(nx?S.DAEUN_KEY[S.tenGod(R.dStem,nx.idx%10)]:'정리')+'</b>의 10년입니다.');
@@ -353,10 +230,8 @@ function chAct(R,c,input,name){
 
 /* ---------------- 조립 ---------------- */
 var CH={
-  ilju:{title:'일주 — 두 글자가 만든 자리',sub:'중심 글자와 나의 자리',lead:'사람의 첫인상은 얼굴이 아니라 그날의 기운이 만듭니다. 이 사주가 어떤 사람으로 기억되는지 봅니다.',body:chIlju},
-  elem:{title:'오행의 저울 — 넘치는 것과 모자란 것',sub:'다섯 기운의 분포',lead:'넘치는 기운은 무기가 되고, 모자란 기운은 숙제가 됩니다. 다섯 기운의 저울을 한 번 재어봅니다.',body:chElem},
-  gaewun:{title:'기운을 채우는 생활 처방',sub:'색·방위·시간·사람',lead:'운은 바꿀 수 없지만 오늘의 습관은 바꿀 수 있습니다. 색·방위·시간·사람으로 조금씩 기울이는 법.',body:chGaewun},
-  decade:{title:'앞으로 10년의 문',sub:'지금 대운과 다섯 해의 날씨',lead:'앞으로 10년의 날씨를 미리 알면 우산을 준비할 수 있습니다. 지금 서 있는 자리부터 봅니다.',body:chDecade},
+  base:{title:'이 사주의 바탕',sub:'중심 글자와 기운의 균형',lead:'읽는 동안 잊지 않도록, 이 사람을 이루는 두 가지만 먼저 정리합니다.',body:chBase},
+  decade:{title:'앞으로 10년의 문',sub:'지금의 10년과 다섯 해의 날씨',lead:'앞으로 10년의 날씨를 미리 알면 우산을 준비할 수 있습니다. 지금 서 있는 자리부터 봅니다.',body:chDecade},
   life3:{title:'평생의 큰 흐름',sub:'청년·중년·노후',lead:'인생을 청년·중년·노후로 나누면 구간마다 다른 과제가 있습니다. 지금은 어느 구간인지.',body:chLife3},
   health:{title:'몸의 리듬',sub:'약한 자리와 계절의 신호',lead:'몸이 먼저 보내는 신호는 늘 같습니다. 이 사주가 어디서 먼저 지치는지 봅니다.',body:chHealth},
   people:{title:'사람의 자리',sub:'가족·동료·귀인',lead:'사람은 나를 비추는 거울입니다. 이 사주에게 어떤 사람이 오래 남고, 누가 약이 되는지.',body:chPeople},
@@ -365,23 +240,25 @@ var CH={
 
 /* 탭별로 붙는 심화 장 (테마 본문과 겹치지 않게 고른 조합) */
 var SETS={
-  newyear:[],   /* v68 · 신년운세는 content-general.js 가 장을 직접 구성한다(중복 방지) */
-  life:['ilju','elem','gaewun','decade','life3'],
-  daeunflow:['ilju','elem','gaewun','life3','health','people','act'],
-  sseom:['ilju','elem','gaewun','people','life3','act'],
-  reunion:['ilju','elem','gaewun','life3','people','act'],
-  pattern:['ilju','elem','gaewun','decade','life3','act'],
-  love:['ilju','elem','gaewun','decade','life3','act'],   /* v50 · 연애운 탭 */
-  couple:['ilju','elem','gaewun','life3','people','act'],
-  wedding:['ilju','elem','gaewun','life3','health'],
-  divorce:['ilju','elem','gaewun','people','life3','act'],
-  birth:['elem','gaewun','health','people','life3'],
-  child:['ilju','elem','gaewun','health','people','act'],
-  parent:['ilju','elem','gaewun','people','life3','health','act'],
-  money:['ilju','elem','gaewun','life3'],
-  job:['ilju','gaewun','decade','life3','people'],
-  startup:['ilju','elem','gaewun','people','life3','act'],
-  estate:['ilju','elem','gaewun','decade','act']
+  /* v84 · 같은 장을 모든 탭에 붙이던 구조를 걷어냈다.
+     탭은 자기 주제의 장으로만 채우고, 공용 장은 테마(결제 단위)마다 한 번씩만 붙인다.
+     → 같은 테마 안에서 두 탭을 열어도 겹치는 장이 없다. */
+  newyear:[],                 /* 신년운세는 content-general.js가 장을 직접 구성한다 */
+  life:['base'],              /* 평생사주 — 중심 글자와 기운의 균형을 정면으로 다룬다 */
+  sseom:['act'],
+  love:['base'],
+  reunion:[],
+  pattern:[],
+  couple:['base','people'],
+  wedding:[],
+  divorce:['act'],
+  birth:['base','health'],
+  child:['act'],
+  parent:['people'],
+  money:['base'],
+  job:[],
+  startup:['act'],
+  estate:['decade']
 };
 
 window.DEEP={

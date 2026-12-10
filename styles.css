@@ -390,7 +390,23 @@ select.is-off{opacity:.62;background-color:var(--paper3);color:var(--body2);curs
 .ch-key b{display:block;font-size:12.5px;color:var(--verm2);letter-spacing:.06em;margin-bottom:4px}
 .ch-key>b{display:block;font-size:12.5px;color:var(--verm2);letter-spacing:.06em;margin-bottom:4px}
 .ch-key span b,.ch-key span strong{display:inline;color:#141210;font-size:inherit;letter-spacing:0;margin:0}
-.ch-key span{font-size:15.5px;line-height:1.8}
+/* ---------- v84 · 핵심 결론 문장 (굵은 글씨 + 연한 노랑 형광펜) ---------- */
+mark.hl-key{
+  background:linear-gradient(180deg,transparent 6%,#F8ECA6 6%,#F8ECA6 94%,transparent 94%);
+  color:inherit;font-weight:700;padding:1px 3px;border-radius:2px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+/* 장 끝의 결론 상자 — 상자 안 문장도 형광펜으로 긋는다 */
+.ch-key span{
+  font-weight:700;
+  background:linear-gradient(180deg,transparent 14%,#F7E9A0 14%,#F7E9A0 92%,transparent 92%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:1px 3px;border-radius:2px;
+}
+.ch-key span b,.ch-key span strong{font-weight:800}
+@media print{
+  mark.hl-key,.ch-key span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}.ch-key span{font-size:15.5px;line-height:1.8}
 .ch-bd .tbl{font-size:14px}
 .ch-bd .tbl th,.ch-bd .tbl td{padding:8px 5px}
 

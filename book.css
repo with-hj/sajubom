@@ -102,6 +102,21 @@
   font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
   font-size:9.4px;letter-spacing:.16em;color:var(--b-orange);font-weight:700;margin-bottom:1.6mm;
 }
+/* ---------- v84 · 핵심 결론 문장 (굵은 글씨 + 연한 노랑 형광펜) ---------- */
+mark.hl-key{
+  background:linear-gradient(180deg,transparent 6%,#F8ECA6 6%,#F8ECA6 94%,transparent 94%);
+  color:inherit;font-weight:700;padding:0 1mm;border-radius:1px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+/* 장의 결론 상자 — 제목이 ‘한 줄·결론’인 상자는 문장 자체를 형광펜으로 긋는다 */
+.callout.key p{font-weight:700;
+  background:linear-gradient(180deg,transparent 16%,#F7E9A0 16%,#F7E9A0 92%,transparent 92%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:0 1mm;border-radius:1px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.callout.key p b{font-weight:800}
 .callout p{margin:0;font-size:calc(var(--fs) * .96);line-height:1.85}
 .callout p+p{margin-top:2mm}
 .note{font-size:calc(var(--fs) * .82);line-height:1.8;color:var(--b-mute);border-top:1px solid var(--b-line);padding-top:2.4mm;margin-top:3mm}

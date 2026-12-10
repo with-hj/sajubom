@@ -83,7 +83,7 @@ function nyElem(R,c,input,name){
   h+='<p>기운의 균형을 생활의 말로 바꾸면 이렇습니다. '+S.STRENGTH_TXT[R.strength].out+'</p>';
   h+='<p>'+S.DAY_MASTER[R.dStem][0]+' — 이것이 이 사주의 바탕입니다. '+S.ILJU[R.dIdx][1]+'</p>';
   h+=H('2027년에 채우면 좋은 것');
-  h+='<p>'+EL_KO[c.yongEl]+'('+S.EL_HAN[c.yongEl]+') 기운입니다. 거창한 의식이 아니라, '+S.EL_DEEP[c.yongEl].habit+' 같은 하루의 습관입니다. 색은 '+S.EL_DEEP[c.yongEl].color+', 방향은 '+S.EL_DEEP[c.yongEl].dir+' 쪽이 편합니다.</p>';
+  h+='<p>'+EL_KO[c.yongEl]+'('+S.EL_HAN[c.yongEl]+') 기운입니다. 거창한 의식이 아니라, '+S.EL_DEEP[c.yongEl].habit+' 같은 하루의 습관입니다. 색은 '+S.EL_DEEP[c.yongEl].color+', 방향은 '+S.EL_DEEP[c.yongEl].dir+'이 편합니다.</p>';
   h+='<table class="tbl"><tr><th>항목</th><th>2027년에 채울 것</th></tr>'+
      '<tr><td>색</td><td>'+S.EL_DEEP[c.yongEl].color+'</td></tr>'+
      '<tr><td>방향</td><td>'+S.EL_DEEP[c.yongEl].dir+'</td></tr>'+
@@ -391,7 +391,7 @@ function life3(R,c,input,name){
   h+=elMeter(R);
   h+=H('가장 강한 기운 — '+S.EL_KO[c.mostI])+'<p>'+S.EL_DEEP[c.mostI].over+'</p>';
   h+=H('가장 약한 기운 — '+S.EL_KO[c.leastI])+'<p>'+S.EL_DEEP[c.leastI].under+'</p>';
-  h+=H('기운이 강한 편인가, 약한 편인가');
+  h+=H('중심 글자의 힘은 어느 쪽인가');
   h+='<p>'+S.strengthText(R)+'</p>';
   h+=H('그래서 필요한 것과 피할 것');
   h+='<p>'+S.yongText(R)+'</p>';
@@ -423,7 +423,6 @@ function life5(R,c,input,name){
   var h='<p>돈은 성격을 닮습니다. 이 사주가 돈을 대하는 방식, 모으는 방식, 새는 방식을 한 장에 담았습니다.</p>';
   h+=H('평생의 재물 구조');
   h+='<p>돈의 기운은 <b>'+(jc+pc)+'개</b>(쌓는 돈 '+jc+' · 도는 돈 '+pc+')이고, 일간의 힘은 <b>'+(R.strength==='강'?'강한 편':(R.strength==='약'?'약한 편':'고른 편'))+'</b>입니다. '+(pc>jc?'변동형 수입에 강하고 큰 판을 보는 눈이 있습니다.':(jc>pc?'고정형 수입에 강하고 관리에 능합니다.':'고정과 변동이 반반이라 균형 잡힌 운영이 맞습니다.'))+'</p>';
-  h+='<p>'+S.strengthText(R)+'</p>';
   h+=H('돈이 새는 지점')+'<p>'+(S.WEALTH_LEAK_GOD[c.topGodInGrp]||'사람을 통한 지출에서 계산이 흐려집니다.')+' 조심할 기운이 도는 달에 특히 커집니다.</p>';
   h+=H('부르는 방식')+'<p>'+(S.WEALTH_VESSEL_GOD[c.topGodInGrp]||'성실함이 그대로 재산이 되는 구조입니다.')+'</p>';
   h+=H('문서·부동산')+'<p>문서·부동산 취득 지수는 <b>'+w.score+'/100('+w.grade+')</b>입니다. 가장 잘 맞는 방식은 <b>'+w.types[0].label+'</b>이고, 첫 번째 창은 <b>'+(w.bestClean?w.bestClean.y+'년 '+w.bestClean.gz:w.best.y+'년 '+w.best.gz)+'</b>입니다. '+(w.gmIn.length?'문서가 비어 있는 사주라 계약서·등기를 직접 확인해야 합니다.':'문서와 절차가 받쳐줘 등기와 계약에서 손해가 적은 구조입니다.')+'</p>';
@@ -466,7 +465,7 @@ function life7(R,c,input,name){
 /* ---------------- 조립 ---------------- */
 window.CTP.general={
   newyear:[
-    {title:'나의 오행 — 다섯 기운의 무게',sub:'많이 가진 기운과 모자란 기운',
+    {title:'다섯 기운의 무게',sub:'많이 가진 기운과 모자란 기운',
      lead:'여덟 글자를 저울에 올려보면, 유난히 많은 기운과 유난히 적은 기운이 보입니다. 그 차이가 지금의 성격이고, 지금의 피로입니다.',
      body:nyElem},
     {title:'인간 관계 — 사람 사이의 나',sub:'지치는 자리와 편해지는 사람',
@@ -498,7 +497,7 @@ window.CTP.general={
      body:nyGuide}
   ],
   life:[
-    {title:'원국의 바탕',sub:'일간·일지·기운의 강약',
+    {title:'타고난 바탕',sub:'중심 글자와 기운의 강약',
      lead:'태어난 날의 여덟 글자는 바뀌지 않습니다. 그래서 이 장은 “올해 어떻게 될까”가 아니라 “나는 어떤 사람인가”를 파고듭니다.',
      body:life1},
     {title:'겉과 속',sub:'보이는 나와 가까운 사람이 아는 나',

@@ -10,7 +10,7 @@
    · 끝나는 시각(UNTIL)이 지나면 주소에 코드가 남아 있어도 열리지 않는다.
 
    [테스트 종료 후 지울 곳 — 이 파일과 아래 네 곳만 지우면 v82 동작으로 돌아간다]
-   1) index.html : <script src="./vip.js?v=83"></script> 한 줄
+   1) index.html : <script src="./vip.js?v=84"></script> 한 줄
    2) app.js     : function vipTrial(){…} 정의
    3) app.js     : renderResult()의 VIP_TRIAL 두 줄, rdMoreMarkup()의 체험 분기
    4) app.js     : showPayStep()의 vipTrial() 분기, vipPayStep(), onLifePay()의 첫 줄

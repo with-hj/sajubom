@@ -95,7 +95,9 @@ function chapter(key,no,title,sub){
   B.chapters.push({key:key,no:no,title:title,sub:sub,page:B.pages.length+1});
 }
 function secLabel(no,label){ return '<div class="sec-label"><span>'+no+'</span>'+label+'</div>'; }
-function callout(title,body){ return '<div class="callout"><div class="ct">'+title+'</div>'+body+'</div>'; }
+/* v84 · 장의 결론을 담은 상자는 문장에 형광펜을 긋는다(굵은 글씨 + 연한 노랑) */
+var KEY_CT=/한 줄|결론|첫 문장|쓰는 법|사용법|태도|채우는 법|점검|규칙|순서|막는 방법|귀인을 기다리지/;
+function callout(title,body){ return '<div class="callout'+(KEY_CT.test(title)?' key':'')+'"><div class="ct">'+title+'</div>'+body+'</div>'; }
 
 /* ---------------- 시기 계산 : 특정 십성이 세운·대운·달로 들어오는 자리 ---------------- */
 function seunStarsOf(R,grp,n){
@@ -244,7 +246,7 @@ function chartPage(){
    '<p>'+R.y+'년 '+n2(R.m)+'월 '+n2(R.d)+'일'+(R.hasTime?' · 시주 기록':' · 시간 미상(여섯 글자)')+'에 태어났습니다. 여덟 글자는 <b>'+S.eightChars(R)+'</b>이고, 나를 대표하는 중심 글자는 '+stemS(R.dStem)+'입니다. 나머지 글자는 이 중심에서 각각 어떤 역할을 맡고 있는지로 읽습니다.</p>'+h+
    '<p>년주는 조상과 초년'+tw_('(0~15세)')+', 월주는 부모와 청년'+tw_('(16~30세)')+', 일주는 나와 배우자'+tw_('(31~45세)')+', 시주는 자녀와 말년'+tw_('(46세 이후)')+'을 상징합니다. 네 기둥 중 <b>일간</b>이 이 사주의 주인이고, <b>일지</b>는 배우자궁이자 내가 앉는 자리입니다.</p>'+
    callout('원국을 읽는 첫 문장','<p>이 사주는 <b>'+S.STEM_KO[R.dStem]+'('+S.STEM_HAN[R.dStem]+')</b> 일간이 '+brS(R.dBranch)+' 위에 앉아 <b>'+S.ILJU[R.dIdx][0]+'</b>의 결을 만들었습니다. '+S.ILJU[R.dIdx][1]+'</p>');
-  chapter('chart','02','원국 · 여덟 글자','사주 원국표와 십성·운성');
+  chapter('chart','02','여덟 글자 · 네 기둥','여덟 글자 표와 기운의 결');
   push(page('02 / CHART',body,{spread:true}));
 }
 
@@ -261,7 +263,7 @@ function elPage(){
    '<h3>가장 강한 기운 — '+elK(c.mostI)+'</h3><p>'+S.EL_DEEP[c.mostI].over+'</p>'+
    '<h3>가장 약한 기운 — '+elK(c.leastI)+'</h3><p>'+S.EL_DEEP[c.leastI].under+'</p>'+
    '<p>오행의 균형은 숫자보다 <b>어느 쪽으로 기울어 있는지</b>가 중요합니다. 넘치는 기운은 억제하기보다 <b>잘 쓰는 법</b>을 익히고, 얇은 기운은 생활에서 의식적으로 채웁니다.</p>';
-  chapter('element','03','오행 · 다섯 기운','분포와 균형');
+  chapter('element','03','다섯 기운 · 무게','분포와 균형');
   push(page('03 / ELEMENTS',body,{spread:true}));
 }
 
@@ -284,7 +286,7 @@ function godPage(){
    '<p>여덟 글자의 관계를 열 가지로 나눈 것이 <b>기운의 결</b>입니다. 어려운 이름 대신 “이 사람이 어떤 상황에서 힘을 내고 어디서 지치는지”로 읽으시면 됩니다.</p>'+h+
    '<p>가장 두터운 묶음은 <b>'+c.topGrp+'</b>입니다. '+S.GROUP_MEAN[c.topGrp]+' 그 안에서 가장 강한 별은 <b>'+c.topGodInGrp+'</b> — '+S.GOD_DEEP[c.topGodInGrp]+'</p>'+
    callout('십성 사용법','<p>이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 쓰이는 자리에서 오래 갑니다. 반대로 '+c.topGrp+'이 무시당하는 자리에 오래 있으면 능력과 별개로 몸이 먼저 지칩니다. 그 감각이 들면 자리를 바꿀 신호로 보세요.</p>');
-  chapter('tenGods','04','십성 · 재료','열 가지 별의 구조');
+  chapter('tenGods','04','기운의 결 · 재료','열 가지 별의 구조');
   push(page('04 / TEN GODS',body,{spread:true}));
   var body2=secLabel('04','TEN GODS · 십성 상세')+
    '<h2>이 사주에 실제로 있는<br><span class="accent">열 가지 별</span></h2>'+
@@ -408,17 +410,10 @@ function strengthPage(){
    '<p>'+S.strengthText(R)+'</p>'+
    '<p>'+S.yongText(R)+'</p>'+
    '<p>'+yongWhy+'</p>'+
-   '<table><tr><th>채울 기운</th><th>'+elK(c.yongEl)+'</th></tr>'+
-   '<tr><td class="k">색</td><td>'+d.color+'</td></tr>'+
-   '<tr><td class="k">방위</td><td>'+d.dir+'</td></tr>'+
-   '<tr><td class="k">계절</td><td>'+d.season+'</td></tr>'+
-   '<tr><td class="k">공간</td><td>'+d.space+'</td></tr>'+
-   '<tr><td class="k">생활</td><td>'+d.habit+'</td></tr>'+
-   '<tr><td class="k">음식</td><td>'+d.food+' · '+d.taste+'</td></tr>'+
-   '<tr><td class="k">소품</td><td>'+d.item+'</td></tr></table>'+
-   '<p>'+S.EL_DEEP[c.mostI].over+' 가장 넉넉한 기운이 곧 필요한 기운이라면, 억지로 덜어내기보다 <b>잘 쓰는 법</b>을 익히는 쪽이 맞습니다. 반대라면 넘치는 기운을 더 밀어붙이지 않도록 주의하세요.</p>'+
-   callout('채우는 법','<p>개운은 큰 의식이 아닙니다. 매일 '+S.EL_KO[c.yongEl]+' 쪽으로 조금씩 기울여두면, 일 년 뒤 사주의 균형이 눈에 띄게 달라집니다. '+d.habit+' — 이것 하나부터.</p>');
-  chapter('yong','06','사주의 틀과 필요한 기운','채우면 좋은 기운과 보완');
+   '<p>이 기운을 어떻게 생활에 넣는지는 <b>18장 개운 처방</b>에서 색·음식·시간 순서로 한 번만 정리했습니다. 여기서는 왜 이 기운인지만 기억하시면 됩니다.</p>'+
+   '<p>가장 넉넉한 기운이 곧 필요한 기운이라면, 억지로 덜어내기보다 <b>잘 쓰는 법</b>을 익히는 쪽이 맞습니다. 반대라면 넘치는 기운을 더 밀어붙이지 않도록 주의하세요. 넘치는 기운이 생활에서 어떻게 드러나는지는 <b>3장</b>에 적어 두었습니다.</p>'+
+   callout('채우는 법','<p>개운은 큰 의식이 아닙니다. 매일 '+S.EL_KO[c.yongEl]+' 쪽으로 조금씩 기울여두면, 일 년 뒤 사주의 균형이 눈에 띄게 달라집니다. '+d.habit.split(',')[0]+' — 이것 하나부터.</p>');
+  chapter('yong','06','필요한 기운','채우면 좋은 기운과 보완');
   push(page('06 / YONGSIN',body,{spread:true}));
 }
 
@@ -582,8 +577,7 @@ function moneyPages(){
     '<p class="lead">돈 이야기는 늘 두 갈래입니다. 얼마를 버느냐, 그리고 얼마를 남기느냐. 이 사주는 후자에서 갈립니다.</p>'+
     '<p>돈의 기운은 <b>'+(jeong+pyeon)+'개</b>(쌓는 돈 '+jeong+' · 도는 돈 '+pyeon+')입니다. '+(pyeon>jeong?'변동형 수입에 강하고 큰 판을 보는 눈이 있습니다.':(jeong>pyeon?'고정형 수입에 강하고 관리에 능합니다.':'고정과 변동이 반반이라 균형 잡힌 운영이 맞습니다.'))+'</p>'+
     '<p>재성이 놓인 자리는 '+(jaeWhere.length?jaeWhere.join(', '):'천간·지지 본기에 뚜렷하지 않음')+'입니다. 어느 기둥에 있느냐가 돈의 성질을 정합니다 — 년주면 자라온 환경, 월주면 직업, 일주면 내 손, 시주면 말년과 자녀입니다.</p>'+
-    '<p>'+S.strengthText(R)+'</p>'+
-    '<p>'+S.yongText(R)+'</p>'+
+    '<p>중심 글자의 힘과 필요한 기운은 <b>3장·06장</b>에서 이미 봤으니, 여기서는 돈에만 적용합니다.</p>'+
     '<table><tr><th>구분</th><th>이 사주의 결</th></tr>'+
     '<tr><td class="k">그릇</td><td>'+(S.WEALTH_VESSEL_GOD[c.topGodInGrp]||'성실함이 그대로 재산이 되는 구조')+'</td></tr>'+
     '<tr><td class="k">새는 곳</td><td>'+(S.WEALTH_LEAK_GOD[c.topGodInGrp]||'사람을 통한 지출에서 계산이 흐려집니다.')+'</td></tr>'+
@@ -595,7 +589,6 @@ function moneyPages(){
     '<h3>(1) 사람에게 쓰는 돈</h3><p>이 사주의 중심 기운은 '+c.topGrp+'입니다. '+S.GROUP_MEAN[c.topGrp]+' 그래서 관계를 위해 계산을 포기하는 순간이 있습니다. 빌려준 돈, 함께 쓴 비용, 내가 더 낸 자리 — 이 사주는 기억은 하지만 말은 못 합니다.</p>'+
     '<h3>(2) 기분 전환으로 쓰는 돈</h3><p>'+S.EL_DEEP[c.leastI].under+' 가장 얇은 기운이 비면 작은 소비로 채우려 합니다. 그 소비는 한 달 뒤에 남지 않습니다.</p>'+
     '<h3>(3) 미루는 돈</h3><p>이 사주는 결제·청구·정산을 미루는 습관이 있습니다. 미룬 돈은 커지지 않지만, 미룬 결정은 손실이 됩니다. 기신 '+elKj(d.gisin)+' 도는 달에는 이 구멍이 두 배로 커집니다.</p>'+
-    '<p>'+S.gongmangText(R)+'</p>'+
     callout('막는 방법','<p>큰 결심보다 구조가 낫습니다. 통장을 셋으로 — 쓰는 통장, 쌓는 통장, 비상 통장. 수입이 들어온 날 <b>절반</b>을 먼저 옮기세요. '+S.EL_DEEP[d.yong].color+' 계열의 이름을 붙이면 의식이 유지됩니다.</p>'),{spread:true}));
   /* 문서·부동산은 재물 (4) 뒤에 붙인다 — 순서가 섞이지 않게 build에서 호출 */
   // 10년 재물 흐름
@@ -837,17 +830,10 @@ function healthPages(){
     '<tr><td class="k">환절기 8~9월</td><td>소화·피부</td><td>'+(c.leastI===2?'가장 조심할 계절 — 소화와 피부가 예민해집니다':'식사 시간을 고정하세요')+'</td></tr>'+
     '<tr><td class="k">가을 10~11월</td><td>코·기관지·피부</td><td>'+(c.leastI===3?'가장 조심할 계절 — 기관지가 건조해집니다':'정리와 결단에 좋은 계절')+'</td></tr>'+
     '<tr><td class="k">겨울 12~1월</td><td>허리·골반·방광</td><td>'+(c.leastI===4?'가장 조심할 계절 — 허리와 손발이 시립니다':'몸을 데우고 안으로 모으는 계절')+'</td></tr></table>'+
-    '<p>'+S.EL_DEEP[c.yongEl].habit+' — 이 습관이 계절의 흔들림을 줄여줍니다.</p>',{spread:true}));
-  push(page('14 / HEALTH',secLabel('14','HEALTH · 건강 3')+'<h1>매일의<br><span class="accent">처방</span></h1>'+
-    '<p class="lead">건강은 큰 결심이 아니라 매일의 순서로 지켜집니다. 이 사주에게 맞는 순서는 아래와 같습니다.</p>'+
-    '<table><tr><th>때</th><th>할 일</th></tr>'+
-    '<tr><td class="k">아침</td><td>'+S.EL_DEEP[c.yongEl].habit+'</td></tr>'+
-    '<tr><td class="k">식사</td><td>'+S.EL_DEEP[c.yongEl].food+' · '+S.EL_DEEP[c.yongEl].taste+'</td></tr>'+
-    '<tr><td class="k">저녁</td><td>잠드는 시간 고정 — 이 사주는 수면이 가장 약한 고리입니다</td></tr>'+
-    '<tr><td class="k">공간</td><td>'+S.EL_DEEP[c.yongEl].space+'</td></tr>'+
-    '<tr><td class="k">계절</td><td>'+S.SEASON_RHYTHM[c.leastI][0]+'에는 일정을 20% 비워두기</td></tr></table>'+
+    '<p>'+S.EL_DEEP[c.yongEl].habit+' — 이 습관이 계절의 흔들림을 줄여줍니다. 매일의 구체적인 처방(색·음식·공간)은 <b>18장 개운 처방</b>에 모아 두었습니다.</p>'+
     callout('한 줄','<p>이 사주의 몸은 <b>'+S.EL_DEEP[c.leastI].part+'</b>에서 먼저 신호를 보냅니다. 그 부위가 불편하면 다른 것을 미루고 잠부터 챙기세요.</p>')+
-    '<p class="note">※ 본 장은 명리 상징을 생활 습관으로 옮긴 참고 내용입니다. 진단과 치료는 의료기관의 몫입니다.</p>',{spread:true}));
+    '<p class="note">※ 본 장은 사주 상징을 생활 습관으로 옮긴 참고 내용입니다. 진단과 치료는 의료기관의 몫입니다.</p>',{spread:true}));
+
 }
 
 B.coreSections=[summaryPage,introPage,tocPages,chartPage,elPage,godPage,salsPage,strengthPage,pillarPages,personalityPages,relationPages,moneyPages,careerPages,lovePages,familyPages,healthPages];
