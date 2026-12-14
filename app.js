@@ -1131,13 +1131,13 @@ function bindChapterUI(total){
   updateChapterTab();
 }
 /* =====================================================================
-   v75 · 포트원(PortOne) V2 테스트 결제
+   v75 · 포트원(PortOne) V2 실결제
    — 테마별 풀이 3,900원 / 인생사주 리포트 23,800원(테마 결제 시 19,900원)
-   — KG이니시스 V2 테스트 채널(inicis_v2 · MID INIpayTest)
+   — KG이니시스 V2 실연동 채널(inicis_v2 · MID MOI2931281) · 스앤빅 상점
    ===================================================================== */
 var PG_STORE='store-c8e476ea-fb1d-4f0e-8a47-ede1b790ffe2';
-var PG_CHANNEL='channel-key-bbb6cc64-49e6-4757-bd6d-688b835898c4';
-var PG_VER='84';
+var PG_CHANNEL='channel-key-f8ad861f-28c7-4bc8-94bb-afa435d1c784';
+var PG_VER='85';
 function pgReady(){ return !!(window.PortOne&&typeof window.PortOne.requestPayment==='function'); }
 function pgPayId(kind){ return 'sajubom-'+kind+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7); }
 /* 모바일 리디렉션으로 돌아올 주소 — 대문(gate)은 건너뛰고 바로 결과를 다시 그린다 */
@@ -1166,7 +1166,7 @@ function pgErrMsg(r){
   return base+(m?' ('+m+')':'');
 }
 /* ---------- 결제 공통 UI : 동의 · 오류 ---------- */
-/* 이니시스 V2 테스트 채널은 카드 결제창 하나로 연다 — 결제창 안에서 카카오페이·네이버페이·토스페이도 고를 수 있다 */
+/* 이니시스 V2 실연동 채널은 카드 결제창 하나로 연다 — 결제창 안에서 카카오페이·네이버페이·토스페이도 고를 수 있다 */
 function payMethodOf(){ return 'CARD'; }
 function payConsentHTML(){
   return '<label class="pc-consent"><input type="checkbox" data-pay-consent>'+
@@ -1283,7 +1283,7 @@ function payCardMarkup(){
     (admin?'<p class="pc-admin">관리자 모드 · 결제 없이 열람합니다</p>':(payContactHTML(savedEmail(),savedPhone())+paySpecHTML('theme')+payConsentHTML()+payErrHTML()))+
     '<button type="button" class="btn btn-gold btn-block" data-pay-go>'+(admin?'결제 없이 전체 풀이 열기':'3,900원 결제하고 전체 보기')+'</button>'+
     '<button type="button" class="pw-x" data-pay-cancel>취소</button>'+
-    (admin?'':'<p class="pc-test">테스트 결제 모드 · 실제 금액은 청구되지 않습니다</p>');
+    (admin?'':'<p class="pc-test">안전결제(KG이니시스) · 결제 즉시 열람</p>');
 }
 function onThemePay(el){
   var ck=$('[data-pay-consent]',el);
@@ -1627,7 +1627,7 @@ function unlockReading(mode){
   if(first&&!$('.pw-open-flag')){
     var flag=document.createElement('div');
     flag.className='pw-open-flag';
-    var ft=(mode==='admin')?'관리자 모드 · 결제 없이 열렸습니다':(mode==='pay'?'결제 완료 · 3,900원':'테스트 결제 3,900원');
+    var ft=(mode==='admin')?'관리자 모드 · 결제 없이 열렸습니다':(mode==='pay'?'결제 완료 · 3,900원':'결제하고 바로 보기 · 3,900원');
     flag.innerHTML='<b>전체 풀이가 열렸습니다</b> · '+ft;
     first.insertBefore(flag,first.firstChild);
   }
@@ -1801,7 +1801,7 @@ function showPayStep(o){
     '<h3>사주봄 인생사주 리포트</h3>'+
     '<p class="pay-sub">결제 즉시 화면에서 전체를 열람하고 PDF 소장본으로 저장하는 리포트입니다.</p>'+
     '<div class="pay-rows">'+payRowsHTML(o)+'</div>'+
-    (ADMIN_OK?'':'<p class="pay-test">테스트 결제 모드 · 실제 금액은 청구되지 않습니다</p>')+
+    (ADMIN_OK?'':'<p class="pay-test">안전결제(KG이니시스) · 결제 즉시 열람</p>')+
     (ADMIN_OK?'<p class="pc-admin">관리자 모드 · 결제 없이 접수합니다</p>':((needContact?'<p class="pc-cap">결제 확인서를 받으실 이메일과 휴대폰</p>':'')+(needContact?payContactHTML(o.email,o.phone):'')+paySpecHTML('life')+payConsentHTML()))+
     payErrHTML()+
     '<button type="button" class="btn btn-verm btn-block" data-pay-go>'+won(o.price||23800)+' 결제하기</button>'+

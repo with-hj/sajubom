@@ -1829,7 +1829,7 @@ span.mnw{display:inline;font-size:inherit;color:inherit;font-weight:inherit;font
 }
 
 /* =====================================================================
-   v75 · 포트원(PortOne) V2 테스트 결제 — 결제수단 · 동의 · 안내
+   v75 · 포트원(PortOne) V2 실결제 — 결제수단 · 동의 · 안내
    밝은 결제 단계(.pay-box)와 어두운 게이트 카드(#payGate .pw-card) 두 곳에서 쓴다.
    ===================================================================== */
 .pc-consent{display:flex;align-items:flex-start;gap:7px;text-align:left;margin:0 0 3px;
