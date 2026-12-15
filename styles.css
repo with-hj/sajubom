@@ -1873,3 +1873,59 @@ span.mnw{display:inline;font-size:inherit;color:inherit;font-weight:inherit;font
 #payGate .pc-svc{border-color:rgba(216,179,106,.24);background:rgba(255,255,255,.04)}
 #payGate .pc-svc dt{color:#A2937C}
 #payGate .pc-svc dd{color:#D5C6A9}
+
+/* =====================================================================
+   v88 · 사장님 매출 관리(관리자 대시보드) — 어두운 시트 위 금빛 톤 유지
+   ===================================================================== */
+#admDash{padding-bottom:8px}
+.stm-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.stm-c{background:rgba(255,255,255,.05);border:1px solid rgba(216,179,106,.22);border-radius:12px;padding:11px 13px}
+.stm-c:first-child{grid-column:1 / -1}
+.stm-c>span{display:block;font-size:11px;letter-spacing:.06em;color:#b9a98c}
+.stm-c>b{display:block;font-family:var(--serif);font-size:20px;font-weight:700;color:#F6E7C6;margin-top:2px;white-space:nowrap}
+.stm-c:first-child>b{font-size:25px;color:#F3DCA8}
+.stm-c>i{display:block;font-style:normal;font-size:10.5px;color:#8f8371;margin-top:1px}
+.stm-counts{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;font-size:11.5px;color:#a2967f}
+.stm-counts b{color:#E7D6B2;font-weight:700}
+.stm-counts .rf b{color:#e79a72}
+.stm-filters{display:flex;gap:6px;margin-bottom:8px}
+.stm-f{flex:1;padding:8px 4px;border-radius:9px;border:1px solid rgba(216,179,106,.22);font-size:12px;color:#c9bda6;background:rgba(255,255,255,.03);white-space:nowrap}
+.stm-f.on{background:rgba(216,179,106,.18);border-color:var(--gold);color:#F5E5C4}
+.stm-find{display:flex;gap:7px;align-items:center;margin-bottom:11px}
+.stm-q{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(216,179,106,.22);border-radius:9px;padding:9px 11px;font-size:13px;color:#F2E8D6;font-family:var(--sans)}
+.stm-q::placeholder{color:#8a7f6d}
+.stm-find .btn{flex:0 0 auto;padding:9px 12px;font-size:12.5px;border-radius:9px}
+.stm-err{color:#e79a72}
+.stm-list{display:grid;gap:7px}
+.ad-row{background:rgba(255,255,255,.04);border:1px solid rgba(216,179,106,.18);border-radius:12px;overflow:hidden}
+.ad-row.rf{background:rgba(217,92,38,.08);border-color:rgba(217,92,38,.3)}
+.ad-main{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;color:#ded3bf}
+.ad-n{flex:1;min-width:0}
+.ad-n b{display:block;font-size:14px;font-weight:700;color:#F6EBDA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-n i{display:block;font-style:normal;font-size:11px;color:#a2967f;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-n em.ad-d{display:block;font-style:normal;font-size:10.5px;letter-spacing:.02em;color:#8a7f6d;margin-top:3px}
+.ad-r{flex:0 0 auto;text-align:right}
+.ad-a{display:block;font-size:13.5px;font-weight:700;color:#E7CD97;white-space:nowrap}
+.ad-s{display:inline-block;font-style:normal;font-size:10.5px;padding:2px 7px;border-radius:999px;margin-top:4px;background:rgba(111,160,120,.18);color:#a9cfae}
+.ad-s.refunded{background:rgba(217,92,38,.22);color:#eaa281}
+.ad-s.pending{background:rgba(216,179,106,.18);color:#e3cb9b}
+.ad-tg{display:block;width:100%;border-top:1px solid rgba(216,179,106,.14);padding:7px 8px;font-size:11.5px;color:#c9a97a;background:rgba(255,255,255,.02)}
+.ad-tg:active{background:rgba(216,179,106,.12)}
+#adminSheet .adm-note{font-size:11.5px;line-height:1.7;color:#8f8371;margin:10px 0 0}
+
+/* ---------- v88 · 내 풀이 다시 보기 링 카드 (밝은 화면) ---------- */
+.rv-link{background:#FBF8F2;border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin:0 0 14px}
+.rv-link>b{display:block;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--body);margin-bottom:3px}
+.rv-p{font-size:12.5px;color:var(--mute);line-height:1.65;margin:0 0 9px}
+.rv-row{display:flex;gap:7px;align-items:center}
+.rv-url{flex:1;min-width:0;font-family:var(--sans);font-size:11.5px;color:var(--body2);background:#fff;border:1px solid var(--line2);border-radius:9px;padding:9px 10px}
+.rv-link .btn{flex:0 0 auto;white-space:nowrap;padding:9px 12px;font-size:12.5px;border-radius:9px}
+.rv-link .btn.ok{border-color:#c8b795;color:var(--body);background:#F3ECE1}
+.rv-note{font-size:11px;color:var(--mute2);line-height:1.6;margin:8px 0 0}
+.rv-box{margin-top:14px;text-align:left}
+.rv-box .rv-link{margin:0}
+.rv-wait{font-size:12.5px;color:var(--mute);text-align:center;margin:0;padding:8px 0}
+.rv-err{text-align:center;padding:24px 16px}
+.rv-err h3{font-family:var(--serif);font-size:18px;margin:0 0 8px}
+.rv-err .ph{margin:0 0 14px}
+#ctKakaoBtn[hidden]{display:none}

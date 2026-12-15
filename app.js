@@ -4,6 +4,35 @@
 (function(){
 'use strict';
 var S=window.SJ, CT=window.CT;
+
+/* =====================================================================
+   v88 · 구매자 설정 (config.js)
+   상호·사업자·가격·포트원·Supabase·관리자 비밀번호는 전부 config.js 한 파일에 있다.
+   이 파일(app.js)은 설정값을 읽어 쓰기만 한다 — 구매자는 config.js만 고치면 된다.
+   ===================================================================== */
+function num(v,d){ var n=Number(v); return isFinite(n)?n:d; }
+var CFG=(function(){
+  var c=window.SAJUBOM_CONFIG||{};
+  c.brandName=c.brandName||'사주봄';
+  c.siteUrl=c.siteUrl||'';
+  if(c.siteUrl&&!/\/$/.test(c.siteUrl)) c.siteUrl+='/';
+  c.companyName=c.companyName||''; c.companyNote=c.companyNote||'';
+  c.ceoName=c.ceoName||''; c.bizNo=c.bizNo||''; c.salesNo=c.salesNo||'';
+  c.address=c.address||''; c.phone=c.phone||''; c.email=c.email||'';
+  c.kakaoChatUrl=c.kakaoChatUrl||'';
+  var p=c.prices||{};
+  c.prices={ theme:num(p.theme,3900), life:num(p.life,19900), lifeSale:num(p.lifeSale,23800), lifeList:num(p.lifeList,99000) };
+  if(c.prices.lifeSale<=c.prices.life) c.prices.lifeSale=c.prices.life+c.prices.theme;   /* 업셀가가 판매가보다 크면 바로잡는다 */
+  c.portone=c.portone||{}; c.supabase=c.supabase||{};
+  c.reportAccessDays=num(c.reportAccessDays,30);
+  c.adminPassword=String(c.adminPassword||'0808');
+  return c;
+})();
+var PRICE=CFG.prices;
+function discountPct(){ return String(Math.max(0,Math.round((1-PRICE.lifeSale/Math.max(1,PRICE.lifeList))*100))); }
+/* 화면 문구의 {{BRAND}} {{PRICE_THEME}} 같은 표시를 config.js 값으로 채운다 */
+function fillCfg(s){ try{ return window.SAJUBOM_FILL?window.SAJUBOM_FILL(s):s; }catch(e){ return s; } }
+
 var $=function(s,r){return (r||document).querySelector(s);};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -77,6 +106,41 @@ function wrapMoney(root){
   }
 }
 function tidyText(root){ wrapParens(root); wrapMoney(root); }
+
+/* =====================================================================
+   v88 · config.js 값 화면 반영
+   푸터 · 문의하기 · 약관/방침/환불규정의 {{BRAND}} {{COMPANY}} {{PHONE}} …
+   표시를 config.js 값으로 채우고, 카카오 주소가 있으면 문의하기에 카카오 버튼을 붙인다.
+   ===================================================================== */
+function applyConfig(){
+  try{
+    if(document.createTreeWalker){
+      var skip={SCRIPT:1,STYLE:1,TEXTAREA:1};
+      var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null), n, nodes=[];
+      while((n=walker.nextNode())){
+        if(n.nodeValue&&n.nodeValue.indexOf('{{')>=0&&!(n.parentNode&&skip[n.parentNode.nodeName])) nodes.push(n);
+      }
+      for(var i=0;i<nodes.length;i++) nodes[i].nodeValue=fillCfg(nodes[i].nodeValue);
+      var els=document.querySelectorAll('[href],[content],[aria-label],[alt],[title],[placeholder]');
+      var at=['href','content','aria-label','alt','title','placeholder'];
+      for(i=0;i<els.length;i++){
+        for(var j=0;j<at.length;j++){
+          var v=els[i].getAttribute(at[j]);
+          if(v&&v.indexOf('{{')>=0) els[i].setAttribute(at[j],fillCfg(v));
+        }
+      }
+    }
+    var kk=$('#ctKakaoBtn');
+    if(kk){
+      if(CFG.kakaoChatUrl){
+        kk.setAttribute('href',CFG.kakaoChatUrl);
+        kk.setAttribute('target','_blank');
+        kk.setAttribute('rel','noopener');
+        kk.hidden=false;
+      } else { kk.hidden=true; }
+    }
+  }catch(e){ if(window.console) console.error('config',e); }
+}
 
 var REGIONS=[
  {k:'seoul',name:'서울 · 인천 · 경기',off:-32},
@@ -157,6 +221,8 @@ function syncDays(ys,ms,ds){
 
 /* ---------------- 초기화 ---------------- */
 function init(){
+  /* v88 · 화면을 그리기 전에 config.js 값(상호·사업자·연락처)을 먼저 채운다 */
+  applyConfig();
   /* 연·월·일 */
   [['by','bm','bd'],['py','pm','pd'],['cy','cm','cd'],['lz-y','lz-m','lz-d']].forEach(function(ids){
     var ys=$('#'+ids[0]),ms=$('#'+ids[1]),ds=$('#'+ids[2]);
@@ -263,7 +329,7 @@ function init(){
       $$('.adm-tab').forEach(function(x){x.classList.remove('on');});
       b.classList.add('on');
       if(b.getAttribute('data-adm')==='sample') openBook(sampleEntry(),'admin');
-      else { $('#admBookView').style.display='none'; $('#admListView').style.display='block'; }
+      else { $('#admBookView').style.display='none'; $('#admListView').style.display='block'; loadAdmin(); }
     });
   });
   if($('#pdfPrint')) $('#pdfPrint').addEventListener('click',function(){ window.print(); });
@@ -285,6 +351,8 @@ function init(){
     if(/[?&]admin=1/.test(location.search)) askAdminPassword(/[?&]book=sample/.test(location.search)?'sample':'list');
     else if(adminUnlocked()) ADMIN_OK=true;
     if(/[?&]track=life/.test(location.search)) setTrack('life');
+    /* v88 · 고객이 받은 ‘다시 보기 링크’로 들어온 경우 — 그 사주로 리포트를 바로 복원한다 */
+    handleOrderLink();
   }catch(e){}
 
   /* v75 · 휴대폰에서 결제하고 돌아온 경우 */
@@ -376,8 +444,8 @@ function setTrack(t){
 
 /* 생년월일 입력 전에도 보이는 가격: 테마 결제 이력이 있으면 차감가를 함께 안내 */
 function lifePriceHTML(credit){
-  if(credit) return '<s>99,000원</s><b>19,900원</b><span>테마 결제 3,900원 할인 적용</span>';
-  return '<s>99,000원</s><em>76%</em><b>23,800원</b><span>1부 · 프리미엄 소장본 PDF</span>';
+  if(credit) return '<s>'+won(PRICE.lifeList)+'</s><b>'+won(PRICE.life)+'</b><span>테마 결제 '+won(PRICE.theme)+' 할인 적용</span>';
+  return '<s>'+won(PRICE.lifeList)+'</s><em>'+discountPct()+'%</em><b>'+won(PRICE.lifeSale)+'</b><span>1부 · 프리미엄 소장본 PDF</span>';
 }
 function markThemeCredit(){
   var old=document.getElementById('lrCreditNote');
@@ -918,9 +986,7 @@ function renderResult(R,input){
 
   /* ---------- v45 : 장 목차 탭 · 1~2장 무료 · 3장부터 첫 문장 + 핵심 가림 ---------- */
   var bodies=[], i, total=chapters.length, lockedTotal=0;
-  var VIP_TRIAL=vipTrial();   /* v83 · 지인용 무료 체험 링크 */
   var FREE=(FREE_BY_TAB[input.tab]!=null?FREE_BY_TAB[input.tab]:FREE_CH);
-  if(VIP_TRIAL) FREE=total;   /* 체험 탭에서는 3장부터도 잠그지 않는다 */
   FREE_CUR=FREE;
   for(i=0;i<total;i++){
     var body='';
@@ -932,8 +998,7 @@ function renderResult(R,input){
   window.__chapters=chapters;
   lockedTotal=Math.max(0,total-FREE);
   h+=chapterTabs(chapters,FREE);
-  if(VIP_TRIAL) h+='<div class="free-flag"><b>무료 체험 링크</b> · '+total+'장 전체를 결제 없이 읽습니다</div>';
-  else if(FREE>0) h+='<div class="free-flag"><b>무료로 읽는 '+Math.min(FREE,total)+'장</b> · 사주 원국과 첫 풀이</div>';
+  if(FREE>0) h+='<div class="free-flag"><b>무료로 읽는 '+Math.min(FREE,total)+'장</b> · 사주 원국과 첫 풀이</div>';
   for(i=0;i<Math.min(FREE,total);i++) h+=chapterSection(chapters,i,bodies[i],false,total);
   if(lockedTotal>0){
     window.__pwInfo={total:total,tab:T.name};
@@ -955,11 +1020,6 @@ var FREE_CH=2;
 /* v76 · 모든 3,900원 테마(신년운세 포함)는 1~2장만 무료 — 3장부터 잠근다 */
 var FREE_BY_TAB={};
 var FREE_CUR=FREE_CH;   /* 이번 결과에서 무료로 여는 장 수 (chapterSection이 참조) */
-/* v83 · 지인용 무료 체험 링크 — 판단은 vip.js가 한다 (?vip=hj1208 · 2026-12-15 23:59 KST까지).
-   테스트가 끝나면 이 함수와 참조 네 곳, index.html의 vip.js 한 줄, vip.js 파일만 지우면 된다. */
-function vipTrial(){
-  try{ return !!(window.SAJUBOM_VIP&&window.SAJUBOM_VIP.active()); }catch(e){ return false; }
-}
 var ICON_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6.5A2.5 2.5 0 0 0 4 12.5v7A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 17.5 10H17V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>';
 
 function shortTitle(t){
@@ -1017,12 +1077,12 @@ function gateHTML(lead){
     return '<div class="ch-gate lead">'+
       '<p class="gate-hook">'+hk.t+'</p>'+
       '<p class="gate-kicker">'+(hk.p||'흐릿하게 가려진 문장이 바로 결론입니다. 열면 시기와 이유, 피해야 할 함정까지 그대로 보입니다.')+'</p>'+
-      '<div class="gate-price">3,900원 · 남은 장 전체</div>'+
+      '<div class="gate-price">'+won(PRICE.theme)+' · 남은 장 전체</div>'+
       '<button type="button" class="btn btn-gold btn-block gate-btn" data-pw-open>결제 후 전체 보기</button>'+
       '<p class="gate-note">결제가 끝나면 남은 장이 바로 열립니다</p></div>';
   }
   return '<div class="ch-gate mini">'+
-    '<div class="gm-tx"><b>이 장의 결론과 시기</b><span>3,900원 · 남은 장 전체</span></div>'+
+    '<div class="gm-tx"><b>이 장의 결론과 시기</b><span>'+won(PRICE.theme)+' · 남은 장 전체</span></div>'+
     '<button type="button" class="btn-gate" data-pw-open>결제 후 전체 보기</button></div>';
 }
 /* ---------- 잠긴 장 : 첫 문장은 또렷하게, 그 뒤는 실제 글자를 흐릿하게 ----------
@@ -1135,10 +1195,10 @@ function bindChapterUI(total){
    — 테마별 풀이 3,900원 / 인생사주 리포트 23,800원(테마 결제 시 19,900원)
    — KG이니시스 V2 실연동 채널(inicis_v2 · MID MOI2931281) · 스앤빅 상점
    ===================================================================== */
-var PG_STORE='store-c8e476ea-fb1d-4f0e-8a47-ede1b790ffe2';
-var PG_CHANNEL='channel-key-f8ad861f-28c7-4bc8-94bb-afa435d1c784';
-var PG_VER='87';
-function pgReady(){ return !!(window.PortOne&&typeof window.PortOne.requestPayment==='function'); }
+var PG_STORE=CFG.portone.storeId||'';
+var PG_CHANNEL=CFG.portone.channelKey||'';
+var PG_VER=String(CFG.version||'88');
+function pgReady(){ return !!(PG_STORE&&PG_CHANNEL&&window.PortOne&&typeof window.PortOne.requestPayment==='function'); }
 function pgPayId(kind){ return 'sajubom-'+kind+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7); }
 /* 모바일 리디렉션으로 돌아올 주소 — 대문(gate)은 건너뛰고 바로 결과를 다시 그린다 */
 function pgReturnURL(){
@@ -1153,7 +1213,7 @@ function pgPhone(v){
 /* KG이니시스는 fullName 필수, PC에서는 이메일·연락처도 필요하다 */
 function pgCustomer(name,email,phone){
   var n=String(name||'').trim();
-  var c={fullName:(n&&n!=='당신')?n:'사주봄 이용자'};
+  var c={fullName:(n&&n!=='당신')?n:CFG.brandName+' 이용자'};
   if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email||'').trim())) c.email=String(email).trim();
   var p=pgPhone(phone); if(p) c.phoneNumber=p;
   return c;
@@ -1165,6 +1225,182 @@ function pgErrMsg(r){
   var base=/CANCEL/i.test(String(r.code||''))?'결제를 취소하셨습니다.':'결제가 완료되지 않았습니다.';
   return base+(m?' ('+m+')':'');
 }
+/* =====================================================================
+   v88 · 주문 저장소 — config.js 의 supabase.url·anonKey 가 있으면 서버 DB,
+   비어 있으면 이 기기(localStorage)에 같은 형식으로 쌓는다.
+   화면(관리자 대시보드·다시 보기·마이페이지)은 두 경우 모두 같은 코드로 동작한다.
+   ===================================================================== */
+var SB_URL=String(CFG.supabase.url||'').replace(/\/+$/,'');
+var SB_KEY=String(CFG.supabase.anonKey||'');
+var SERVER_ON=!!(SB_URL&&SB_KEY);
+function fnPost(name,body){
+  return fetch(SB_URL+'/functions/v1/'+name,{method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+SB_KEY,'apikey':SB_KEY},
+    body:JSON.stringify(body||{})}).then(function(r){
+    return r.text().then(function(t){
+      var d={}; try{ d=t?JSON.parse(t):{}; }catch(e){ d={raw:t}; }
+      if(!r.ok){ var err=new Error(d.error||d.message||('HTTP '+r.status)); err.status=r.status; err.data=d; throw err; }
+      return d;
+    });
+  });
+}
+function randHex(n){
+  var a=new Uint8Array(n),i,s='';
+  try{ crypto.getRandomValues(a); }catch(e){ for(i=0;i<n;i++) a[i]=Math.floor(Math.random()*256); }
+  for(i=0;i<n;i++) s+=('0'+a[i].toString(16)).slice(-2);
+  return s;
+}
+function newToken(){ return randHex(16); }
+function newOrderId(){ return 'SB'+Date.now().toString(36).toUpperCase().slice(-6)+randHex(2).toUpperCase(); }
+var ST_LABEL={paid:'결제완료',refunded:'환불',pending:'대기'};
+function stLabel(s){ return ST_LABEL[s]||s||'-'; }
+function normStatus(s){
+  var v=String(s||'').toLowerCase();
+  if(v==='paid'||v==='refunded'||v==='pending') return v;
+  if(/환불/.test(s||'')) return 'refunded';
+  if(/대기/.test(s||'')) return 'pending';
+  return 'paid';
+}
+/* 주문 한 건의 표준 형식 (서버 DDL과 같은 이름) */
+function normalizeOrder(o){
+  if(!o||typeof o!=='object') return null;
+  var out=o;
+  if(!out.amount) out.amount=Number(out.price||0);
+  if(!out.product_type) out.product_type=(Number(out.amount||0)>0&&Number(out.amount)<10000)?'theme':'life';
+  if(!out.buyer_name) out.buyer_name=out.name||'';
+  if(!out.buyer_email) out.buyer_email=out.email||'';
+  if(!out.buyer_phone) out.buyer_phone=out.phone||'';
+  if(!out.created_at) out.created_at=out.paidAt||out.at||new Date().toISOString();
+  out.status=normStatus(out.status);
+  if(!out.saju_input&&out.date){
+    out.saju_input={name:out.name||'',y:parseInt(String(out.date).slice(0,4),10),m:parseInt(String(out.date).slice(5,7),10),d:parseInt(String(out.date).slice(8,10),10),
+      hasTime:!!out.hasTime,hourIndex:out.hourIndex||0,gender:out.gender||'f',tsoff:out.tsoff||0,
+      regionName:out.regionName||'',regionKey:out.regionKey||'',cal:out.cal||'solar',lunar:null,
+      theme:'general',tab:'life',ctx:{stage:out.stage||'',marry:out.marry||'single',kid:out.kid||'none',question:out.q||''}};
+  }
+  if(!out.saju_input) out.saju_input={};
+  if(!out.access_token) out.access_token='';
+  return out;
+}
+function orders(){
+  try{
+    var raw=JSON.parse(localStorage.getItem('cl_orders')||'[]');
+    if(!Array.isArray(raw)) return [];
+    return raw.map(normalizeOrder).filter(Boolean);
+  }catch(e){ return []; }
+}
+function saveOrderLocal(o){
+  if(!o) return;
+  try{
+    var list=orders(), i, found=false;
+    for(i=0;i<list.length;i++){ if(String(list[i].id)===String(o.id)){ list[i]=o; found=true; break; } }
+    if(!found) list.unshift(o);
+    list.sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
+    localStorage.setItem('cl_orders',JSON.stringify(list));
+  }catch(e){}
+}
+function removeOrderLocal(id){
+  try{
+    var list=orders().filter(function(o){ return String(o.id)!==String(id); });
+    localStorage.setItem('cl_orders',JSON.stringify(list));
+  }catch(e){}
+}
+/* 결제 건을 남긴다. 서버가 연결돼 있으면 포트원 검증(verify-and-save-order) 뒤 서버 주문번호를 받는다. */
+function persistOrder(o){
+  saveOrderLocal(o);
+  if(!SERVER_ON||!o.payment_id||o.pay_mode==='admin') return Promise.resolve(o);
+  return fnPost('verify-and-save-order',{
+    paymentId:o.payment_id, productType:o.product_type, themeKey:o.theme_key||'',
+    buyer:{name:o.buyer_name||'',email:o.buyer_email||'',phone:o.buyer_phone||''},
+    sajuInput:o.saju_input||{}, amount:Number(o.amount||0), accessToken:o.access_token||''
+  }).then(function(d){
+    var s=d&&d.order; if(!s||!s.id) return o;
+    var merged=Object.assign({},o,{id:String(s.id),access_token:s.access_token||o.access_token,status:s.status||o.status});
+    if(String(merged.id)!==String(o.id)) removeOrderLocal(o.id);
+    saveOrderLocal(merged);
+    return merged;
+  }).catch(function(e){
+    if(window.console) console.error('order save',e);
+    o.server_pending=true; saveOrderLocal(o);
+    return o;
+  });
+}
+/* 주문 → 다시 보기 주소 */
+function returnURL(o){
+  var base=CFG.siteUrl||(location.origin+location.pathname);
+  base=String(base).split('?')[0].split('#')[0];
+  if(!/\/$/.test(base)) base+='/';
+  return base+'?order='+encodeURIComponent(o.id||'')+'&token='+encodeURIComponent(o.access_token||'');
+}
+/* 사주 입력 → 주문에 담는 형식(서버 jsonb) */
+function sajuOf(inp){
+  if(!inp) return {};
+  var c=inp.ctx||{};
+  return {name:inp.name||'',y:inp.y,m:inp.m,d:inp.d,hasTime:!!inp.hasTime,hourIndex:inp.hourIndex||0,
+    gender:inp.gender||'f',tsoff:inp.tsoff||0,regionName:inp.regionName||'',regionKey:inp.regionKey||'',
+    cal:inp.cal||'solar',lunar:inp.lunar||null,theme:inp.theme||state.theme||'general',tab:inp.tab||state.tab||'',
+    ctx:{stage:c.stage||'',marry:c.marry||'',kid:c.kid||'',question:c.question||'',partner:c.partner||null,child:c.child||null}};
+}
+/* 주문에 담긴 사주 → 엔진 입력 */
+function inputOf(s){
+  s=s||{}; var c=s.ctx||{};
+  return {name:s.name||'고객',y:s.y,m:s.m,d:s.d,hasTime:!!s.hasTime,hourIndex:s.hourIndex||0,
+    gender:s.gender||'f',tsoff:s.tsoff||0,regionName:s.regionName||'',regionKey:s.regionKey||'',
+    cal:s.cal||'solar',lunar:s.lunar||null,theme:s.theme||'general',tab:s.tab||'life',
+    ctx:{stage:c.stage||'',marry:c.marry||'',kid:c.kid||'',question:c.question||'',partner:c.partner||null,child:c.child||null}};
+}
+function copyText(txt,btn){
+  function done(ok){
+    if(!btn) return;
+    var was=btn.getAttribute('data-label')||btn.textContent;
+    btn.setAttribute('data-label',was);
+    btn.textContent=ok?'복사되었습니다':'직접 복사해 주세요';
+    btn.classList.add('ok');
+    setTimeout(function(){ btn.textContent=was; btn.classList.remove('ok'); },1700);
+  }
+  function legacy(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,txt.length);
+      var ok=document.execCommand('copy');
+      document.body.removeChild(ta); done(ok);
+    }catch(e){ done(false); }
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); },legacy);
+      return;
+    }
+  }catch(e){}
+  legacy();
+}
+/* 결제 완료 화면·내 풀이 위에 두는 ‘다시 보기 링크’ 카드 */
+function linkCardHTML(o){
+  return '<div class="rv-link" id="rvLink">'+
+    '<b>내 풀이 다시 보기</b>'+
+    '<p class="rv-p">이 링크를 저장해 두면 나중에 같은 풀이를 바로 다시 열 수 있습니다.</p>'+
+    '<div class="rv-row"><input type="text" class="rv-url" readonly value="'+esc(returnURL(o))+'" aria-label="다시 보기 링크">'+
+    '<button type="button" class="btn btn-line btn-sm" data-copy-link>링크 복사</button></div>'+
+    '<p class="rv-note">'+(SERVER_ON?'같은 링크를 적어 주신 이메일로도 보내 드렸습니다.':'서버(DB)를 연결하기 전에는 이 기기에서만 링크가 열립니다.')+'</p>'+
+    '</div>';
+}
+function bindCopyLink(host,o){
+  if(!host) return;
+  var b=$('[data-copy-link]',host);
+  if(b&&!b.__b){ b.__b=1; b.addEventListener('click',function(){ copyText(returnURL(o),b); }); }
+}
+function showReturnCard(o){
+  var rv=$('#resultView'); if(!rv) return;
+  var old=$('#rvLink'); if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var box=document.createElement('div');
+  box.innerHTML=linkCardHTML(o);
+  var card=box.firstChild;
+  rv.insertBefore(card,rv.firstChild);
+  bindCopyLink(card,o);
+}
+
 /* ---------- 결제 공통 UI : 동의 · 오류 ---------- */
 /* 이니시스 V2 실연동 채널은 카드 결제창 하나로 연다 — 결제창 안에서 카카오페이·네이버페이·토스페이도 고를 수 있다 */
 function payMethodOf(){ return 'CARD'; }
@@ -1247,7 +1483,7 @@ function startPay(cfg){
   var req={
     storeId:PG_STORE, channelKey:PG_CHANNEL, paymentId:paymentId,
     orderName:cfg.orderName, totalAmount:cfg.amount, currency:'CURRENCY_KRW',
-    payMethod:payMethodOf(), customer:cfg.customer||{fullName:'사주봄 이용자'},
+    payMethod:payMethodOf(), customer:cfg.customer||{fullName:CFG.brandName+' 이용자'},
     redirectUrl:pgReturnURL()
   };
   try{ sessionStorage.setItem('wlh_pay_pending',JSON.stringify({paymentId:paymentId,kind:cfg.kind,amount:cfg.amount,order:cfg.order||null,at:Date.now()})); }catch(e){}
@@ -1277,13 +1513,13 @@ function payCardMarkup(){
   var info=window.__pwInfo||{total:0,tab:''};
   var rest=info.total>FREE_CUR?info.total-FREE_CUR:6;
   var admin=ADMIN_OK;
-  return '<div class="pw-price">3,900원 · 남은 장 전체</div>'+
+  return '<div class="pw-price">'+won(PRICE.theme)+' · 남은 장 전체</div>'+
     '<h3>가려진 '+rest+'장에<br>당신의 시기가 적혀 있습니다</h3>'+
     '<p>결제가 끝나면 <b>'+esc(info.tab||'테마별 풀이')+'</b>의 남은 '+rest+'장이<br>바로 펼쳐집니다.</p>'+
     (admin?'<p class="pc-admin">관리자 모드 · 결제 없이 열람합니다</p>':(payContactHTML(savedEmail(),savedPhone())+paySpecHTML('theme')+payConsentHTML()+payErrHTML()))+
-    '<button type="button" class="btn btn-gold btn-block" data-pay-go>'+(admin?'결제 없이 전체 풀이 열기':'3,900원 결제하고 전체 보기')+'</button>'+
+    '<button type="button" class="btn btn-gold btn-block" data-pay-go>'+(admin?'결제 없이 전체 풀이 열기':won(PRICE.theme)+' 결제하고 전체 보기')+'</button>'+
     '<button type="button" class="pw-x" data-pay-cancel>취소</button>'+
-    (admin?'':'<p class="pc-test">안전결제(KG이니시스) · 결제 즉시 열람</p>');
+    (admin?'':'<p class="pc-test">안전결제 · 결제 즉시 열람</p>');
 }
 function onThemePay(el){
   var ck=$('[data-pay-consent]',el);
@@ -1294,15 +1530,31 @@ function onThemePay(el){
   saveContact(c.email,c.phone);
   var inp=state.input||{};
   startPay({
-    kind:'theme', host:el, amount:3900, orderName:'사주봄 테마별 풀이',
+    kind:'theme', host:el, amount:PRICE.theme, orderName:CFG.brandName+' 테마별 풀이',
     customer:pgCustomer(inp.name,c.email,c.phone),
     onSuccess:function(r){
       closePayGate();
       setThemeCredit(true);
       try{ localStorage.setItem('sajubom_theme_pid_v1',String(r.paymentId||'')); }catch(e){}
       unlockReading('pay');
+      /* v88 · 3,900원 결제도 주문으로 남긴다 (예전에는 아무 기록도 없었다) */
+      var o=makeThemeOrder(r.paymentId,c.email,c.phone);
+      showReturnCard(o);
+      persistOrder(o);
     }
   });
+}
+function makeThemeOrder(paymentId,email,phone){
+  var inp=state.input||{};
+  return {
+    id:newOrderId(), product_type:'theme',
+    theme_key:(state.theme||inp.theme||'general')+':'+(state.tab||inp.tab||''),
+    buyer_name:(inp.name&&inp.name!=='당신')?inp.name:'',
+    buyer_email:email||'', buyer_phone:phone||'',
+    saju_input:sajuOf(inp), amount:PRICE.theme, status:'paid',
+    payment_id:String(paymentId||''), access_token:newToken(),
+    created_at:new Date().toISOString(), pay_mode:'pg'
+  };
 }
 function openPayGate(){
   var el=$('#payGate');
@@ -1364,7 +1616,12 @@ function handlePayReturn(){
         renderResult(R,inp); unlockReading('pay'); restored=true;
       }catch(e){ restored=false; }
     }
-    if(!restored) setTimeout(function(){ alert('결제가 완료되었습니다. 보시던 테마의 생년월일을 다시 넣으시면 전체 풀이가 열립니다.'); },200);
+    if(restored){
+      var ord=makeThemeOrder(pid,savedEmail(),savedPhone());
+      showReturnCard(ord); persistOrder(ord);
+    } else {
+      setTimeout(function(){ alert('결제가 완료되었습니다. 보시던 테마의 생년월일을 다시 넣으시면 전체 풀이가 열립니다.'); },200);
+    }
     return;
   }
   if(kind==='life'){
@@ -1424,19 +1681,13 @@ var PW_HOOK={
 /* v78 · 결과 맨 아래 업셀 카드 : 지금 보고 있는 테마 이름을 그대로 부르고, 안내 금액은 실제 결제액과 맞춘다 */
 function rdMoreMarkup(T,locked){
   var tn=esc(T.name), paid=themeCredit();
-  if(vipTrial()){
-    return '<div class="panel" id="rdMore" style="margin-top:18px;text-align:center">'+
-      '<h3 style="font-size:17px">'+tn+'의 남은 장도<br>모두 열려 있습니다</h3>'+
-      '<p class="ph up-copy" style="margin-bottom:14px">지인용 무료 체험 링크로 보시는 중입니다.<br>인생사주 리포트도 결제 없이 전체 열람·PDF 저장이 됩니다.</p>'+
-      '<button type="button" class="btn btn-gold btn-block" data-goto-pdf>📜 인생사주 리포트 보기</button></div>';
-  }
   var h='<div class="panel" id="rdMore" style="margin-top:18px;text-align:center">';
   h+='<h3 style="font-size:17px">'+(locked?'한 장면이 아닌,<br>평생을 읽어보시겠어요':'여기까지가 '+tn+'의 결입니다')+'</h3>';
-  h+='<p class="ph up-copy" style="margin-bottom:8px"><span class="pnw">'+tn+' 풀이는 <b>3,900원</b>.</span><br>'+
-     '하지만 당신 인생의 봄날이 담긴<br>평생 이야기는 <b>19,900원</b>만 더하면<br>인생사주 리포트로 받아보실 수 있어요.</p>';
-  h+='<p class="ph up-sum" style="margin-bottom:14px">정가 <s>99,000원</s> → <b>23,800원</b>'+(paid
-      ? '<br><span class="up-eq">테마 결제 3,900원을 빼면 19,900원</span>'
-      : '<br><span class="up-eq">테마 풀이 3,900원 + 19,900원</span>')+'</p>';
+  h+='<p class="ph up-copy" style="margin-bottom:8px"><span class="pnw">'+tn+' 풀이는 <b>'+won(PRICE.theme)+'</b>.</span><br>'+
+     '하지만 당신 인생의 봄날이 담긴<br>평생 이야기는 <b>'+won(PRICE.life)+'</b>만 더하면<br>인생사주 리포트로 받아보실 수 있어요.</p>';
+  h+='<p class="ph up-sum" style="margin-bottom:14px">정가 <s>'+won(PRICE.lifeList)+'</s> → <b>'+won(PRICE.lifeSale)+'</b>'+(paid
+      ? '<br><span class="up-eq">테마 결제 '+won(PRICE.theme)+'을 빼면 '+won(PRICE.life)+'</span>'
+      : '<br><span class="up-eq">테마 풀이 '+won(PRICE.theme)+' + '+won(PRICE.life)+'</span>')+'</p>';
   h+='<button type="button" class="btn btn-gold btn-block" data-goto-pdf>📜 인생사주 리포트 받아보기</button>';
   return h+'</div>';
 }
@@ -1451,12 +1702,12 @@ function setThemeCredit(v){
   try{ if(v) localStorage.setItem(THEME_PAID_KEY,'1'); else localStorage.removeItem(THEME_PAID_KEY); }catch(e){}
 }
 function upsellMarkup(){
-  return '<p class="up-tag">테마 결제 3,900원 할인 적용</p>'+
+  return '<p class="up-tag">테마 결제 '+won(PRICE.theme)+' 할인 적용</p>'+
     '<p class="tt">방금 읽은 것은<br>한 장면이었습니다</p>'+
-    '<p class="pp">타고난 기질부터 평생 대운 9구간·앞으로 10년·문서와 부동산까지, 인생 전체를 한 권에 담았습니다.<br>정가 <b>99,000원</b>인 리포트를 지금 <b>23,800원</b>에, 방금 결제한 <b>3,900원</b>을 빼면 이 가격입니다.</p>'+
-    '<div class="up-price"><s>99,000원</s><b>19,900원</b></div>'+
+    '<p class="pp">타고난 기질부터 평생 대운 9구간·앞으로 10년·문서와 부동산까지, 인생 전체를 한 권에 담았습니다.<br>정가 <b>'+won(PRICE.lifeList)+'</b>인 리포트를 지금 <b>'+won(PRICE.lifeSale)+'</b>에, 방금 결제한 <b>'+won(PRICE.theme)+'</b>을 빼면 이 가격입니다.</p>'+
+    '<div class="up-price"><s>'+won(PRICE.lifeList)+'</s><b>'+won(PRICE.life)+'</b></div>'+
     '<div class="up-list"><span>평생 대운 9구간</span><span>앞으로 10년</span><span>문서·부동산</span><span>맞춤 질문 답변</span></div>'+
-    '<button type="button" class="btn btn-gold btn-block" data-theme-upgrade>+19,900원으로 인생사주 리포트 받기</button>'+
+    '<button type="button" class="btn btn-gold btn-block" data-theme-upgrade>+'+won(PRICE.life)+'으로 인생사주 리포트 받기</button>'+
     '<p class="small">방금 입력한 사주 정보 그대로 이어집니다</p>';
 }
 function addUpsellCard(host){
@@ -1549,12 +1800,6 @@ function openFastConfirm(){
   var box=$('#lzFast');
   if(!box) return;
   fastPay=true;
-  if(vipTrial()){   /* v83 · 체험 탭에서는 이 상자도 결제 문구를 쓰지 않는다 */
-    var ftg=$('#lzFast .fast-tag'); if(ftg) ftg.textContent='지인용 무료 체험 링크';
-    var fh3=$('#lzFast .fast-top h3'); if(fh3) fh3.innerHTML='인생사주 리포트<br>전체 열람하기';
-    var fpr=$('#lzFast .lr-price'); if(fpr) fpr.innerHTML='<b>0원</b><span>무료 체험 · 결제 없음</span>';
-    var fgo=$('#lzFastGo'); if(fgo) fgo.textContent='무료로 리포트 열기';
-  }
   try{ $('#pdfSteps').style.display='none'; }catch(e){}
   var f=$('#pdfForm'); if(f) f.style.display='none';
   var done=$('#pdfDone'); if(done){ done.classList.remove('on'); done.innerHTML=''; }
@@ -1627,7 +1872,7 @@ function unlockReading(mode){
   if(first&&!$('.pw-open-flag')){
     var flag=document.createElement('div');
     flag.className='pw-open-flag';
-    var ft=(mode==='admin')?'관리자 모드 · 결제 없이 열렸습니다':(mode==='pay'?'결제 완료 · 3,900원':'결제하고 바로 보기 · 3,900원');
+    var ft=(mode==='admin')?'관리자 모드 · 결제 없이 열렸습니다':(mode==='return'?'구매하신 풀이 · 다시 열었습니다':(mode==='pay'?'결제 완료 · '+won(PRICE.theme):'결제하고 바로 보기 · '+won(PRICE.theme)));
     flag.innerHTML='<b>전체 풀이가 열렸습니다</b> · '+ft;
     first.insertBefore(flag,first.firstChild);
   }
@@ -1707,12 +1952,12 @@ function buildPdfSummary(){
 }
 function makeOrder(b,email,phone,from){
   var marry=$('#lzMarry .chip.on'), kid=$('#lzChild .chip.on'), stage=$('#lzStage .chip.on');
-  return {id:'CL'+Date.now().toString(36).toUpperCase().slice(-6),at:new Date().toISOString(),
+  return {id:newOrderId(),at:new Date().toISOString(),
     name:b.name,date:b.y+'-'+pad2(b.m)+'-'+pad2(b.d),hasTime:b.hasTime,hourIndex:b.hourIndex,
     gender:b.gender,tsoff:b.tsoff,regionName:b.regionName,regionKey:b.regionKey,cal:state.pcal,
     stage:stage?stage.getAttribute('data-s'):'',marry:marry?marry.getAttribute('data-m'):'single',
     kid:kid?kid.getAttribute('data-c'):'none',q:($('#lz-q').value||'').trim(),email:email,phone:phone||'',
-    product:'사주봄 인생사주 리포트',priceRegular:99000,price:themeCredit()?19900:23800,
+    product:CFG.brandName+' 인생사주 리포트',priceRegular:PRICE.lifeList,price:themeCredit()?PRICE.life:PRICE.lifeSale,
     themePaid:themeCredit(),status:'결제대기',from:from||'form'};
 }
 function submitPdf(){
@@ -1737,54 +1982,17 @@ function payRowsHTML(o){
   h+=row('생년월일',String(o.date).replace(/-/g,'.')+(o.hasTime?' '+hourLabel(o.hourIndex):' 시간 모름'));
   h+=row('받는 곳',esc(o.email||'-'));
   h+=row('상품','인생사주 리포트 · A4 책자형 PDF');
-  var reg=o.priceRegular||99000, base=23800, price=o.price||base;
+  var reg=o.priceRegular||PRICE.lifeList, base=PRICE.lifeSale, price=o.price||base;
   if(o.themePaid){
     h+='<div class="pay-row"><span>정가</span><b><s style="color:#A99A86">'+won(reg)+'</s></b></div>';
-    h+='<div class="pay-row"><span>특가</span><b>'+won(base)+' <em style="font-style:normal;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px">76% 할인</em></b></div>';
-    h+=row('테마 결제 할인','-'+won(3900),'discount');
-    h+='<div class="pay-row total"><span>결제 금액</span><b>'+won(price)+'<span class="sub">정가 '+won(reg)+' · 특가 '+won(base)+' - 테마 결제 할인 '+won(3900)+'</span></b></div>';
+    h+='<div class="pay-row"><span>특가</span><b>'+won(base)+' <em style="font-style:normal;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px">'+discountPct()+'% 할인</em></b></div>';
+    h+=row('테마 결제 할인','-'+won(PRICE.theme),'discount');
+    h+='<div class="pay-row total"><span>결제 금액</span><b>'+won(price)+'<span class="sub">정가 '+won(reg)+' · 특가 '+won(base)+' - 테마 결제 할인 '+won(PRICE.theme)+'</span></b></div>';
   } else {
-    h+='<div class="pay-row"><span>정가</span><b><s style="color:#A99A86">'+won(reg)+'</s> <em style="font-style:normal;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px">76% 할인</em></b></div>';
-    h+='<div class="pay-row total"><span>결제 금액</span><b>'+won(price)+'<span class="sub">정가 '+won(reg)+'에서 76% 할인</span></b></div>';
+    h+='<div class="pay-row"><span>정가</span><b><s style="color:#A99A86">'+won(reg)+'</s> <em style="font-style:normal;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px">'+discountPct()+'% 할인</em></b></div>';
+    h+='<div class="pay-row total"><span>결제 금액</span><b>'+won(price)+'<span class="sub">정가 '+won(reg)+'에서 '+discountPct()+'% 할인</span></b></div>';
   }
   return h;
-}
-/* v83 · 지인용 무료 체험 — 포트원 결제창 없이 접수하고 바로 리포트를 연다 */
-function vipPayStep(p,o){
-  o.price=0; o.trial=true;
-  $$('.step-body').forEach(function(x){ x.classList.remove('on'); });
-  try{ $('#pdfSteps').style.display='none'; }catch(e){}
-  var fb=$('#lzFast'); if(fb) fb.classList.remove('on');
-  function row(k,v){ return '<div class="pay-row"><span>'+k+'</span><b>'+v+'</b></div>'; }
-  p.classList.add('on');
-  p.innerHTML='<div class="pay-box fade-in">'+
-    '<div class="pay-tag">무료 체험 링크</div>'+
-    '<h3>사주봄 인생사주 리포트</h3>'+
-    '<p class="pay-sub">지인용 무료 체험으로 접속했습니다. 결제창 없이 전체를 열람하고 PDF로 저장하실 수 있습니다.</p>'+
-    '<div class="pay-rows">'+
-      row('신청자',esc(o.name)+' · '+(o.gender==='f'?'여성':'남성'))+
-      row('생년월일',String(o.date).replace(/-/g,'.')+(o.hasTime?' '+hourLabel(o.hourIndex):' 시간 모름'))+
-      row('받는 곳',esc(o.email||'-'))+
-      row('상품','인생사주 리포트 · A4 책자형 PDF')+
-      '<div class="pay-row total"><span>결제 금액</span><b>0원<span class="sub">무료 체험 · 결제되지 않습니다</span></b></div>'+
-    '</div>'+
-    '<button type="button" class="btn btn-gold btn-block" data-vip-open>무료로 리포트 열기</button>'+
-    '<button type="button" class="btn btn-line btn-block" id="payBack" style="margin-top:8px">이전으로</button>'+
-    '<p class="pay-note">테스트 기간에만 열리는 링크입니다.</p>'+
-    '</div>';
-  tidyText(p);
-  var go=p.querySelector('[data-vip-open]');
-  if(go) go.addEventListener('click',function(){ o.payMode='vip'; o.price=0; completePayment(); });
-  var back=$('#payBack');
-  if(back) back.addEventListener('click',function(){
-    p.classList.remove('on'); p.innerHTML='';
-    var from=o.from||'form'; pendingOrder=null;
-    if(from==='fast'){ openFastConfirm(); return; }
-    fastPay=false;
-    var f=$('#pdfForm'); if(f) f.style.display='';
-    gotoPdf(4);
-  });
-  try{ var py=p.getBoundingClientRect().top+window.pageYOffset-130; window.scrollTo({top:py<0?0:py,behavior:'smooth'}); }catch(e){}
 }
 function showPayStep(o){
   revealLifePanel();
@@ -1793,18 +2001,17 @@ function showPayStep(o){
   try{ $('#pdfSteps').style.display='none'; }catch(e){}
   var fb=$('#lzFast'); if(fb) fb.classList.remove('on');
   var p=$('#pdfPay'); if(!p) return;
-  if(vipTrial()){ vipPayStep(p,o); return; }   /* v83 · 지인용 무료 체험 — 결제창 없이 */
   var needContact=!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(o.email||''))||!pgPhone(o.phone);
   p.classList.add('on');
   p.innerHTML='<div class="pay-box fade-in">'+
     '<div class="pay-tag">주문 확인</div>'+
-    '<h3>사주봄 인생사주 리포트</h3>'+
+    '<h3>'+CFG.brandName+' 인생사주 리포트</h3>'+
     '<p class="pay-sub">결제 즉시 화면에서 전체를 열람하고 PDF 소장본으로 저장하는 리포트입니다.</p>'+
     '<div class="pay-rows">'+payRowsHTML(o)+'</div>'+
-    (ADMIN_OK?'':'<p class="pay-test">안전결제(KG이니시스) · 결제 즉시 열람</p>')+
+    (ADMIN_OK?'':'<p class="pay-test">안전결제 · 결제 즉시 열람</p>')+
     (ADMIN_OK?'<p class="pc-admin">관리자 모드 · 결제 없이 접수합니다</p>':((needContact?'<p class="pc-cap">결제 확인서를 받으실 이메일과 휴대폰</p>':'')+(needContact?payContactHTML(o.email,o.phone):'')+paySpecHTML('life')+payConsentHTML()))+
     payErrHTML()+
-    '<button type="button" class="btn btn-verm btn-block" data-pay-go>'+won(o.price||23800)+' 결제하기</button>'+
+    '<button type="button" class="btn btn-verm btn-block" data-pay-go>'+won(o.price||PRICE.lifeSale)+' 결제하기</button>'+
     '<button type="button" class="btn btn-line btn-block" id="payBack" style="margin-top:8px">이전으로</button>'+
     '<p class="pay-note">결제를 마치면 리포트를 바로 펼쳐보고 PDF로 저장하실 수 있습니다.</p>'+
     '</div>';
@@ -1824,7 +2031,6 @@ function showPayStep(o){
 }
 function onLifePay(host){
   var o=pendingOrder; if(!o) return;
-  if(vipTrial()){ o.payMode='vip'; o.price=0; completePayment(); return; }   /* v83 · 안전망 */
   var ck=$('[data-pay-consent]',host);
   if(!ADMIN_OK&&!(ck&&ck.checked)){ payErr(host,'약관과 환불 제한 동의에 체크해 주세요.'); return; }
   if(ADMIN_OK){ o.payMode='admin'; completePayment(); return; }
@@ -1832,7 +2038,7 @@ function onLifePay(host){
   if(c.err){ payErr(host,c.err); if(c.focus){ try{ c.focus(); }catch(e){} } return; }
   o.email=c.email; o.phone=c.phone; saveContact(c.email,c.phone);
   startPay({
-    kind:'life', host:host, amount:o.price||23800, orderName:'사주봄 인생사주 리포트', order:o,
+    kind:'life', host:host, amount:o.price||PRICE.lifeSale, orderName:CFG.brandName+' 인생사주 리포트', order:o,
     customer:pgCustomer(o.name,c.email,c.phone),
     onSuccess:function(r){
       o.paymentId=r.paymentId||''; o.txId=r.txId||''; o.payMode='pg';
@@ -1840,19 +2046,36 @@ function onLifePay(host){
     }
   });
 }
+/* v88 · 결제가 끝나면 주문 한 건을 표준 형식으로 남기고, 다시 보기 링크를 만들어 준다 */
 function completePayment(){
   var o=pendingOrder; if(!o) return;
-  o.status=(o.payMode==='vip')?'무료 체험':'결제완료'; o.paidAt=new Date().toISOString();
-  try{
-    var list=JSON.parse(localStorage.getItem('cl_orders')||'[]');
-    list.unshift(o); localStorage.setItem('cl_orders',JSON.stringify(list));
-  }catch(e){}
+  o.status='결제완료'; o.paidAt=new Date().toISOString();
+  var order={
+    id:o.id||newOrderId(), product_type:'life', theme_key:'life',
+    buyer_name:o.name||'', buyer_email:o.email||'', buyer_phone:o.phone||'',
+    saju_input:sajuOf({name:o.name,y:parseInt(String(o.date).slice(0,4),10),m:parseInt(String(o.date).slice(5,7),10),d:parseInt(String(o.date).slice(8,10),10),
+      hasTime:!!o.hasTime,hourIndex:o.hourIndex||0,gender:o.gender||'f',tsoff:o.tsoff||0,
+      regionName:o.regionName||'',regionKey:o.regionKey||'',cal:o.cal||'solar',lunar:null,
+      theme:'general',tab:'life',ctx:{stage:o.stage||'',marry:o.marry||'single',kid:o.kid||'none',question:o.q||''}}),
+    amount:Number(o.price||PRICE.lifeSale), status:'paid',
+    payment_id:String(o.paymentId||''), access_token:newToken(),
+    created_at:o.at||new Date().toISOString(), pay_mode:(o.payMode==='admin'?'admin':'pg')
+  };
   pendingOrder=null;
-  showDone(o);
+  lastOrder=order;
+  showDone(order);
+  persistOrder(order).then(function(saved){
+    lastOrder=saved;
+    var box=$('#rvLinkBox');
+    if(box){
+      box.innerHTML=linkCardHTML(saved);
+      bindCopyLink(box,saved);
+    }
+  });
 }
 function showDone(order){
   revealLifePanel();
-  var b={name:order.name};
+  var b={name:order.buyer_name||(order.name||'')};
   $$('.step-body').forEach(function(x){ x.classList.remove('on'); });
   try{ $('#pdfSteps').style.display='none'; }catch(e){}
   var p=$('#pdfPay'); if(p){ p.classList.remove('on'); p.innerHTML=''; }
@@ -1860,12 +2083,13 @@ function showDone(order){
   if(!d) return;
   d.classList.add('on');
   lastOrder=order;
-  d.innerHTML='<div class="done-box fade-in"><div class="ok">✓</div><h3>'+(order.payMode==='vip'?'리포트가 준비되었습니다':'결제 및 접수가 완료되었습니다')+'</h3>'+
-    '<div class="num">접수번호 '+order.id+' · '+(order.payMode==='vip'?'무료 체험 · 결제 없음':(order.payMode==='admin'?'관리자 접수':'결제 완료 '+won(order.price||23800)))+'</div>'+
+  d.innerHTML='<div class="done-box fade-in"><div class="ok">✓</div><h3>결제 및 접수가 완료되었습니다</h3>'+
+    '<div class="num">접수번호 '+esc(order.id)+' · '+(order.pay_mode==='admin'?'관리자 접수':'결제 완료 '+won(order.amount||0))+'</div>'+
     '<p>'+esc(b.name)+' 님의 인생사주 리포트가 완성되었습니다. 지금 바로 전체를 펼쳐보고 PDF 소장본으로 저장하실 수 있습니다.</p>'+
     '<button type="button" class="btn btn-gold btn-block" style="margin-top:14px" data-cust-view>내 인생사주 리포트 보기</button>'+
     '<button type="button" class="btn btn-verm btn-block" style="margin-top:8px" data-cust-pdf>PDF 파일 다운로드</button>'+
     '<p class="pdf-note">PDF는 이 기기의 다운로드 폴더로 저장됩니다. 인앱 브라우저에서 저장이 안 될 경우 Safari/Chrome으로 열어주세요.</p>'+
+    '<div id="rvLinkBox" class="rv-box"><p class="rv-wait">다시 보기 링크를 만드는 중입니다…</p></div>'+
     '<button type="button" class="btn btn-line btn-block" style="margin-top:10px" data-goto-top>처음으로</button></div>';
   tidyText(d);
   $$('[data-cust-view]').forEach(function(x){ x.addEventListener('click',function(){ openCustomerReport(); }); });
@@ -1882,14 +2106,14 @@ function orders(){
 function sampleEntry(){
   return {id:'SAMPLE-01',name:'김서연',date:'1993-05-14',hasTime:true,hourIndex:4,gender:'f',
     tsoff:-32,regionName:'서울 · 인천 · 경기',cal:'solar',stage:'work',marry:'married',kid:'plan',
-    q:'올해 안에 둘째를 준비해도 될까요? 시기와 몸의 리듬이 궁금합니다.',email:'sample@cheonryeongdang.kr',phone:'010-0000-0000',status:'샘플'};
+    q:'올해 안에 둘째를 준비해도 될까요? 시기와 몸의 리듬이 궁금합니다.',email:'sample@sajubom.kr',phone:'010-0000-0000',status:'샘플'};
 }
 function setSheetMode(mode){
   var sh=$('#adminSheet'); if(!sh) return;
   mode=(mode==='admin')?'admin':'cust';
   sh.setAttribute('data-mode',mode);
   var t=$('#sheetTitle');
-  if(t) t.textContent=(mode==='admin')?'관리자 · 접수 내역':'사주봄 · 내 인생사주 리포트';
+  if(t) t.textContent=(mode==='admin')?'관리자 '+CFG.brandName+' · 매출 관리':CFG.brandName+' · 내 인생사주 리포트';
   var lv=$('#admListView'); if(lv) lv.style.display=(mode==='admin')?'block':'none';
   var bk=$('#admBack'); if(bk) bk.style.display=(mode==='admin')?'':'none';
 }
@@ -1905,11 +2129,11 @@ function closeBookSheet(){
 }
 function openAdmin(){
   if(!ADMIN_OK) return;
-  setSheetMode('admin'); openSheet(); renderAdminList();
+  setSheetMode('admin'); openSheet(); loadAdmin();
 }
 
 /* ---------------- 관리자 비밀번호 ---------------- */
-var ADMIN_PW='0808', pendingAdmin='list';
+var ADMIN_PW=CFG.adminPassword, pendingAdmin='list';
 function adminUnlocked(){
   try{ return sessionStorage.getItem('wlh_admin_ok')==='1'; }catch(e){ return ADMIN_OK; }
 }
@@ -1949,27 +2173,227 @@ function onPwSubmit(e){
   if(box){ box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
   if(inp){ inp.value=''; try{ inp.focus(); }catch(e2){} }
 }
-function renderAdminList(){
-  var list=orders(), h='';
-  h+='<button type="button" class="adm-item" data-open="sample"><b>샘플 · 김서연</b><span>1993.05.14 08:30 · 여 · 서울</span><span class="st">샘플 책자</span></button>';
-  list.forEach(function(o,i){
-    h+='<button type="button" class="adm-item" data-open="'+i+'"><b>'+esc(o.name)+' · '+esc(o.date)+'</b>'+
-      '<span>'+(o.hasTime?hourLabel(o.hourIndex):'시간 모름')+' · '+(o.gender==='f'?'여':'남')+' · '+esc(o.regionName||'')+' · '+esc(o.email)+'</span>'+
-      '<span class="st">'+esc(o.status||'접수')+' · '+esc(o.id)+'</span></button>';
-  });
-  if(!list.length) h+='<div class="adm-empty">아직 접수된 신청이 없습니다.<br>샘플 책자로 미리보기를 확인하세요.</div>';
-  $('#admList').innerHTML=h;
-  $$('#admList .adm-item').forEach(function(b){
-    b.addEventListener('click',function(){
-      var k=b.getAttribute('data-open');
-      openBook(k==='sample'?sampleEntry():orders()[parseInt(k,10)],'admin');
-    });
+/* =====================================================================
+   v88 · 사장님용 매출·주문 대시보드
+   — 요약 카드(총·이번 달·오늘) · 건수(테마/리포트/환불) · 필터 · 검색
+   — 주문을 누르면 고객 리포트(테마 풀이 / 108쪽 책자)가 열리고, 상태 변경·CSV 저장
+   — config.js 의 supabase 가 연결돼 있으면 서버 DB(admin-orders)에서, 아니면 이 기기 기록에서
+   ===================================================================== */
+var ADM={filter:'all',q:'',orders:[],summary:null,source:'local',loading:false,err:''};
+function mergeOrders(serverList){
+  var map={},out=[],i;
+  for(i=0;i<(serverList||[]).length;i++){ var s=normalizeOrder(serverList[i]); if(s&&s.id) map[s.id]=s; }
+  var loc=orders();
+  for(i=0;i<loc.length;i++){ if(!map[loc[i].id]) map[loc[i].id]=loc[i]; }
+  for(var k in map) out.push(map[k]);
+  out.sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
+  return out;
+}
+function loadAdmin(){
+  ADM.loading=true; ADM.err='';
+  if(!SERVER_ON){ ADM.source='local'; ADM.orders=orders(); ADM.summary=null; ADM.loading=false; renderAdminDash(); return; }
+  ADM.source='server'; renderAdminDash();
+  fnPost('admin-orders',{action:'list',password:CFG.adminPassword,limit:500}).then(function(d){
+    ADM.orders=mergeOrders((d&&d.orders)||[]);
+    ADM.summary=(d&&d.summary)||null;
+    ADM.loading=false; ADM.source='server'; ADM.err='';
+    try{ localStorage.setItem('cl_orders',JSON.stringify(ADM.orders.slice(0,300))); }catch(e){}
+    renderAdminDash();
+  }).catch(function(e){
+    ADM.loading=false; ADM.source='local'; ADM.orders=orders(); ADM.summary=null;
+    ADM.err=(e&&e.message)||'서버에 연결하지 못했습니다.';
+    renderAdminDash();
   });
 }
+function admSummaryOf(list){
+  var s={total_amount:0,month_amount:0,today_amount:0,count:0,paid_count:0,theme_count:0,life_count:0,refunded_count:0,refunded_amount:0};
+  var now=new Date();
+  (list||[]).forEach(function(o){
+    var amt=Number(o.amount||0);
+    s.count++;
+    if(o.product_type==='theme') s.theme_count++; else s.life_count++;
+    if(o.status==='refunded'){ s.refunded_count++; s.refunded_amount+=amt; return; }
+    s.paid_count++; s.total_amount+=amt;
+    var d=new Date(o.created_at||'');
+    if(isNaN(d.getTime())) return;
+    if(d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()){
+      s.month_amount+=amt;
+      if(d.getDate()===now.getDate()) s.today_amount+=amt;
+    }
+  });
+  return s;
+}
+function themeLabel(key){
+  if(!key) return '';
+  var parts=String(key).split(':'), k=parts[0], t=parts[1];
+  var th=CT.THEMES[k]; var nm=th?th.name:k;
+  var tab=(t&&CT.TABS[t])?(CT.TABS[t].pill||CT.TABS[t].name):'';
+  return tab?nm+' · '+tab:nm;
+}
+function fmtStamp(iso){
+  var d=new Date(iso);
+  if(isNaN(d.getTime())) return String(iso||'');
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());
+}
+function admFiltered(){
+  var q=String(ADM.q||'').replace(/[\s-]/g,'').toLowerCase();
+  return (ADM.orders||[]).filter(function(o){
+    if(ADM.filter==='paid'&&o.status==='refunded') return false;
+    if(ADM.filter==='refunded'&&o.status!=='refunded') return false;
+    if(!q) return true;
+    var hay=[o.id,o.buyer_name,o.buyer_email,o.buyer_phone,(o.saju_input&&o.saju_input.name)].join(' ').replace(/[\s-]/g,'').toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+}
+function renderAdminDash(refocus){
+  var host=$('#admDash'); if(!host) return;
+  var list=ADM.orders||[];
+  var sum=ADM.summary||admSummaryOf(list);
+  var shown=admFiltered();
+  var now=new Date();
+  var h='';
+  h+='<div class="stm-cards">'+
+      '<div class="stm-c"><span>총 매출</span><b>'+won(sum.total_amount||0)+'</b><i>결제완료 기준</i></div>'+
+      '<div class="stm-c"><span>이번 달</span><b>'+won(sum.month_amount||0)+'</b><i>'+(now.getMonth()+1)+'월</i></div>'+
+      '<div class="stm-c"><span>오늘</span><b>'+won(sum.today_amount||0)+'</b><i>'+pad2(now.getMonth()+1)+'.'+pad2(now.getDate())+'</i></div>'+
+     '</div>';
+  h+='<div class="stm-counts">'+
+      '<span>전체 <b>'+(sum.count||0)+'</b>건</span>'+
+      '<span>테마 <b>'+(sum.theme_count||0)+'</b></span>'+
+      '<span>리포트 <b>'+(sum.life_count||0)+'</b></span>'+
+      (sum.refunded_count?'<span class="rf">환불 <b>'+sum.refunded_count+'</b></span>':'')+
+     '</div>';
+  h+='<div class="stm-filters">'+
+      [['all','전체',list.length],['paid','결제완료',sum.paid_count||0],['refunded','환불',sum.refunded_count||0]].map(function(f){
+        return '<button type="button" class="stm-f'+(ADM.filter===f[0]?' on':'')+'" data-adm-filter="'+f[0]+'">'+f[1]+' '+f[2]+'</button>';
+      }).join('')+
+     '</div>';
+  h+='<div class="stm-find">'+
+      '<input type="search" id="admQ" class="stm-q" placeholder="이름 · 연락처 · 이메일 검색" value="'+esc(ADM.q||'')+'">'+
+      '<button type="button" class="btn btn-gold btn-sm" data-adm-csv>CSV 저장</button>'+
+     '</div>';
+  if(ADM.loading) h+='<p class="adm-note">불러오는 중입니다…</p>';
+  if(ADM.err) h+='<p class="adm-note stm-err">'+esc(ADM.err)+' — 이 기기에 저장된 주문만 보입니다.</p>';
+  if(!shown.length){
+    h+='<div class="adm-empty">'+(ADM.loading?'':'아직 주문이 없습니다.<br>결제가 들어오면 이 자리에 쌓입니다.')+'</div>';
+  }else{
+    h+='<div class="stm-list">';
+    shown.forEach(function(o){
+      var nm=esc(o.buyer_name||(o.saju_input&&o.saju_input.name)||'이름 없음');
+      var sub=(o.product_type==='theme'?'테마 풀이':'인생사주 리포트')+
+        (o.product_type==='theme'&&o.theme_key?' · '+esc(themeLabel(o.theme_key)):'')+
+        ' · '+esc(o.buyer_phone||o.buyer_email||'연락처 없음');
+      h+='<div class="ad-row'+(o.status==='refunded'?' rf':'')+'">'+
+          '<button type="button" class="ad-main" data-order="'+esc(o.id)+'">'+
+            '<span class="ad-n"><b>'+nm+'</b><i>'+sub+'</i><em class="ad-d">'+esc(fmtDay(o.created_at))+'</em></span>'+
+            '<span class="ad-r"><b class="ad-a">'+won(o.amount||0)+'</b><i class="ad-s '+o.status+'">'+stLabel(o.status)+'</i></span>'+
+          '</button>'+
+          '<button type="button" class="ad-tg" data-toggle="'+esc(o.id)+'" data-status="'+esc(o.status)+'">'+(o.status==='refunded'?'결제완료로':'환불 처리')+'</button>'+
+        '</div>';
+    });
+    h+='</div>';
+  }
+  h+='<p class="adm-note">'+(ADM.source==='server'?'서버 DB에서 불러왔습니다.':'서버 DB 연결 전 — 이 기기에 저장된 주문만 보입니다.')+
+     '<br>주문을 누르면 그 고객의 풀이·리포트가 열립니다.</p>';
+  host.innerHTML=h;
+
+  $$('#admDash [data-adm-filter]').forEach(function(b){
+    b.addEventListener('click',function(){ ADM.filter=b.getAttribute('data-adm-filter'); renderAdminDash(); });
+  });
+  var q=$('#admQ');
+  if(q){
+    q.addEventListener('input',function(){ ADM.q=q.value; renderAdminDash(true); });
+    if(refocus){ try{ q.focus(); q.setSelectionRange(q.value.length,q.value.length); }catch(e){} }
+  }
+  var csv=$('#admDash [data-adm-csv]');
+  if(csv) csv.addEventListener('click',exportOrdersCsv);
+  $$('#admDash .ad-main').forEach(function(b){
+    b.addEventListener('click',function(){ openAdminOrder(b.getAttribute('data-order')); });
+  });
+  $$('#admDash .ad-tg').forEach(function(b){
+    b.addEventListener('click',function(){ setOrderStatus(b.getAttribute('data-toggle'),b.getAttribute('data-status')); });
+  });
+}
+function openAdminOrder(id){
+  var list=ADM.orders||[], o=null, i;
+  for(i=0;i<list.length;i++){ if(String(list[i].id)===String(id)){ o=list[i]; break; } }
+  if(!o){ o=orders().filter(function(x){ return String(x.id)===String(id); })[0]; }
+  if(!o){ alert('주문을 찾지 못했습니다.'); return; }
+  lastOrder=o;
+  if(o.product_type!=='theme'){ openBook(orderAsEntry(o),'admin'); return; }
+  /* 테마 풀이 주문 — 화면에서 고객이 본 그 풀이를 그대로 다시 그린다 */
+  var inp=inputOf(o.saju_input||{});
+  if(!inp.y||!inp.m||!inp.d){ alert('이 주문에는 사주 정보가 없습니다.'); return; }
+  closeBookSheet();
+  var R=S.computeSaju(inp); inp.ctx=inp.ctx||{}; inp.ctx.R=R;
+  state.R=R; state.input=inp; state.theme=inp.theme||'general'; state.tab=inp.tab||'general';
+  if(CT.THEMES[state.theme]&&CT.THEMES[state.theme].tabs.indexOf(state.tab)<0) state.tab=CT.THEMES[state.theme].tabs[0];
+  $$('.tp-card').forEach(function(b){
+    var on=b.getAttribute('data-theme')===state.theme;
+    b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+  });
+  renderTabs(); renderResult(R,inp); setTrack('read'); unlockReading('admin');
+}
+function setOrderStatus(id,status){
+  var next=(status==='refunded')?'paid':'refunded';
+  var local=orders(), i, hit=false;
+  for(i=0;i<local.length;i++){
+    if(String(local[i].id)===String(id)){ local[i].status=next; local[i].refunded_at=(next==='refunded')?new Date().toISOString():null; hit=true; break; }
+  }
+  if(hit){ try{ localStorage.setItem('cl_orders',JSON.stringify(local)); }catch(e){} }
+  for(i=0;i<(ADM.orders||[]).length;i++){ if(String(ADM.orders[i].id)===String(id)) ADM.orders[i].status=next; }
+  ADM.summary=null; ADM.err='';
+  renderAdminDash();
+  if(!SERVER_ON) return;
+  fnPost('admin-orders',{action:'set-status',password:CFG.adminPassword,id:id,status:next}).then(function(){
+    loadAdmin();
+  }).catch(function(e){
+    ADM.err='서버 상태 변경에 실패했습니다: '+((e&&e.message)||'');
+    renderAdminDash();
+  });
+}
+function csvCell(v){
+  var s=String(v==null?'':v);
+  return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function exportOrdersCsv(){
+  var list=admFiltered();
+  if(!list.length){ alert('내보낼 주문이 없습니다.'); return; }
+  var head=['주문번호','결제일시','상품','테마','이름','이메일','연락처','금액','상태','결제ID'];
+  var lines=[head.map(csvCell).join(',')];
+  list.forEach(function(o){
+    lines.push([o.id,fmtStamp(o.created_at),(o.product_type==='theme'?'테마 풀이':'인생사주 리포트'),
+      themeLabel(o.theme_key),o.buyer_name||'',o.buyer_email||'',o.buyer_phone||'',
+      Number(o.amount||0),stLabel(o.status),o.payment_id||''].map(csvCell).join(','));
+  });
+  var csv='\ufeff'+lines.join('\r\n');
+  var now=new Date();
+  var name=CFG.brandName+'-매출-'+now.getFullYear()+pad2(now.getMonth()+1)+pad2(now.getDate())+'.csv';
+  try{
+    var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); },600);
+  }catch(e){ if(window.console) console.error('csv',e); alert('CSV 파일을 만들지 못했습니다.'); }
+}
 function entryToInput(o){
+  /* v88 · 주문에 담긴 사주 정보(saju_input)를 그대로 쓴다 — 다시 보기 링크도 같은 길로 복원된다 */
+  if(o&&o.saju_input&&o.saju_input.y) return inputOf(o.saju_input);
   return {name:o.name,y:parseInt(String(o.date).slice(0,4),10),m:parseInt(String(o.date).slice(5,7),10),d:parseInt(String(o.date).slice(8,10),10),
     hasTime:!!o.hasTime,hourIndex:o.hourIndex||0,gender:o.gender||'f',tsoff:o.tsoff||0,regionName:o.regionName||'',
     theme:'general',tab:'life',ctx:{marry:o.marry||'single',kid:o.kid||'none',stage:o.stage||'',question:o.q||''}};
+}
+/* 주문 한 건 → 책자 뷰어가 받는 형식 */
+function orderAsEntry(o){
+  var s=(o&&o.saju_input)||{};
+  var hasDate=!!(s.y&&s.m&&s.d);
+  return {id:o.id,name:o.buyer_name||s.name||'고객',
+    date:hasDate?(s.y+'-'+pad2(s.m)+'-'+pad2(s.d)):'',
+    hasTime:!!s.hasTime,hourIndex:s.hourIndex||0,gender:s.gender||'f',tsoff:s.tsoff||0,
+    regionName:s.regionName||'',saju_input:s};
 }
 function bindToc(host){
   $$('.toc-r[data-goto]',host).forEach(function(row){
@@ -2000,7 +2424,7 @@ function openBook(o,mode,after){
   var R;
   try{ R=S.computeSaju(inp); }catch(e){ alert('원국을 계산하지 못했습니다.'); return; }
   inp.ctx.R=R;
-  curBookName=o.name||'고객';
+  curBookName=o.name||inp.name||'고객';
   $('#admListView').style.display=(mode==='admin')?'block':'none';
   $('#admBookView').style.display='block';
   var host=$('#wl2-book');
@@ -2008,7 +2432,7 @@ function openBook(o,mode,after){
   var sh=$('#adminSheet'); sh.scrollTop=0;
   setTimeout(function(){
     try{
-      var res=window.BOOK.build(R,inp,o.name);
+      var res=window.BOOK.build(R,inp,curBookName);
       host.innerHTML=res.html;
       wrapParens(host);
       bindToc(host);
@@ -2017,7 +2441,8 @@ function openBook(o,mode,after){
         if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ window.BOOK.fit(host); });
         setTimeout(function(){ window.BOOK.fit(host); },900);
       }
-      $('#admBookMeta').innerHTML='<b style="color:#ecd6a6">'+esc(o.name)+'</b> · '+o.date+' · '+(o.hasTime?hourLabel(o.hourIndex):'시간 모름')+' · '+
+      var dtx=inp.y?(inp.y+'.'+pad2(inp.m)+'.'+pad2(inp.d)):String(o.date||'');
+      $('#admBookMeta').innerHTML='<b style="color:#ecd6a6">'+esc(curBookName)+'</b> · '+dtx+' · '+(inp.hasTime?hourLabel(inp.hourIndex):'시간 모름')+' · '+
         'A4 '+res.pages+'장 · 원국 '+S.STEM_KO[R.dStem]+S.BR_KO[R.dBranch]+'일주';
       if(typeof after==='function') setTimeout(after,60);
     }catch(ex){
@@ -2025,6 +2450,76 @@ function openBook(o,mode,after){
       if(window.console) console.error(ex);
     }
   },40);
+}
+/* =====================================================================
+   v88 · 고객 다시 보기 — ?order=주문번호&token=토큰
+   서버 DB가 연결돼 있으면 get-order 로, 아니면 이 기기 기록에서 찾는다.
+   ===================================================================== */
+function handleOrderLink(){
+  var p={};
+  try{
+    (location.search||'').replace(/^\?/,'').split('&').forEach(function(kv){
+      if(!kv) return;
+      var i=kv.indexOf('='); if(i<0) return;
+      try{ p[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' ')); }catch(e){}
+    });
+  }catch(e){ return false; }
+  if(!p.order) return false;
+  /* 주소창에서 결제 복귀 파라미터와 섞이지 않게 정리 */
+  try{ history.replaceState(null,'',location.pathname+'?order='+encodeURIComponent(p.order)+'&token='+encodeURIComponent(p.token||'')); }catch(e){}
+  openReturn(p.order,p.token||'');
+  return true;
+}
+function openReturn(id,token){
+  if(SERVER_ON){
+    fnPost('get-order',{id:String(id),token:String(token)}).then(function(d){
+      if(d&&d.order) showReturned(d.order); else showReturnError();
+    }).catch(showReturnError);
+    return;
+  }
+  var list=orders(), o=null, i;
+  for(i=0;i<list.length;i++){ if(String(list[i].id)===String(id)){ o=list[i]; break; } }
+  if(!o||!o.access_token||String(o.access_token)!==String(token)){ showReturnError(); return; }
+  showReturned(o);
+}
+function showReturnError(){
+  hideLoading();
+  var rv=$('#resultView');
+  if(!rv) return;
+  rv.innerHTML='<div class="panel rv-err"><h3>링크를 열 수 없습니다</h3>'+
+    '<p class="ph">주소가 잘렸거나, 이 기기에 그 주문이 남아 있지 않습니다.<br>결제하실 때 받은 링크를 다시 확인해 주세요.</p>'+
+    '<button type="button" class="btn btn-line btn-block" data-return-home>처음으로</button></div>';
+  var b=$('[data-return-home]',rv);
+  if(b) b.addEventListener('click',function(){ try{ location.href=location.pathname; }catch(e){} });
+  try{ setTrack('read'); var y=rv.getBoundingClientRect().top+window.pageYOffset-146; window.scrollTo({top:y,behavior:'smooth'}); }catch(e){}
+}
+function showReturned(o){
+  o=normalizeOrder(o)||o;
+  var saju=o.saju_input||{};
+  if(o.product_type==='theme'){
+    var inp=inputOf(saju);
+    if(!inp.y||!inp.m||!inp.d){ showReturnError(); return; }
+    try{
+      var R=S.computeSaju(inp); inp.ctx=inp.ctx||{}; inp.ctx.R=R;
+      state.R=R; state.input=inp;
+      state.theme=inp.theme||'general'; state.tab=inp.tab||'general';
+      if(!CT.THEMES[state.theme]) state.theme='general';
+      if(CT.THEMES[state.theme].tabs.indexOf(state.tab)<0) state.tab=CT.THEMES[state.theme].tabs[0];
+      $$('.tp-card').forEach(function(b){
+        var on=b.getAttribute('data-theme')===state.theme;
+        b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+      });
+      renderTabs();
+      renderResult(R,inp);
+      setTrack('read');
+      unlockReading('return');
+      showReturnCard(o);
+      try{ var rv=$('#resultView'); var y=rv.getBoundingClientRect().top+window.pageYOffset-146; window.scrollTo({top:y,behavior:'smooth'}); }catch(e){}
+    }catch(e){ if(window.console) console.error(e); showReturnError(); }
+    return;
+  }
+  lastOrder=o;
+  openBook(orderAsEntry(o),'cust');
 }
 function openCustomerReport(after){
   var o=lastOrder||orders()[0];
@@ -2261,7 +2756,7 @@ function makePdf(host,name){
       restoreDom();
       prog('파일을 저장하고 있어요…',0.99,'');
       setTimeout(function(){
-        try{ doc.save('사주봄-인생사주-'+safeName(name)+'.pdf'); }
+        try{ doc.save(CFG.brandName+'-인생사주-'+safeName(name)+'.pdf'); }
         catch(e){ reject(e); return; }
         prog('PDF가 저장되었습니다',1,'다운로드 폴더에서 확인해 주세요. 인앱 브라우저에서는 저장 위치가 다를 수 있습니다.');
         setTimeout(progOff,1500);
@@ -2422,9 +2917,9 @@ function myPageHTML(){
   if(os.length){
     h+=os.map(function(o){
       return '<div class="mp-ord">'+
-        '<div class="n"><b>'+esc(o.name||'이름 없음')+'</b><span class="st">'+esc(o.status||'접수')+'</span></div>'+
-        '<span class="m">'+esc(o.id||'-')+' · '+esc(fmtDay(o.at||o.paidAt||o.date))+'</span>'+
-        '<div class="row"><span class="pr">'+won(o.price||23800)+'</span>'+
+        '<div class="n"><b>'+esc(o.buyer_name||o.name||'이름 없음')+'</b><span class="st">'+esc(stLabel(o.status))+'</span></div>'+
+        '<span class="m">'+esc(o.id||'-')+' · '+esc(fmtDay(o.created_at||o.at||o.paidAt||o.date))+'</span>'+
+        '<div class="row"><span class="pr">'+won(o.amount||o.price||0)+'</span>'+
         '<button type="button" class="go" data-mp-open="'+esc(o.id||'')+'">리포트 열람</button></div>'+
       '</div>';
     }).join('');
@@ -2435,7 +2930,7 @@ function myPageHTML(){
 
   h+='<div class="mp-sec"><h4>테마 풀이</h4>'+
      '<p class="mp-line"><span>테마 풀이 이용권</span><b class="'+(paid?'gold':'')+'">'+(paid?'보유 중':'없음')+'</b></p>'+
-     (paid?'<p class="mp-line"><span>인생사주 리포트 결제가</span><b class="gold">19,900원</b></p>':'')+
+     (paid?'<p class="mp-line"><span>인생사주 리포트 결제가</span><b class="gold">'+won(PRICE.life)+'</b></p>':'')+
      '</div>';
 
   h+='<div class="mp-sec"><h4>저장된 연락처</h4>';
@@ -2499,7 +2994,7 @@ function openLegal(key){
   var d=LG_DOCS[key]; if(!d) return;
   var m=$('#lgModal'), body=$('#lgBody'), tpl=document.getElementById(d.tpl);
   if(!m||!body||!tpl) return;
-  body.innerHTML=tpl.innerHTML;
+  body.innerHTML=fillCfg(tpl.innerHTML);
   tidyText(body);
   body.scrollTop=0;
   if($('#lgCap')) $('#lgCap').textContent=d.cap;

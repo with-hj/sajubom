@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>사주봄 · 내 인생의 봄날을 사주로 풀어드립니다</title>
-<meta name="description" content="사주봄 — 내 인생의 봄날을 사주로 풀어드립니다. 사주 오행과 2027 정미년 신년운세, 테마별 심층 풀이부터 타고난 기질·재물·직업·사랑·가족·노후까지 담은 평생사주 리포트.">
+<title>{{BRAND}} · 내 인생의 봄날을 사주로 풀어드립니다</title>
+<meta name="description" content="{{BRAND}} — 내 인생의 봄날을 사주로 풀어드립니다. 사주 오행과 2027 정미년 신년운세, 테마별 심층 풀이부터 타고난 기질·재물·직업·사랑·가족·노후까지 담은 평생사주 리포트.">
 <meta name="theme-color" content="#FAF7F2">
-<meta name="author" content="사주봄">
-<link rel="canonical" href="https://with-hj.github.io/sajubom/">
+<meta name="author" content="{{BRAND}}">
+<link rel="canonical" href="{{SITE_URL}}">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="사주봄">
-<meta property="og:url" content="https://with-hj.github.io/sajubom/">
-<meta property="og:title" content="사주봄 · 내 인생의 봄날을 사주로 풀어드립니다">
+<meta property="og:site_name" content="{{BRAND}}">
+<meta property="og:url" content="{{SITE_URL}}">
+<meta property="og:title" content="{{BRAND}} · 내 인생의 봄날을 사주로 풀어드립니다">
 <meta property="og:description" content="내 인생의 봄날을 사주로 풀어드립니다. 나의 오행과 2027 정미년 신년운세, 평생사주 리포트까지.">
-<meta property="og:image" content="https://with-hj.github.io/sajubom/assets/og-card.jpg?v=78">
+<meta property="og:image" content="{{SITE_URL}}assets/og-card.jpg?v=88">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="사주봄 — 내 인생의 봄날을 사주로 풀어드립니다">
+<meta property="og:image:alt" content="{{BRAND}} — 내 인생의 봄날을 사주로 풀어드립니다">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="사주봄 · 내 인생의 봄날을 사주로 풀어드립니다">
+<meta name="twitter:title" content="{{BRAND}} · 내 인생의 봄날을 사주로 풀어드립니다">
 <meta name="twitter:description" content="내 인생의 봄날을 사주로 풀어드립니다. 나의 오행과 2027 정미년 신년운세, 평생사주 리포트까지.">
-<meta name="twitter:image" content="https://with-hj.github.io/sajubom/assets/og-card.jpg?v=78">
+<meta name="twitter:image" content="{{SITE_URL}}assets/og-card.jpg?v=88">
 
 <link rel="icon" type="image/png" sizes="180x180" href="./assets/icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon.png">
@@ -34,9 +34,22 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Yeon+Sung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="./styles.css?v=87">
-<link rel="stylesheet" href="./book.css?v=87">
-<!-- v75 · 포트원(PortOne) V2 브라우저 SDK — 실결제창(KG이니시스 V2 · 스앤빅 실연동) -->
+<link rel="stylesheet" href="./styles.css?v=88">
+<link rel="stylesheet" href="./book.css?v=88">
+<!-- v88 · 구매자 설정 — 이 한 파일만 고치면 상호·사업자·가격·결제·DB가 바뀐다 (config.js) -->
+<script src="./config.js?v=88"></script>
+<script>
+/* config.js 값으로 제목·검색·공유 카드 문구를 화면 그리기 전에 채운다 */
+(function(){try{
+  var f=window.SAJUBOM_FILL||function(x){return x;};
+  document.title=f(document.title);
+  var i,m=document.querySelectorAll("meta[content]");
+  for(i=0;i<m.length;i++){var v=m[i].getAttribute("content");if(v&&v.indexOf("{{")>=0)m[i].setAttribute("content",f(v));}
+  var l=document.querySelectorAll("link[href]");
+  for(i=0;i<l.length;i++){var h=l[i].getAttribute("href");if(h&&h.indexOf("{{")>=0)l[i].setAttribute("href",f(h));}
+}catch(e){}})();
+</script>
+<!-- v75 · 포트원(PortOne) V2 브라우저 SDK — 실결제창(카드·간편결제) -->
 <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
 <script>window.__errs=[];addEventListener('error',function(e){__errs.push(e.message||String(e))});addEventListener('unhandledrejection',function(e){__errs.push('promise:'+e.reason)});</script>
 <!-- v54 · 첫 대문(게이트) 노출 여부를 첫 그림 전에 정한다 — 깜빡임 없이 바로 뜨거나 바로 건너뛴다 -->
@@ -46,7 +59,7 @@
     var q=location.search||'', h=location.hash||'', off=false;
     var force=/[?&]gate=1/.test(q);   /* ?gate=1 — 다시 보기의 경우에도 대문을 강제로 띄운다 */
     try{ off = !force && (localStorage.getItem('cl_gate')==='off' || sessionStorage.getItem('cl_gate_seen')==='1'); }catch(e){}
-    if(/[?&](admin=1|gate=0|skipgate=1|doc=(terms|privacy|refund))/.test(q)) off=true;
+    if(/[?&](admin=1|gate=0|skipgate=1|order=|doc=(terms|privacy|refund))/.test(q)) off=true;
     if(!force && (/[?&]track=life/.test(q) || /^#(life|track-life|life-buy|report)/.test(h))) off=true;
     document.documentElement.classList.add(off?'no-gate':'gate-on');
   }catch(e){ document.documentElement.classList.add('no-gate'); }
@@ -57,8 +70,8 @@
 
 <header class="hd">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="사주봄 홈">
-      <span class="bn">사주봄</span>
+    <a class="brand" href="#top" aria-label="{{BRAND}} 홈">
+      <span class="bn">{{BRAND}}</span>
     </a>
     <!-- v53 · 우측 서랍 메뉴 열기 -->
     <button type="button" class="hd-menu" id="menuBtn" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">
@@ -72,7 +85,7 @@
   <!-- ================= 트랙 전환 ================= -->
   <div class="tracks" id="tracks">
     <div class="wrap">
-      <button type="button" class="track-btn on" data-track="read"><small>3,900원 · 테마별 풀이</small><b>운세 보기</b></button>
+      <button type="button" class="track-btn on" data-track="read"><small>{{PRICE_THEME}} · 테마별 풀이</small><b>운세 보기</b></button>
       <button type="button" class="track-btn" data-track="life"><small>프리미엄 평생 사주<i class="tb-best">BEST</i></small><b>인생사주 리포트</b></button>
     </div>
   </div>
@@ -288,7 +301,7 @@
         </div>
       </div>
       <div class="lr-buy">
-        <div class="lr-price"><s>99,000원</s><em>76%</em><b>23,800원</b><span>1부 · 프리미엄 소장본 PDF</span></div>
+        <div class="lr-price"><s>{{PRICE_LIFE_LIST}}</s><em>{{DISCOUNT}}</em><b>{{PRICE_LIFE_SALE}}</b><span>1부 · 프리미엄 소장본 PDF</span></div>
         <button type="button" class="btn btn-gold btn-block" data-life-cta>인생사주 리포트 신청하기</button>
         <p class="lr-micro">결제 즉시 전체 열람 · PDF 소장본 저장</p>
       </div>
@@ -364,9 +377,9 @@
       <section class="lr-sec" id="life-buy">
         <div class="lr-head"><span class="no">04</span><div><h3>구매 안내</h3><p>가격 · 제공 방식 · 환불</p></div></div>
         <table class="tbl lr-tbl">
-          <tr><th>가격</th><td><s style="color:#A99A86">99,000원</s> → <b>23,800원</b> · 1부 <span style="display:inline-block;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px;margin-left:4px">76% 할인</span><br><span style="font-size:12px;color:#8A7A63">테마별 풀이(3,900원)를 결제하셨다면<br>그 금액을 뺀 <b style="white-space:nowrap">19,900원</b>에 받으실 수 있습니다.</span></td></tr>
+          <tr><th>가격</th><td><s style="color:#A99A86">{{PRICE_LIFE_LIST}}</s> → <b>{{PRICE_LIFE_SALE}}</b> · 1부 <span style="display:inline-block;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px;margin-left:4px">{{DISCOUNT}} 할인</span><br><span style="font-size:12px;color:#8A7A63">테마별 풀이({{PRICE_THEME}})를 결제하셨다면<br>그 금액을 뺀 <b style="white-space:nowrap">{{PRICE_LIFE_UPSELL}}</b>에 받으실 수 있습니다.</span></td></tr>
           <tr><th>제공 방식</th><td>화면에서 바로 열람 · 책자형 PDF 소장본으로 저장</td></tr>
-          <tr><th>제공 시점</th><td>결제 완료 <b>즉시</b> 전체 리포트 열람 · PDF 소장본 저장<br><span style="font-size:12px;color:#8A7A63">결제 후 <b style="white-space:nowrap">30일간</b> 열람 및 PDF 다운로드 가능</span></td></tr>
+          <tr><th>제공 시점</th><td>결제 완료 <b>즉시</b> 전체 리포트 열람 · PDF 소장본 저장<br><span style="font-size:12px;color:#8A7A63">결제 후 <b style="white-space:nowrap">{{ACCESS_DAYS}}간</b> 열람 및 PDF 다운로드 가능</span></td></tr>
           <tr><th>결제</th><td>신청 화면에서 바로 결제합니다. 결제가 끝나면 기다림 없이 열립니다.</td></tr>
           <tr><th>개인정보</th><td>이름·생년월일·출생지는 리포트 생성에만 사용합니다. 신청 내역은 이 기기에만 저장되고 외부로 전송되지 않습니다.</td></tr>
           <tr><th>환불 기준</th><td>열람을 시작하기 전에는 전액 환불됩니다. 열람을 시작한 뒤에는 디지털 콘텐츠 특성상 환불이 어렵습니다.</td></tr>
@@ -375,7 +388,7 @@
 
         <!-- v49 · 신청서는 CTA를 누를 때 열린다 — 처음에는 5단계 소개만 보이게 -->
         <div class="lr-buy lr-apply" id="lifeApplyCta">
-          <div class="lr-price"><s>99,000원</s><em>76%</em><b>23,800원</b><span>1부 · 프리미엄 소장본 PDF</span></div>
+          <div class="lr-price"><s>{{PRICE_LIFE_LIST}}</s><em>{{DISCOUNT}}</em><b>{{PRICE_LIFE_SALE}}</b><span>1부 · 프리미엄 소장본 PDF</span></div>
           <button type="button" class="btn btn-gold btn-block" data-life-cta>인생사주 리포트 신청하기</button>
           <p class="lr-micro">결제 즉시 전체 열람 · PDF 소장본 저장</p>
         </div>
@@ -388,12 +401,12 @@
           <div class="st" data-step="4"><b>04</b>확인</div>
         </div>
 
-        <!-- 테마 결제 후 : 4단계 신청서를 건너뛰고 이메일만 확인해 19,900원 결제로 직행 -->
+        <!-- 테마 결제 후 : 4단계 신청서를 건너뛰고 이메일만 확인해 업셀가로 결제 직행 -->
         <div class="fast-box" id="lzFast">
           <div class="fast-top">
-            <span class="fast-tag">테마 결제 3,900원 할인 적용</span>
-            <h3>19,900원으로<br>인생사주 리포트 받기</h3>
-            <div class="lr-price"><s>99,000원</s><b>19,900원</b><span>특가 23,800원 − 테마 결제 3,900원</span></div>
+            <span class="fast-tag">테마 결제 {{PRICE_THEME}} 할인 적용</span>
+            <h3>{{PRICE_LIFE_UPSELL}}으로<br>인생사주 리포트 받기</h3>
+            <div class="lr-price"><s>{{PRICE_LIFE_LIST}}</s><b>{{PRICE_LIFE_UPSELL}}</b><span>특가 {{PRICE_LIFE_SALE}} − 테마 결제 {{PRICE_THEME}}</span></div>
           </div>
           <p class="fast-lead">방금 보신 사주 정보 그대로 이어집니다. 받으실 이메일만 확인해 주세요.</p>
           <div class="fast-sum" id="lzFastSum"></div>
@@ -403,7 +416,7 @@
           </div>
           <label class="chk" style="align-items:flex-start;margin:6px 0 2px"><input type="checkbox" id="lz-fast-agree"><span>입력한 정보가 리포트 생성과 PDF 제작에 사용되는 것에 동의합니다.</span></label>
           <p class="err" id="lz-fast-err" hidden></p>
-          <button type="button" class="btn btn-verm btn-block" id="lzFastGo" style="margin-top:12px">19,900원 결제하고 시작하기</button>
+          <button type="button" class="btn btn-verm btn-block" id="lzFastGo" style="margin-top:12px">{{PRICE_LIFE_UPSELL}} 결제하고 시작하기</button>
           <button type="button" class="btn btn-line btn-block" id="lzFastEdit" style="margin-top:8px">입력 정보 고치기</button>
           <p class="hint" style="text-align:center;margin-top:10px">결제를 마치면 리포트를 바로 펼쳐보고 PDF로 저장하실 수 있습니다.</p>
         </div>
@@ -534,7 +547,7 @@
   <section class="sec sec-brand">
     <div class="wrap">
       <div class="brand-note">
-        <span class="no">사주봄</span>
+        <span class="no">{{BRAND}}</span>
         <p>여덟 글자에 새겨진 하늘의 뜻을,<br>한 사람의 언어로 옮깁니다.</p>
       </div>
     </div>
@@ -546,17 +559,17 @@
     <div class="ft-disc">사주명리 기반의 참고 해석입니다.<br>의학적 진단·법률·투자 판단을 대신하지 않습니다.</div>
     <!-- v81 · KG이니시스 심사 — 서비스 제공기간(제공완료 최대일정) · 민원책임운영 고지를 같은 9px 밀집형으로 -->
     <div class="ft-biz">
-      <p>상호 스앤빅(간이과세자) <i>|</i> 사업자번호 870-17-02481 <i>|</i> 통신판매업 제2026-화성병점-2471호</p>
-      <p>대표 황효진 <i>|</i> 경기도 화성시 병점구 효행로 1068 <i>|</i> 010-2621-0110 <i>|</i> <a href="mailto:sajutome@gmail.com">sajutome@gmail.com</a></p>
-      <p>서비스 제공기간: 결제 즉시 제공 (결제 후 30일간 열람 및 PDF 다운로드 가능)</p>
-      <p>모든 거래에 대한 책임과 환불, 민원 등의 처리는 ‘스앤빅’에서 진행합니다.<br>민원담당자 : 황효진 (010-2621-0110)</p>
+      <p>상호 {{COMPANY}}{{COMPANY_NOTE}} <i>|</i> 사업자번호 {{BIZ_NO}} <i>|</i> 통신판매업 {{SALES_NO}}</p>
+      <p>대표 {{CEO}} <i>|</i> {{ADDRESS}} <i>|</i> {{PHONE}} <i>|</i> <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+      <p>서비스 제공기간: 결제 즉시 제공 (결제 후 {{ACCESS_DAYS}}간 열람 및 PDF 다운로드 가능)</p>
+      <p>모든 거래에 대한 책임과 환불, 민원 등의 처리는 ‘{{COMPANY}}’에서 진행합니다.<br>민원담당자 : {{CEO}} ({{PHONE}})</p>
     </div>
     <!-- v73 · 정책 링크 (PG 심사 대응) — 관리자 바로 위, 한 줄 -->
     <div class="ft-legal">
       <button type="button" class="ft-lk" data-doc="terms" aria-haspopup="dialog">이용약관</button><i aria-hidden="true">|</i><button type="button" class="ft-lk" data-doc="privacy" aria-haspopup="dialog">개인정보처리방침</button><i aria-hidden="true">|</i><button type="button" class="ft-lk" data-doc="refund" aria-haspopup="dialog">환불규정</button>
     </div>
     <div class="ft-note">
-      <button type="button" class="ft-adm" id="ftAdmin" aria-haspopup="dialog">관리자</button><span>© 2026 사주봄 · All rights reserved.</span>
+      <button type="button" class="ft-adm" id="ftAdmin" aria-haspopup="dialog">관리자</button><span>© 2026 {{BRAND}} · All rights reserved.</span>
     </div>
   </div>
 </footer>
@@ -566,7 +579,7 @@
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" aria-hidden="true">
   <div class="dr-hd">
     <div class="dr-brand">
-      <span class="dr-t" id="drTitle">사주봄</span>
+      <span class="dr-t" id="drTitle">{{BRAND}}</span>
     </div>
     <button type="button" class="dr-x" id="drClose" aria-label="메뉴 닫기">✕</button>
   </div>
@@ -584,7 +597,7 @@
       <button type="button" class="dr-link" data-dr="contact">문의하기</button>
     </nav>
   </div>
-  <div class="dr-ft">사주봄 · 사주명리 기반 참고 해석</div>
+  <div class="dr-ft">{{BRAND}} · 사주명리 기반 참고 해석</div>
 </aside>
 
 <!-- ================= v53 · 마이페이지 ================= -->
@@ -613,12 +626,13 @@
       <button type="button" class="mp-x" id="ctClose" aria-label="문의하기 닫기">✕</button>
     </div>
     <div class="mp-bd">
-      <p class="ct-lede">리포트 내용·결제·PDF 저장에 대해<br>궁금한 점을 메일로 보내주세요.</p>
-      <a class="ct-mail" href="mailto:sajutome@gmail.com">sajutome@gmail.com</a>
-      <a class="btn btn-gold btn-block" id="ctMailBtn" href="mailto:sajutome@gmail.com">메일 앱으로 문의하기</a>
+      <p class="ct-lede">리포트 내용·결제·PDF 저장에 대해<br>궁금한 점을 아래로 보내주세요.</p>
+      <a class="ct-mail" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+      <a class="btn btn-gold btn-block" id="ctKakaoBtn" href="#" hidden>카카오톡으로 문의하기</a>
+      <a class="btn btn-line btn-block" id="ctMailBtn" href="mailto:{{EMAIL}}">메일 앱으로 문의하기</a>
       <p class="ct-sub">접수번호가 있다면 함께 적어주시면 더 빠르게 확인됩니다.</p>
     </div>
-    <p class="mp-note">운영 스앤빅 · 확인하는 대로 답장드립니다</p>
+    <p class="mp-note">운영 {{COMPANY}} · 확인하는 대로 답장드립니다</p>
   </div>
 </div>
 
@@ -633,22 +647,22 @@
       <button type="button" class="mp-x" id="lgClose" aria-label="약관 닫기">✕</button>
     </div>
     <div class="mp-bd" id="lgBody"></div>
-    <p class="mp-note">스앤빅 · 대표 황효진 · 문의 sajutome@gmail.com · 010-2621-0110</p>
+    <p class="mp-note">{{COMPANY}} · 대표 {{CEO}} · 문의 {{EMAIL}} · {{PHONE}}</p>
   </div>
 </div>
 
 <template id="lgTerms">
 <div class="lg-doc">
-  <p class="lg-t">이 약관은 스앤빅(이하 “회사”)이 운영하는 사주봄(이하 “서비스”)의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정합니다. 결제 전에 꼭 읽어 주세요.</p>
+  <p class="lg-t">이 약관은 {{COMPANY}}(이하 “회사”)이 운영하는 {{BRAND}}(이하 “서비스”)의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정합니다. 결제 전에 꼭 읽어 주세요.</p>
 
   <h4>제1조 (목적)</h4>
   <p>이 약관은 회사가 제공하는 사주명리 기반 디지털 콘텐츠의 이용과 관련하여 회사와 이용자 사이의 권리·의무 및 책임 사항, 이용 조건과 절차를 정하는 것을 목적으로 합니다.</p>
 
   <h4>제2조 (정의)</h4>
   <ul class="lg-ul">
-    <li>“서비스”란 회사가 사주봄 웹사이트를 통해 제공하는 사주명리 해석 콘텐츠와 이에 부수하는 일체의 서비스를 말합니다.</li>
+    <li>“서비스”란 회사가 {{BRAND}} 웹사이트를 통해 제공하는 사주명리 해석 콘텐츠와 이에 부수하는 일체의 서비스를 말합니다.</li>
     <li>“이용자”란 이 약관에 따라 서비스를 이용하는 자를 말합니다.</li>
-    <li>“유료 콘텐츠”란 대금을 지급하고 이용하는 콘텐츠로서 테마별 풀이(3,900원)와 인생사주 리포트(정가 99,000원, 판매가 23,800원, 테마별 풀이를 결제한 경우 19,900원)를 말합니다.</li>
+    <li>“유료 콘텐츠”란 대금을 지급하고 이용하는 콘텐츠로서 테마별 풀이({{PRICE_THEME}})와 인생사주 리포트(정가 {{PRICE_LIFE_LIST}}, 판매가 {{PRICE_LIFE_SALE}}, 테마별 풀이를 결제한 경우 {{PRICE_LIFE_UPSELL}})를 말합니다.</li>
     <li>“접수번호”란 유료 콘텐츠 신청 시 회사가 부여하는 식별 번호를 말합니다.</li>
   </ul>
 
@@ -666,10 +680,10 @@
   <h4>제5조 (서비스의 내용과 제공 절차)</h4>
   <p>① 테마별 풀이 — 이용자가 생년월일·출생시간·성별 등을 입력하면 해당 테마(총운, 애정, 결혼, 임신·자녀, 재물 등)의 풀이를 화면에서 열람할 수 있습니다. 결제 후 ‘전체 풀이 보기’를 누르면 전체 내용이 열립니다.</p>
   <p>② 인생사주 리포트 — 결제를 마치면 화면에서 책자형 PDF 리포트 전체를 바로 열람하실 수 있고, 소장본으로 저장하실 수 있습니다.</p>
-  <p>③ 유료 콘텐츠는 <b>결제 즉시 제공</b>되며, 제공기간은 <b>결제일로부터 30일</b>입니다. 그동안 화면 열람과 PDF 다운로드를 하실 수 있고, 기간이 지난 뒤에는 받으신 PDF 소장본으로 보관해 주세요.</p>
+  <p>③ 유료 콘텐츠는 <b>결제 즉시 제공</b>되며, 제공기간은 <b>결제일로부터 {{ACCESS_DAYS}}</b>입니다. 그동안 화면 열람과 PDF 다운로드를 하실 수 있고, 기간이 지난 뒤에는 받으신 PDF 소장본으로 보관해 주세요.</p>
   <p>④ 신청 내용이 사실과 다르거나 원국 확인이 어려운 경우 이메일로 추가 확인을 요청할 수 있습니다.</p>
   <p>⑤ 서비스는 사주명리 이론에 근거한 참고 해석이며, 제6조에서 정한 범위를 넘어 특정한 결과를 보장하지 않습니다.</p>
-  <p>⑥ 회사는 서비스 제공과 환불·민원 처리의 책임을 지며, 모든 거래에 대한 책임과 환불, 민원 등의 처리는 ‘스앤빅’에서 진행합니다. 민원담당자 : 황효진 (010-2621-0110)</p>
+  <p>⑥ 회사는 서비스 제공과 환불·민원 처리의 책임을 지며, 모든 거래에 대한 책임과 환불, 민원 등의 처리는 ‘{{COMPANY}}’에서 진행합니다. 민원담당자 : {{CEO}} ({{PHONE}})</p>
 
   <h4>제6조 (면책 — 참고 해석)</h4>
   <p>① 서비스가 제공하는 모든 풀이는 사주명리 이론에 기반한 <b>참고 해석</b>입니다. 의학적 진단이나 치료, 법률 자문, 투자·금융 판단을 대신하지 않습니다.</p>
@@ -711,15 +725,15 @@
   <p>③ 소송은 관련 법령에 따른 관할법원에 제기합니다.</p>
 
   <h4>제13조 (사업자 정보 및 문의)</h4>
-  <p class="lg-biz">상호 <b>스앤빅</b> · 대표 <b>황효진</b><br>사업자등록번호 870-17-02481<br>통신판매업 신고 제2026-화성병점-2471호<br>경기도 화성시 병점구 효행로 1068<br>전화 010-2621-0110 · 이메일 <a href="mailto:sajutome@gmail.com">sajutome@gmail.com</a></p>
+  <p class="lg-biz">상호 <b>{{COMPANY}}</b> · 대표 <b>{{CEO}}</b><br>사업자등록번호 {{BIZ_NO}}<br>통신판매업 신고 {{SALES_NO}}<br>{{ADDRESS}}<br>전화 {{PHONE}} · 이메일 <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
 
-  <p class="lg-sign">부칙 — 이 약관은 2026년 11월 26일부터 시행합니다.</p>
+  <p class="lg-sign">부칙 — 이 약관은 {{TERMS_SINCE}}부터 시행합니다.</p>
 </div>
 </template>
 
 <template id="lgPrivacy">
 <div class="lg-doc">
-  <p class="lg-t">스앤빅은 「개인정보 보호법」 등 관련 법령을 지키며 이용자의 개인정보를 안전하게 처리합니다. 아래에서 어떤 정보를 어떤 목적으로 얼마 동안 보관하는지 확인하실 수 있습니다.</p>
+  <p class="lg-t">{{COMPANY}}은 「개인정보 보호법」 등 관련 법령을 지키며 이용자의 개인정보를 안전하게 처리합니다. 아래에서 어떤 정보를 어떤 목적으로 얼마 동안 보관하는지 확인하실 수 있습니다.</p>
 
   <h4>1. 처리하는 개인정보 항목과 수집 방법</h4>
   <p><b>가. 사주 풀이·리포트 제작 (필수)</b></p>
@@ -767,8 +781,8 @@
   <h4>5. 개인정보 처리의 위탁</h4>
   <p>회사는 원활한 서비스 제공을 위해 아래 업무를 위탁하고 있으며, 관련 법령에 따라 안전하게 관리되도록 감독합니다.</p>
   <ul class="lg-ul">
-    <li>결제 대행: 신용카드·간편결제의 결제 처리와 취소 (주식회사 KG이니시스)</li>
-    <li>결제 연동: 결제창 연결과 결제 결과 전달 (주식회사 코리아포트원)</li>
+    <li>결제 대행: 신용카드·간편결제의 결제 처리와 취소 ({{PG_COMPANY}})</li>
+    <li>결제 연동: 결제창 연결과 결제 결과 전달 ({{PG_LINK}})</li>
     <li>이메일·문자 안내: 결제 확인서·문의 답변 발송 (메일·문자 발송 서비스)</li>
     <li>서비스 운영: 웹사이트 호스팅과 데이터 보관 (호스팅 사업자)</li>
   </ul>
@@ -780,7 +794,7 @@
   <h4>7. 이용자와 법정대리인의 권리·행사 방법</h4>
   <ul class="lg-ul">
     <li>이용자는 언제든지 자신의 개인정보 열람·정정·삭제·처리정지를 요구할 수 있습니다.</li>
-    <li>이메일(sajutome@gmail.com) 또는 전화(010-2621-0110)로 요구하실 수 있으며, 회사는 본인 확인 후 지체 없이 조치합니다.</li>
+    <li>이메일({{EMAIL}}) 또는 전화({{PHONE}})로 요구하실 수 있으며, 회사는 본인 확인 후 지체 없이 조치합니다.</li>
     <li>법정대리인이나 위임을 받은 자를 통해서도 권리를 행사할 수 있습니다. 이 경우 위임장 등 확인 자료를 요청할 수 있습니다.</li>
     <li>이미 열람·저장이 시작된 디지털 콘텐츠는 삭제 요구가 제한될 수 있습니다(「환불규정」 참고).</li>
   </ul>
@@ -800,7 +814,7 @@
   <p>③ 브라우저 설정에서 쿠키와 사이트 데이터를 삭제하거나 저장을 거부할 수 있습니다. 다만 저장을 거부하면 정보를 다시 입력해야 하거나 일부 기능이 제한될 수 있습니다.</p>
 
   <h4>10. 개인정보 보호책임자</h4>
-  <p class="lg-biz">성명 <b>황효진</b> (대표)<br>이메일 <a href="mailto:sajutome@gmail.com">sajutome@gmail.com</a><br>전화 010-2621-0110</p>
+  <p class="lg-biz">성명 <b>{{CEO}}</b> (대표)<br>이메일 <a href="mailto:{{EMAIL}}">{{EMAIL}}</a><br>전화 {{PHONE}}</p>
   <p>서비스 이용 중 생긴 개인정보 관련 문의·불만·피해 구제는 위 책임자에게 요청하실 수 있습니다.</p>
 
   <h4>11. 권익침해 구제 방법</h4>
@@ -814,7 +828,7 @@
   <h4>12. 고지의 의무</h4>
   <p>이 방침의 내용이 추가·삭제·수정되면 시행일 7일 전부터 서비스 화면을 통해 공지합니다. 다만 이용자의 권리에 중요한 변경은 30일 전에 공지합니다.</p>
 
-  <p class="lg-sign">부칙 — 이 방침은 2026년 12월 5일부터 시행합니다.</p>
+  <p class="lg-sign">부칙 — 이 방침은 {{PRIVACY_SINCE}}부터 시행합니다.</p>
 </div>
 </template>
 
@@ -824,8 +838,8 @@
 
   <h4>1. 서비스 제공기간</h4>
   <ul class="lg-ul">
-    <li><b>테마별 풀이(3,900원)</b> — 결제 완료 <b>즉시</b> 화면에서 열람하실 수 있으며, 결제일로부터 <b>30일간</b> 다시 열람하실 수 있습니다. 별도의 배송은 없습니다.</li>
-    <li><b>인생사주 리포트(23,800원 / 테마별 풀이 결제 시 19,900원)</b> — 결제 완료 <b>즉시</b> 화면에서 리포트 전체를 열람하실 수 있고, 책자형 PDF 소장본으로 저장하실 수 있습니다. 결제일로부터 <b>30일간</b> 열람 및 PDF 다운로드가 가능하며, 별도의 배송은 없습니다.</li>
+    <li><b>테마별 풀이({{PRICE_THEME}})</b> — 결제 완료 <b>즉시</b> 화면에서 열람하실 수 있으며, 결제일로부터 <b>{{ACCESS_DAYS}}간</b> 다시 열람하실 수 있습니다. 별도의 배송은 없습니다.</li>
+    <li><b>인생사주 리포트({{PRICE_LIFE_SALE}} / 테마별 풀이 결제 시 {{PRICE_LIFE_UPSELL}})</b> — 결제 완료 <b>즉시</b> 화면에서 리포트 전체를 열람하실 수 있고, 책자형 PDF 소장본으로 저장하실 수 있습니다. 결제일로부터 <b>{{ACCESS_DAYS}}간</b> 열람 및 PDF 다운로드가 가능하며, 별도의 배송은 없습니다.</li>
   </ul>
 
   <h4>2. 청약철회 가능 기간</h4>
@@ -835,12 +849,12 @@
   <p>④ 결제 직후·열람 시작 전에는 결제 취소(청약철회)가 가능합니다.</p>
 
   <h4>3. 상품별 환불 기준</h4>
-  <p><b>가. 테마별 풀이 (3,900원)</b></p>
+  <p><b>가. 테마별 풀이 ({{PRICE_THEME}})</b></p>
   <ul class="lg-ul">
     <li>결제 후 ‘전체 풀이 보기’를 누르기 전(열람 시작 전): <b>전액 환불</b></li>
     <li>‘전체 풀이 보기’를 눌러 열람을 시작한 후: 청약철회 제한(환불 불가)</li>
   </ul>
-  <p><b>나. 인생사주 리포트 (23,800원 / 테마별 풀이 결제 시 19,900원)</b></p>
+  <p><b>나. 인생사주 리포트 ({{PRICE_LIFE_SALE}} / 테마별 풀이 결제 시 {{PRICE_LIFE_UPSELL}})</b></p>
   <ul class="lg-ul">
     <li>결제 직후·리포트를 열기 전: <b>전액 환불</b></li>
     <li>리포트를 열어 열람을 시작한 후: 청약철회 제한(환불 불가)</li>
@@ -861,7 +875,7 @@
   </ul>
 
   <h4>5. 환불 신청 방법</h4>
-  <p>① 이메일(<a href="mailto:sajutome@gmail.com">sajutome@gmail.com</a>) 또는 전화(010-2621-0110)로 신청합니다.</p>
+  <p>① 이메일(<a href="mailto:{{EMAIL}}">{{EMAIL}}</a>) 또는 전화({{PHONE}})로 신청합니다.</p>
   <p>② 함께 알려주시면 좋은 내용: 접수번호(또는 결제 일시), 결제 수단, 환불 사유, 환불받을 수단</p>
   <p>③ 회사는 신청을 받은 뒤 영업일 3일 이내에 접수 사실과 처리 결과를 알려드립니다.</p>
   <p>④ 환불은 「전자상거래법」 제18조에 따라 대금을 받은 날부터 <b>3영업일 이내</b>에 처리합니다. 카드사·간편결제 사업자의 승인 취소는 각 사의 처리 기간에 따라 영업일 3~5일 정도 더 걸릴 수 있습니다.</p>
@@ -876,16 +890,16 @@
   <p>환불과 관련한 분쟁은 회사와 이용자가 협의하여 해결합니다. 협의가 어려우면 「소비자분쟁해결기준」과 관계 기관(한국소비자원 1372, 공정거래위원회)의 절차를 따를 수 있습니다.</p>
 
   <h4>9. 사업자 정보 및 문의</h4>
-  <p class="lg-biz">상호 <b>스앤빅</b> · 대표 <b>황효진</b><br>사업자등록번호 870-17-02481 · 통신판매업 제2026-화성병점-2471호<br>경기도 화성시 병점구 효행로 1068<br>전화 010-2621-0110 · 이메일 <a href="mailto:sajutome@gmail.com">sajutome@gmail.com</a></p>
+  <p class="lg-biz">상호 <b>{{COMPANY}}</b> · 대표 <b>{{CEO}}</b><br>사업자등록번호 {{BIZ_NO}} · 통신판매업 {{SALES_NO}}<br>{{ADDRESS}}<br>전화 {{PHONE}} · 이메일 <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
 
-  <p class="lg-sign">부칙 — 이 규정은 2026년 11월 26일부터 시행합니다.</p>
+  <p class="lg-sign">부칙 — 이 규정은 {{REFUND_SINCE}}부터 시행합니다.</p>
 </div>
 </template>
 
 <!-- ================= 관리자 비밀번호 ================= -->
 <div class="pwmodal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" aria-hidden="true">
   <div class="pwbox" id="pwBox">
-    <span class="pw-brand" aria-hidden="true">사주봄</span>
+    <span class="pw-brand" aria-hidden="true">{{BRAND}}</span>
     <h3 id="pwTitle">관리자 비밀번호 입력</h3>
     <p class="pw-sub">운영자만 열람할 수 있습니다.</p>
     <form id="pwForm" autocomplete="off">
@@ -903,7 +917,7 @@
 <div class="sheet" id="adminSheet" aria-hidden="true" data-mode="admin">
   <div class="sheet-hd">
     <div class="wrap">
-      <h2 id="sheetTitle">사주봄 · 내 인생사주 리포트</h2>
+      <h2 id="sheetTitle">{{BRAND}} · 내 인생사주 리포트</h2>
       <button type="button" class="x" id="admClose">닫기</button>
     </div>
   </div>
@@ -911,11 +925,11 @@
     <div class="wrap">
       <div id="admListView">
         <div class="adm-tabs">
-          <button type="button" class="adm-tab on" data-adm="list">신청 목록</button>
+          <button type="button" class="adm-tab on" data-adm="list">매출 · 주문</button>
           <button type="button" class="adm-tab" data-adm="sample">샘플 책자</button>
         </div>
-        <p class="adm-note">샘플은 김서연(1993-05-14 08:30 · 여) 원국으로 생성됩니다. 실제 신청이 들어오면 이 목록에 쌓입니다.</p>
-        <div class="adm-list" id="admList"></div>
+        <!-- v88 · 사장님용 매출 관리 화면 (요약 카드 · 필터 · 검색 · CSV · 상태 변경) -->
+        <div id="admDash"></div>
       </div>
       <div id="admBookView" style="display:none">
         <div class="pdf-toolbar">
@@ -972,7 +986,7 @@
     <span class="gate-veil" aria-hidden="true"></span>
 
     <div class="gate-top">
-      <span class="gate-brand" id="gateBrand">사주봄</span>
+      <span class="gate-brand" id="gateBrand">{{BRAND}}</span>
     </div>
     <button type="button" class="gate-skip" id="gateSkip">건너뛰기</button>
 
@@ -985,22 +999,20 @@
   </div>
 </div>
 
-<script src="./engine.js?v=87"></script>
-<script src="./deep-core.js?v=87"></script>
-<script src="./content.js?v=87"></script>
-<script src="./content-months.js?v=87"></script>
-<script src="./content-voice.js?v=87"></script>
-<script src="./content-deep.js?v=87"></script>
-<script src="./content-general.js?v=87"></script>
-<script src="./content-love.js?v=87"></script>
-<script src="./content-marriage.js?v=87"></script>
-<script src="./content-baby.js?v=87"></script>
-<script src="./content-wealth.js?v=87"></script>
-<script src="./content-daeun10.js?v=87"></script>
-<script src="./book.js?v=87"></script>
-<script src="./book-more.js?v=87"></script>
-<!-- v83 · 지인용 무료 체험 링크(?vip=hj1208) — 테스트 끝나면 이 한 줄과 vip.js를 지운다 -->
-<script src="./vip.js?v=87"></script>
-<script src="./app.js?v=87"></script>
+<script src="./engine.js?v=88"></script>
+<script src="./deep-core.js?v=88"></script>
+<script src="./content.js?v=88"></script>
+<script src="./content-months.js?v=88"></script>
+<script src="./content-voice.js?v=88"></script>
+<script src="./content-deep.js?v=88"></script>
+<script src="./content-general.js?v=88"></script>
+<script src="./content-love.js?v=88"></script>
+<script src="./content-marriage.js?v=88"></script>
+<script src="./content-baby.js?v=88"></script>
+<script src="./content-wealth.js?v=88"></script>
+<script src="./content-daeun10.js?v=88"></script>
+<script src="./book.js?v=88"></script>
+<script src="./book-more.js?v=88"></script>
+<script src="./app.js?v=88"></script>
 </body>
 </html>
