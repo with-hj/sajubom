@@ -339,15 +339,27 @@ function interHTML(R){
   });
   return h+'</ul>';
 }
-function gongmangText(R){
+function gongmangText(R,mode){
   var d=deepOf(R), gm=d.gmDay;
   var pairs='<b>'+BR_KO[gm[0]]+'('+BR_HAN[gm[0]]+')·'+BR_KO[gm[1]]+'('+BR_HAN[gm[1]]+')</b>';
   /* 일주를 기준으로 본 ‘비어 있는 글자’만 문장에 쓴다(년주 기준과 섞이면 앞뒤가 어긋난다) */
   var hits=d.gmHits.filter(function(x){ return x.from==='\uC77C\uC8FC'; });
-  if(!hits.length)
-    return '이 사주에서 <b>비어 있는 글자</b>는 '+pairs+'인데, 여덟 글자에는 그 두 글자가 들어 있지 않습니다. 그래서 비어 있는 자리 때문에 흔들리는 일은 크지 않습니다.';
+  /* v86 · 같은 문장이 관계·신살·문서 장에 그대로 되풀이되지 않게 시작 문장을 나눈다 */
+  if(!hits.length){
+    if(mode==='docu') return '계약의 눈으로 보면 '+pairs+'에 해당하는 자리가 비어 있습니다. 이 자리는 늦게 채워지거나 흐려지기 쉬우니, 등기·특약·확인일자는 서류로 남겨 확인하세요.';
+    if(mode==='sals') return '이 사주의 빈 자리는 '+pairs+'입니다. 표식이 강하게 걸린 자리보다 이 빈 자리에서 일이 늦게 정리되는 편이라, 그 자리의 일은 한 박자 여유를 두면 흔들리지 않습니다.';
+    return '여덟 글자에 없는 글자는 '+pairs+'인데, 이 두 글자가 비어 있다고 해서 삶이 흔들리지는 않습니다. 비어 있는 자리는 다른 글자가 대신 채우는 자리이기 때문입니다.'; }
   var t=hits.map(function(x){ return x.pos+' '+BR_KO[x.br]+'('+BR_HAN[x.br]+')'; }).join(', ');
   var gods=d.gmGods.map(function(g){ return g.god; });
+  if(mode==='docu'){
+    var d2='계약의 눈으로 보면, 비어 있는 글자는 '+pairs+'이고 그 기운이 '+t+'에 걸려 있습니다 — 서류로 남기지 않은 약속은 그 자리에서 먼저 사라집니다.';
+    if(gods.indexOf('정인')>=0||gods.indexOf('편인')>=0) d2+=' 특히 배움·문서의 기운이 비어 있어 등기부·특약·확인일자를 직접 눈으로 확인해야 합니다.';
+    if(gods.indexOf('정재')>=0||gods.indexOf('편재')>=0) d2+=' 돈의 기운도 함께 비어 있어 잔금·보증금은 그 자리에서 영수증으로 확정하세요.';
+    return d2;
+  }
+  if(mode==='sals'){
+    return '타고난 표식과 함께 보면, 이 사주의 빈 자리는 '+pairs+'이고 그 기운이 '+t+'에 걸려 있습니다. 표식이 강한 자리보다 이 빈 자리에서 일이 늦게 채워지는 편이라, '+t+'에 해당하는 일은 한 박자 여유를 두고 확인하세요.';
+  }
   var mean='비어 있는 자리는 “없다”가 아니라 <b>그 자리의 일이 늦게 채워지거나, 마음처럼 남지 않는</b> 자리입니다.';
   if(gods.indexOf('정인')>=0||gods.indexOf('편인')>=0)
     mean+=' 특히 배움·문서의 기운이 빈 자리라 <b>서류·계약·등기</b>에서 한 번 더 확인해야 합니다. 구두 약속이 문서로 남지 않으면 나중에 증명하기 어렵습니다.';
@@ -638,7 +650,7 @@ function careerMap(R){
     biz:biz,avoid:avoid,domain:ELE_DOMAIN26[R.dayEl],bizKey:key,
     why:'중심 기운은 <b>'+mainGrp+'</b>('+c.grp[mainGrp]+'개)이고 그 안의 별은 <b>'+mainGod+'</b>입니다. '+
         '일간 '+elTxt(R.dayEl)+'의 결이 맞는 영역은 '+ELE_DOMAIN26[R.dayEl]+' 쪽이고, '+
-        '두 번째 기운인 <b>'+secondGrp+'</b>('+c.grp[secondGrp]+'개)가 수입의 두 번째 줄이 됩니다.'};
+        '두 번째 기운인 <b>'+secondGrp+'</b>('+c.grp[secondGrp]+'개)'+S.josaP(secondGrp,'이가')+' 수입의 두 번째 줄이 됩니다.'};
 }
 S.groupRank=groupRank;
 S.careerMap=careerMap;
