@@ -10,6 +10,9 @@ window.BOOK=B;
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function n2(n){return n<10?'0'+n:''+n;}
+/* v87 · 목록 조각 — 네 기둥이 겹치는 장에서 UL을 부르는데 정의가 없어
+   같은 글자가 두 번 오는 사주는 책자를 만들다 멈췄다. 여기서 정의한다. */
+function UL(a){ return '<ul>'+a.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'; }
 function elK(i){return S.EL_KO[i]+'('+S.EL_HAN[i]+')';}
 function elS(i){return '<b>'+S.EL_KO[i]+'</b>('+S.EL_HAN[i]+')';}
 function stemS(s){return S.STEM_KO[s]+'('+S.STEM_HAN[s]+')';}

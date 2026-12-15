@@ -325,14 +325,14 @@ function interList(R){
   });
   return out;
 }
-function interHTML(R){
+function interHTML(R,brief){
   var d=deepOf(R);
   if(!d.branchRels.length&&!d.stemRels.length)
     return '<p>네 기둥 사이에 서로 <b>어울리거나 부딪히는 자리</b>가 없습니다. 이 사주의 글자들은 서로 간섭하지 않고 <b>각자 제 몫</b>을 합니다. 그래서 운의 변화는 기둥 사이보다 <b>그해·그 10년의 기운이 어느 자리에 들어오는지</b>로 읽습니다.</p>';
   var RW={'육합':'어울림','삼합':'큰 어울림','방합':'한쪽으로 모임','충':'부딪힘','형':'얽힘','파':'끊김','해':'어긋남','원진':'서운함','동일':'같은 글자'};
   var h='<ul>';
   d.branchRels.slice().sort(function(a,b){ return Math.abs(b.w)-Math.abs(a.w); }).forEach(function(r){
-    h+='<li>'+r.a+' '+brT(r.aBr)+j(BR_KO[r.aBr],'와과')+' '+r.b+' '+brT(r.bBr)+' — <b>'+(RW[r.type]||r.type)+'</b>. '+r.mean+'.</li>';
+    h+='<li>'+r.a+' '+brT(r.aBr)+j(BR_KO[r.aBr],'와과')+' '+r.b+' '+brT(r.bBr)+' — <b>'+(RW[r.type]||r.type)+'</b>'+(brief?'':'. '+r.mean)+'.</li>';
   });
   d.stemRels.forEach(function(r){
     h+='<li>'+r.a+' · '+r.b+'의 글자 — <b>'+(RW[r.type]||r.type)+'</b>. '+r.mean+'</li>';
@@ -348,6 +348,13 @@ function gongmangText(R,mode){
   if(!hits.length){
     if(mode==='docu') return '계약의 눈으로 보면 '+pairs+'에 해당하는 자리가 비어 있습니다. 이 자리는 늦게 채워지거나 흐려지기 쉬우니, 등기·특약·확인일자는 서류로 남겨 확인하세요.';
     if(mode==='sals') return '이 사주의 빈 자리는 '+pairs+'입니다. 표식이 강하게 걸린 자리보다 이 빈 자리에서 일이 늦게 정리되는 편이라, 그 자리의 일은 한 박자 여유를 두면 흔들리지 않습니다.';
+    if(mode==='ny') return '2027년에 이 사주가 비어 있는 자리는 '+pairs+'입니다. 이 자리의 일은 그해에 서두를수록 늦게 정리되니, 순서를 하나씩 밟는 쪽이 빠릅니다.';
+    if(mode==='love') return '관계로 보면 '+pairs+'가 비어 있습니다. 이 자리의 약속은 말로만 두면 흐려지니, 만난 그 자리에서 다음 약속을 정해두세요.';
+    if(mode==='marry2') return '혼인 준비로 보면 '+pairs+'가 비어 있습니다. 두 사람이 정한 것은 그날 저녁에 서로 문자로 남겨 확인하세요.';
+    if(mode==='marry') return '혼인으로 보면 '+pairs+'가 비어 있습니다. 예식과 서류는 말이 아니라 종이로 남길 때 흔들리지 않습니다.';
+    if(mode==='divor') return '지금의 갈등도 '+pairs+' 자리의 공백에서 옵니다. 확인하지 않은 것을 확인하려 할수록 말만 길어집니다.';
+    if(mode==='sseom') return '썸으로 보면 '+pairs+'가 비어 있습니다. 상대의 마음을 짐작으로 채우지 말고, 한 번은 직접 물어보세요.';
+    if(mode==='money') return '돈으로 보면 '+pairs+'가 비어 있습니다. 이 자리로 들어온 돈은 장부에 적지 않으면 남지 않습니다.';
     return '여덟 글자에 없는 글자는 '+pairs+'인데, 이 두 글자가 비어 있다고 해서 삶이 흔들리지는 않습니다. 비어 있는 자리는 다른 글자가 대신 채우는 자리이기 때문입니다.'; }
   var t=hits.map(function(x){ return x.pos+' '+BR_KO[x.br]+'('+BR_HAN[x.br]+')'; }).join(', ');
   var gods=d.gmGods.map(function(g){ return g.god; });

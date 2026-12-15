@@ -74,14 +74,13 @@ function nyElem(R,c,input,name){
   h+='<p>많이 가진 쪽은 잘 쓰면 무기가 되고, 모자란 쪽은 몸이 먼저 알려줍니다. '+esc(name)+' 님의 여덟 글자는 '+elB(c.mostI)+S.josaP(EL_KO[c.mostI],'이가')+' 가장 두텁고('+R.pct[c.mostI].toFixed(1)+'%), '+elB(c.leastI)+S.josaP(EL_KO[c.leastI],'이가')+' 가장 얇습니다('+R.pct[c.leastI].toFixed(1)+'%).</p>';
   h+=elMeter(R);
   h+=H('가장 두터운 기운 — '+EL_KO[c.mostI]+'('+S.EL_HAN[c.mostI]+')');
-  h+='<p>'+S.EL_DEEP[c.mostI].over+'</p>';
+  h+='<p>2027년에는 이 기운이 두 번 크게 들어옵니다. 그 달에는 장점도 크게 나오지만, 같은 기운이 지나치면 말이 앞서니 한 박자 늦추세요.</p>';
   h+='<p>이 기운은 '+EL_WORD[c.mostI]+'의 결, 곧 <b>'+EL_LIFE[c.mostI]+'</b>입니다. 많이 가졌다는 것은 늘 쓸 수 있다는 뜻이고, 동시에 <b>쓰지 못하면 안에서 쌓인다</b>는 뜻입니다.</p>';
   h+=H('가장 얇은 기운 — '+EL_KO[c.leastI]+'('+S.EL_HAN[c.leastI]+')');
-  h+='<p>'+S.EL_DEEP[c.leastI].under+'</p>';
-  h+='<p>그래서 '+S.EL_DEEP[c.leastI].part+' 쪽이 먼저 피곤해집니다. 이건 타고난 약점이 아니라 <b>평생 조금씩 채워야 하는 자리</b>입니다.</p>';
+  h+='<p>2027년에는 이 기운이 들어오는 달에 몸이 먼저 반응합니다. '+S.EL_DEEP[c.leastI].part+' 쪽이 먼저 피곤해집니다. 이건 타고난 약점이 아니라 <b>평생 조금씩 채워야 하는 자리</b>입니다.</p>';
   h+=H('그래서 이 사람은 어떤 사람인가');
-  h+='<p>기운의 균형을 생활의 말로 바꾸면 이렇습니다. '+S.STRENGTH_TXT[R.strength].out+'</p>';
-  h+='<p>'+S.DAY_MASTER[R.dStem][0]+' — 이것이 이 사주의 바탕입니다. '+S.ILJU[R.dIdx][1]+'</p>';
+  h+='<p>2027년에는 이 균형이 달마다 흔들립니다. '+EL_KO[c.mostI]+'이 두 번 들어오는 달에는 성격의 같은 면이 크게 나오니, 그 달의 말과 결정을 한 번 더 살피세요.</p>';
+  h+='<p>이 사주는 해마다 기운이 한 쪽으로 쏠릴 때 성격의 같은 면이 튀어나옵니다. 2027년에는 '+EL_KO[c.mostI]+'이 들어오는 달에 그 면이 가장 크게 드러납니다.</p>';
   h+=H('2027년에 채우면 좋은 것');
   h+='<p>'+EL_KO[c.yongEl]+'('+S.EL_HAN[c.yongEl]+') 기운입니다. 거창한 의식이 아니라, '+S.EL_DEEP[c.yongEl].habit+' 같은 하루의 습관입니다. 색은 '+S.EL_DEEP[c.yongEl].color+', 방향은 '+S.EL_DEEP[c.yongEl].dir+'이 편합니다.</p>';
   h+='<table class="tbl"><tr><th>항목</th><th>2027년에 채울 것</th></tr>'+
@@ -101,12 +100,12 @@ function nyPeople(R,c,input,name){
   var h='';
   h+='<p>사람에게 지치는 방식은 사람마다 다릅니다. 당신이 어떤 자리에서 말수가 줄어드는지, 여덟 글자는 그 장면을 정확히 기억하고 있습니다.</p>';
   h+=H('이 사주가 사람을 대하는 기본값');
-  h+='<p>중심이 되는 기운은 <b>'+c.topGrp+'</b>입니다. '+S.GROUP_MEAN[c.topGrp]+' 그래서 사람을 사귈 때도 이 방식이 먼저 나옵니다. '+S.GOD_KEY[c.topGodInGrp]+'의 방식으로 다가가고, 그 방식이 통하지 않는 자리에서는 서둘러 문을 닫습니다.</p>';
-  h+='<p>'+S.DM_DEEP[R.dStem].out+' '+S.DM_DEEP[R.dStem].in+'</p>';
+  h+='<p>중심이 되는 기운은 <b>'+c.topGrp+'</b>입니다. 그래서 사람을 사귈 때도 이 방식이 먼저 나옵니다. '+S.GOD_KEY[c.topGodInGrp]+'의 방식으로 다가가고, 그 방식이 통하지 않는 자리에서는 서둘러 문을 닫습니다.</p>';
+  h+='<p>2027년에는 이 기본값이 사람 앞에서 더 크게 나옵니다. 특히 '+EL_KO[c.mostI]+'이 들어오는 달에는 말이 먼저 나가니, 한 박자 늦추는 연습이 그해의 숙제입니다.</p>';
   h+=H('곁에 있으면 편해지는 사람');
   h+='<p>'+S.EL_PERSON[c.yongEl]+' — 이 사주는 이 결을 가진 사람 곁에서 어깨의 힘이 빠집니다. 직업이나 나이가 아니라 <b>말의 속도와 온도</b>가 맞는 사람입니다. '+S.EL_DEEP[c.yongEl].dir+' 방향의 모임, '+S.EL_DEEP[c.yongEl].color+' 계열의 공간에서 이런 사람을 만날 확률이 높습니다.</p>';
   h+=H('부딪히는 지점');
-  h+='<p>'+S.CONFLICT_BY_EL[R.dayEl]+'</p>';
+  h+='<p>2027년에는 말이 날카로워지는 달이 두 번쯤 옵니다. 그 달에는 옳은 말도 세게 들리니, 대화를 짧게 끊고 하루 뒤에 이어가세요.</p>';
   h+='<p>이 감정이 올라올 때 대부분의 사람은 상대를 바꾸려 합니다. 이 사주에게 맞는 방법은 반대입니다. <b>그 자리를 잠깐 떠나 말의 속도를 늦추는 것</b> — 한 번의 침묵이 관계를 오래 살립니다.</p>';
   h+=H('사람에게 주는 것, 사람에게 바라는 것');
   h+='<ul><li><b>주는 것</b> — '+S.ENV_BY_EL[R.dayEl]+'에서 자연스러워집니다. 사람들은 이 곁에서 자기 속도를 인정받는 느낌을 받습니다.</li>'+
@@ -133,13 +132,13 @@ function nyFlow(R,c,input,name){
   var h='';
   h+='<p>인생은 노력의 총합이라기보다, 판이 바뀌는 때를 알아채는 일에 가깝습니다. 10년마다 문이 열리고 닫히는 자리를 한눈에 펼쳐 놓았습니다.</p>';
   h+=H('지금 서 있는 자리');
-  h+='<p>지금은 <b>'+cur.from+'~'+cur.to+'세</b>의 10년, 그중 <b>'+(R.age-cur.from+1)+'년 차</b>입니다. 이 10년의 성격은 <b>'+curG+'</b> — '+(S.GOD_DAEUN[curG]||'')+'</p>';
+  h+='<p>지금은 <b>'+cur.from+'~'+cur.to+'세</b>의 10년, 그중 <b>'+(R.age-cur.from+1)+'년 차</b>입니다. 이 10년의 성격은 <b>'+curG+'</b> — '+window.CYV.dline('newyear',curG,cur)+'</p>';
   h+='<p>'+((R.age-cur.from+1)<=2?'아직 새 판에 자리를 잡는 초반입니다. 크게 벌이기보다 기반을 만드는 쪽이 남습니다.':((R.age-cur.from+1)>=7?'후반부입니다. 다음 판을 준비하면서 마무리를 정리할 때입니다.':'중반입니다. 이 10년의 재료를 가장 잘 쓸 수 있는 구간입니다.'))+'</p>';
   h+=H('아홉 번의 10년');
   h+='<p>나이와 함께 놓았습니다. 지금 구간만 진하게 표시되어 있습니다.</p>';
-  h+=daeunTable(R,c);
+  h+=window.CYV.daeuns(R,'newyear');
   h+=H('가장 힘이 실리는 10년');
-  h+='<p><b>'+R.daeun[best.i].from+'~'+R.daeun[best.i].to+'세</b>입니다. '+(S.GOD_DAEUN[S.tenGod(R.dStem,R.daeun[best.i].idx%10)]||'')+' 이때 무엇을 심어두는지가 그 뒤 10년을 바꿉니다.</p>';
+  h+='<p><b>'+R.daeun[best.i].from+'~'+R.daeun[best.i].to+'세</b>입니다. '+window.CYV.dline('newyear',S.tenGod(R.dStem,R.daeun[best.i].idx%10),R.daeun[best.i])+' 이때 무엇을 심어두는지가 그 뒤 10년을 바꿉니다.</p>';
   h+=H('다음 문은 언제 열리는가');
   var nx=R.daeun[R.curDaeun+1];
   if(nx){
@@ -207,7 +206,7 @@ function nyMoney(R,c,input,name){
   h+='<p>돈은 벌이는 크기보다 <b>들어오는 달에 무엇을 하느냐</b>로 갈립니다. 2027년에 통장이 두꺼워지는 달과 얇아지는 달을 갈라 놓았습니다.</p>';
   h+=H('이 사주의 돈그릇');
   h+='<p>돈의 기운은 <b>'+jaeCnt+'개</b>입니다. '+(jaeCnt>=3?'돈이 눈에 잘 들어오고 실제로 손에 쥐는 편입니다. 반대로 씀씀이도 큽니다.':(jaeCnt>=1?'버는 힘과 지키는 힘이 반반입니다. 구조를 만들면 남습니다.':'현금이 크게 도는 편은 아닙니다. 대신 사람과 실력이 재산이 되는 구조입니다.'))+'</p>';
-  h+='<p>'+(S.WEALTH_VESSEL_GOD[c.topGodInGrp]||'성실함이 그대로 재산이 되는 구조입니다.')+'</p>';
+  h+='<p>2027년에 돈이 들어오는 방식은 <b>이미 만들고 있는 것</b>에서 나옵니다. 새로 벌이를 찾기보다 지금 가진 재주 하나를 값으로 바꿔보세요.</p>';
   h+=H('2027년에 돈이 들어오는 달');
   var inc=months2027(R,function(r){ return S.GOD_GROUP[r.g]==='재성'; });
   h+=monthChips(inc);
@@ -215,7 +214,7 @@ function nyMoney(R,c,input,name){
   h+=H('돈이 새는 달');
   var leak=months2027(R,function(r){ return r.tone==='hold'; });
   h+=monthChips(leak);
-  h+='<p>'+(S.WEALTH_LEAK_GOD[c.topGodInGrp]||'사람을 통한 지출')+' 이 달에 특히 커집니다. 큰 결제는 2주만 미뤄도 절반은 사지 않습니다.</p>';
+  h+='<p>2027년에 돈이 새는 달은 정해져 있습니다. 새는 곳의 성질은 습관에 있고, 그 습관이 커지는 달은 아래 표에 표시했습니다. 큰 결제는 2주만 미뤄도 절반은 사지 않습니다.</p>';
   h+=H('2027년 돈 달력');
   h+=monthRows(months2027(R,function(r){ return S.GOD_GROUP[r.g]==='재성'||r.tone!=='hold'; }).slice(0,8));
   h+=K('한 줄','수입이 들어온 날 <b>절반</b>을 먼저 떼어두는 규칙 하나면 2027년은 남습니다.');
@@ -230,7 +229,7 @@ function nyWork(R,c,input,name){
   var h='';
   h+='<p>올해 자리를 옮겨야 하는 사람과, 지금 자리에서 한 칸 올라가야 하는 사람이 있습니다. 2027년의 당신이 어느 쪽인지 봅시다.</p>';
   h+=H('맞는 일의 방향');
-  h+='<p>'+cm.why+'</p>';
+  h+='<p>2027년에 힘이 실리는 일은 새로 찾는 직군이 아니라 <b>이미 하고 있는 일 가운데 설명할 수 있는 것</b>입니다. 아래 목록과 겹치는 것이 하나라도 있으면 그 일을 더 깊게 파는 해로 쓰세요.</p>';
   h+='<ul>'+cm.roles.slice(0,4).map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':x)+'</li>'; }).join('')+'</ul>';
   h+='<p>이 중 하나가 지금 하는 일과 겹친다면, 2027년은 그 일을 <b>더 깊게</b> 파는 해입니다. 겹치지 않는다면 옮길 준비를 하는 해입니다.</p>';
   h+=H('2027년, 자리가 움직이는 때');
@@ -254,9 +253,7 @@ function nyLove(R,c,input,name){
   var h='';
   h+='<p>마음이 움직이는 데도 계절이 있습니다. 2027년에 사람이 들어오는 달, 말이 어긋나는 달을 미리 알고 가면 훨씬 덜 다칩니다.</p>';
   h+=H('이 사주의 사랑 방식');
-  h+='<p>배우자 자리인 일지 '+bj(R.dBranch,'은는')+' <b>'+S.SPOUSE[R.dBranch]+'</b>을 가리킵니다. '+S.BR_INNER[R.dBranch]+'</p>';
-  h+='<p>끌리는 사람은 '+S.LOVE_ATTRACT[R.dayEl]+'</p>';
-  h+='<p>오래 가는 사람은 '+S.LOVE_FIT[R.dayEl]+'</p>';
+  h+='<p>2027년의 사람은 일지 '+bj(R.dBranch,'은는')+' <b>'+S.SPOUSE[R.dBranch]+'</b> 쪽에서 옵니다. 그런 사람을 만나려면 그해에 <b>나가는 자리</b>가 몇 번 있었는지가 먼저입니다.</p>';
   h+=H('2027년, 사람이 들어오는 달');
   var open=months2027(R,function(r){ return r.rels&&r.rels.some(function(x){return x.type==='육합'||x.type==='삼합';}); });
   h+=monthChips(open);
@@ -281,7 +278,7 @@ function nyHealth(R,c,input,name){
   var h='';
   h+='<p>몸은 가장 먼저, 가장 조용히 신호를 보냅니다. 2027년에 유난히 피곤해지는 달과, 회복이 빨리 오는 달입니다.</p>';
   h+=H('먼저 지치는 자리');
-  h+='<p>가장 얇은 기운은 '+elB(c.leastI)+'입니다. '+S.EL_DEEP[c.leastI].under+' 그래서 <b>'+S.EL_DEEP[c.leastI].part+'</b> 쪽이 먼저 알려옵니다.</p>';
+  h+='<p>가장 얇은 기운은 '+elB(c.leastI)+'입니다. 그래서 2027년에도 <b>'+S.EL_DEEP[c.leastI].part+'</b> 쪽이 먼저 알려옵니다.</p>';
   h+='<p>넘치는 기운은 '+elB(c.mostI)+'입니다. '+S.EL_DEEP[c.mostI].part+' 쪽은 반대로 과열되기 쉽습니다.</p>';
   h+=H('2027년 몸이 흔들리는 달');
   var bad=months2027(R,function(r){ return r.tone==='hold'; });
@@ -351,10 +348,10 @@ function life1(R,c,input,name){
   h+=pillarDetail(R);
   h+=H('일간이 말하는 삶의 태도');
   h+='<p>'+S.DAY_MASTER[R.dStem][0]+' — 이것이 이 사주의 바탕입니다. '+S.ILJU[R.dIdx][1]+'</p>';
-  h+='<p>가장 두터운 기운은 <b>'+c.topGrp+'</b>('+c.grp[c.topGrp]+'개)이고, 그 안의 중심은 <b>'+c.topGodInGrp+'</b>입니다. '+S.GROUP_MEAN[c.topGrp]+' '+S.GOD_DEEP[c.topGodInGrp]+'</p>';
+  h+='<p>가장 두터운 기운은 <b>'+c.topGrp+'</b>('+c.grp[c.topGrp]+'개)이고, 그 안의 중심은 <b>'+c.topGodInGrp+'</b>입니다. '+S.GOD_DEEP[c.topGodInGrp]+'</p>';
   h+=H('기둥이 서로 만나는 자리');
   h+='<p>여덟 글자를 따로 보면 반쪽입니다. 이 사주는 기둥 사이에 이런 관계가 있습니다.</p>'+S.interHTML(R);
-  h+='<p>'+S.gongmangText(R)+'</p>';
+  h+='<p>'+S.gongmangText(R,'life')+'</p>';
   h+=H('평생 바뀌지 않는 세 가지');
   h+=UL([
     '<b>동력</b> — '+S.GOD_KEY[c.topGodInGrp]+'. 이 힘이 쓰이지 않는 자리에서는 오래 못 버팁니다.',
@@ -401,8 +398,8 @@ function life3(R,c,input,name){
 function life4(R,c,input,name){
   var dd=D(R);
   var h='<p>여덟 글자는 재료입니다. 같은 재료라도 어떤 요리를 하느냐에 따라 결과가 달라지듯, 이 재료를 어떻게 쓰는지가 인생의 맛을 정합니다.</p>';
-  h+=H('기운의 구조')+'<p>여덟 글자가 어떤 재료로 이루어졌는지 묶음으로 보면 이렇습니다.</p>'+godTable(c);
-  h+='<p>가장 두터운 묶음은 <b>'+c.topGrp+'</b>입니다. '+S.GROUP_MEAN[c.topGrp]+' 그래서 인생의 과제는 이 기운을 <b>쓰는 법</b>을 배우는 일입니다.</p>';
+  h+=H('기운의 구조')+'<p>여덟 글자가 어떤 재료로 이루어졌는지 묶음으로 보면 이렇습니다.</p>'+window.CYV.gods(c,'life');
+  h+='<p>가장 두터운 묶음은 <b>'+c.topGrp+'</b>입니다. 그래서 인생의 과제는 이 기운을 <b>쓰는 법</b>을 배우는 일입니다.</p>';
   h+=H('겉으로 드러나지 않은 재료');
   var rows='<table class="tbl"><tr><th>지지</th><th>품고 있는 기운</th><th>이 사주에서</th></tr>';
   dd.live.forEach(function(p){
@@ -411,9 +408,9 @@ function life4(R,c,input,name){
   h+=rows+'</table>';
   h+='<p>이것은 <b>“말하지 않은 마음”</b>입니다. 이 사주는 '+dd.live.map(function(p){ return S.BR_KO[p.branch]+'('+S.BR_HAN[p.branch]+')에 '+p.hidden.map(function(x){return x.god;}).join('·'); }).join(', ')+'이 숨어 있어, 겉으로 보이는 성격과 실제 계산이 다를 수 있습니다.</p>';
   h+=H('이 사주가 반복하는 장면');
-  h+='<p>'+S.GOD_DEEP[c.topGodInGrp]+'</p>';
+  h+='<p>이 별이 인생의 과제를 정합니다. 같은 별이 해마다 한 번씩 크게 들어오는데, 그 달에 무엇을 했는지가 10년 뒤의 재료가 됩니다.</p>';
   h+='<p>반대로 <b>'+c.topGrp+'</b>이 무시당하는 자리에 오래 있으면, 능력과 별개로 몸과 마음이 먼저 지칩니다. 이 감각이 들면 자리를 바꾸는 신호로 보세요.</p>';
-  if(dd.gmHits.length) h+='<p>'+S.gongmangText(R)+'</p>';
+  if(dd.gmHits.length) h+='<p>'+S.gongmangText(R,'ny')+'</p>';
   h+=K('한 줄','이 사주의 무기는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이고, 약점은 그 무기를 못 쓰는 자리에 오래 머무는 것입니다.');
   return h;
 }
@@ -423,7 +420,7 @@ function life5(R,c,input,name){
   var h='<p>돈은 성격을 닮습니다. 이 사주가 돈을 대하는 방식, 모으는 방식, 새는 방식을 한 장에 담았습니다.</p>';
   h+=H('평생의 재물 구조');
   h+='<p>돈의 기운은 <b>'+(jc+pc)+'개</b>(쌓는 돈 '+jc+' · 도는 돈 '+pc+')이고, 일간의 힘은 <b>'+(R.strength==='강'?'강한 편':(R.strength==='약'?'약한 편':'고른 편'))+'</b>입니다. '+(pc>jc?'변동형 수입에 강하고 큰 판을 보는 눈이 있습니다.':(jc>pc?'고정형 수입에 강하고 관리에 능합니다.':'고정과 변동이 반반이라 균형 잡힌 운영이 맞습니다.'))+'</p>';
-  h+=H('돈이 새는 지점')+'<p>'+(S.WEALTH_LEAK_GOD[c.topGodInGrp]||'사람을 통한 지출에서 계산이 흐려집니다.')+' 조심할 기운이 도는 달에 특히 커집니다.</p>';
+  h+=H('돈이 새는 지점')+'<p>이 사주의 돈은 <b>기분이 움직일 때</b> 먼저 샙니다. 특히 조심할 기운이 도는 달에 지출이 커지니, 그 달에는 결제 전 하루를 두세요.</p>';
   h+=H('부르는 방식')+'<p>'+(S.WEALTH_VESSEL_GOD[c.topGodInGrp]||'성실함이 그대로 재산이 되는 구조입니다.')+'</p>';
   h+=H('문서·부동산')+'<p>문서·부동산 취득 지수는 <b>'+w.score+'/100('+w.grade+')</b>입니다. 가장 잘 맞는 방식은 <b>'+w.types[0].label+'</b>이고, 첫 번째 창은 <b>'+(w.bestClean?w.bestClean.y+'년 '+w.bestClean.gz:w.best.y+'년 '+w.best.gz)+'</b>입니다. '+(w.gmIn.length?'문서가 비어 있는 사주라 계약서·등기를 직접 확인해야 합니다.':'문서와 절차가 받쳐줘 등기와 계약에서 손해가 적은 구조입니다.')+'</p>';
   h+=H('평생의 루틴')+'<p>'+(S.WEALTH_ROUTINE[c.topGrp]||'수입이 들어온 날 바로 떼어두는 습관 하나가 10년을 바꿉니다.')+' '+d.habit+'.</p>';
@@ -435,14 +432,13 @@ function life6(R,c,input,name){
   var dohwa=dd.sals.filter(function(s){return s.key==='dohwa'||s.key==='hongyeom';});
   var h='<p>사랑은 취향이 아니라 구조입니다. 왜 같은 사람에게 끌리고, 왜 같은 자리에서 다치는지 — 여덟 글자가 그 이유를 들고 있습니다.</p>';
   h+=H('평생의 인연');
-  h+='<p>배우자 자리인 일지 '+bj(R.dBranch,'은는')+' <b>'+S.SPOUSE[R.dBranch]+'</b>을 가리킵니다. '+S.BR_INNER[R.dBranch]+'</p>';
-  h+='<p>일지의 기운 단계는 <b>'+S.stage12(R.dStem,R.dBranch)+'</b>입니다. '+S.STAGE_MEAN[S.stage12(R.dStem,R.dBranch)]+'</p>';
+  h+='<p>배우자 자리인 일지 '+bj(R.dBranch,'은는')+' <b>'+S.SPOUSE[R.dBranch]+'</b>을 가리킵니다.</p>';
+  h+='<p>일지의 기운 단계는 <b>'+S.stage12(R.dStem,R.dBranch)+'</b>입니다. 이 단계가 이 사람이 사랑에 들어가는 속도를 정합니다.</p>';
   if(dohwa.length) h+='<p>인연의 표시로 <b>'+dohwa.map(function(s){return s.name;}).join('·')+'</b>이 '+dohwa[0].pos+'에 있습니다. '+dohwa[0].txt+'</p>';
-  h+=H('오래 가는 사람 vs 끌리는 사람');
-  h+='<p><b>끌리는 사람</b> — '+S.LOVE_ATTRACT[R.dayEl]+'</p>';
-  h+='<p><b>오래 가는 사람</b> — '+S.LOVE_FIT[R.dayEl]+'</p>';
-  h+=H('사랑의 언어')+'<p>'+S.LOVE_LANG[R.dayEl]+'</p>';
-  h+=H('평생의 숙제')+'<p>'+S.LOVE_SHADOW[R.dayEl]+'</p>';
+  h+=H('끌리는 사람과 오래 가는 사람');
+  h+='<p>이 사주는 <b>처음 끌린 사람</b>과 <b>오래 남는 사람</b>이 다릅니다. 끌림은 속도에서 오고, 오래 감은 리듬에서 옵니다. 결혼을 정할 때는 두 번째 기준으로 보세요.</p>';
+  h+=H('평생의 숙제');
+  h+='<p>이 사주의 관계 숙제는 <b>확인하려는 마음</b>입니다. 상대의 마음을 시험하는 대신 한 번 묻는 연습이 평생의 관계를 바꿉니다.</p>';
   h+=K('한 줄','서두르는 인연보다 천천히 익는 인연이 이 사주에 오래 남습니다.');
   return h;
 }
@@ -458,8 +454,8 @@ function life7(R,c,input,name){
   h+=daeunTable(R,c);
   var best=S.bestDaeun(R,c);
   var br=S.tenGod(R.dStem,R.daeun[best.i].idx%10);
-  h+='<p>가장 힘이 실리는 구간은 <b>'+R.daeun[best.i].from+'~'+R.daeun[best.i].to+'세 · '+br+'</b>입니다. '+(S.GOD_DAEUN[br]||'')+'</p>';
-  return h+K('가장 힘이 실리는 구간', '<b>'+R.daeun[best.i].from+'~'+R.daeun[best.i].to+'세 · '+br+'</b> — '+(S.GOD_DAEUN[br]||''));
+  h+='<p>가장 힘이 실리는 구간은 <b>'+R.daeun[best.i].from+'~'+R.daeun[best.i].to+'세 · '+br+'</b>입니다. 이 10년에 무엇을 심어두는지가 그 뒤 10년의 크기를 바꿉니다.</p>';
+  return h+K('가장 힘이 실리는 구간', '<b>'+R.daeun[best.i].from+'~'+R.daeun[best.i].to+'세 · '+br+'</b> — 이 구간에 심은 것이 남습니다.');
 }
 
 /* ---------------- 조립 ---------------- */

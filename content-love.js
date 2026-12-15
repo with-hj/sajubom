@@ -22,11 +22,11 @@ function sm1(R,c,input,name){
   var sal=dd.sals.filter(function(s){return s.key==='dohwa'||s.key==='hongyeom'||s.key==='hwagae';});
   var h=window.CH.facts(R);
   h+='<p>'+name+' 님이 좋아할 때 드러나는 신호는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b> 쪽입니다. '+S.loveSignal(R,c)+'</p>';
-  h+=H('사랑의 언어')+'<p>'+S.LOVE_LANG[R.dayEl]+'</p>';
-  h+=H('상대가 읽는 나')+'<p>'+S.DM_DEEP[R.dStem].out+' 그래서 처음 만난 사람은 이 사람을 “차분하다, 쉽게 마음을 안 준다”고 기억합니다. 하지만 '+S.DM_DEEP[R.dStem].in+'</p>';
-  h+='<p>일지 '+window.CH.bj(R.dBranch,'이가')+' <b>'+stage+'</b>의 자리입니다. '+S.STAGE_MEAN[stage]+' 연애에서도 이 방식으로 회복합니다.</p>';
+  h+=H('썸에서 먼저 나오는 것')+'<p>이 사주는 <b>'+S.DAY_MASTER[R.dStem][0]+'</b> 쪽이라, 마음이 있어도 말보다 행동이 먼저 나옵니다. 상대는 그 행동을 알아채지 못할 수 있으니, 한 번은 말로 옮겨야 전달됩니다.</p>';
+  h+=H('상대가 읽는 나')+'<p>이 사주는 <b>'+S.DAY_MASTER[R.dStem][0]+'</b> 쪽이라, 처음 만난 사람은 말보다 표정을 먼저 기억합니다. 가까워지면 생각보다 단단한 면이 드러나고요. 그 두 얼굴이 연애에서도 번갈아 나옵니다.</p>';
+  h+='<p>일지 '+window.CH.bj(R.dBranch,'이가')+' <b>'+stage+'</b>의 자리입니다. 이 자리의 속도가 연애의 속도가 됩니다. 마음이 정해지기까지 남보다 시간이 걸리는 대신, 정해진 뒤에는 쉽게 흔들리지 않습니다.</p>';
   if(sal.length){ var sp=C.posW(sal[0].pos); h+='<p>인연의 표시로 <b>'+sal.map(function(x){return x.name;}).join('·')+'</b>'+S.josaP(sal[0].name,'이가')+' '+sp+'에 있습니다. '+sal[0].txt+'</p>'; }
-  h+=H('지금의 온도')+'<p>'+S.yearRead(R,R.seun[0].year).why+'</p>';
+  h+=H('지금의 온도')+'<p>'+window.CYV.whyYear('sseom',S.yearRead(R,R.seun[0].year))+'</p>';
   return h+K('먼저 할 일','완벽한 문장을 만들기보다 <b>짧은 안부를 먼저</b> 보내세요. 이 사주는 표현이 늦어질수록 상대가 마음을 접습니다.');
 }
 function sm2(R,c,input,name){
@@ -53,11 +53,11 @@ function sm3(R,c,input,name){
   if(pc){
     var sc=S.coupleScore(R,pc.R);
     h+='<div class="ch-key" style="margin-bottom:12px"><b>지금 두 사람의 온도 '+sc.s+'점</b><span>'+sc.notes.join(' · ')+'</span></div>';
-    h+='<p>'+S.CONFLICT_BY_EL[R.dayEl]+'</p>';
+    h+='<p>이 사주는 서운함을 바로 말하지 않고 쌓아둡니다. 썸 단계에서는 그 침묵이 상대에게 <b>관심 없음</b>으로 읽히니, 하루 안에 한 번은 말로 꺼내세요.</p>';
     h+=H('맞춰가는 법')+UL(['상대의 말이 짧아진 이유를 상상하지 말고 한 번 물어보세요.','내가 원하는 표현을 한 문장으로 알려주세요.','만남의 간격을 정하세요. 이 사주는 간격이 없으면 먼저 지칩니다.']);
   } else {
     h+='<p>상대의 생년월일이 없으면 두 사람의 궁합은 아직 계산되지 않습니다. 지금은 이 사주가 관계에서 만드는 온도부터 봅니다.</p>';
-    h+='<p>'+S.LOVE_LANG[R.dayEl]+'</p>';
+    h+='<p>이 사주가 편해지는 대화는 <b>짧고 구체적인 말</b>입니다. 길게 설명하기보다 오늘 있었던 일 하나를 말하면, 상대도 자기 이야기를 꺼냅니다.</p>';
     h+=H('이 사주가 관계에서 원하는 것')+UL(['설렘보다 안심','말보다 반복되는 행동','같이 계획하는 미래']);
   }
   return h;
@@ -67,8 +67,8 @@ function sm4(R,c,input,name){
   var reads=[]; for(var i=0;i<R.seun.length;i++) reads.push(S.yearRead(R,R.seun[i].year));
   var open=reads.filter(function(r){return r.grp==='재성'||r.grp==='관성';});
   var h=H('지금 움직여도 되는가');
-  h+='<p>'+(open.length?open.map(function(r){return '<b>'+r.y+'년 '+r.gz+'</b>';}).join(', ')+'이 관계가 구체적으로 움직이는 해입니다. '+open[0].why:'앞으로 다섯 해에는 관계성이 세운으로 크게 들어오지 않아, 해보다 만남의 밀도가 중요합니다.')+'</p>';
-  h+='<p>'+S.gongmangText(R)+'</p>';
+  h+='<p>'+(open.length?open.map(function(r){return '<b>'+r.y+'년 '+r.gz+'</b>';}).join(', ')+'이 관계가 구체적으로 움직이는 해입니다. '+window.CYV.whyYear('love',open[0]):'앞으로 다섯 해에는 관계성이 세운으로 크게 들어오지 않아, 해보다 만남의 밀도가 중요합니다.')+'</p>';
+  h+='<p>'+S.gongmangText(R,'sseom')+'</p>';
   h+=H('연락의 순서')+UL([
     '<b>1단계</b> — 안부 한 줄, 질문은 하나만.',
     '<b>2단계</b> — 상대가 답하면 그 답에 대한 내 감상 한 줄. 질문을 또 던지지 마세요.',
@@ -82,11 +82,11 @@ function sm4(R,c,input,name){
     if(mr.rels.some(function(x){return x.type==='육합'||x.type==='삼합';})||mr.grp==='재성'||mr.grp==='관성') tops.push(yy+'.'+(mo<10?'0'+mo:mo)+' '+mr.gz);
   }
   if(tops.length) h+='<p>연락·고백에 힘이 실리는 달은 <b>'+tops.slice(0,3).join(', ')+'</b>입니다.</p>';
-  h+=H('흔들리는 지점')+'<p>'+S.LOVE_SHADOW[R.dayEl]+'</p>';
+  h+=H('썸이 흔들리는 지점')+'<p>이 사주는 <b>확인하고 싶은 마음</b>이 앞서면 관계를 스스로 접습니다. 답이 늦다고 마음을 정리하지 말고, 하루만 더 두고 보세요.</p>';
   return h+K('타이밍','지금 답이 없다고 관계가 없는 것은 아닙니다. 다만 <b>기다릴 기한</b>을 정해두세요. 이 사주는 기한 없이 기다리다 스스로 정리합니다.');
 }
 function sm5(R,c,input,name){
-  var h=H('부딪히는 방식')+'<p>'+S.CONFLICT_BY_EL[R.dayEl]+'</p>';
+  var h=H('부딪히는 방식')+'<p>이 사주는 화가 나면 말이 먼저 나가고, 상대는 그 속도에 놀랍니다. 한 문장을 삼키는 것만으로도 싸움의 길이가 절반으로 줄어듭니다.</p>';
   h+=H('대화가 막힐 때')+UL([
     '감정을 설명하지 말고 <b>사실 한 줄</b>부터. “어제 연락이 없어서 나는 좀 서운했어.”',
     '상대의 말을 되풀이해 확인하기. “그 말은 이렇게 들렸어, 맞아?”',
@@ -102,7 +102,7 @@ function sm6(R,c,input,name){
   return h+K('한 줄','셋 중 하나라도 해당하면 <b>사흘</b>을 비워두세요. 이 사주는 사흘이면 절반이 정리됩니다.');
 }
 function sm7(R,c,input,name){
-  return monthsBlock(R,c,'love',6,'앞으로 6개월, 인연의 문이 열리는 달입니다.')+
+  return window.CM.block(R,'sseom',6,'앞으로 6개월, 인연의 문이 열리는 달입니다.')+
     K('가장 좋은 달','일지와 합하는 달에 만남이 생기고, 충하는 달에는 연락이 끊깁니다. 표에서 <b>합</b>이 붙은 달을 먼저 보세요.');
 }
 
@@ -112,7 +112,7 @@ function re1(R,c,input,name){
   var chung=dd.branchRels.filter(function(r){return r.type==='충';});
   var h=window.CH.facts(R);
   h+='<p>재회운은 “돌아올까”보다 <b>다시 이어졌을 때 무엇이 달라지는가</b>로 봅니다. 이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 그리움이 커지면 이유를 잊는 편입니다.</p>';
-  h+=S.interHTML(R);
+  h+=S.interHTML(R,true);
   h+='<p>'+(chung.length?'특히 '+chung.map(function(r){var P={'년주':'태어난 해','월주':'태어난 달','시주':'태어난 시간','일주':'나의 자리'};var a=P[r.a]||r.a,b=P[r.b]||r.b;return a+S.josaP(a,'과와')+' '+b;}).join(', ')+'의 충이 이 사주 안에 이미 있습니다. <b>관계가 끊기고 다시 붙는 일</b>이 구조적으로 반복되는 자리입니다. 그래서 재회는 “한 번 더”가 아니라 <b>규칙을 바꾸는 일</b>이어야 합니다.':'원국에 충이 없어 관계가 끊기는 방식이 급격하지 않습니다. 대신 <b>서서히 식는</b> 쪽이라, 재회도 서서히 시작됩니다.')+'</p>';
   h+=H('헤어진 이유가 바뀌었는가')+'<p>헤어진 이유를 세 줄로 적어보세요. 그중 <b>두 줄이 아직 그대로</b>라면 지금의 재회는 같은 결말을 한 번 더 겪는 일이 됩니다.</p>';
   h+=H('이 사주가 그리워하는 것')+'<p>'+S.DM_DEEP[R.dStem].in+' 그래서 그리운 것이 상대보다 <b>그때의 나</b>인 경우가 많습니다. 둘을 구분하면 연락의 문장이 훨씬 담백해집니다.</p>';
@@ -133,7 +133,7 @@ function re2(R,c,input,name){
     h+='<p>상대의 배우자궁은 '+brB(R2.dBranch)+' — '+S.SPOUSE[R2.dBranch]+' 쪽을 원하는 사람입니다. 이 사주가 그 자리에 있는지 스스로에게 물어보세요.</p>';
   } else {
     h+='<p>상대의 생년월일이 없으면 재회의 문은 이 사주의 세운만으로 봅니다. 상대의 생년월일을 넣으면 두 사람의 일지·일간까지 짚어드립니다.</p>';
-    h+=H('이 사주가 다시 끌리는 사람')+'<p>'+S.LOVE_ATTRACT[R.dayEl]+'</p>';
+    h+=H('다시 끌리는 사람')+'<p>재회에서 이 사주가 끌리는 사람은 <b>그때와 달라진 사람</b>입니다. 같은 사람이 같은 방식으로 다가오면 마음이 먼저 식습니다.</p>';
   }
   return h+K('상대의 속도','상대가 압박을 받는 시기라면 연락은 <b>한 번만</b>. 두 번째부터는 상대의 속도가 아니라 내 불안이 움직입니다.');
 }
@@ -141,8 +141,8 @@ function re3(R,c,input,name){
   var reads=[]; for(var i=0;i<R.seun.length;i++) reads.push(S.yearRead(R,R.seun[i].year));
   var ys=reads.filter(function(r){return r.grp==='재성'||r.grp==='관성';});
   var h=H('연락의 문');
-  h+='<p>연락은 <b>배우자성</b>이 세운으로 들어오는 해에 열립니다. '+(ys.length?('앞으로 다섯 해 중 <b>'+ys.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b> 가운데 <b>'+ys[0].y+'년</b>이 그 해입니다. '+ys[0].why):'앞으로 다섯 해에는 그 문이 뚜렷하지 않습니다. 이 시기는 기다림보다 내 생활을 세우는 쪽이 맞습니다.')+'</p>';
-  h+=seunTable(R,c,5);
+  h+='<p>연락은 <b>배우자성</b>이 세운으로 들어오는 해에 열립니다. '+(ys.length?('앞으로 다섯 해 중 <b>'+ys.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b> 가운데 <b>'+ys[0].y+'년</b>이 그 해입니다. '+window.CYV.whyYear('reunion',ys[0])):'앞으로 다섯 해에는 그 문이 뚜렷하지 않습니다. 이 시기는 기다림보다 내 생활을 세우는 쪽이 맞습니다.')+'</p>';
+  h+=window.CYV.years(R,'reunion',5);
   var now=new Date(), tops=[];
   for(var k=0;k<8;k++){
     var yy=now.getFullYear(), mo=now.getMonth()+1+k;
@@ -174,12 +174,12 @@ function re6(R,c,input,name){
     '<b>바뀐 자리</b> — 무엇이 실제로 달라졌는가',
     '<b>새 자리</b> — 두 사람이 함께 만들 수 있는 것이 있는가'
   ]);
-  h+=H('이 사주가 다시 무너지는 지점')+'<p>'+S.LOVE_SHADOW[R.dayEl]+'</p>';
+  h+=H('다시 무너지는 지점')+'<p>재회 뒤에 무너지는 방식은 정해져 있습니다. <b>지난번 이야기를 꺼내는 순간</b>입니다. 그 이야기를 하려면 결론이 아니라 요청으로 꺼내세요.</p>';
   h+=H('관계를 다시 세우는 규칙')+UL(['싸운 뒤 24시간은 중요한 말을 미루기','한 주에 한 번은 관계가 아닌 이야기 하기','돈과 시간의 균형을 정해두기']);
   return h+K('한 줄','재회는 <b>다시 시작</b>이 아니라 <b>다시 설계</b>입니다.');
 }
 function re7(R,c,input,name){
-  return monthsBlock(R,c,'love',6,'앞으로 6개월, 연락과 만남의 문을 봤습니다.')+
+  return window.CM.block(R,'reunion',6,'앞으로 6개월, 연락과 만남의 문을 봤습니다.')+
     K('한 줄','합의 달에는 먼저 다가가고, 충의 달에는 정리에 쓰세요.');
 }
 
@@ -193,8 +193,8 @@ function pt1(R,c,input,name){
   return h+K('한 줄','설렘이 6개월을 넘기면 그다음은 <b>생활의 리듬</b>이 결정합니다.');
 }
 function pt2(R,c,input,name){
-  var h='<p>반복되는 장면의 출발점은 일지 '+brB(R.dBranch)+'입니다. '+S.BR_INNER[R.dBranch]+'</p>';
-  h+=H('이 사주가 반복하는 실수')+'<p>'+S.LOVE_MISTAKE_GOD[c.topGodInGrp]+'</p>';
+  var h='<p>반복되는 장면의 출발점은 일지 '+brB(R.dBranch)+'입니다. 이 자리에서 나온 성향이 관계에서 그대로 되풀이됩니다.</p>';
+  h+=H('썸이 끊기는 지점')+'<p>이 사주는 <b>확인을 서두르는 순간</b> 관계를 놓칩니다. 상대의 답이 반나절 늦어도 마음을 접지 말고, 하루를 두고 다시 보세요.</p>';
   h+=H('끊어내는 세 가지')+UL(['<b>사흘 규칙</b> — 흔들린 일은 사흘 뒤에 결론','<b>한 문장</b> — 하고 싶은 말을 한 문장으로 적어두기','<b>한 번</b> — 연락은 한 번만, 두 번째는 내 불안']);
   return h+K('가장 큰 변화','상대를 고치려는 마음을 내려놓을 때 관계가 달라집니다. '+S.LOVE_SHADOW[R.dayEl].split('.')[0]+'.');
 }
@@ -259,7 +259,7 @@ function lv1(R,c,input,name){
   var h=window.CH.facts(R);
   h+='<p>'+name+' 님에게 오는 인연은 “어떤 사람이 좋은가”보다 <b>어떤 자리에서 마음이 열리는가</b>로 먼저 정해집니다. 배우자궁인 일지 '+window.CH.bj(R.dBranch,'은는')+' <b>'+S.SPOUSE[R.dBranch]+'</b>을 가리키고, 이 사주의 배우자성은 <b>'+lvStarTitle(input)+'</b>입니다.</p>';
   h+=H('먼저 끌리는 사람')+'<p>'+S.LOVE_ATTRACT[R.dayEl]+'</p>';
-  h+=H('실제로 오래 머무는 사람')+'<p>'+S.LOVE_FIT[R.dayEl]+'<br>'+S.BR_INNER[R.dBranch]+' 그래서 이 사주는 첫 만남의 설렘보다 <b>세 번째 만남의 편안함</b>으로 사람을 정합니다.</p>';
+  h+=H('실제로 오래 머무는 사람')+'<p>'+S.LOVE_FIT[R.dayEl]+' 그래서 이 사주는 첫 만남의 설렘보다 <b>세 번째 만남의 편안함</b>으로 사람을 정합니다.</p>';
   h+=H('인연이 서는 자리')+'<p>'+(inPos.length
     ? '원국에서 '+lvStarTitle(input)+'이 '+inPos.join('·')+'에 있습니다. '+(inPos.indexOf('일지')>=0
       ? '배우자궁 안에 배우자성이 앉아 있어, 결혼이 <b>소개나 사건이 아니라 생활 속에서</b> 자연스럽게 결정되는 사주입니다.'
@@ -274,7 +274,7 @@ function lv2(R,c,input,name){
   var star=lvStar(input), ys=lvStarYears(R,star), hs=lvHapYears(R,5);
   var h=H('배우자성이 들어오는 해');
   h+='<p>인연의 문은 '+lvStarTitle(input)+'이 세운으로 들어오는 해에 열립니다. '+(ys.length
-    ? '앞으로 다섯 해 중 <b>'+ys.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b> 가운데 <b>'+ys[0].y+'년</b>이 그 해입니다. '+ys[0].why
+    ? '앞으로 다섯 해 중 <b>'+ys.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b> 가운데 <b>'+ys[0].y+'년</b>이 그 해입니다. '+window.CYV.whyYear('reunion',ys[0])
     : '앞으로 다섯 해에는 '+lvStarTitle(input)+'이 세운에 뚜렷하게 서지 않습니다. 이 시기는 기다림보다 <b>내 생활을 세우는 쪽</b>이 맞습니다. 만남은 그릇이 커진 뒤에 옵니다.')+'</p>';
   h+=H('일지가 열리는 해')+'<p>'+(hs.length
     ? '<b>'+hs.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>은 일지와 합이 걸리는 해입니다. 배우자궁이 열리는 때라 소개·만남·고백이 자연스럽게 이어집니다.'
@@ -284,7 +284,7 @@ function lv2(R,c,input,name){
     return '<p>'+(both.length? '<b>'+both[0].y+'년</b>은 배우자성과 합이 함께 걸리는 해입니다. 이 사주에게 가장 힘이 실리는 창이라, 이 해에는 만남을 미루지 마세요.'
       : '<b>'+best.y+'년</b>이 첫 번째 창입니다. 이 해에 사람을 만나는 자리를 하나라도 더 만들면 결과가 달라집니다.')+'</p>';
   })():''))+'<p>해가 좋다고 결혼이 되는 것은 아닙니다. 해는 <b>문이 열리는 때</b>이고, 문 안으로 들어가는 것은 그해의 생활입니다. 일을 하나 줄이고 만남을 하나 늘리는 정도의 변화가 필요합니다.</p>';
-  h+=seunTable(R,c,5);
+  h+=window.CYV.years(R,'love',5);
   return h+K('한 줄','이 사주의 인연은 <b>해가 오는 때</b>와 <b>내가 움직이는 때</b>가 겹칠 때 성사됩니다.');
 }
 function lv3(R,c,input,name){
@@ -305,7 +305,7 @@ function lv3(R,c,input,name){
     '충의 달 — 감정이 앞서므로 고백과 결정을 미룹니다.',
     '배우자성의 달 — 소개·모임·새 자리에 나갑니다. 집에 있으면 지나갑니다.'
   ]);
-  h+=monthsBlock(R,c,'love',6,'앞으로 6개월, 인연의 문이 열리는 달입니다.');
+  h+=window.CM.block(R,'love',6,'앞으로 6개월, 만남이 열리는 달입니다.');
   return h+K('한 줄','좋은 달을 기다리기보다 <b>좋은 달에 밖에 나가 있는 것</b>이 이 사주의 연애운을 바꿉니다.');
 }
 function lv4(R,c,input,name){
@@ -324,7 +324,7 @@ function lv4(R,c,input,name){
 function lv5(R,c,input,name){
   var h='<p>연애운은 매력의 크기보다 <b>매력이 보이는 방식</b>에서 갈립니다. 이 사주는 꾸밈보다 결로 기억되는 사람입니다.</p>';
   h+=H('이 사주가 기억되는 지점')+'<p>'+S.LOVE_CHARM[R.dayEl]+'</p>';
-  h+='<p>'+S.DM_DEEP[R.dStem].out+' 그래서 처음 만난 사람은 이 사람을 “말이 정갈하다, 흔들리지 않는다”고 기억합니다. 그 인상이 첫 만남의 절반입니다.</p>';
+  h+='<p>이 사주는 <b>'+S.DAY_MASTER[R.dStem][0]+'</b> 쪽이라, 처음 만난 사람은 그 온기를 먼저 기억합니다. 그 인상이 첫 만남의 절반입니다.</p>';
   h+=H('매력이 커지는 조건')+window.CH.UL(['잠을 충분히 잔 날의 얼굴 — 이 사주는 피로가 표정에 먼저 나옵니다','내 이야기 한 가지를 준비해 두는 것 — 준비된 사람은 말이 짧아도 남습니다',S.EL_KO[c.yongEl]+' 색 소품 하나 — '+S.EL_DEEP[c.yongEl].color]);
   h+=H('매력이 죽는 조건')+'<p>상대의 반응을 재는 순간입니다. 이 사주는 확인하려고 할수록 말이 무거워지고, 무거운 말은 설렘을 지웁니다. '+S.LOVE_SHADOW[R.dayEl]+'</p>';
   h+=H('첫 만남의 순서')+window.CH.UL(['첫 대화 — 질문은 하나, 답은 짧게','두 번째 — 내 이야기를 한 조각 꺼내기','세 번째 — 만남을 내가 한 번 잡아보기']);
@@ -332,7 +332,7 @@ function lv5(R,c,input,name){
 }
 function lv6(R,c,input,name){
   var h='<p>이 사주가 반복하는 장면의 출발점은 일지 '+brB(R.dBranch)+'입니다. '+S.BR_INNER[R.dBranch]+'</p>';
-  h+=H('반복되는 실수')+'<p>'+S.LOVE_MISTAKE_GOD[c.topGodInGrp]+'</p>';
+  h+=H('패턴을 만드는 실수')+'<p>이 사주가 반복하는 실수는 <b>같은 유형을 고르는 것</b>입니다. 끌리는 이유를 한 줄로 적어보면, 그 문장이 곧 피해야 할 조건입니다.</p>';
   h+=H('끊어내는 세 가지')+window.CH.UL([
     '<b>사흘 규칙</b> — 흔들린 일은 사흘 뒤에 결론. 이 사주는 사흘이면 절반이 정리됩니다.',
     '<b>한 문장</b> — 하고 싶은 말을 한 문장으로 적어두기. 문장이 길어지면 감정이 결정을 대신합니다.',
@@ -344,7 +344,7 @@ function lv6(R,c,input,name){
 function lv7(R,c,input,name){
   var now=new Date(), mr=S.monthRead(R,now.getFullYear(),now.getMonth()+1);
   var yr=S.yearRead(R,now.getFullYear());
-  var h=H('지금의 연애 온도')+'<p>'+yr.y+'년은 '+yr.gz+'로 '+yr.short+'입니다. '+yr.why+'</p>';
+  var h=H('지금의 연애 온도')+'<p>'+window.CYV.whyYear('love',yr)+'</p>';
   h+='<p>이번 달은 '+(now.getMonth()+1)+'월 '+mr.gz+' — '+(mr.tone==='open'?'마음이 밖으로 나가기 좋은 달입니다. 연락과 만남을 이 달에 잡으세요.':(mr.tone==='hold'?'감정이 안으로 들어가는 달입니다. 고백보다 정리에 쓰는 쪽이 맞습니다.':'오르내리는 달입니다. 결정은 미루고 분위기를 보세요.'))+'</p>';
   h+=H('이 시기에 지킬 것')+window.CH.UL(['새 사람을 만날 자리를 한 달에 한 번은 만들기','이미 아는 사람에게 안부를 한 번 더','호감은 말로, 서운함은 그날로']);
   return h+K('한 줄','연애운은 <b>지금의 생활</b>을 조금 바꾸면 움직입니다.');

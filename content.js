@@ -107,10 +107,30 @@ function riskyMonths(R,c,n){
   }
   return out;
 }
-function riskyMonthsText(R,c,n){
-  var list=riskyMonths(R,c,n||12);
-  if(!list.length) return '앞으로 '+(n||12)+'개월 안에는 일지와 정면으로 부딪히는 달이 없습니다. 큰 변동보다 쌓는 흐름으로 보시면 됩니다.';
-  return list.map(function(o){return o.y+'.'+n2(o.m)+'('+o.tag+')';}).join(', ')+' — 이 달들은 결정을 미루고 몸을 먼저 챙기세요.';
+/* v87 · 부딪히는 달 목록 뒤에 붙는 한 마디를 탭마다 다르게 쓴다.
+   열 개 탭이 같은 문장을 달고 나오면 같은 사주 안에서 그 문장이 열 번 반복된다. */
+var RISKY_TAIL={
+  sseom:'— 이 달들은 연락보다 마음 정리에 쓰세요.',
+  love:'— 이 달들은 새로 만나기보다 정리에 쓰세요.',
+  reunion:'— 이 달들은 첫 연락을 미루는 편이 낫습니다.',
+  couple:'— 이 달들은 두 사람 사이의 큰 결정을 피하세요.',
+  wedding:'— 이 달들은 예식 날짜를 잡지 마세요.',
+  divorce:'— 이 달들은 대화의 길이를 짧게 가져가세요.',
+  birth:'— 이 달들은 무리한 일정을 잡지 마세요.',
+  child:'— 이 달들은 아이의 규칙을 바꾸지 마세요.',
+  parent:'— 이 달들은 가족 일정을 늘리지 마세요.',
+  money:'— 이 달들은 큰 결제를 미루세요.',
+  job:'— 이 달들은 사표를 쓰지 마세요.',
+  startup:'— 이 달들은 외상 거래를 만들지 마세요.',
+  estate:'— 이 달들은 서명을 피하세요.',
+  job2:'— 이 달에는 승진·평가 이야기를 꺼내지 마세요.',
+  startup2:'— 이 달에는 지점과 채용을 열지 마세요.',
+  money2:'— 이 달에는 보증과 대출을 만들지 마세요.'
+};
+function riskyMonthsText(R,c,n,tab){
+  var list=riskyMonths(R,c,n||12), tail=RISKY_TAIL[tab]||'— 이 달들은 결정을 미루고 몸을 먼저 챙기세요.';
+  if(!list.length) return '앞으로 '+(n||12)+'개월 안에는 일지와 부딪히는 달이 없습니다. '+tail.replace(/^— /,'그래도 ');
+  return list.map(function(o){return o.y+'.'+n2(o.m)+'('+o.tag+')';}).join(', ')+' '+tail;
 }
 function elCount(R,i){ return R.count[i]; }
 function yearOfStar(R,grp){

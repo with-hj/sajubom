@@ -38,15 +38,14 @@ function mo1(R,c,input,name){
      :(jc>pc?'정재가 더 많아 <b>고정형 수입</b>에 강하고 관리에 능합니다. 대신 큰 한 방을 기다리면 늦습니다.'
      :'정재와 편재가 반반이라, 고정 수입 위에 변동 수입을 한 줄 얹는 구조가 가장 잘 맞습니다.'))+'</p>';
   h+=H('그릇의 크기 — 왜 그런가');
-  h+='<p>'+S.strengthText(R)+'</p>';
   h+='<p>'+(R.strength==='강'
       ? '힘이 넘치는 사주가 재성을 만나면 <b>벌이는 힘</b>이 좋습니다. 다만 재성이 힘에 눌리면 돈이 사람을 거치지 못하고, 결국 <b>내가 직접 쥐고 있어야</b> 남습니다.'
       : (R.strength==='약'
         ? '일간이 얇은데 재성이 보이면 <b>돈은 보이는데 그릇이 얇은</b> 구조입니다. 큰돈을 한 번에 받기보다 <b>여러 번 나눠 받는</b> 계약이 이 사주에 맞습니다.'
         : '힘과 재성이 비슷해 <b>번 만큼 지키는</b> 균형형입니다. 대신 결정이 늦으면 기회도 늦게 옵니다.'))+'</p>';
-  h+='<p>'+S.yongText(R)+'</p>';
-  h+=H('십성으로 보는 돈의 재료')+C.godTable(c);
-  h+='<p>중심은 <b>'+c.topGrp+'</b>이고, 그 안의 별은 <b>'+c.topGodInGrp+'</b>입니다. '+S.GROUP_MEAN[c.topGrp]+'</p>';
+  h+='<p>돈이 새지 않게 잡아주는 기운은 <b>'+elK(c.yongEl)+'</b>이고, 조심할 기운은 <b>'+elK(d.gisin)+'</b>입니다. 조심할 기운이 해나 달로 들어오는 때에는 큰 결제와 보증을 그 달에 몰지 마세요.</p>';
+  h+=H('재료의 분포')+window.CYV.gods(c,'money');
+  h+='<p>중심은 <b>'+c.topGrp+'</b>이고, 그 안의 별은 <b>'+c.topGodInGrp+'</b>입니다.</p>';
   h+='<p>'+(d.docu.gmJae.length?'다만 재성 중 '+d.docu.gmJae.map(function(p){return p.pos;}).join('·')+'가 <b>공망</b>입니다. 벌이는 되지만 <b>들어온 돈이 손에 오래 머물지 않는</b> 자리라, 받을 것은 그 자리에서 확정해야 합니다.':'재성에 공망이 걸리지 않아, 들어온 돈이 <b>장부에 남는</b> 구조입니다.')+'</p>';
   return h+K('한 줄','이 사주의 돈은 <b>'+S.careerMap(R).roles[0]+'</b> 같은 자리에서 만들어지고, <b>'+(tot>=3?'여러 줄':'한 줄')+'</b>로 들어올 때 가장 안정됩니다.');
 }
@@ -93,10 +92,10 @@ function mo3(R,c,input,name){
   });
   h+='</table>';
   h+='<p>'+(open.length
-    ? '이 중 <b>'+open.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 돈의 문이 실제로 열리는 해입니다. '+open[0].why
+    ? '이 중 <b>'+open.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 돈의 문이 실제로 열리는 해입니다. '+window.CYV.whyYear('money',open[0])
     : '앞으로 다섯 해에는 재물의 문이 크게 열리는 해가 없습니다. 이때는 벌이를 키우기보다 <b>새는 곳을 막고 구조를 세우는</b> 시기로 쓰는 편이 맞습니다.')+'</p>';
   if(hold.length) h+='<p>반대로 <b>'+hold.map(function(r){return r.y+'년';}).join(', ')+'</b>은 결정이 늦게 오는 해입니다. 이 해에는 큰 지출·보증·새 대출을 만들지 마세요.</p>';
-  h+=seunTable(R,c,5);
+  h+=window.CYV.years(R,'money',5);
   h+=H('달 단위 — 계약과 정산에 힘이 실리는 달');
   var tops=[], now=new Date();
   for(var k=0;k<12;k++){
@@ -107,7 +106,7 @@ function mo3(R,c,input,name){
   }
   if(tops.length){
     h+='<ul>'+tops.slice(0,4).map(function(o){
-      return '<li><b>'+o.y+'.'+n2(o.m)+' '+o.r.gz+' · '+o.r.g+'</b> — '+(o.r.rels.length?o.r.rels.map(function(x){return x.pos+'와 '+x.type;}).join(', ')+'이라 ':'')+(o.r.grp==='재성'?'수입과 계약이 구체적으로 움직이는 달입니다.':(o.r.grp==='인성'?'문서·자금줄이 정리되는 달입니다.':'자리와 절차가 돈을 만드는 달입니다.'))+'</li>';
+      return '<li><b>'+o.y+'년 '+o.m+'월'+' '+o.r.gz+' · '+o.r.g+'</b> — '+(o.r.rels.length?o.r.rels.map(function(x){return x.pos+'와 '+x.type;}).join(', ')+'이라 ':'')+(o.r.grp==='재성'?'수입과 계약이 구체적으로 움직이는 달입니다.':(o.r.grp==='인성'?'문서·자금줄이 정리되는 달입니다.':'자리와 절차가 돈을 만드는 달입니다.'))+'</li>';
     }).join('')+'</ul>';
   } else {
     h+='<p>앞으로 12개월은 재성·인성·관성이 도는 달이 뚜렷하지 않습니다. 달을 고르기보다 <b>분기마다 한 번</b> 정산하는 리듬이 맞습니다.</p>';
@@ -151,18 +150,14 @@ function md5(R,c,input,name){
   h+='<li><b>토(土) '+w.toCnt+'개</b> — 부동산은 명리에서 토의 실물입니다. '+(w.toCnt>=2?'토가 넉넉해 <b>땅·집과 인연</b>이 있습니다.':(w.toCnt===1?'토가 하나 있어 부동산과 한 번은 인연이 됩니다.':'토가 얇아 부동산보다 <b>금융·사람</b> 쪽이 이 사주에 맞습니다.'))+'</li>';
   h+='</ul>';
   h+=H('공망과 충 — 계약에서 새는 자리');
-  h+='<p>'+S.gongmangText(R)+'</p>';
+  h+='<p>'+S.gongmangText(R,'money')+'</p>';
   if(d.branchRels.length){
     h+='<p>기둥 사이 관계도 함께 봅니다 — '+d.branchRels.map(function(r){
       return r.a+' '+bp(r.aBr)+'·'+r.b+' '+bp(r.bBr)+' <b>'+r.type+'</b>';
     }).join(', ')+'. '+(d.branchRels.some(function(r){return r.type==='충';})?'충이 있어 <b>계약 시점과 잔금 시점이 어긋나기</b> 쉽습니다. 잔금일과 등기 접수일을 한 사람에게만 맡기지 마세요.':(d.branchRels.some(function(r){return r.type==='형'||r.type==='파';})?'형·파가 있어 <b>서류가 꼬이는</b> 자리입니다. 특약과 확인 목록을 종이로 남기세요.':'합이 있어 <b>사람을 거쳐 계약이 풀리는</b> 구조입니다. 중개·소개를 활용하면 빨라집니다.'))+'</p>';
   }
   h+=H('어떤 방식의 취득이 맞는가');
-  h+='<table class="tbl"><tr><th>유형</th><th>적합도</th><th>이 사주에 맞는 이유</th></tr>';
-  w.types.forEach(function(t){
-    h+='<tr><td><b>'+t.label+'</b></td><td style="white-space:nowrap">'+t.s+'점</td><td style="font-size:13px">'+t.why+'</td></tr>';
-  });
-  h+='</table>';
+  h+='<p>유형별 점수는 앞 장 <b>내 집 마련</b>의 표와 같습니다. 여기서는 같은 점수를 문서 쪽에서 다시 읽습니다.</p>';
   var best=w.types[0], second=w.types[1];
   h+='<p>결론은 <b>'+best.label+'</b>'+S.josaP(best.label.slice(-1),'이가')+' 가장 잘 맞고, 그다음이 <b>'+second.label+'</b>입니다. '+(best.k==='jeonse'?'전세·보증금 계약이 1순위라는 것은, 이 사주가 <b>큰 빚을 지는 매수보다 안전한 계약</b>에서 힘을 낸다는 뜻입니다.':(best.k==='live'?'실거주 매수가 1순위라는 것은, 이 사주가 <b>사는 순간 명의와 생활이 함께 정리되는</b> 구조라는 뜻입니다.':(best.k==='cheong'?'청약·분양이 1순위라는 것은, 이 사주가 <b>공적 절차와 서류</b>에서 이긴다는 뜻입니다.':'수익형·임대가 1순위라는 것은, 이 사주가 <b>돌아가는 현금</b>을 다루는 감각이 있다는 뜻입니다.')))+'</p>';
   h+=H('유리한 해와 달 — 이유');
@@ -173,12 +168,9 @@ function md5(R,c,input,name){
     return '<li><b>'+y.y+'년 '+y.gz+' · '+y.g+'</b> — '+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+(w.bestClean&&y.y===w.bestClean.y?' → <b>이 해가 첫 번째 창</b>입니다.':'')+(clean?'':' — <span style="color:#B5533F">조건이 겹쳐 부담이 큽니다.</span>')+'</li>';
   }).join('')+'</ul>';
   h+='<p>'+(w.bestClean?'실제로 계약을 잡을 첫 번째 창은 <b>'+w.bestClean.y+'년 '+w.bestClean.gz+'</b>입니다. 기신·공망이 겹치지 않는 해라 잔금과 등기가 뒤에서 흔들리지 않습니다.':'앞으로 여섯 해 중 기신·공망이 겹치지 않는 해가 없습니다. 이때는 <b>가장 점수가 높은 해</b>에 계약하되 잔금·등기·대출 조건을 세 번 확인하세요.')+'</p>';
-  h+='<p>달까지 좁히면 '+w.goodMonths.map(function(m){
-    return '<b>'+m.y+'.'+n2(m.m)+' '+m.gz+'</b>'+(m.why.length?'('+m.why.join('·')+')':'');
-  }).join(', ')+'입니다. 이 달에 가계약·잔금·등기 접수 중 하나를 잡으면 흐름이 붙습니다.</p>';
-  h+='<p>반대로 <b>'+w.badMonths.map(function(m){return m.y+'.'+n2(m.m);}).join(', ')+'</b>은 피하세요. '+(w.badMonths[0].why.length?w.badMonths[0].why.join('·')+'이라 그 달의 계약은 뒤에서 흔들립니다.':'')+'</p>';
+  h+='<p>서명할 달은 3장 <b>계약운</b>의 목록을 그대로 쓰세요. 그 달 중 하루를 골라 가계약·잔금·등기 접수 가운데 하나만 잡으면 됩니다.</p>';
   h+=H('계약·대출에서 조심할 것');
-  h+=UL(w.traps);
+  h+=UL(['잔금일과 등기 접수일을 <b>서로 다른 사람</b>에게 맡기지 마세요.', '대출 한도는 은행 두 곳에서 받아 비교하세요.', '특약은 말로 정한 뒤 반드시 계약서에 적어 넣으세요.']);
   return h+K('한 줄','이 사주의 문서운은 <b>'+w.grade+'</b>입니다. '+(w.score>=60?'확인 목록만 지키면 자산이 남습니다.':'먼저 <b>명의·등기·자금 순서</b>를 정리하고 움직이세요.'));
 }
 function mo5(R,c,input,name){
@@ -212,12 +204,12 @@ function mo6(R,c,input,name){
     '수입이 늘어난 달에는 늘어난 절반을 먼저 떼어두기'
   ]);
   h+=H('이 사주가 특히 조심할 때');
-  h+='<p>기신 <b>'+elK(gi)+'</b>이 세운·월운으로 들어오는 시기입니다. '+risky(R,c,6)+'</p>';
+  h+='<p>기신 <b>'+elK(gi)+'</b>이 세운·월운으로 들어오는 시기입니다. '+risky(R,c,6,'job')+'</p>';
   h+='<p>'+(d.branchRels.some(function(r){return r.type==='충';})?'원국에 충이 있어 <b>충의 달과 겹치는 결제</b>가 가장 위험합니다. 그 달의 계약은 2주 미루세요.':'원국에 충이 없어 급격한 사고는 적습니다. 대신 <b>서서히 새는</b> 구조를 점검하세요.')+'</p>';
   return h+K('한 줄','투자에서 이 사주가 이기는 방식은 <b>한도</b>를 정하는 것입니다.');
 }
 function mo7(R,c,input,name){
-  return monthsBlock(R,c,'wealth',12,'앞으로 12개월, 재물의 흐름입니다.')+
+  return window.CM.block(R,'money',12,'앞으로 12개월, 재물의 흐름입니다.')+
     K('한 줄','합의 달에 계약하고, 충의 달에는 결제를 미루세요.');
 }
 
@@ -226,13 +218,13 @@ function jb1(R,c,input,name){
   var d=D(R), cm=S.careerMap(R);
   var wol=d.live.filter(function(p){return p.key==='month';})[0];
   var h=H('천직의 방향 — 2026년의 실제 직군으로');
-  h+='<p>'+cm.why+'</p>';
-  h+='<p>그래서 이 사주에게 실제로 맞는 자리는 이런 이름들입니다:</p>';
+  h+='<p>직군을 고를 때의 기준은 <b>오래 해도 지치지 않는 쪽</b>입니다. 아래 이름들은 그 기준으로 추린 것이고, 첫 번째가 가장 힘이 실리는 자리입니다.</p>';
+  h+='<p>이 사주에게 실제로 맞는 자리는 이런 이름들입니다:</p>';
   h+='<ul>'+cm.roles.map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':'+x')+'</li>'; }).join('')+'</ul>';
   h+='<p>두 번째 줄은 <b>'+cm.secondGrp+'</b>('+cm.secondGod+')입니다 — '+cm.sub.join(' · ')+'. 수입이 한 줄로만 들어오면 이 사주는 금방 지칩니다. 두 줄을 <b>본업과 부업</b>으로 나눠 가지세요.</p>';
   h+='<p>일간의 결이 맞는 영역은 '+cm.domain+' 쪽입니다. 여기에 '+(wol?'월주 '+wol.gz+'에서 '+S.josaP(wol.sGod,'이가')+' 직업의 재료를 대고 있습니다. '+S.GOD_DEEP[wol.sGod]:'월주가 직업의 재료를 댑니다.')+'</p>';
   h+=H('일하는 방식');
-  h+='<p>'+(S.WORK_MODE[c.topGrp]||'역할이 분명할 때 가장 오래 갑니다.')+'</p>';
+  h+='<p>이 사주가 오래 버티는 자리는 <b>결과가 눈에 보이고, 내가 순서를 정할 수 있는</b> 곳입니다. 그런 자리에서는 야근도 견디고, 반대라면 짧은 회의에도 지칩니다.</p>';
   h+='<p>'+(d.deukRyeong?'월령이 받쳐주는 사주라 <b>조직·계절의 리듬</b> 안에서 힘이 납니다.':'월령이 받쳐주지 않아 <b>내가 리듬을 만드는 자리</b>에서 힘이 납니다.')+' '+(c.grp['관성']>=2?'관성이 있어 위계가 있는 곳에서 안정됩니다.':'관성이 얇아 위계가 강한 곳에서는 소모가 큽니다.')+'</p>';
   h+='<p>'+(c.grp['식상']>=3?'식상이 두터워 <b>만들고 표현하는</b> 일에서 성과가 나옵니다. 완성도보다 <b>공개 횟수</b>가 실력을 만듭니다.':(c.grp['인성']>=3?'인성이 두터워 <b>연구·기획·상담</b>처럼 배운 것이 곧 일이 되는 자리가 맞습니다.':'내 이름을 거는 전문 영역이 맞습니다.'))+'</p>';
   h+='<p>반대로 기신 '+elKj(d.gisin)+' 강한 영역('+cm.avoid.join(' · ')+')은 <b>잘해도 소모되는</b> 자리입니다. 남이 좋다고 해서 들어가면 3년 안에 지칩니다.</p>';
@@ -246,7 +238,7 @@ function jb2(R,c,input,name){
   var gwan=reads.filter(function(r){return r.grp==='관성';});
   var h=H('이직의 문 — 관성이 오는 해');
   h+='<p>이직의 문은 <b>관성(자리)</b>이 세운으로 들어오는 해에 열립니다. '+(gwan.length
-    ? '앞으로 다섯 해 중 <b>'+gwan.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 그 해입니다. '+gwan[0].why
+    ? '앞으로 다섯 해 중 <b>'+gwan.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 그 해입니다. '+window.CYV.whyYear('job2',gwan[0])
     : '앞으로 다섯 해에는 관성이 세운으로 뚜렷하게 들어오지 않습니다. 이때는 <b>준비의 시기</b>로 보는 편이 맞습니다.')+'</p>';
   h+='<p>지금 대운은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b>입니다. '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]==='관성'?'대운까지 관성이라 <b>자리가 실제로 바뀌는 10년</b>입니다. 세운이 관성인 해는 그중에서도 문이 크게 열립니다.':'대운은 관성이 아니라, 세운이 관성인 해에 <b>한 번의 창</b>이 열리는 구조입니다. 그 해를 놓치면 다음 대운까지 기다려야 합니다.')+'</p>';
   h+=H('달로 보는 창');
@@ -257,7 +249,7 @@ function jb2(R,c,input,name){
     var mr=S.monthRead(R,yy,mm);
     if(mr.grp==='관성'||mr.rels.some(function(r){return r.type==='육합';})) tops.push({y:yy,m:mm,r:mr});
   }
-  h+='<p>'+(tops.length?tops.slice(0,4).map(function(o){return '<b>'+o.y+'.'+n2(o.m)+'</b>('+o.r.gz+'·'+o.r.g+')';}).join(', ')+' — 서류·면접·협상에 힘이 실리는 달입니다.':'앞으로 8개월은 관성이나 합이 걸리는 달이 뚜렷하지 않습니다. 면접은 분기 초에 몰아 잡으세요.')+'</p>';
+  h+='<p>'+(tops.length?tops.slice(0,4).map(function(o){return '<b>'+o.y+'년 '+o.m+'월'+'</b>('+o.r.gz+'·'+o.r.g+')';}).join(', ')+' — 서류·면접·협상에 힘이 실리는 달입니다.':'앞으로 8개월은 관성이나 합이 걸리는 달이 뚜렷하지 않습니다. 면접은 분기 초에 몰아 잡으세요.')+'</p>';
   return h+K('한 줄','옮기는 <b>해</b>를 기다리되, 준비는 <b>지금</b> 시작하세요.');
 }
 function jb3(R,c,input,name){
@@ -282,7 +274,7 @@ function jb4(R,c,input,name){
   var cheon=d.sals.filter(function(s){return s.key==='cheonul';});
   var mun=d.sals.filter(function(s){return s.key==='munchang';});
   var h=H('이 사주의 귀인');
-  h+='<p>귀인은 돕는 사람이 아니라 <b>나를 쓰는 자리에 데려다주는 사람</b>입니다. 이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 '+S.GROUP_MEAN[c.topGrp].split('.')[0]+'을 알아봐 주는 사람에게서 기회가 옵니다.</p>';
+  h+='<p>귀인은 돕는 사람이 아니라 <b>나를 쓰는 자리에 데려다주는 사람</b>입니다. 이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 '+window.CQ.gn(c.topGrp)+' 쪽을 알아봐 주는 사람에게서 기회가 옵니다.</p>';
   if(cheon.length) h+='<p><b>천을귀인</b>이 '+cheon.map(function(s){return s.pos;}).join('·')+'에 있습니다. '+cheon[0].txt+' 이 자리는 <b>내가 설명해야 하는 자리</b>에서 작동합니다. 말로 정리해 누군가에게 보여줄 때, 그 사람이 “그거면 되겠네”라고 말해줍니다.</p>';
   if(mun.length) h+='<p><b>문창</b>이 '+mun.map(function(s){return s.pos;}).join('·')+'에 있습니다. '+mun[0].txt+'</p>';
   h+='<p>귀인의 결은 '+elK(d.yong)+'입니다. '+S.EL_KO[d.yong]+'의 결을 가진 사람 — '+S.EL_PERSON[d.yong]+' — 이 귀인이고, '+S.EL_DEEP[d.yong].dir+' 방향의 모임, '+S.EL_DEEP[d.yong].color+' 계열의 자리에서 만나기 쉽습니다.</p>';
@@ -305,17 +297,17 @@ function jb5(R,c,input,name){
   return h+K('한 줄','협상은 <b>한 번에 하나</b>만 요구할 때 성공합니다.');
 }
 function mo6b(R,c,input,name){
-  return monthsBlock(R,c,'wealth',6,'앞으로 6개월, 일과 자리의 흐름입니다.')+
+  return window.CM.block(R,'job',6,'앞으로 6개월, 일과 자리의 흐름입니다.')+
     K('한 줄','자리를 옮기는 결정은 합의 달에, 면접은 충의 달을 피해서.');
 }
 function jb7(R,c,input,name){
   var g=S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10);
   var nx=R.daeun[R.curDaeun+1];
-  var h=H('앞으로 5년의 커리어')+seunTable(R,c,5);
-  h+=H('대운의 방향')+'<p>지금 대운은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+g+'</b> — '+(S.GOD_DAEUN[g]||'')+'</p>';
+  var h=H('앞으로 5년의 커리어')+window.CYV.years(R,'job',5);
+  h+=H('대운의 방향')+'<p>지금 대운은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+g+'</b> — '+window.CYV.dline('job',g,R.daeun[R.curDaeun])+'</p>';
   if(nx){
     var ng=S.tenGod(R.dStem,nx.idx%10);
-    h+='<p>다음은 <b>'+nx.from+'~'+nx.to+'세 · '+ng+'</b>입니다. '+(S.GOD_DAEUN[ng]||'')+' 전환은 <b>'+(nx.from-2)+'~'+(nx.from+2)+'세</b>에 걸쳐 오니, 그 전에 지금 자리에서 남길 것을 정리하세요.</p>';
+    h+='<p>다음은 <b>'+nx.from+'~'+nx.to+'세 · '+ng+'</b>입니다. '+window.CYV.dline('job',ng,nx)+' 전환은 <b>'+(nx.from-2)+'~'+(nx.from+2)+'세</b>에 걸쳐 오니, 그 전에 지금 자리에서 남길 것을 정리하세요.</p>';
   }
   h+=H('이 5년의 순서')+UL(['<b>1년차</b> — 실력을 정리하고 기록으로 남기기','<b>2~3년차</b> — 자리 또는 이름을 하나 얻기','<b>4~5년차</b> — 얻은 자리에서 사람을 만들기']);
   return h+K('한 줄','커리어는 <b>기록</b>이 남을 때 다음 자리로 이어집니다.');
@@ -333,8 +325,8 @@ function st1(R,c,input,name){
   h+='<p>'+(R.strength==='약'?'일간이 약한 사주는 <b>혼자 모든 것을 지는 창업</b>에서 가장 빨리 무너집니다. 동업이나 위탁, 플랫폼에 얹는 형태가 맞습니다.':(R.strength==='강'?'일간이 강한 사주는 <b>밀어붙이는 힘</b>이 있어 초기 돌파가 빠릅니다. 대신 사람을 쓰는 순간 계산이 흐려집니다.':'일간이 중화라 <b>균형 잡힌 운영</b>이 강점입니다. 대신 결단이 늦습니다.'))+'</p>';
   h+=H('이 사주에게 맞는 2026년 사업 모델');
   h+='<ul>'+cm.biz.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>';
-  h+='<p>이 모델들이 맞는 이유는 구조에 있습니다 — '+cm.why+'</p>';
-  h+=H('이 사주가 빛나는 지점')+'<p><b>'+S.GOD_KEY[c.topGodInGrp]+'</b> — '+S.GOD_DEEP[c.topGodInGrp]+'</p>';
+  h+='<p>이 모델들이 맞는 이유는 <b>재료</b>에 있습니다. 내가 만들 수 있고, 팔 수 있고, 혼자 시작할 수 있는 것 — 이 세 조건을 동시에 만족하는 형태만 남겼습니다.</p>';
+  h+=H('이 사주가 사업에서 빛나는 지점')+'<p><b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 중심이라, 상품을 만들 때도 <b>설명보다 결과물</b>이 앞섭니다. 첫 손님에게 보여줄 것을 하나만 정해 다듬으세요.</p>';
   return h+K('한 줄','창업은 <b>6개월 검증</b>이 먼저입니다. 손익분기보다 “돈을 내는 사람이 있는가”를 보세요.');
 }
 function st2(R,c,input,name){
@@ -353,11 +345,11 @@ function st3(R,c,input,name){
   var start=reads.filter(function(r){return r.grp==='비겁'||r.grp==='식상';});
   var h=H('시작의 문');
   h+='<p>창업은 <b>비겁(내 힘)</b> 또는 <b>식상(만들 것)</b>이 세운으로 들어오는 해에 시작하는 것이 좋습니다. '+(start.length
-    ? '앞으로 다섯 해 중 <b>'+start.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 그 해입니다. '+start[0].why
+    ? '앞으로 다섯 해 중 <b>'+start.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 그 해입니다. '+window.CYV.whyYear('startup2',start[0])
     : '앞으로 다섯 해에는 그 문이 뚜렷하지 않습니다. 이때는 준비와 검증에 쓰세요.')+'</p>';
   h+='<p>지금 대운 <b>'+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b>은 '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]==='비겁'||S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]==='식상'?'시작의 문이 <b>대운에도 열려 있는</b> 10년입니다. 세운이 받쳐주는 해에 여세요.':'대운에는 시작의 문이 크게 열려 있지 않습니다. <b>세운이 비겁·식상인 해</b>가 실질적인 창입니다.')+'</p>';
-  h+=seunTable(R,c,5);
-  h+=H('달로 보는 창')+monthsBlock(R,c,'wealth',6,'첫 손님을 만나기 좋은 달입니다.');
+  h+=window.CYV.years(R,'startup',5);
+  h+=H('달로 보는 창')+window.CM.block(R,'sell',3,'첫 손님을 만나기 좋은 세 달입니다.');
   return h+K('한 줄','시작은 <b>작게, 빨리</b>. 이 사주는 준비가 길어지면 시작하지 못합니다.');
 }
 function st4(R,c,input,name){
@@ -370,20 +362,20 @@ function st4(R,c,input,name){
     '<b>비상금</b> — 생활비 6개월은 사업 자금과 분리하세요.'
   ]);
   h+='<p>구조적으로는 '+(d.gmHits.length?'공망이 '+d.gmHits.map(function(x){return x.pos;}).join('·')+'에 걸려 <b>약속과 서류가 늦어지는</b> 자리입니다. 구두로 정한 것은 반드시 종이로 남기세요.':'공망이 기둥에 걸리지 않아 약속이 비교적 정확히 지켜집니다.')+' '+(d.branchRels.some(function(r){return r.type==='형'||r.type==='파';})?'형·파가 있어 <b>서류와 정산에서 꼬이는</b> 일이 생깁니다.':'')+'</p>';
-  h+=H('위기가 오는 달')+'<p>'+risky(R,c,12)+'</p>';
+  h+=H('위기가 오는 달')+'<p>'+risky(R,c,12,'startup')+'</p>';
   return h+K('한 줄','사업의 실패는 대개 <b>사람과 돈을 같이</b> 관리하지 못할 때 옵니다.');
 }
 function st5(R,c,input,name){
   var d=D(R);
   var h=H('동업과 파트너');
-  h+='<p>이 사주는 <b>'+c.topGrp+'</b>이 중심이라 '+S.GROUP_MEAN[c.topGrp].split('.')[0]+' 역할을 맡기 쉽습니다. 파트너는 그 반대를 채워주는 사람이 좋습니다 — 즉 '+elK(d.yong)+' 쪽 사람입니다.</p>';
+  h+='<p>이 사주는 <b>'+c.topGrp+'</b>이 중심이라 '+window.CQ.gn(c.topGrp)+' 쪽 역할을 맡기 쉽습니다. 파트너는 그 반대를 채워주는 사람이 좋습니다 — 즉 '+elK(d.yong)+' 쪽 사람입니다.</p>';
   h+=H('파트너를 고르는 기준')+UL(['내가 못 하는 것을 <b>실제로 해본</b> 사람','돈 이야기를 <b>불편해하지 않는</b> 사람','결정이 늦을 때 <b>기한</b>을 정해줄 수 있는 사람']);
   h+=H('시작 전 서류')+'<p>몫, 역할, 결정권, 나가는 조건 — 네 가지를 한 장으로 적으세요. 이 사주는 이 한 장이 없으면 3년 뒤에 사람을 잃습니다.</p>';
   h+='<p>'+(d.gmHits.length?'특히 '+d.gmHits.map(function(x){return x.pos+' '+bp(x.br);}).join('·')+'가 공망이라, <b>문서로 남기지 않은 약속은 상대도 기억하지 못합니다.</b> 카톡이라도 남기세요.':'')+'</p>';
   return h+K('한 줄','동업은 <b>서류</b>가 우정을 지킵니다.');
 }
 function st6(R,c,input,name){
-  return monthsBlock(R,c,'wealth',6,'앞으로 6개월, 사업의 흐름입니다.')+
+  return window.CM.block(R,'startup',6,'앞으로 6개월, 사업의 흐름입니다.')+
     K('한 줄','첫 결제·계약은 합의 달에, 확장은 충의 달을 피해서.');
 }
 
@@ -424,7 +416,7 @@ function mo8(R,c,input,name){
   h+='</table>';
   h+=H('이 사주의 재물이 가장 커지는 10년');
   h+='<p><b>'+best.from+'~'+best.to+'세 · '+best.gz+' '+best.g+'</b>입니다. '+ (best.cur?'지금이 그 10년 안에 있습니다. 이 시기에 만든 구조가 노후까지 남습니다.':(best.from>R.age?'앞으로 올 시기입니다. 그 전까지는 그릇을 키우는 10년으로 쓰세요.':'이미 지나온 시기입니다. 그때 만든 것이 지금의 바탕입니다.'))+'</p>';
-  h+='<p>'+S.strengthText(R).split('그래서')[0]+'그래서 이 사주는 <b>'+ (R.strength==='약'?'한 번에 크게':'번 만큼 지키는') +'</b> 방식으로 재물이 쌓입니다. '+(R.strength==='약'?'큰돈을 한 번에 받기보다 여러 번 나눠 받는 계약이 맞습니다.':'버는 힘이 있으니 지키는 구조만 만들면 됩니다.')+'</p>';
+  h+='<p>돈을 버티는 힘은 중심 글자의 세기에서 나옵니다. 이 사주는 <b>'+ (R.strength==='약'?'한 번에 크게':'번 만큼 지키는') +'</b> 방식으로 재물이 쌓입니다. '+(R.strength==='약'?'큰돈을 한 번에 받기보다 여러 번 나눠 받는 계약이 맞습니다.':'버는 힘이 있으니 지키는 구조만 만들면 됩니다.')+'</p>';
   h+=H('노후의 재물 — 마지막 10년');
   var last=rows[rows.length-1];
   h+='<p>마지막 대운 <b>'+last.from+'~'+last.to+'세 '+last.gz+' '+last.g+'</b>은 <b>'+dphase(last.g).t+'</b>입니다. 이 시기의 재물은 벌어서가 아니라 <b>이미 만든 것이 돌아오는</b> 형태로 옵니다. 그래서 지금의 10년에 무엇을 남기느냐가 그 10년의 크기를 정합니다.</p>';
@@ -440,7 +432,7 @@ function mo9(R,c,input,name){
   h+='<tr><td><b>사람</b></td><td>'+(c.grp['비겁']>=3?'비겁이 두터워 사람을 통한 지출과 수입이 모두 큽니다.':'비겁이 '+(c.grp['비겁'])+'개로 사람에게 쓰는 돈은 관리되는 편입니다.')+'</td><td style="font-size:13px">빌려주는 돈은 없는 돈으로, 몫은 글로 남기기</td></tr>';
   h+='</table>';
   h+=H('모으는 순서 — 이 사주 전용');
-  h+='<p>1) <b>새는 곳을 먼저 막고</b>, 2) <b>자동으로 빠져나가는 구조</b>를 만들고, 3) 그다음에 <b>늘리는 판단</b>을 합니다. 순서를 바꾸면 늘린 돈이 새는 곳으로 먼저 갑니다. 이 사주는 '+S.GROUP_MEAN[c.topGrp].split('.')[0]+' 쪽이라 2)를 미루는 경향이 있습니다.</p>';
+  h+='<p>1) <b>새는 곳을 먼저 막고</b>, 2) <b>자동으로 빠져나가는 구조</b>를 만들고, 3) 그다음에 <b>늘리는 판단</b>을 합니다. 순서를 바꾸면 늘린 돈이 새는 곳으로 먼저 갑니다. 이 사주는 '+window.CQ.gn(c.topGrp)+' 쪽이라 2)를 미루는 경향이 있습니다.</p>';
   h+='<p>문서 기준으로 보면 이 사주의 문서·자산 구조는 <b>'+doc.score+'점 · '+doc.grade+'</b>입니다. '+(doc.score>=58?'계약과 등기만 확인하면 자산이 남는 구조입니다.':'자산을 쌓기 전에 명의·등기·자금 순서를 먼저 정리해야 하는 구조입니다.')+'</p>';
   h+=H('모으는 데 걸리는 시간');
   h+='<p>이 사주가 같은 금액을 모으는 데 걸리는 시간은 <b>대운의 십성</b>에 따라 달라집니다. '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]==='재성'?'지금 대운이 재성이라 같은 노력으로도 남는 비율이 높습니다. 지금이 구조를 만들기에 가장 좋은 10년입니다.':'지금 대운은 재성이 아니라, 모은 것이 잘 보이지 않는 시기입니다. 이때는 <b>금액보다 자동이체·분리통장 같은 장치</b>를 남기세요.')+'</p>';
@@ -455,7 +447,7 @@ function jb8(R,c,input,name){
   var in_=reads.filter(function(r){ return r.grp==='인성'; });
   var h=H('취업·합격운 — 서류와 자리가 같이 오는 해');
   h+='<p>취업과 합격은 <b>관성(자리)</b>과 <b>인성(서류·자격)</b>이 함께 들어올 때 가장 잘 풀립니다. 하나만 오면 면접까지 가고도 아쉽게 멈춥니다.</p>';
-  h+='<p>'+(gwan.length?'관성이 오는 해는 <b>'+gwan.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>입니다. 이 해에는 채용의 문이 실제로 열립니다. '+gwan[0].why:'앞으로 다섯 해에는 관성이 세운으로 뚜렷하게 들어오지 않습니다. 이때는 <b>자격·경력</b>을 먼저 쌓는 쪽이 맞습니다.')+'</p>';
+  h+='<p>'+(gwan.length?'관성이 오는 해는 <b>'+gwan.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>입니다. 이 해에는 채용의 문이 실제로 열립니다. '+window.CYV.whyYear('job',gwan[0]):'앞으로 다섯 해에는 관성이 세운으로 뚜렷하게 들어오지 않습니다. 이때는 <b>자격·경력</b>을 먼저 쌓는 쪽이 맞습니다.')+'</p>';
   h+='<p>'+(in_.length?'서류·자격을 뜻하는 인성은 <b>'+in_.map(function(r){return r.y+'년';}).join(', ')+'</b>에 들어옵니다. 시험·자격증·포트폴리오는 이 해에 마무리하세요.':'인성이 세운에 뚜렷하지 않아, 서류보다 <b>경험과 소개</b>로 들어가는 자리가 맞습니다.')+'</p>';
   var both=reads.filter(function(r){ return r.grp==='관성'||r.grp==='인성'; });
   h+=H('이 사주가 합격하는 방식');
@@ -468,8 +460,8 @@ function jb8(R,c,input,name){
     var mr=S.monthRead(R,yy,mm);
     if(mr.grp==='관성'||mr.grp==='인성'||mr.rels.some(function(x){return x.type==='육합';})) tops.push({y:yy,m:mm,r:mr});
   }
-  h+='<p>'+(tops.length?tops.slice(0,4).map(function(o){ return '<b>'+o.y+'.'+n2(o.m)+'</b>('+o.r.gz+'·'+o.r.g+')'; }).join(', ')+' — 이 달들은 서류 마감과 면접에 힘이 실립니다. 지원은 이 달의 <b>초순</b>에 넣으세요.':'앞으로 10개월은 관성·인성이나 합이 걸리는 달이 뚜렷하지 않습니다. 지원은 분기 초에 몰아 잡고, 나머지 달은 준비에 쓰세요.')+'</p>';
-  h+='<p>반대로 '+risky(R,c,6)+'</p>';
+  h+='<p>'+(tops.length?tops.slice(0,4).map(function(o){ return '<b>'+o.y+'년 '+o.m+'월'+'</b>('+o.r.gz+'·'+o.r.g+')'; }).join(', ')+' — 이 달들은 서류 마감과 면접에 힘이 실립니다. 지원은 이 달의 <b>초순</b>에 넣으세요.':'앞으로 10개월은 관성·인성이나 합이 걸리는 달이 뚜렷하지 않습니다. 지원은 분기 초에 몰아 잡고, 나머지 달은 준비에 쓰세요.')+'</p>';
+  h+='<p>반대로 '+risky(R,c,6,'money')+'</p>';
   return h+K('한 줄','합격은 <b>자리가 열리는 해</b>에 <b>서류가 준비돼 있는 사람</b>에게 옵니다.');
 }
 function jb9(R,c,input,name){
@@ -481,12 +473,12 @@ function jb9(R,c,input,name){
   h+='<p>지금 대운은 <b>'+curG+'('+curGrp+')</b>입니다. '+(curGrp==='관성'?'대운이 관성이라 <b>평가와 승진이 실제로 일어나는 10년</b>입니다. 이 10년 안에 한 단계는 반드시 올라갑니다.':(curGrp==='인성'?'대운이 인성이라 <b>자격·학위·전문성</b>으로 평가받는 시기입니다. 직급보다 전문 영역을 쌓으면 그게 다음 자리를 만듭니다.':(curGrp==='식상'?'대운이 식상이라 <b>성과물</b>로 평가받는 시기입니다. 눈에 보이는 결과를 남기세요.':(curGrp==='재성'?'대운이 재성이라 <b>숫자</b>로 평가받는 시기입니다. 매출·성과를 기록해 두세요.':'대운이 비겁이라 <b>경쟁이 많은</b> 시기입니다. 같은 일을 해도 누가 더 오래 버티는지로 갈립니다.'))))+'</p>';
   h+=H('평가를 올리는 세 가지');
   h+=UL([
-    '이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 '+S.GROUP_MEAN[c.topGrp].split('.')[0]+' 쪽으로 먼저 보입니다. 상사에게는 <b>결과를 한 줄로 요약</b>해 보고하세요',
+    '이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 '+window.CQ.gn(c.topGrp)+' 쪽으로 먼저 보입니다. 상사에게는 <b>결과를 한 줄로 요약</b>해 보고하세요',
     (d.deukRyeong?'월령이 받쳐줘 <b>꾸준함</b>이 무기입니다. 한 분기 동안 같은 지표를 계속 올리는 것이 가장 강한 신호입니다.':'월령이 받쳐주지 않아 꾸준함보다 <b>집중</b>이 무기입니다. 한 달에 하나를 확실히 끝내세요'),
     '이 사주가 가장 미루는 것은 <b>자기 성과 기록</b>입니다. 월말에 세 줄만 남겨두면 평가 시즌에 그대로 쓰입니다'
   ]);
   h+=H('승진이 늦어지는 때');
-  h+='<p>'+risky(R,c,6)+' 이 달에는 큰 결정보다 <b>기록과 정리</b>에 쓰세요.</p>';
+  h+='<p>'+risky(R,c,6,'job2')+' 이 달에는 큰 결정보다 <b>기록과 정리</b>에 쓰세요.</p>';
   return h+K('한 줄','승진은 <b>실력</b>이 아니라 <b>기록된 실력</b>으로 옵니다.');
 }
 
@@ -511,7 +503,7 @@ function st7(R,c,input,name){
     var mr=S.monthRead(R,yy,mm);
     if(mr.grp==='식상'||mr.grp==='재성'||mr.rels.some(function(x){return x.type==='육합';})) tops.push({y:yy,m:mm,r:mr});
   }
-  h+=H('부업을 시작하기 좋은 달')+'<p>'+(tops.length?tops.slice(0,4).map(function(o){return '<b>'+o.y+'.'+n2(o.m)+'</b>('+o.r.gz+'·'+o.r.g+')';}).join(', ')+' — 이 달에 첫 판매·첫 공개를 잡으세요.':'앞으로 8개월은 식상·재성이 도는 달이 뚜렷하지 않습니다. 준비만 하고, 공개는 내년 초로 미루세요.')+'</p>';
+  h+=H('부업을 시작하기 좋은 달')+'<p>'+(tops.length?tops.slice(0,4).map(function(o){return '<b>'+o.y+'년 '+o.m+'월'+'</b>('+o.r.gz+'·'+o.r.g+')';}).join(', ')+' — 이 달에 첫 판매·첫 공개를 잡으세요.':'앞으로 8개월은 식상·재성이 도는 달이 뚜렷하지 않습니다. 준비만 하고, 공개는 내년 초로 미루세요.')+'</p>';
   return h+K('한 줄','부업은 <b>작게 시작해 세 번 반복</b>되는지로 판단하세요.');
 }
 function st8(R,c,input,name){
@@ -520,13 +512,13 @@ function st8(R,c,input,name){
   h+='<p>확장은 <b>재성이 세운으로 들어오는 해</b>와 <b>대운이 재성·식상인 10년</b>이 겹칠 때 가장 안전합니다. 이 사주는 지금 <b>'+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b> 대운에 있습니다.</p>';
   var reads=[]; for(var i=0;i<R.seun.length;i++) reads.push(S.yearRead(R,R.seun[i].year));
   var grow=reads.filter(function(r){ return r.grp==='재성'||r.grp==='식상'; });
-  h+='<p>'+(grow.length?'확장의 문이 열리는 해는 <b>'+grow.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>입니다. '+grow[0].why:'앞으로 다섯 해에는 확장의 문이 크게 열리지 않습니다. 이때는 <b>같은 크기로 이익률을 올리는</b> 쪽이 맞습니다.')+'</p>';
+  h+='<p>'+(grow.length?'확장의 문이 열리는 해는 <b>'+grow.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>입니다. '+window.CYV.whyYear('startup',grow[0]):'앞으로 다섯 해에는 확장의 문이 크게 열리지 않습니다. 이때는 <b>같은 크기로 이익률을 올리는</b> 쪽이 맞습니다.')+'</p>';
   h+=H('확장 전에 확인할 세 가지')+UL([
     '<b>현금 6개월</b>이 버틸 수 있는가 — 이 사주는 '+(R.strength==='약'?'일간이 약해 버티는 힘이 작습니다. 9개월을 기준으로 잡으세요.':'버티는 힘은 있지만 고집이 되어 손절이 늦습니다. 숫자로 기한을 먼저 정하세요.'),
     '<b>사람을 먼저 채용할 것인가, 일을 먼저 늘릴 것인가</b> — 이 사주는 사람을 먼저 뽑고 일이 오지 않는 쪽이 더 위험합니다',
     '<b>비겁 '+bi+'개</b> — 동업·공동투자로 확장하면 몫이 흐려집니다. 확장은 혼자, 동업은 새 사업으로 분리하세요'
   ]);
-  h+=H('확장이 어긋나는 달')+'<p>'+risky(R,c,12)+' 이 달에는 계약·채용·지점 오픈을 미루세요. 확장은 늦어도 되지만, 한 번 어긋나면 1년이 걸립니다.</p>';
+  h+=H('확장이 어긋나는 달')+'<p>'+risky(R,c,12,'startup2')+' 이 달에는 계약·채용·지점 오픈을 미루세요. 확장은 늦어도 되지만, 한 번 어긋나면 1년이 걸립니다.</p>';
   h+=H('3년의 확장 계획');
   h+='<table class="tbl"><tr><th>해</th><th>할 일</th><th>하지 말 것</th></tr>';
   var y0=new Date().getFullYear();
@@ -579,13 +571,13 @@ function es3(R,c,input,name){
   var h=H('계약운 — 서명하는 날의 조건');
   h+='<p>계약운은 좋고 나쁨보다 <b>어느 달에 서명하는지</b>로 갈립니다. 같은 조건이라도 형·파·공망이 겹치는 달의 계약은 뒤에서 한 번 더 흔들립니다.</p>';
   h+=H('서명에 힘이 실리는 달');
-  h+='<p>'+w.goodMonths.map(function(m){ return '<b>'+m.y+'.'+n2(m.m)+' '+m.gz+'</b>'+(m.why.length?'('+m.why.join('·')+')':''); }).join(', ')+' — 이 달에 가계약·잔금·등기 접수 중 하나를 잡으세요.</p>';
+  h+='<p>'+w.goodMonths.map(function(m){ return '<b>'+m.y+'년 '+m.m+'월'+' '+m.gz+'</b>'+(m.why.length?'('+m.why.join('·')+')':''); }).join(', ')+' — 이 달에 가계약·잔금·등기 접수 중 하나를 잡으세요.</p>';
   h+=H('피해야 하는 달');
-  h+='<p>'+w.badMonths.map(function(m){ return '<b>'+m.y+'.'+n2(m.m)+'</b>'; }).join(', ')+'입니다. '+(w.badMonths[0].why.length?w.badMonths[0].why.join('·')+'이라 그 달의 서명은 뒤에서 흔들립니다.':'이 달에는 특약을 한 줄 더 넣으세요.')+'</p>';
+  h+='<p>'+w.badMonths.map(function(m){ return '<b>'+m.y+'년 '+m.m+'월'+'</b>'; }).join(', ')+'입니다. '+(w.badMonths[0].why.length?w.badMonths[0].why.join('·')+'이라 그 달의 서명은 뒤에서 흔들립니다.':'이 달에는 특약을 한 줄 더 넣으세요.')+'</p>';
   h+=H('이 사주의 계약 습관');
-  h+='<p>'+S.gongmangText(R)+'</p>';
+  h+='<p>이 사주는 서명 앞에서 <b>확인을 뒤로 미루는</b> 쪽입니다. 그래서 목록을 눈으로 읽는 것만으로 절반이 막힙니다. 공망과 충이 어디에 걸렸는지는 5장 문서운에서 자세히 다룹니다.</p>';
   h+=H('계약 전 확인 목록 — 종이에 적고 가세요')+UL(w.traps);
-  h+='<p>이 사주는 '+S.GROUP_MEAN[c.topGrp].split('.')[0]+' 쪽이라 '+(c.grp['인성']>=3?'확인을 오래 하다 타이밍을 놓칩니다. 검토 기한을 3일로 정하세요.':'확인을 뒤로 미루는 편입니다. 계약 당일 확인 목록을 소리 내어 읽으세요.')+'</p>';
+  h+='<p>이 사주는 '+window.CQ.gn(c.topGrp)+' 쪽이라 '+(c.grp['인성']>=3?'확인을 오래 하다 타이밍을 놓칩니다. 검토 기한을 3일로 정하세요.':'확인을 뒤로 미루는 편입니다. 계약 당일 확인 목록을 소리 내어 읽으세요.')+'</p>';
   return h+K('한 줄','계약은 <b>좋은 달</b>에, 서명은 <b>확인 목록</b>과 함께.');
 }
 function es4(R,c,input,name){
@@ -608,7 +600,7 @@ function es4(R,c,input,name){
   return h+K('한 줄','문서운은 <b>따는 것</b>보다 <b>남겨두는 것</b>에서 완성됩니다.');
 }
 function es5(R,c,input,name){
-  return monthsBlock(R,c,'wealth',6,'앞으로 6개월, 집과 계약의 달입니다.')+
+  return window.CM.block(R,'estate',6,'앞으로 6개월, 집과 계약의 달입니다.')+
     K('한 줄','가계약은 합의 달에, 잔금·등기는 충의 달을 피해서.');
 }
 function es6(R,c,input,name){
@@ -621,7 +613,7 @@ function es6(R,c,input,name){
      '<tr><td><b>업무 지시</b></td><td>메일·메신저로 한 번 더 확인</td><td style="font-size:13px">'+(w.gwanCnt>=1?'관성이 있어 공적 기록이 나를 지켜줍니다':'관성이 얇아 말로만 오간 일이 남지 않습니다')+'</td></tr>'+
      '<tr><td><b>동업·공동구매</b></td><td>몫·역할·나가는 조건</td><td style="font-size:13px">'+(d.gmHits.length?'공망이 걸려 구두 약속은 상대도 기억하지 못합니다':'서류가 없으면 3년 뒤에 사람을 잃습니다')+'</td></tr>'+
      '</table>';
-  h+='<p>마지막으로, 이 사주는 '+S.GROUP_MEAN[c.topGrp].split('.')[0]+' 쪽으로 결론을 먼저 내립니다. 계약 앞에서 <b>하루만 쉬고</b> 서명하세요. 이 하루가 문서운을 가장 크게 바꿉니다.</p>';
+  h+='<p>마지막으로, 이 사주는 '+window.CQ.gn(c.topGrp)+' 쪽으로 결론을 먼저 내립니다. 계약 앞에서 <b>하루만 쉬고</b> 서명하세요. 이 하루가 문서운을 가장 크게 바꿉니다.</p>';
   return h+K('한 줄','문서는 <b>기억을 대신하는</b> 장치입니다. 이 사주에게 가장 필요한 장치입니다.');
 }
 
