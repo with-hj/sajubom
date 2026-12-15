@@ -2100,9 +2100,6 @@ function showDone(order){
 
 /* ---------------- 관리자 · 고객 리포트 뷰어 ---------------- */
 var ADMIN_OK=false, lastOrder=null, curBookName='';
-function orders(){
-  try{ return JSON.parse(localStorage.getItem('cl_orders')||'[]'); }catch(e){ return []; }
-}
 function sampleEntry(){
   return {id:'SAMPLE-01',name:'김서연',date:'1993-05-14',hasTime:true,hourIndex:4,gender:'f',
     tsoff:-32,regionName:'서울 · 인천 · 경기',cal:'solar',stage:'work',marry:'married',kid:'plan',
