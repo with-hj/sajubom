@@ -2224,7 +2224,7 @@ function admSummaryOf(list){
   return s;
 }
 function themeLabel(key){
-  if(!key) return '';
+  if(!key||key==='life') return '';
   var parts=String(key).split(':'), k=parts[0], t=parts[1];
   var th=CT.THEMES[k]; var nm=th?th.name:k;
   var tab=(t&&CT.TABS[t])?(CT.TABS[t].pill||CT.TABS[t].name):'';
@@ -2245,72 +2245,99 @@ function admFiltered(){
     return hay.indexOf(q)>=0;
   });
 }
-function renderAdminDash(refocus){
+function renderAdminDash(){
   var host=$('#admDash'); if(!host) return;
   var list=ADM.orders||[];
-  var sum=ADM.summary||admSummaryOf(list);
-  var shown=admFiltered();
   var now=new Date();
   var h='';
   h+='<div class="stm-cards">'+
-      '<div class="stm-c"><span>총 매출</span><b>'+won(sum.total_amount||0)+'</b><i>결제완료 기준</i></div>'+
-      '<div class="stm-c"><span>이번 달</span><b>'+won(sum.month_amount||0)+'</b><i>'+(now.getMonth()+1)+'월</i></div>'+
-      '<div class="stm-c"><span>오늘</span><b>'+won(sum.today_amount||0)+'</b><i>'+pad2(now.getMonth()+1)+'.'+pad2(now.getDate())+'</i></div>'+
+      '<div class="stm-c"><span>총 매출</span><b id="stmTotal">'+won(0)+'</b><i>결제완료 기준</i></div>'+
+      '<div class="stm-c"><span>이번 달</span><b id="stmMonth">'+won(0)+'</b><i>'+(now.getMonth()+1)+'월</i></div>'+
+      '<div class="stm-c"><span>오늘</span><b id="stmToday">'+won(0)+'</b><i>'+pad2(now.getMonth()+1)+'.'+pad2(now.getDate())+'</i></div>'+
      '</div>';
   h+='<div class="stm-counts">'+
-      '<span>전체 <b>'+(sum.count||0)+'</b>건</span>'+
-      '<span>테마 <b>'+(sum.theme_count||0)+'</b></span>'+
-      '<span>리포트 <b>'+(sum.life_count||0)+'</b></span>'+
-      (sum.refunded_count?'<span class="rf">환불 <b>'+sum.refunded_count+'</b></span>':'')+
+      '<span>전체 <b id="stmCount">0</b>건</span>'+
+      '<span>테마 <b id="stmTheme">0</b></span>'+
+      '<span>리포트 <b id="stmLife">0</b></span>'+
+      '<span class="rf" id="stmRfWrap" hidden>환불 <b id="stmRf">0</b></span>'+
      '</div>';
   h+='<div class="stm-filters">'+
-      [['all','전체',list.length],['paid','결제완료',sum.paid_count||0],['refunded','환불',sum.refunded_count||0]].map(function(f){
-        return '<button type="button" class="stm-f'+(ADM.filter===f[0]?' on':'')+'" data-adm-filter="'+f[0]+'">'+f[1]+' '+f[2]+'</button>';
-      }).join('')+
+      '<button type="button" class="stm-f on" data-adm-filter="all">전체 <span data-fcount="all">0</span></button>'+
+      '<button type="button" class="stm-f" data-adm-filter="paid">결제완료 <span data-fcount="paid">0</span></button>'+
+      '<button type="button" class="stm-f" data-adm-filter="refunded">환불 <span data-fcount="refunded">0</span></button>'+
      '</div>';
   h+='<div class="stm-find">'+
       '<input type="search" id="admQ" class="stm-q" placeholder="이름 · 연락처 · 이메일 검색" value="'+esc(ADM.q||'')+'">'+
       '<button type="button" class="btn btn-gold btn-sm" data-adm-csv>CSV 저장</button>'+
      '</div>';
-  if(ADM.loading) h+='<p class="adm-note">불러오는 중입니다…</p>';
-  if(ADM.err) h+='<p class="adm-note stm-err">'+esc(ADM.err)+' — 이 기기에 저장된 주문만 보입니다.</p>';
-  if(!shown.length){
-    h+='<div class="adm-empty">'+(ADM.loading?'':'아직 주문이 없습니다.<br>결제가 들어오면 이 자리에 쌓입니다.')+'</div>';
-  }else{
-    h+='<div class="stm-list">';
-    shown.forEach(function(o){
-      var nm=esc(o.buyer_name||(o.saju_input&&o.saju_input.name)||'이름 없음');
-      var sub=(o.product_type==='theme'?'테마 풀이':'인생사주 리포트')+
-        (o.product_type==='theme'&&o.theme_key?' · '+esc(themeLabel(o.theme_key)):'')+
-        ' · '+esc(o.buyer_phone||o.buyer_email||'연락처 없음');
-      h+='<div class="ad-row'+(o.status==='refunded'?' rf':'')+'">'+
-          '<button type="button" class="ad-main" data-order="'+esc(o.id)+'">'+
-            '<span class="ad-n"><b>'+nm+'</b><i>'+sub+'</i><em class="ad-d">'+esc(fmtDay(o.created_at))+'</em></span>'+
-            '<span class="ad-r"><b class="ad-a">'+won(o.amount||0)+'</b><i class="ad-s '+o.status+'">'+stLabel(o.status)+'</i></span>'+
-          '</button>'+
-          '<button type="button" class="ad-tg" data-toggle="'+esc(o.id)+'" data-status="'+esc(o.status)+'">'+(o.status==='refunded'?'결제완료로':'환불 처리')+'</button>'+
-        '</div>';
-    });
-    h+='</div>';
-  }
-  h+='<p class="adm-note">'+(ADM.source==='server'?'서버 DB에서 불러왔습니다.':'서버 DB 연결 전 — 이 기기에 저장된 주문만 보입니다.')+
+  h+='<p class="adm-note" id="admSrc">'+(ADM.source==='server'?'서버 DB에서 불러왔습니다.':'서버 DB 연결 전 — 이 기기에 저장된 주문만 보입니다.')+
      '<br>주문을 누르면 그 고객의 풀이·리포트가 열립니다.</p>';
+  h+='<div id="admRows"></div>';
   host.innerHTML=h;
+  renderAdminRows();
 
   $$('#admDash [data-adm-filter]').forEach(function(b){
-    b.addEventListener('click',function(){ ADM.filter=b.getAttribute('data-adm-filter'); renderAdminDash(); });
+    b.addEventListener('click',function(){
+      ADM.filter=b.getAttribute('data-adm-filter');
+      $$('#admDash .stm-f').forEach(function(x){ x.classList.toggle('on',x===b); });
+      renderAdminRows();
+    });
   });
   var q=$('#admQ');
-  if(q){
-    q.addEventListener('input',function(){ ADM.q=q.value; renderAdminDash(true); });
-    if(refocus){ try{ q.focus(); q.setSelectionRange(q.value.length,q.value.length); }catch(e){} }
-  }
+  if(q) q.addEventListener('input',function(){ ADM.q=q.value; renderAdminRows(); });
   var csv=$('#admDash [data-adm-csv]');
   if(csv) csv.addEventListener('click',exportOrdersCsv);
-  $$('#admDash .ad-main').forEach(function(b){
+}
+/* 카드 숫자·필터 개수·주문 줄만 다시 그린다 (검색어를 칠 때 입력칸이 사라지지 않게) */
+function renderAdminRows(){
+  var list=ADM.orders||[];
+  var sum=ADM.summary||admSummaryOf(list);
+  var shown=admFiltered();
+  function set(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  set('stmTotal',won(sum.total_amount||0));
+  set('stmMonth',won(sum.month_amount||0));
+  set('stmToday',won(sum.today_amount||0));
+  set('stmCount',sum.count||0);
+  set('stmTheme',sum.theme_count||0);
+  set('stmLife',sum.life_count||0);
+  set('stmRf',sum.refunded_count||0);
+  var rw=document.getElementById('stmRfWrap'); if(rw) rw.hidden=!(sum.refunded_count>0);
+  $$('#admDash [data-fcount]').forEach(function(el){
+    var k=el.getAttribute('data-fcount');
+    el.textContent=(k==='all'?list.length:(k==='paid'?(sum.paid_count||0):(sum.refunded_count||0)));
+  });
+  var src=$('#admSrc');
+  if(src){
+    var msg=(ADM.source==='server'?'서버 DB에서 불러왔습니다.':'서버 DB 연결 전 — 이 기기에 저장된 주문만 보입니다.');
+    if(ADM.loading) msg='불러오는 중입니다…';
+    if(ADM.err) msg=ADM.err+' — 이 기기에 저장된 주문만 보입니다.';
+    src.innerHTML=esc(msg)+'<br>주문을 누르면 그 고객의 풀이·리포트가 열립니다.';
+  }
+  var host=$('#admRows'); if(!host) return;
+  if(!shown.length){
+    host.innerHTML='<div class="adm-empty">'+(ADM.loading?'':'아직 주문이 없습니다.<br>결제가 들어오면 이 자리에 쌓입니다.')+'</div>';
+    return;
+  }
+  var h='<div class="stm-list">';
+  shown.forEach(function(o){
+    var nm=esc(o.buyer_name||(o.saju_input&&o.saju_input.name)||'이름 없음');
+    var sub=(o.product_type==='theme'?'테마 풀이':'인생사주 리포트')+
+      (o.product_type==='theme'&&o.theme_key?' · '+esc(themeLabel(o.theme_key)):'')+
+      ' · '+esc(o.buyer_phone||o.buyer_email||'연락처 없음');
+    h+='<div class="ad-row'+(o.status==='refunded'?' rf':'')+'">'+
+        '<button type="button" class="ad-main" data-order="'+esc(o.id)+'">'+
+          '<span class="ad-n"><b>'+nm+'</b><i>'+sub+'</i><em class="ad-d">'+esc(fmtDay(o.created_at))+'</em></span>'+
+          '<span class="ad-r"><b class="ad-a">'+won(o.amount||0)+'</b><i class="ad-s '+o.status+'">'+stLabel(o.status)+'</i></span>'+
+        '</button>'+
+        '<button type="button" class="ad-tg" data-toggle="'+esc(o.id)+'" data-status="'+esc(o.status)+'">'+(o.status==='refunded'?'결제완료로':'환불 처리')+'</button>'+
+      '</div>';
+  });
+  h+='</div>';
+  host.innerHTML=h;
+  $$('#admRows .ad-main').forEach(function(b){
     b.addEventListener('click',function(){ openAdminOrder(b.getAttribute('data-order')); });
   });
-  $$('#admDash .ad-tg').forEach(function(b){
+  $$('#admRows .ad-tg').forEach(function(b){
     b.addEventListener('click',function(){ setOrderStatus(b.getAttribute('data-toggle'),b.getAttribute('data-status')); });
   });
 }
