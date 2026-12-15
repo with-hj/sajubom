@@ -344,7 +344,7 @@ function life1(R,c,input,name){
   var dd=D(R);
   var h=facts(R);
   h='<p>태어난 날의 여덟 글자는 바뀌지 않습니다. 그래서 이 장은 “올해 어떻게 될까”가 아니라 <b>“나는 어떤 사람인가”</b>를 끝까지 파고듭니다.</p>'+h;
-  h+='<p>'+esc(name)+' 님의 여덟 글자는 <b>'+C.gzP(R.dStem,R.dBranch)+'일주</b>입니다. '+S.lineup(R)+'. '+S.STRENGTH_TXT[R.strength].out+'</p>';
+  h+='<p>'+esc(name)+' 님의 여덟 글자는 <b>'+C.gzP(R.dStem,R.dBranch)+'일주</b>입니다. '+S.lineup(R)+'. 이 사주를 한 문장으로 줄이면 “'+S.GOD_KEY[c.topGodInGrp]+'으로 버티는 사람”입니다.</p>';
   h+=pillarDetail(R);
   h+=H('일간이 말하는 삶의 태도');
   h+='<p>'+S.DAY_MASTER[R.dStem][0]+' — 이것이 이 사주의 바탕입니다. '+S.ILJU[R.dIdx][1]+'</p>';
