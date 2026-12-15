@@ -90,7 +90,7 @@ function daeunCycle(i){
     '<h3>이 10년은 어떤 시기인가</h3><p>'+D10.body+'</p>'+
     '<p><b>'+stemS(d.idx%10)+'</b>의 결 — '+((S.STEM10||[])[d.idx%10]||S.EL_DEEP[el].over)+'</p>'+
     '<p>'+((S.BR10||[])[d.idx%12]||S.BR_INNER[d.idx%12])+'</p>'+
-    '<h3>내 사주와의 관계</h3><p>'+gzP(d.idx%10,d.idx%12)+'의 지지 '+brS(d.idx%12)+'는 내 자리 '+brS(R.dBranch)+'와 '+rl.t+' '+
+    '<h3>내 사주와의 관계</h3><p>'+gzP(d.idx%10,d.idx%12)+'의 아래 글자 '+brS(d.idx%12)+S.josaP(S.BR_KO[d.idx%12],'은는')+' 내 자리 '+brS(R.dBranch)+'와 '+rl.t+' '+
       (function(){ var dd=S.deep(R), hard=[], good=[]; var NM=[['년주','태어난 해'],['월주','태어난 달'],['일주','나'],['시주','태어난 시간']];
         dd.live.forEach(function(p){ var t=S.relType(p.branch,d.idx%12), nm='다른 자리';
           for(var q=0;q<NM.length;q++){ if(String(p.pos).indexOf(NM[q][0])>=0) nm=NM[q][1]; }
