@@ -1929,3 +1929,7 @@ span.mnw{display:inline;font-size:inherit;color:inherit;font-weight:inherit;font
 .rv-err h3{font-family:var(--serif);font-size:18px;margin:0 0 8px}
 .rv-err .ph{margin:0 0 14px}
 #ctKakaoBtn[hidden]{display:none}
+.ad-bar{display:flex;border-top:1px solid rgba(216,179,106,.14)}
+.ad-bar .ad-tg{flex:1;border-top:0;min-width:0}
+.ad-bar .ad-tg+.ad-tg{border-left:1px solid rgba(216,179,106,.14)}
+.ad-tg[disabled]{opacity:.45}

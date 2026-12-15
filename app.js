@@ -2113,7 +2113,7 @@ function setSheetMode(mode){
   mode=(mode==='admin')?'admin':'cust';
   sh.setAttribute('data-mode',mode);
   var t=$('#sheetTitle');
-  if(t) t.textContent=(mode==='admin')?'관리자 '+CFG.brandName+' · 매출 관리':CFG.brandName+' · 내 인생사주 리포트';
+  if(t) t.textContent=(mode==='admin')?(CFG.brandName+' · 매출 관리'):(CFG.brandName+' · 내 인생사주 리포트');
   var lv=$('#admListView'); if(lv) lv.style.display=(mode==='admin')?'block':'none';
   var bk=$('#admBack'); if(bk) bk.style.display=(mode==='admin')?'':'none';
 }
@@ -2329,7 +2329,10 @@ function renderAdminRows(){
           '<span class="ad-n"><b>'+nm+'</b><i>'+sub+'</i><em class="ad-d">'+esc(fmtDay(o.created_at))+'</em></span>'+
           '<span class="ad-r"><b class="ad-a">'+won(o.amount||0)+'</b><i class="ad-s '+o.status+'">'+stLabel(o.status)+'</i></span>'+
         '</button>'+
-        '<button type="button" class="ad-tg" data-toggle="'+esc(o.id)+'" data-status="'+esc(o.status)+'">'+(o.status==='refunded'?'결제완료로':'환불 처리')+'</button>'+
+        '<span class="ad-bar">'+
+          '<button type="button" class="ad-tg" data-toggle="'+esc(o.id)+'" data-status="'+esc(o.status)+'">'+(o.status==='refunded'?'결제완료로':'환불 처리')+'</button>'+
+          '<button type="button" class="ad-tg ad-cp" data-copy="'+esc(o.id)+'"'+(o.access_token?'':' disabled')+'>다시 보기 링크</button>'+
+        '</span>'+
       '</div>';
   });
   h+='</div>';
@@ -2337,8 +2340,16 @@ function renderAdminRows(){
   $$('#admRows .ad-main').forEach(function(b){
     b.addEventListener('click',function(){ openAdminOrder(b.getAttribute('data-order')); });
   });
-  $$('#admRows .ad-tg').forEach(function(b){
+  $$('#admRows [data-toggle]').forEach(function(b){
     b.addEventListener('click',function(){ setOrderStatus(b.getAttribute('data-toggle'),b.getAttribute('data-status')); });
+  });
+  $$('#admRows [data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-copy'), o=null, i;
+      for(i=0;i<(ADM.orders||[]).length;i++){ if(String(ADM.orders[i].id)===String(id)){ o=ADM.orders[i]; break; } }
+      if(!o){ alert('주문을 찾지 못했습니다.'); return; }
+      copyText(returnURL(o),b);
+    });
   });
 }
 function openAdminOrder(id){
