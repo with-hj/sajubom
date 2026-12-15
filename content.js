@@ -158,6 +158,24 @@ function pillarDetail(R){
 }
 /* 결과지 맨 위의 근거 상자 — 사주 용어 없이, 이 풀이가 무엇을 보고 쓴 글인지만 적는다 */
 var REL_WORD2={'육합':'어울림','삼합':'큰 어울림','방합':'한쪽으로 모임','충':'부딪힘','형':'얽힘','파':'끊김','해':'어긋남','원진':'서운함','동일':'같은 글자','무난':'무난함'};
+function relBrief(R,tab){
+  var d=S.deep(R);
+  if(!d.branchRels.length&&!d.stemRels.length)
+    return '<p>네 기둥 사이에 서로 어울리거나 부딪히는 자리가 없습니다. 각 글자가 제 몫을 하는 구조라, 관계에서도 간섭이 적은 편입니다.</p>';
+  var g={};
+  d.branchRels.forEach(function(r){ g[r.type]=(g[r.type]||0)+1; });
+  var parts=Object.keys(g).map(function(k){ return (REL_WORD2[k]||k)+' '+g[k]+'곳'; }).join(' · ');
+  var T={
+    love:'이 관계가 연애에서도 그대로 나옵니다. 끌리는 방식과 부딪히는 방식이 여기서 정해집니다.',
+    sseom:'썸에서도 이 관계가 먼저 드러납니다. 어울리는 자리는 빨리 가까워지고, 부딪히는 자리는 말이 자주 어긋납니다.',
+    reunion:'재회에서도 이 관계가 반복됩니다. 부딪히는 자리가 겹치면 같은 장면이 다시 옵니다.',
+    couple:'두 사람이 같이 살 때 이 관계가 생활의 마찰로 나타납니다.',
+    wedding:'결혼 준비와 초기 생활에서 이 관계가 갈등의 씨앗이 됩니다.',
+    divorce:'위기가 오는 방식도 이 관계를 따라갑니다. 같은 자리에서 두 번 흔들립니다.',
+    startup:'사업에서도 이 관계가 그대로 나옵니다. 부딪히는 자리에서 거래가 끊깁니다.'
+  };
+  return '<p>네 기둥 사이에는 <b>'+parts+'</b>이 있습니다. '+(T[tab]||'이 관계가 이 사주의 방향을 정합니다.')+' 자리별 풀이는 「나의 사주 읽기」 1장에 있습니다.</p>';
+}
 function facts(R){
   var d=S.deep(R), c=d.c;
   var rel=d.branchRels.length?d.branchRels.map(function(r){return (REL_WORD2[r.type]||r.type)+'('+posW(r.a)+'·'+posW(r.b)+')';}).join(' · '):'없음';
@@ -190,7 +208,7 @@ window.CH={P:P,H:H,UL:UL,K:K,hl:hl,posW:posW,elB:elB,stemB:stemB,brB:brB,bj:bj,s
   kidOf:kidOf,noKids:noKids,singleOf:singleOf,pillars:pillars,elMeter:elMeter,godTable:godTable,
   seunTable:seunTable,monthsBlock:monthsBlock,daeunTable:daeunTable,gaewunBlock:gaewunBlock,
   riskyMonths:riskyMonths,riskyMonthsText:riskyMonthsText,elCount:elCount,yearOfStar:yearOfStar,
-  partnerChart:partnerChart,pillarDetail:pillarDetail,facts:facts,luckYears:luckYears,luckMonths:luckMonths,gz:gz,gzP:gzP,gzS:gzS,S:S};
+  partnerChart:partnerChart,pillarDetail:pillarDetail,facts:facts,relBrief:relBrief,luckYears:luckYears,luckMonths:luckMonths,gz:gz,gzP:gzP,gzS:gzS,S:S};
 
 /* =====================================================================
    5대 테마 · 세부 탭

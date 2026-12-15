@@ -63,7 +63,7 @@ function pg1(R,c,input,name){
   h+=H('달로 보는 창');
   var ms=starMonths(R,input,12);
   h+='<p>'+(ms.length?('앞으로 12개월 중 <b>'+ms.map(function(o){return o.y+'.'+C.n2(o.m);}).join(', ')+'</b>이 '+starName(input)+'이 도는 달입니다. 이 달들은 몸의 컨디션을 가장 잘 만들어두면 좋습니다.'):'앞으로 12개월에는 자녀성이 도는 달이 뚜렷하지 않습니다. 이때는 달보다 몸의 주기를 먼저 안정시키세요.')+'</p>';
-  h+='<p>지금 대운은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b>입니다. '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]===star?'대운이 자녀성을 데리고 있는 10년이라 세운이 두드리는 해가 더 또렷합니다.':'대운에는 자녀성이 없어, 세운이 오는 해에 몸을 미리 세워두는 쪽이 효율적입니다.')+'</p>';
+  h+='<p>아이를 맞는 시계로 보면 지금은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b> 구간입니다. '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]===star?'대운이 자녀성을 데리고 있는 10년이라 세운이 두드리는 해가 더 또렷합니다.':'대운에는 자녀성이 없어, 세운이 오는 해에 몸을 미리 세워두는 쪽이 효율적입니다.')+'</p>';
   return h+K('한 줄','시기는 <b>문</b>이고, 준비는 <b>몸</b>입니다. 문이 열리는 해에 몸이 준비되어 있어야 합니다.');
 }
 function pg2(R,c,input,name){
@@ -127,7 +127,7 @@ function tg1(R,c,input,name){
   var sik=S.mod(R.dayEl+1,5);
   var h=H('배 속 아이의 결')+'<p>이 사주에서 아이의 자리는 '+elB(sik)+'입니다. 배 속에서 먼저 받는 기운이 <b>'+S.EL_KO[sik]+'</b>이라, 태어난 뒤 그 결이 아이의 첫 성격이 됩니다.</p>';
   h+=H('태교의 방향')+'<p>이 사주는 <b>'+S.EL_KO[sik]+'</b>의 결을 배 속에서 먼저 받습니다. '+S.EL_DEEP[sik].color+' 계열, '+S.EL_DEEP[sik].dir+' 방향, '+S.EL_DEEP[sik].food+' 쪽이 태교의 재료가 됩니다.</p>';
-  h+=H('엄마의 마음')+'<p>준비하는 동안 엄마의 <b>'+S.EL_DEEP[c.leastI].part+'</b> 쪽이 먼저 지칩니다. 이 사주는 특히 '+S.SEASON_RHYTHM[c.leastI][0]+'에 마음이 가라앉기 쉽습니다. 그때는 결정을 미루고 몸을 먼저 데우세요.</p>';
+  h+=H('엄마의 마음')+'<p>준비하는 동안 엄마의 <b>'+S.EL_DEEP[c.leastI].part+'</b> 쪽이 먼저 지칩니다. 그 부위가 조이면 일정을 줄이라는 신호로 읽으세요. 이 사주는 결정을 미루고 몸을 먼저 데우세요.</p>';
   return h+K('한 줄','태교는 <b>엄마의 리듬</b>입니다. 완벽한 것보다 같은 시간에 같은 것을 반복하세요.');
 }
 function tg2(R,c,input,name){
@@ -172,7 +172,7 @@ function ch1(R,c,input,name){
     var el=S.mod(R.dayEl+1,5);
     h+='<p>아이의 생년월일이 비어 있어, 이 사주의 자녀성 '+elB(el)+'으로 아이의 결을 읽습니다. 생년월일을 넣으면 그 아이의 원국으로 정확히 풀어드립니다.</p>';
     h+='<p>'+S.CHILD_NATURE_EL[el]+'</p>';
-    h+=H('부모가 먼저 알 것')+'<p>이 사주는 아이에게 <b>'+S.EL_PERSON[el]+'</b> 같은 인상을 줍니다. '+S.CHILD_PARENT_REL['give']+'</p>';
+    h+=H('부모가 먼저 알 것')+'<p>이 사주는 아이에게 <b>'+S.EL_PERSON[el]+'</b> 같은 인상을 줍니다. 그래서 아이가 먼저 말을 걸어올 때, 하던 일을 멈추고 눈을 맞추는 것이 이 아이에게 가장 큰 신호가 됩니다.</p>';
   }
   return h+K('한 줄','아이는 부모의 방식으로 빚어지는 존재가 아니라, 자기 결을 가지고 오는 존재입니다.');
 }
@@ -218,7 +218,7 @@ function ch5(R,c,input,name){
     h+='<p>아이에게 가장 얇은 기운은 '+elB(cc.c.leastI)+'이고, 그 자리는 <b>'+S.EL_DEEP[cc.c.leastI].part+'</b>입니다. 부모가 이 결의 환경('+S.EL_DEEP[cc.c.leastI].color+', '+S.EL_DEEP[cc.c.leastI].dir+')을 만들어주는 것이 가장 큰 도움이 됩니다.</p>';
   } else {
     h+='<p>아이의 생년월일을 넣으면 엄마·아빠와의 궁합을 실제 글자로 계산합니다. 지금은 이 사주가 아이와 만나는 자리부터 봅니다.</p>';
-    h+='<p>자녀성은 '+elB(S.mod(R.dayEl+1,5))+'이고, 이 사주는 아이에게 <b>'+S.EL_PERSON[S.mod(R.dayEl+1,5)]+'</b> 같은 인상을 줍니다. '+S.CHILD_PARENT_REL['give']+'</p>';
+    h+='<p>자녀성은 '+elB(S.mod(R.dayEl+1,5))+'이고, 이 사주는 아이에게 <b>'+S.EL_PERSON[S.mod(R.dayEl+1,5)]+'</b> 같은 인상을 줍니다. 부모의 기운이 아이를 살리는 구조라, 아이는 이 사람의 표정에서 안정을 읽습니다.</p>';
   }
   h+=H('부모-아이 사이의 규칙')+UL(['아이의 말을 <b>끝까지</b> 듣고 조언은 한 번만','하루 15분은 아이가 정하는 시간','아이의 기질을 고치려는 말 대신 그 기질이 살아날 자리 만들기']);
   return h+K('한 줄','아이에게 가장 좋은 것은 <b>부모의 일관된 태도</b>입니다.');
