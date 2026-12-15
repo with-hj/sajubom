@@ -393,7 +393,7 @@ function monthPages(){
     /* 달마다 주별 순서를 돌려 같은 십성이 다시 와도 같은 네 줄이 나오지 않게 */
     var rot=mp.branch%4; wk=wk.slice(rot).concat(wk.slice(0,rot));
     var gz=gzP(mp.stem,mp.branch);
-    var cell=function(key,label){ return '<b>'+gz+'</b>월의 '+label+S.josaP(label.slice(-1),'은는')+' '+G[key]+' — '+Bb[key]+'.'; };
+    var cell=function(key,label){ return '이 달의 '+label+S.josaP(label.slice(-1),'은는')+' '+G[key]+' — '+Bb[key]+'.'; };
     push(page('17 / 2027',secLabel('17','2027 MONTHLY · '+m+'월')+'<h1><span class="accent">2027년 '+m+'월</span><br>'+gz+' · '+g+'</h1>'+
       '<p class="lead">'+m+'월 — '+name_of_month(m)+'. 이 달은 이 사람에게 <b>'+REL_SHORT[tag]+'</b>이고, 중심 기운은 <b>'+g+'</b>입니다.</p>'+
       '<p>'+season+' '+tip+(relNote?' '+relNote:'')+'</p>'+
