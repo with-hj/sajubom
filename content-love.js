@@ -206,9 +206,9 @@ function pt3(R,c,input,name){
 }
 function pt4(R,c,input,name){
   var h='<p>이 사주의 매력은 꾸밈이 아니라 <b>결</b>에서 나옵니다. '+S.LOVE_CHARM[R.dayEl]+'</p>';
-  h+=H('매력이 커지는 조건')+UL(['잠을 충분히 잔 날의 얼굴','내 이야기를 한 가지 준비해두는 것',S.elTxt(c.yongEl)+' 색 소품 하나 — '+S.EL_DEEP[c.yongEl].color]);
+  h+=H('매력이 커지는 조건')+UL(['잠을 충분히 잔 날의 얼굴','내 이야기를 한 가지 준비해두는 것',S.elTxt(c.yongEl)+' 기운이 도는 달에 사람을 만나기 — 표정이 먼저 살아납니다']);
   h+=H('매력이 죽는 조건')+'<p>상대의 반응을 재는 순간입니다. 이 사주는 확인하려고 할수록 말이 무거워집니다.</p>';
-  return h+K('개운',S.EL_DEEP[c.yongEl].habit+' — 몸이 편하면 표정이 먼저 달라집니다.');
+  return h+K('개운','몸이 편한 날의 표정이 가장 큰 매력입니다. '+S.elTxt(c.yongEl)+' 기운이 오르는 달에 사람을 만나세요.');
 }
 function pt5(R,c,input,name){
   var h=H('설레는 사람')+'<p>'+S.LOVE_ATTRACT[R.dayEl]+'</p>';
@@ -274,7 +274,7 @@ function lv2(R,c,input,name){
   var star=lvStar(input), ys=lvStarYears(R,star), hs=lvHapYears(R,5);
   var h=H('배우자성이 들어오는 해');
   h+='<p>인연의 문은 '+lvStarTitle(input)+'이 세운으로 들어오는 해에 열립니다. '+(ys.length
-    ? '앞으로 다섯 해 중 <b>'+ys.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b> 가운데 <b>'+ys[0].y+'년</b>이 그 해입니다. '+window.CYV.whyYear('reunion',ys[0])
+    ? (ys.length>1?'앞으로 다섯 해 중 <b>'+ys.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b> 가운데 <b>'+ys[0].y+'년</b>이 첫 문입니다. ':'<b>'+ys[0].y+'년 '+ys[0].gz+'</b>이 그 해입니다. ')+window.CYV.whyYear('reunion',ys[0])
     : '앞으로 다섯 해에는 '+lvStarTitle(input)+'이 세운에 뚜렷하게 서지 않습니다. 이 시기는 기다림보다 <b>내 생활을 세우는 쪽</b>이 맞습니다. 만남은 그릇이 커진 뒤에 옵니다.')+'</p>';
   h+=H('일지가 열리는 해')+'<p>'+(hs.length
     ? '<b>'+hs.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>은 일지와 합이 걸리는 해입니다. 배우자궁이 열리는 때라 소개·만남·고백이 자연스럽게 이어집니다.'
@@ -325,10 +325,10 @@ function lv5(R,c,input,name){
   var h='<p>연애운은 매력의 크기보다 <b>매력이 보이는 방식</b>에서 갈립니다. 이 사주는 꾸밈보다 결로 기억되는 사람입니다.</p>';
   h+=H('이 사주가 기억되는 지점')+'<p>'+S.LOVE_CHARM[R.dayEl]+'</p>';
   h+='<p>이 사주는 <b>'+S.DAY_MASTER[R.dStem][0]+'</b> 쪽이라, 처음 만난 사람은 그 온기를 먼저 기억합니다. 그 인상이 첫 만남의 절반입니다.</p>';
-  h+=H('매력이 커지는 조건')+window.CH.UL(['잠을 충분히 잔 날의 얼굴 — 이 사주는 피로가 표정에 먼저 나옵니다','내 이야기 한 가지를 준비해 두는 것 — 준비된 사람은 말이 짧아도 남습니다',S.elTxt(c.yongEl)+' 색 소품 하나 — '+S.EL_DEEP[c.yongEl].color]);
+  h+=H('매력이 커지는 조건')+window.CH.UL(['잠을 충분히 잔 날의 얼굴 — 이 사주는 피로가 표정에 먼저 나옵니다','내 이야기 한 가지를 준비해 두는 것 — 준비된 사람은 말이 짧아도 남습니다',S.elTxt(c.yongEl)+' 기운이 도는 달에 밖에 나가기 — 같은 얼굴도 다른 온도로 보입니다']);
   h+=H('매력이 죽는 조건')+'<p>상대의 반응을 재는 순간입니다. 이 사주는 확인하려고 할수록 말이 무거워지고, 무거운 말은 설렘을 지웁니다. '+S.LOVE_SHADOW[R.dayEl]+'</p>';
   h+=H('첫 만남의 순서')+window.CH.UL(['첫 대화 — 질문은 하나, 답은 짧게','두 번째 — 내 이야기를 한 조각 꺼내기','세 번째 — 만남을 내가 한 번 잡아보기']);
-  return h+K('개운',S.EL_DEEP[c.yongEl].habit+' — 몸이 편하면 표정이 먼저 달라집니다.');
+  return h+K('개운','몸이 편한 날의 표정이 가장 큰 매력입니다. '+S.elTxt(c.yongEl)+' 기운이 오르는 달에 사람을 만나세요.');
 }
 function lv6(R,c,input,name){
   var h='<p>이 사주가 반복하는 장면의 출발점은 일지 '+brB(R.dBranch)+'입니다. 그 자리의 성향이 관계에서 같은 방식으로 되풀이됩니다.</p>';
