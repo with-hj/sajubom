@@ -322,7 +322,7 @@ function coverPage(){
   return '<section class="pg cover"><div class="art" style="background-image:url(./assets/cover-art.jpg)"></div><div class="veil"></div><div class="frame"><i></i></div>'+
     '<div class="inner"><div><div class="cover-brand">사주봄</div>'+
     '<div class="han">인생사주 리포트</div><div class="rule"></div><div class="sub">PREMIUM LIFE REPORT</div></div>'+
-    '<div class="epi"><span class="orn"></span><p>여덟 글자에 새겨진 하늘의 뜻을<br>한 사람의 설계도로 옮겼습니다</p></div>'+
+    '<div class="epi"><span class="orn"></span><p>여덟 글자에 새겨진 하늘의 뜻을 풀어,<br>당신 인생의 봄날을 전해드립니다</p></div>'+
     '<div class="box"><div class="nm">'+esc(B.name)+'</div>'+
     '<div class="d">'+R.y+'.'+n2(R.m)+'.'+n2(R.d)+(R.hasTime?' · '+hourText(R):' · 시간 모름')+'<br>'+
     gzP(R.dStem,R.dBranch)+'일주 · '+S.ILJU[R.dIdx][0]+'</div></div>'+
