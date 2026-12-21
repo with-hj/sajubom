@@ -12,7 +12,7 @@ window.DEEP=window.DEEP||{};
 
 function mod(n,m){return ((n%m)+m)%m;}
 function n2(n){return n<10?'0'+n:''+n;}
-function iko(i){return S.EL_KO[i];}
+function iko(i){return S.EL_KO[i]+'('+S.EL_HAN[i]+')';}
 function j(s,pair){ return S.josaP(String(s),pair); }
 
 /* ---------------- 테마별 적용 문단 ---------------- */
@@ -159,14 +159,14 @@ function chLife3(R,c,input,name){
   var bd=S.bestDaeun(R,c), bn=d[bd.i], bg=S.tenGod(R.dStem,bn.idx%10);
   var h='<p>한 사람의 인생은 한 줄로 흐르지 않습니다. 같은 사주라도 <b>어느 10년에 무엇이 들어오는지</b>에 따라 전반부와 후반부의 얼굴이 달라집니다. 이 사주의 대운을 세 구간으로 묶어 평생의 큰 흐름을 먼저 보겠습니다.</p>';
   h+='<p><b>초년·청년기</b> '+line(youth)+'</p>';
-  h+='<p>'+(youth.length?youth.map(function(o){return o.key;}).join('·'):'자립')+'의 시기입니다. 이 구간의 대운은 '+(youth.length?youth.map(function(o){return o.g;}).join(', '):'비겁')+'으로 흐르고, 여기서 만들어진 습관이 평생의 기본값이 됩니다. 이 시기에 <b>돈을 버는 기술</b>보다 <b>일하는 태도</b>를 배우면 뒤가 편합니다.</p>';
+  h+='<p>'+(youth.length?youth.map(function(o){return o.key;}).join('·'):'자립')+'의 시기입니다. 이 구간의 대운은 '+S.josaRo(youth.length?youth.map(function(o){return o.g;}).join(', '):'비겁')+' 흐르고, 여기서 만들어진 습관이 평생의 기본값이 됩니다. 이 시기에 <b>돈을 버는 기술</b>보다 <b>일하는 태도</b>를 배우면 뒤가 편합니다.</p>';
   h+='<p><b>중년기</b> '+line(mid)+'</p>';
   h+='<p>'+(mid.length?mid.map(function(o){return o.key;}).join('·'):'확장')+'의 시기입니다. 이 구간에 '+(mid.length?mid.map(function(o){return o.g;}).join(', '):'재성')+'이 들어오면서 실제로 판이 커집니다. 가족과 일이 동시에 무거워지는 때라, 무엇을 내려놓을지 결정하는 것이 무엇을 얻을지보다 중요해집니다.</p>';
   h+='<p><b>노후</b> '+line(late)+'</p>';
   h+=H('노후의 자리');
   if(late.length){
     var lg=late[late.length-1];
-    h+='<p>마지막 구간은 '+late.map(function(o){return o.g;}).join(' → ')+'으로 흐릅니다. 마지막 10년의 결은 <b>'+lg.key+'</b>입니다. '+window.CYV.dline('estate',lg.g,d[d.length-1])+' 이 시기의 돈은 버는 돈이 아니라 <b>지키는 돈</b>이 되고, 관계는 넓히는 관계가 아니라 <b>남길 관계</b>가 됩니다.</p>';
+    h+='<p>마지막 구간은 '+S.josaRo(late.map(function(o){return o.g;}).join(' → '))+' 흐릅니다. 마지막 10년의 결은 <b>'+lg.key+'</b>입니다. '+window.CYV.dline('estate',lg.g,d[d.length-1])+' 이 시기의 돈은 버는 돈이 아니라 <b>지키는 돈</b>이 되고, 관계는 넓히는 관계가 아니라 <b>남길 관계</b>가 됩니다.</p>';
   } else {
     h+='<p>대운 정보가 짧아 노후 구간은 원국으로 대신 읽습니다. 일간의 결이 '+S.ILJU[R.dIdx][2]+'인 사람은 나이가 들어도 손에서 일을 놓지 않을 때 가장 건강합니다.</p>';
   }
@@ -182,7 +182,7 @@ function chHealth(R,c,input,name){
   var dEl=R.dayEl, least=c.leastI, y=c.yongEl;
   var h='<p>명리에서 몸은 오행의 균형을 그대로 닮습니다. 이 사주는 일간이 <b>'+iko(dEl)+'</b>이고, 그 기운이 가장 약한 쪽은 <b>'+iko(least)+'</b>입니다. 그래서 몸의 신호도 늘 같은 자리에서 먼저 옵니다.</p>';
   h+=H('타고난 약한 자리');
-  h+='<p>'+iko(least)+j(iko(least),'이가')+' 얇으면 <b>'+S.EL_DEEP[least].part+'</b>'+j(S.EL_DEEP[least].part,'이가')+' 먼저 예민해집니다. 그 부위가 조이거나 건조해지면 그 달의 일정을 줄이라는 신호로 읽으세요.</p>';
+  h+='<p>'+iko(least)+j(S.EL_KO[least],'이가')+' 얇으면 <b>'+S.EL_DEEP[least].part+'</b>'+j(S.EL_DEEP[least].part,'이가')+' 먼저 예민해집니다. 그 부위가 조이거나 건조해지면 그 달의 일정을 줄이라는 신호로 읽으세요.</p>';
   h+='<p>이건 진단이 아니라 <b>경향</b>입니다. 같은 증상이 반복된다면 그때가 이 기운이 바닥난 신호라고 읽으면 됩니다.</p>';
   h+=H('계절의 리듬');
   var sw=S.SEASON_RHYTHM[least][0].split(' ·')[0];

@@ -66,7 +66,7 @@ function mo2(R,c,input,name){
   ]);
   h+=H('막는 방법 — 이 사주에게 맞는 것');
   h+='<p>큰 결심보다 <b>구조</b>입니다. 통장을 셋으로 나누세요 — 쓰는 통장, 쌓는 통장, 비상 통장. 이 사주는 필요한 기운이 '+elK(d.yong)+'이고, 쌓는 통장의 이름에 '+S.EL_DEEP[d.yong].color+' 계열을 쓰면 의식이 유지됩니다.</p>';
-  h+='<p>기신 '+EL_KO[g]+S.josaP(EL_KO[g],'이가')+' 도는 달에는 <b>큰 결제를 2주 미루는 규칙</b> 하나만 더하세요. 이 사주는 2주만 지나면 절반은 사지 않습니다.</p>';
+  h+='<p>기신 '+elK(g)+S.josaP(EL_KO[g],'이가')+' 도는 달에는 <b>큰 결제를 2주 미루는 규칙</b> 하나만 더하세요. 이 사주는 2주만 지나면 절반은 사지 않습니다.</p>';
   return h+K('한 줄','들어오는 것보다 <b>새는 곳</b>을 먼저 막으세요. 이 사주는 버는 힘보다 지키는 구조가 약합니다.');
 }
 function mo3(R,c,input,name){
@@ -84,8 +84,8 @@ function mo3(R,c,input,name){
     if(r.grp==='관성') whyShort.push('관성(자리·계약)');
     if(r.grp==='식상') whyShort.push('식상(만들 것)');
     if(r.grp==='비겁') whyShort.push('비겁(내 힘)');
-    if(r.yong) whyShort.push('용신 '+EL_KO[d.yong]);
-    if(r.gi) whyShort.push('기신 '+EL_KO[d.gisin]);
+    if(r.yong) whyShort.push('용신 '+elK(d.yong));
+    if(r.gi) whyShort.push('기신 '+elK(d.gisin));
     if(r.isGong) whyShort.push('공망');
     if(r.rels.length) whyShort.push(r.rels.map(function(x){return x.pos+' '+x.type;}).join('·'));
     h+='<tr><td><b>'+r.y+'</b></td><td>'+r.gz+' · '+r.g+'</td><td style="font-size:13px">'+r.short+' — '+(whyShort.length?whyShort.join(', '):'특별한 자극 없음')+'</td></tr>';
@@ -141,7 +141,7 @@ function mo4(R,c,input,name){
 function md5(R,c,input,name){
   var d=D(R), w=d.docu;
   var h='<p>문서운과 부동산 취득운은 재물의 크기와 <b>다른 축</b>입니다. 돈이 많아도 등기와 계약에서 새면 남지 않고, 돈이 적어도 문서가 정확하면 자산이 됩니다. 명리에서는 <b>인성(문서·계약·등기)</b> · <b>관성(명의·관청·법적 효력)</b> · <b>재성(실물·자금)</b> 세 축의 균형과, 그 글자가 <b>공망·충·형</b>에 걸렸는지로 봅니다.</p>';
-  h+='<div class="ch-key" style="margin-bottom:10px"><b>문서·부동산 취득 지수 '+w.score+' / 100 · '+w.grade+'</b><span>인성 '+w.inCnt+' · 관성 '+w.gwanCnt+' · 재성 '+w.jaeCnt+' · 토 '+w.toCnt+'</span></div>';
+  h+='<div class="ch-key" style="margin-bottom:10px"><b>문서·부동산 취득 지수 '+w.score+' / 100 · '+w.grade+'</b><span>인성 '+w.inCnt+' · 관성 '+w.gwanCnt+' · 재성 '+w.jaeCnt+' · 토(土) '+w.toCnt+'</span></div>';
   h+=H('이 사주가 문서를 다루는 구조');
   h+='<ul>';
   h+='<li><b>인성 '+w.inCnt+'개</b>(정인 '+w.jeong+' · 편인 '+w.pyeon+') — '+(w.inCnt===0?'문서를 “나중에” 보는 구조입니다. 계약서·등기부를 읽는 습관 자체를 만들어야 합니다.':(w.inCnt<=2?'문서를 읽고 남기는 힘이 적당히 있습니다. 확인 목록만 정해두면 충분합니다.':'문서가 많은 사주입니다. 검토가 길어져 <b>타이밍을 놓치는</b> 쪽이 위험합니다.'))+'</li>';
@@ -181,7 +181,7 @@ function mo5(R,c,input,name){
      '<tr><td>수입이 들어온 날</td><td>절반을 쌓는 통장으로 이동</td><td>'+(R.strength==='강'?'힘이 넘쳐 손에 있으면 바로 씁니다':'재성이 얇아 남겨두지 않으면 사라집니다')+'</td></tr>'+
      '<tr><td>주 1회</td><td>지출 10분 점검 — 구독·약속 확인</td><td>'+c.topGrp+'의 결이 새는 곳이 여기입니다</td></tr>'+
      '<tr><td>월 1회</td><td>고정 지출 하나 줄이기</td><td>구조를 바꾸는 유일한 방법</td></tr>'+
-     '<tr><td>기신 '+EL_KO[d.gisin]+'의 달</td><td>큰 결제 2주 미루기</td><td>2주면 절반은 사지 않습니다</td></tr>'+
+     '<tr><td>기신 '+elK(d.gisin)+'의 달</td><td>큰 결제 2주 미루기</td><td>2주면 절반은 사지 않습니다</td></tr>'+
      '<tr><td>분기 1회</td><td>큰 지출 계획 세우기</td><td>충동과 분리하기</td></tr>'+
      '<tr><td>연 1회</td><td>보험·연금·세금 점검</td><td>이 사주가 가장 미루는 일</td></tr></table>';
   h+=H('공간의 처방')+'<p>'+S.EL_DEEP[d.yong].space+'. '+S.EL_DEEP[d.yong].item+' — 이 사주는 눈에 보이는 것으로 의식을 유지합니다.</p>';
@@ -277,7 +277,7 @@ function jb4(R,c,input,name){
   h+='<p>귀인은 돕는 사람이 아니라 <b>나를 쓰는 자리에 데려다주는 사람</b>입니다. 이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 '+window.CQ.gn(c.topGrp)+' 쪽을 알아봐 주는 사람에게서 기회가 옵니다.</p>';
   if(cheon.length) h+='<p><b>천을귀인</b>이 '+cheon.map(function(s){return s.pos;}).join('·')+'에 있습니다. '+cheon[0].txt+' 이 자리는 <b>내가 설명해야 하는 자리</b>에서 작동합니다. 말로 정리해 누군가에게 보여줄 때, 그 사람이 “그거면 되겠네”라고 말해줍니다.</p>';
   if(mun.length) h+='<p><b>문창</b>이 '+mun.map(function(s){return s.pos;}).join('·')+'에 있습니다. '+mun[0].txt+'</p>';
-  h+='<p>귀인의 결은 '+elK(d.yong)+'입니다. '+S.EL_KO[d.yong]+'의 결을 가진 사람 — '+S.EL_PERSON[d.yong]+' — 이 귀인이고, '+S.EL_DEEP[d.yong].dir+' 방향의 모임, '+S.EL_DEEP[d.yong].color+' 계열의 자리에서 만나기 쉽습니다.</p>';
+  h+='<p>귀인의 결은 '+elK(d.yong)+'입니다. '+elK(d.yong)+'의 결을 가진 사람 — '+S.EL_PERSON[d.yong]+' — 이 귀인이고, '+S.EL_DEEP[d.yong].dir+' 방향의 모임, '+S.EL_DEEP[d.yong].color+' 계열의 자리에서 만나기 쉽습니다.</p>';
   h+='<p>반대로 기신 '+elK(d.gisin)+'의 사람('+S.EL_PERSON[d.gisin]+')과 오래 경쟁하면 잘해도 지칩니다.</p>';
   h+=H('귀인을 만나는 자리')+UL([
     '내가 <b>설명해야 하는</b> 자리 — 말로 정리할 때 사람이 알아봅니다',
@@ -532,7 +532,7 @@ function st8(R,c,input,name){
 /* ---------------- 부동산 · 문서운 (v51 신설 탭) ---------------- */
 function es1(R,c,input,name){
   var d=D(R), w=d.docu;
-  var h='<p>내 집 마련은 <b>돈의 크기</b>보다 <b>명의·등기·자금 순서</b>로 결정됩니다. 이 사주는 인성 '+w.inCnt+' · 관성 '+w.gwanCnt+' · 재성 '+w.jaeCnt+' · 토 '+w.toCnt+'개로, 문서·부동산 구조 지수가 <b>'+w.score+'점 · '+w.grade+'</b>입니다.</p>';
+  var h='<p>내 집 마련은 <b>돈의 크기</b>보다 <b>명의·등기·자금 순서</b>로 결정됩니다. 이 사주는 인성 '+w.inCnt+' · 관성 '+w.gwanCnt+' · 재성 '+w.jaeCnt+' · 토(土) '+w.toCnt+'개로, 문서·부동산 구조 지수가 <b>'+w.score+'점 · '+w.grade+'</b>입니다.</p>';
   h+='<div class="ch-key" style="margin-bottom:10px"><b>내 집 마련 지수 '+w.score+' / 100</b><span>인성(등기) '+w.inCnt+' · 관성(명의) '+w.gwanCnt+' · 재성(자금) '+w.jaeCnt+'</span></div>';
   h+=H('이 사주가 집을 사는 방식');
   h+='<p>'+(w.inCnt>=1&&w.gwanCnt>=1&&w.jaeCnt>=1?'세 요소가 모두 있어 <b>사서 명의를 넘기는 순서</b>가 자연스럽습니다. 계약서와 등기만 직접 확인하면 됩니다.':(w.jaeCnt===0?'재성이 얇아 <b>현금을 모아 한 채</b>가 맞습니다. 여러 채를 돌리는 방식은 이 사주에 맞지 않습니다.':(w.gwanCnt===0?'관성이 없어 <b>명의·등기 절차</b>에서 실수가 나기 쉽습니다. 등기 접수는 반드시 직접 확인하세요.':'인성·재성은 있는데 관성이 얇아, <b>계약은 되지만 명의가 늦어지는</b> 구조입니다.')))+'</p>';

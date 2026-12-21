@@ -59,7 +59,7 @@ function elMeter(R){
   var h='<div class="elbar">';
   for(var i=0;i<5;i++) h+='<i style="width:'+Math.max(1.5,R.pct[i])+'%;background:'+S.EL_COLOR[i]+'"></i>';
   h+='</div><div class="el5">';
-  for(var j=0;j<5;j++) h+='<span><i style="background:'+S.EL_COLOR[j]+'"></i>'+S.EL_KO[j]+' '+R.pct[j].toFixed(1)+'%</span>';
+  for(var j=0;j<5;j++) h+='<span><i style="background:'+S.EL_COLOR[j]+'"></i>'+S.EL_KO[j]+'('+S.EL_HAN[j]+') '+R.pct[j].toFixed(1)+'%</span>';
   return h+'</div>';
 }
 function godTable(c){
@@ -183,7 +183,7 @@ function facts(R){
   var gm=d.gmHits.length?d.gmHits.map(function(x){return posW(x.pos)+'가';}).join('·')+' 비어 있음':'비어 있는 자리 없음';
   return '<div class="ch-key" style="margin:2px 0 12px"><b>이 풀이가 본 것</b><span>'+
     gzP(R.dStem,R.dBranch)+'일주 · 기운은 '+(R.strength==='강'?'강한 편':(R.strength==='약'?'약한 편':'고른 편'))+
-    ' · 채우면 좋은 기운 '+S.EL_KO[d.yong]+' · 조심할 기운 '+S.EL_KO[d.gisin]+'<br>기둥 사이 '+rel+' · '+gm+' · 타고난 표시 '+sal+'</span></div>';
+    ' · 채우면 좋은 기운 '+S.EL_KO[d.yong]+'('+S.EL_HAN[d.yong]+') · 조심할 기운 '+S.EL_KO[d.gisin]+'('+S.EL_HAN[d.gisin]+')<br>기둥 사이 '+rel+' · '+gm+' · 타고난 표시 '+sal+'</span></div>';
 }
 function luckYears(R,n){
   var out=[];

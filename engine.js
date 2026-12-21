@@ -929,6 +929,7 @@ function chartCtx(R){
 
 function hasJong(s){var c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&((c-0xAC00)%28)!==0;}
 function josaP(s,pair){return hasJong(s)?pair[0]:pair[1];}
+function josaRo(s){s=String(s==null?'':s);var c=s.charCodeAt(s.length-1);var h=c>=0xAC00&&c<=0xD7A3;var r=h&&((c-0xAC00)%28)===8;return s+((h&&!r&&((c-0xAC00)%28)!==0)?'으로':'로');}
 function eko(i){return EL_KO[i]+'('+EL_HAN[i]+')';}
 function tagEl(i){return '<b style="color:'+elColor(i)+'">'+eko(i)+'</b>';}
 
@@ -3689,7 +3690,7 @@ healthExtra:healthExtra,
 iga:iga,
 jdKST:jdKST,
 jdn:jdn,
-josaP:josaP,
+josaP:josaP,josaRo:josaRo,
 keyMonths:keyMonths,
 lLeapDays:lLeapDays,
 lLeapMonth:lLeapMonth,

@@ -18,15 +18,15 @@ function cp1(R,c,input,name){
   if(pc){
     var R2=pc.R, sc=S.coupleScore(R,R2), dd2=S.deep(R2);
     h+='<div class="ch-key" style="margin-bottom:12px"><b>기본 궁합 '+sc.s+'점</b><span>'+sc.notes.join(' · ')+'</span></div>';
-    h+='<p>두 사람의 일간은 '+stemB(R.dStem)+'과 '+stemB(R2.dStem)+'. '+S.DAY_MASTER[R.dStem][0]+'와 '+S.DAY_MASTER[R2.dStem][0]+'가 만나는 구조입니다.</p>';
+    var dm1=S.DAY_MASTER[R.dStem][0], dm2=S.DAY_MASTER[R2.dStem][0]; h+='<p>두 사람의 일간은 '+stemB(R.dStem)+S.josaP(S.STEM_KO[R.dStem],'과와')+' '+stemB(R2.dStem)+'. '+dm1+S.josaP(dm1,'과와')+' '+dm2+S.josaP(dm2,'이가')+' 만나는 구조입니다.</p>';
     h+=H('일간이 만나는 자리');
-    h+='<p>'+(S.generates(R2.dayEl,R.dayEl)?'상대의 '+S.EL_KO[R2.dayEl]+' 기운이 이 사주의 '+S.EL_KO[R.dayEl]+'을 살립니다. 상대가 먼저 움직일 때 관계가 부드러워집니다.':(S.generates(R.dayEl,R2.dayEl)?'이 사주의 '+S.EL_KO[R.dayEl]+' 기운이 상대의 '+S.EL_KO[R2.dayEl]+'을 살립니다. 다만 이 사주가 지치면 관계 전체가 무거워집니다.':(R.dayEl===R2.dayEl?'두 사람의 결이 같아 통하는 부분이 많습니다. 다만 같은 약점도 함께 커집니다.':'두 기운이 서로를 누르지도 살리지도 않아, 생활의 규칙이 관계를 지탱합니다.')))+'</p>';
+    h+='<p>'+(S.generates(R2.dayEl,R.dayEl)?'상대의 '+S.elTxt(R2.dayEl)+' 기운이 이 사주의 '+S.elTxt(R.dayEl)+S.josaP(S.EL_KO[R.dayEl],'을를')+' 살립니다. 상대가 먼저 움직일 때 관계가 부드러워집니다.':(S.generates(R.dayEl,R2.dayEl)?'이 사주의 '+S.elTxt(R.dayEl)+' 기운이 상대의 '+S.elTxt(R2.dayEl)+S.josaP(S.EL_KO[R2.dayEl],'을를')+' 살립니다. 다만 이 사주가 지치면 관계 전체가 무거워집니다.':(R.dayEl===R2.dayEl?'두 사람의 결이 같아 통하는 부분이 많습니다. 다만 같은 약점도 함께 커집니다.':'두 기운이 서로를 누르지도 살리지도 않아, 생활의 규칙이 관계를 지탱합니다.')))+'</p>';
     h+=H('일지가 만나는 자리');
     var rel=S.branchRel(R.dBranch,R2.dBranch);
     h+='<p><b>'+rel.k+'</b> — '+rel.t+'</p>';
     h+=window.CH.relBrief(R,'couple');
     h+=H('서로에게 없는 것');
-    h+='<p>이 사주에게 얇은 기운은 '+window.CH.elB(c.leastI)+', 상대에게 얇은 기운은 '+window.CH.elB(pc.c.leastI)+'. '+(c.leastI===pc.c.leastI?'두 사람 모두 같은 기운이 얇아 그 부분은 서로 채워주지 못합니다. 생활에서 의식적으로 만들어야 합니다.':'서로 다른 기운이 비어 있어 채워줄 수 있습니다. 이 사주가 상대에게 '+S.EL_KO[pc.c.leastI]+'의 환경을 만들어주면 관계가 편해집니다.')+'</p>';
+    h+='<p>이 사주에게 얇은 기운은 '+window.CH.elB(c.leastI)+', 상대에게 얇은 기운은 '+window.CH.elB(pc.c.leastI)+'. '+(c.leastI===pc.c.leastI?'두 사람 모두 같은 기운이 얇아 그 부분은 서로 채워주지 못합니다. 생활에서 의식적으로 만들어야 합니다.':'서로 다른 기운이 비어 있어 채워줄 수 있습니다. 이 사주가 상대에게 '+S.elTxt(pc.c.leastI)+'의 환경을 만들어주면 관계가 편해집니다.')+'</p>';
     if(dd.gmHits.length||dd2.gmHits.length) h+='<p>'+(dd.gmHits.length?S.gongmangText(R,'marry'):'')+' 상대 쪽에서도 '+(dd2.gmHits.length?dd2.gmHits.map(function(x){return x.pos;}).join('·')+'가 공망이라 ':'')+'약속이 문서로 남지 않으면 기억이 달라집니다.</p>';
   } else {
     h+='<p>상대의 생년월일이 비어 있어 두 사람의 점수는 아직 계산되지 않았습니다. 위쪽 <b>상대방 정보</b>를 켜고 생년월일을 넣으면 일간·일지·오행까지 계산해 드립니다.</p>';
@@ -57,7 +57,7 @@ function cp4(R,c,input,name){
     '<tr><td>고정 지출·공과금</td><td>숫자를 보는 데 익숙한 쪽</td></tr>'+
     '<tr><td>큰 지출 결정</td><td>두 사람이 함께, 한 번 쉬고 결정</td></tr>'+
     '<tr><td>양가 일정·선물</td><td>관계를 챙기는 데 부담이 적은 쪽</td></tr>'+
-    '<tr><td>저축·투자</td><td>'+S.EL_KO[c.yongEl]+' 기운이 강한 쪽이 기준을 잡기</td></tr></table>';
+    '<tr><td>저축·투자</td><td>'+S.elTxt(c.yongEl)+' 기운이 강한 쪽이 기준을 잡기</td></tr></table>';
   h+=H('집안일의 기준')+'<p>이 사주는 <b>기준이 있는 쪽</b>입니다. 기준을 말하지 않고 혼자 치우면 서운함이 쌓입니다. “나는 이렇게 하는 게 편해”를 먼저 말하세요.</p>';
   return h+K('한 줄','돈은 합치지 말고 <b>구조</b>를 합치세요. 통장은 나누되 기준은 하나로.');
 }
@@ -182,7 +182,7 @@ function wd1(R,c,input,name){
   h+=H('나의 연애 성향과 선천적 매력')+'<p>이 사주의 사랑의 언어는 <b>'+String(S.LOVE_LANG[R.dayEl]).split('.')[0]+'</b>입니다. '+String(S.LOVE_LANG[R.dayEl]).split('.').slice(1).join('.').trim()+'</p>';
   h+='<p>'+S.LOVE_CHARM[R.dayEl]+'</p>';
   h+='<p>이 사주는 <b>'+S.DAY_MASTER[R.dStem][0]+'</b> 쪽이라 처음에는 차분해 보이고, 가까워지면 생각보다 단단한 면이 드러납니다. 그 두 얼굴이 사랑에서도 번갈아 나옵니다.</p>';
-  if(sal.length) h+='<p>인연의 표시로 <b>'+sal.map(function(s){return s.name;}).join('·')+'</b>이 '+sal[0].pos+'에 있습니다. '+sal[0].txt+' 이 기운은 사람을 끌어당기는 힘이라, 표정이 살아 있는 날에 더 크게 작동합니다.</p>';
+  if(sal.length){ var sNm=sal.map(function(s){return s.name;}).join('·'); h+='<p>인연의 표시로 <b>'+sNm+'</b>'+S.josaP(sNm,'이가')+' '+sal[0].pos+'에 있습니다. '+sal[0].txt+' 이 기운은 사람을 끌어당기는 힘이라, 표정이 살아 있는 날에 더 크게 작동합니다.</p>'; }
   h+=H('사주 글자로 본 사랑 방식 — 주는 사랑인가, 받는 사랑인가')+'<p>이 사주의 사랑은 <b>'+style+'</b>입니다. 여덟 글자에서 주는 힘(식상)은 <b>'+give+'개</b>, 받는 힘(인성)은 <b>'+take+'개</b>, 나란히 서는 힘(비겁)은 <b>'+self+'개</b>, 배우자성('+wedStar(input)+')은 <b>'+mate+'개</b>입니다.</p>';
   h+='<p>'+(give>take
     ? '주는 쪽이 더 두터워서, 좋아하면 먼저 챙기고 먼저 맞춰줍니다. 문제는 그 챙김을 상대가 알아채지 못할 때입니다. 이 사주는 “말하지 않아도 알 것”을 기대하는데, 상대는 알 수 없습니다. 좋아한다는 말을 한 번 더 꺼내는 것이 이 사주의 사랑을 지키는 방법입니다.'
@@ -233,7 +233,7 @@ function wd3(R,c,input,name){
     : '배우자궁인 일지에 충·형·파·해가 직접 걸려 있지는 않습니다. 이 사주는 관계가 급격히 끊기지 않고 <b>서서히 식는</b> 방식으로 흔들립니다. 그래서 위기는 대개 말이 줄어드는 것으로 시작됩니다.')+'</p>';
   if(good.length) h+='<p>대신 '+good.map(function(x){return x.type+'('+x.a+'·'+x.b+')';}).join(', ')+'이 일지에 걸려 있어, 한 번 묶인 관계는 쉽게 풀리지 않습니다. 이 힘이 이 사주의 가장 큰 안전장치입니다.</p>';
   if(gm.length) h+='<p>'+S.gongmangText(R,'marry2')+' 배우자궁이 공망이면 관계의 약속이 <b>문서로 남지 않으면 기억이 달라집니다</b>. 말로 정한 것은 한 달이면 흐려지니, 생활의 규칙을 글로 남겨두세요.</p>';
-  if(sal.length) h+='<p>강하게 나가는 힘으로 <b>'+sal.map(function(s){return s.name+'('+s.pos+')';}).join('·')+'</b>이 있습니다. '+sal[0].txt+' 이 힘은 관계에서 <b>밀어붙일 때</b> 나옵니다. 그 순간을 알아채는 것만으로 절반은 막힙니다.</p>';
+  if(sal.length){ var sTxt=sal.map(function(s){return s.name+'('+s.pos+')';}).join('·'); h+='<p>강하게 나가는 힘으로 <b>'+sTxt+'</b>'+S.josaP(sTxt,'이가')+' 있습니다. '+sal[0].txt+' 이 힘은 관계에서 <b>밀어붙일 때</b> 나옵니다. 그 순간을 알아채는 것만으로 절반은 막힙니다.</p>'; }
   h+=H('결혼 전에 확인할 것')+'<p>이 사주가 결혼 뒤 흔들리는 방식은 대개 <b>말의 양이 줄어드는 것</b>으로 시작됩니다. 결혼 전에 “싸운 뒤 어떻게 화해하는지”를 한 번 이야기해 두면 그 장면이 덜 옵니다.</p>';
   h+='<p>결혼을 앞두고 흔들리는 방식은 <b>말이 줄어드는 것</b>으로 먼저 옵니다. 서운한 것이 생겼을 때 그날 말하지 않으면, 다음 주에는 같은 일로 더 크게 다툽니다.</p>';
   h+=H('현실적인 개운법 — 오늘부터 되는 것')+'<p>개운은 큰 의식이 아닙니다. 이 사주에게 필요한 기운은 <b>'+S.EL_KO[c.yongEl]+'('+S.EL_HAN[c.yongEl]+')</b>이고, 그 기운을 생활에 심는 것이 곧 개운입니다.</p>'+
@@ -331,7 +331,7 @@ function wd6(R,c,input,name){
   var sal=dd.sals.filter(function(s){return s.key==='dohwa'||s.key==='hongyeom';});
   var h=window.CH.facts(R);
   h+='<p>악연은 나쁜 사람이 아니라 <b>나를 흔드는 방식</b>입니다. 같은 사람도 어떤 사주에게는 약이고 어떤 사주에게는 독입니다. 이 사주에게 독이 되는 유형은 여덟 글자로 미리 알 수 있습니다.</p>';
-  h+=H('만나면 운을 깎아먹는 이성의 특징')+'<p>이 사주의 배우자궁은 '+S.EL_KO[elB2]+'('+S.EL_HAN[elB2]+')이고, 그 기운을 누르는 것은 '+S.EL_KO[badEl]+'('+S.EL_HAN[badEl]+')입니다. 그래서 <b>'+S.EL_KO[badEl]+' 기운이 강한 사람</b> — '+(badEl===0?'시작만 하고 마무리하지 않는 사람, 말이 많고 약속이 가벼운 사람':(badEl===1?'감정의 기복이 크고 화를 그 자리에서 쏟는 사람, 인정 욕구가 강한 사람':(badEl===2?'모든 것을 자기 기준으로 정리하려는 사람, 통제가 강한 사람':(badEl===3?'말이 날카롭고 규칙으로 사람을 재단하는 사람, 감정을 인정하지 않는 사람':'생각만 많고 결정하지 않는 사람, 관계를 흐리게 두는 사람'))))+'</b>에게 이 사주는 특히 지칩니다.</p>';
+  h+=H('만나면 운을 깎아먹는 이성의 특징')+'<p>이 사주의 배우자궁은 '+S.EL_KO[elB2]+'('+S.EL_HAN[elB2]+')이고, 그 기운을 누르는 것은 '+S.EL_KO[badEl]+'('+S.EL_HAN[badEl]+')입니다. 그래서 <b>'+S.elTxt(badEl)+' 기운이 강한 사람</b> — '+(badEl===0?'시작만 하고 마무리하지 않는 사람, 말이 많고 약속이 가벼운 사람':(badEl===1?'감정의 기복이 크고 화를 그 자리에서 쏟는 사람, 인정 욕구가 강한 사람':(badEl===2?'모든 것을 자기 기준으로 정리하려는 사람, 통제가 강한 사람':(badEl===3?'말이 날카롭고 규칙으로 사람을 재단하는 사람, 감정을 인정하지 않는 사람':'생각만 많고 결정하지 않는 사람, 관계를 흐리게 두는 사람'))))+'</b>에게 이 사주는 특히 지칩니다.</p>';
   h+='<p>그리고 이 사주가 사랑에서 되풀이하는 실수는 <b>'+S.LOVE_MISTAKE_GOD[c.topGodInGrp].split('.')[0]+'</b>입니다. 그래서 같은 유형의 사람에게 같은 방식으로 마음을 내주게 됩니다. '+S.DM_DEEP[R.dStem].weak+'</p>';
   if(sal.length) h+='<p>도화·홍염이 '+sal.map(function(s){return s.pos;}).join('·')+'에 있어 사람이 끊이지 않는 사주입니다. 그 자체는 복이지만, <b>확신 없이 시작하는 관계</b>가 많아지면 운이 흩어집니다. 시작 전에 한 번 더 물어보는 습관이 필요합니다.</p>';
   h+=H('나를 편안하게 하는 사람 vs 불안하게 하는 사람')+
@@ -364,7 +364,7 @@ function wd7(R,c,input,name){
   h+='<p>결혼 뒤에 두 사람의 온도를 유지하는 것은 대화의 양이 아니라 <b>같이 하는 일</b>입니다. 일주일에 한 번, 둘만의 반복되는 일을 하나 정해두세요.</p>';
   h+=window.CH.relBrief(R,'wedding');
   h+=H('자녀운 — 수와 시기')+'<p>이 사주의 자녀성은 <b>'+S.EL_KO[kidStar]+'('+S.EL_HAN[kidStar]+')</b>이고, 원국에 '+c.grp[kidGrp]+'개 있습니다. '+(c.grp[kidGrp]>=2?'자녀의 인연이 두 갈래 이상으로 이어지는 구조입니다. 아이와의 관계가 삶의 중심에 오고, 아이를 통해 이 사주의 재능이 다시 열립니다.':(c.grp[kidGrp]===1?'자녀의 인연이 하나로 깊게 이어지는 구조입니다. 수보다 관계의 밀도가 중요한 사주입니다.':'자녀의 인연이 늦게 오는 구조입니다. 서두르지 않아도 되고, 오면 오래 곁에 있습니다.'))+'</p>';
-  h+='<p>아이의 결은 <b>'+S.EL_KO[kidStar]+'</b>입니다. 그 기운이 아이의 첫 성격이 되고, 부모가 그 결을 존중할수록 아이가 빨리 안정됩니다.</p>';
+  h+='<p>아이의 결은 <b>'+S.elTxt(kidStar)+'</b>입니다. 그 기운이 아이의 첫 성격이 되고, 부모가 그 결을 존중할수록 아이가 빨리 안정됩니다.</p>';
   h+='<p>임신과 출산의 문은 자녀성('+kidGrp+')이 세운으로 들어오는 해에 열립니다. '+(kidYears.length?'앞으로 다섯 해 중 <b>'+kidYears.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 그 해입니다. 이 해의 봄·가을에 몸의 리듬을 맞춰두면 훨씬 자연스럽습니다.':'앞으로 다섯 해에는 그 문이 뚜렷하지 않습니다. 이 시기는 아이보다 <b>몸의 기반</b>을 먼저 세우는 때입니다.')+'</p>';
   h+='<p>사주는 몸의 리듬과 시기를 보여줄 뿐 임신 가능성이나 건강을 진단하지 않습니다. 실제 계획은 산부인과 상담과 검사 결과를 먼저 두세요.</p>';
   h+=H('결혼 후 인생 그래프')+UL((function(){

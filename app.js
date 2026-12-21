@@ -21,7 +21,7 @@ var CFG=(function(){
   c.address=c.address||''; c.phone=c.phone||''; c.email=c.email||'';
   c.kakaoChatUrl=c.kakaoChatUrl||'';
   var p=c.prices||{};
-  c.prices={ theme:num(p.theme,3900), life:num(p.life,19900), lifeSale:num(p.lifeSale,23800), lifeList:num(p.lifeList,99000) };
+  c.prices={ theme:num(p.theme,6900), life:num(p.life,16900), lifeSale:num(p.lifeSale,23800), lifeList:num(p.lifeList,99000) };
   if(c.prices.lifeSale<=c.prices.life) c.prices.lifeSale=c.prices.life+c.prices.theme;   /* 업셀가가 판매가보다 크면 바로잡는다 */
   c.portone=c.portone||{}; c.supabase=c.supabase||{};
   c.reportAccessDays=num(c.reportAccessDays,30);
@@ -450,7 +450,7 @@ function lifePriceHTML(credit){
 function markThemeCredit(){
   var old=document.getElementById('lrCreditNote');
   if(old&&old.parentNode) old.parentNode.removeChild(old);
-  /* v79 · 테마 결제 이용권이 있으면 리포트 트랙의 가격 줄을 모두 차감가(19,900원)로 맞춘다.
+  /* v79 · 테마 결제 이용권이 있으면 리포트 트랙의 가격 줄을 모두 차감가(16,900원)로 맞춘다.
      테마 결제 직행 상자(#lzFast)는 이미 자기 가격을 적고 있어 건드리지 않는다. */
   var credit=themeCredit();
   var boxes=$$('#track-life .lr-price');
@@ -942,7 +942,7 @@ function pillarCells(R){
       '<div class="pk">'+S.STEM_KO[s]+'</div>'+
       '<div class="pc" style="color:'+S.EL_COLOR[S.BR_EL[b]]+'">'+S.BR_HAN[b]+'</div>'+
       '<div class="pk">'+S.BR_KO[b]+'</div>'+
-      '<div class="pe" style="color:'+S.EL_COLOR[S.BR_EL[b]]+'">'+S.EL_KO[S.BR_EL[b]]+'</div></div>';
+      '<div class="pe" style="color:'+S.EL_COLOR[S.BR_EL[b]]+'">'+S.elTxt(S.BR_EL[b])+'</div></div>';
   }
   return h;
 }
@@ -978,7 +978,7 @@ function renderResult(R,input){
   h+='</div>';
 
   h+='<div class="res-sum fade-in"><p><b>'+esc(name)+'</b> 님의 사주 여덟 글자는 <b>'+S.eightChars(R)+'</b>입니다. 그중 나를 대표하는 글자는 <b>'+S.STEM_KO[R.dStem]+'('+S.STEM_HAN[R.dStem]+')</b>, 곧 <b>'+S.STEM_KO[R.dStem]+S.BR_KO[R.dBranch]+'('+S.STEM_HAN[R.dStem]+S.BR_HAN[R.dBranch]+')일주</b>입니다.</p>';
-  h+='<p>다섯 기운 가운데 <b>'+S.EL_KO[c.mostI]+'</b>'+S.josaP(S.EL_KO[c.mostI],'이가')+' 가장 넉넉하고 <b>'+S.EL_KO[c.leastI]+'</b>'+S.josaP(S.EL_KO[c.leastI],'이가')+' 가장 적습니다. 그래서 <b>'+S.EL_KO[c.yongEl]+'</b>의 기운을 생활에서 조금씩 채우면 마음이 편해집니다.</p>';
+  h+='<p>다섯 기운 가운데 <b>'+S.EL_KO[c.mostI]+'('+S.EL_HAN[c.mostI]+')</b>'+S.josaP(S.EL_KO[c.mostI],'이가')+' 가장 넉넉하고 <b>'+S.EL_KO[c.leastI]+'('+S.EL_HAN[c.leastI]+')</b>'+S.josaP(S.EL_KO[c.leastI],'이가')+' 가장 적습니다. 그래서 <b>'+S.EL_KO[c.yongEl]+'('+S.EL_HAN[c.yongEl]+')</b>의 기운을 생활에서 조금씩 채우면 마음이 편해집니다.</p>';
   h+='<p>타고난 성향은 <b>'+S.DAY_MASTER[R.dStem][0]+'</b>이고, 여덟 글자에서 가장 두터운 힘은 <b>'+plainGroup(c.topGrp)+'</b>입니다. 그 힘은 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>로 드러납니다.</p>';
   if(input.ctx&&input.ctx.partnerErr) h+='<p style="color:#c94228">'+esc(input.ctx.partnerErr)+' — 내 사주만 읽었습니다.</p>';
   if(input.ctx&&input.ctx.childErr) h+='<p style="color:#c94228">'+esc(input.ctx.childErr)+' — 아이의 사주는 비워 두었습니다.</p>';
@@ -1017,7 +1017,7 @@ function renderResult(R,input){
 }
 /* ---------- v45 : 장 탭 · 첫 문장 미리보기 · 핵심 가림 결제 게이트 ---------- */
 var FREE_CH=2;
-/* v76 · 모든 3,900원 테마(신년운세 포함)는 1~2장만 무료 — 3장부터 잠근다 */
+/* v76 · 모든 6,900원 테마(신년운세 포함)는 1~2장만 무료 — 3장부터 잠근다 */
 var FREE_BY_TAB={};
 var FREE_CUR=FREE_CH;   /* 이번 결과에서 무료로 여는 장 수 (chapterSection이 참조) */
 var ICON_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6.5A2.5 2.5 0 0 0 4 12.5v7A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 17.5 10H17V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>';
@@ -1192,12 +1192,12 @@ function bindChapterUI(total){
 }
 /* =====================================================================
    v75 · 포트원(PortOne) V2 실결제
-   — 테마별 풀이 3,900원 / 인생사주 리포트 23,800원(테마 결제 시 19,900원)
+   — 테마별 풀이 6,900원 / 인생사주 리포트 23,800원(테마 결제 시 16,900원)
    — KG이니시스 V2 실연동 채널(inicis_v2 · MID MOI2931281) · 스앤빅 상점
    ===================================================================== */
 var PG_STORE=CFG.portone.storeId||'';
 var PG_CHANNEL=CFG.portone.channelKey||'';
-var PG_VER=String(CFG.version||'88');
+var PG_VER=String(CFG.version||'89');
 function pgReady(){ return !!(PG_STORE&&PG_CHANNEL&&window.PortOne&&typeof window.PortOne.requestPayment==='function'); }
 function pgPayId(kind){ return 'sajubom-'+kind+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7); }
 /* 모바일 리디렉션으로 돌아올 주소 — 대문(gate)은 건너뛰고 바로 결과를 다시 그린다 */
@@ -1276,7 +1276,7 @@ function normalizeOrder(o){
     out.saju_input={name:out.name||'',y:parseInt(String(out.date).slice(0,4),10),m:parseInt(String(out.date).slice(5,7),10),d:parseInt(String(out.date).slice(8,10),10),
       hasTime:!!out.hasTime,hourIndex:out.hourIndex||0,gender:out.gender||'f',tsoff:out.tsoff||0,
       regionName:out.regionName||'',regionKey:out.regionKey||'',cal:out.cal||'solar',lunar:null,
-      theme:'general',tab:'life',ctx:{stage:out.stage||'',marry:out.marry||'single',kid:out.kid||'none',question:out.q||''}};
+      theme:'general',tab:'life',ctx:{stage:out.stage||'',marry:out.marry||'single',kid:out.kid||'none'}};
   }
   if(!out.saju_input) out.saju_input={};
   if(!out.access_token) out.access_token='';
@@ -1339,7 +1339,7 @@ function sajuOf(inp){
   return {name:inp.name||'',y:inp.y,m:inp.m,d:inp.d,hasTime:!!inp.hasTime,hourIndex:inp.hourIndex||0,
     gender:inp.gender||'f',tsoff:inp.tsoff||0,regionName:inp.regionName||'',regionKey:inp.regionKey||'',
     cal:inp.cal||'solar',lunar:inp.lunar||null,theme:inp.theme||state.theme||'general',tab:inp.tab||state.tab||'',
-    ctx:{stage:c.stage||'',marry:c.marry||'',kid:c.kid||'',question:c.question||'',partner:c.partner||null,child:c.child||null}};
+    ctx:{stage:c.stage||'',marry:c.marry||'',kid:c.kid||'',partner:c.partner||null,child:c.child||null}};
 }
 /* 주문에 담긴 사주 → 엔진 입력 */
 function inputOf(s){
@@ -1347,7 +1347,7 @@ function inputOf(s){
   return {name:s.name||'고객',y:s.y,m:s.m,d:s.d,hasTime:!!s.hasTime,hourIndex:s.hourIndex||0,
     gender:s.gender||'f',tsoff:s.tsoff||0,regionName:s.regionName||'',regionKey:s.regionKey||'',
     cal:s.cal||'solar',lunar:s.lunar||null,theme:s.theme||'general',tab:s.tab||'life',
-    ctx:{stage:c.stage||'',marry:c.marry||'',kid:c.kid||'',question:c.question||'',partner:c.partner||null,child:c.child||null}};
+    ctx:{stage:c.stage||'',marry:c.marry||'',kid:c.kid||'',partner:c.partner||null,child:c.child||null}};
 }
 function copyText(txt,btn){
   function done(ok){
@@ -1508,7 +1508,7 @@ function startPay(cfg){
     if(window.console) console.error(ex);
   });
 }
-/* ---------- 테마별 풀이 3,900원 결제 창 ---------- */
+/* ---------- 테마별 풀이 6,900원 결제 창 ---------- */
 function payCardMarkup(){
   var info=window.__pwInfo||{total:0,tab:''};
   var rest=info.total>FREE_CUR?info.total-FREE_CUR:6;
@@ -1537,7 +1537,7 @@ function onThemePay(el){
       setThemeCredit(true);
       try{ localStorage.setItem('sajubom_theme_pid_v1',String(r.paymentId||'')); }catch(e){}
       unlockReading('pay');
-      /* v88 · 3,900원 결제도 주문으로 남긴다 (예전에는 아무 기록도 없었다) */
+      /* v88 · 6,900원 결제도 주문으로 남긴다 (예전에는 아무 기록도 없었다) */
       var o=makeThemeOrder(r.paymentId,c.email,c.phone);
       showReturnCard(o);
       persistOrder(o);
@@ -1693,7 +1693,7 @@ function rdMoreMarkup(T,locked){
 }
 /* v79 · 테마 결제 이용권은 새 키(sajubom_theme_paid_v1)만 본다.
    예전 테스트 시절 키(wlh_theme_paid)에는 '1'이 남아 있어, 결제하지 않은 사람에게도
-   인생사주 리포트가 19,900원으로 보이는 문제가 있었다. 옛 키는 읽지도 지우지도 않는다. */
+   인생사주 리포트가 16,900원으로 보이는 문제가 있었다. 옛 키는 읽지도 지우지도 않는다. */
 var THEME_PAID_KEY='sajubom_theme_paid_v1';
 function themeCredit(){
   try{ return localStorage.getItem(THEME_PAID_KEY)==='1'; }catch(e){ return false; }
@@ -1706,7 +1706,7 @@ function upsellMarkup(){
     '<p class="tt">방금 읽은 것은<br>한 장면이었습니다</p>'+
     '<p class="pp">타고난 기질부터 평생 대운 9구간·앞으로 10년·문서와 부동산까지, 인생 전체를 한 권에 담았습니다.<br>정가 <b>'+won(PRICE.lifeList)+'</b>인 리포트를 지금 <b>'+won(PRICE.lifeSale)+'</b>에, 방금 결제한 <b>'+won(PRICE.theme)+'</b>을 빼면 이 가격입니다.</p>'+
     '<div class="up-price"><s>'+won(PRICE.lifeList)+'</s><b>'+won(PRICE.life)+'</b></div>'+
-    '<div class="up-list"><span>평생 대운 9구간</span><span>앞으로 10년</span><span>문서·부동산</span><span>맞춤 질문 답변</span></div>'+
+    '<div class="up-list"><span>평생 대운 9구간</span><span>앞으로 10년</span><span>문서·부동산</span><span>30일 실천 가이드</span></div>'+
     '<button type="button" class="btn btn-gold btn-block" data-theme-upgrade>+'+won(PRICE.life)+'으로 인생사주 리포트 받기</button>'+
     '<p class="small">방금 입력한 사주 정보 그대로 이어집니다</p>';
 }
@@ -1721,7 +1721,7 @@ function addUpsellCard(host){
   });
   host.appendChild(up);
 }
-/* 테마 결제 정보를 인생사주 리포트 신청서로 옮기고, 19,900원 할인가로 넘긴다 */
+/* 테마 결제 정보를 인생사주 리포트 신청서로 옮기고, 16,900원 할인가로 넘긴다 */
 function themeUpgradeToLife(){
   var inp=state.input;
   setThemeCredit(true);
@@ -1754,7 +1754,7 @@ function themeUpgradeToLife(){
   openFastConfirm();
 }
 
-/* 테마 결제 후 업셀 : 4단계 신청서를 건너뛰고 이메일만 확인해 19,900원 결제(#pdfPay)로 직행 */
+/* 테마 결제 후 업셀 : 4단계 신청서를 건너뛰고 이메일만 확인해 16,900원 결제(#pdfPay)로 직행 */
 var fastPay=false;
 function savedEmail(){ try{ return localStorage.getItem('wlh_email_v1')||''; }catch(e){ return ''; } }
 function savedPhone(){ try{ return localStorage.getItem('wlh_phone_v1')||''; }catch(e){ return ''; } }
@@ -1767,15 +1767,13 @@ function fastSummaryHTML(){
   var marryMap={single:'미혼',dating:'연애 중',married:'기혼',etc:'말하지 않음'};
   var kidMap={none:'자녀 없음',plan:'자녀 계획 중',have:'자녀 있음'};
   var stageMap={'':'상황 미선택',student:'학생',job:'취업 준비',work:'직장 생활',own:'사업·프리랜서',home:'가정·육아',rest:'쉬는 중'};
-  var q=($('#lz-q')&&$('#lz-q').value||'').trim();
   var chips=[];
   var st=chipLabel('#lzStage','data-s',stageMap); if(st&&st!=='상황 미선택') chips.push(st);
   chips.push(chipLabel('#lzMarry','data-m',marryMap));
   chips.push(chipLabel('#lzChild','data-c',kidMap));
   return '<div class="fs-line"><b>'+esc(b.name)+'</b> · '+b.y+'.'+pad2(b.m)+'.'+pad2(b.d)+' '+(b.hasTime?hourLabel(b.hourIndex):'시간 모름')+'</div>'+
     '<div class="fs-line">'+(b.gender==='f'?'여성':'남성')+' · '+esc(b.regionName)+'</div>'+
-    '<div class="fs-chips">'+chips.map(function(c){ return '<span>'+c+'</span>'; }).join('')+'</div>'+
-    (q?'<div class="fs-q">질문 — '+esc(q)+'</div>':'');
+    '<div class="fs-chips">'+chips.map(function(c){ return '<span>'+c+'</span>'; }).join('')+'</div>';
 }
 /* v49 · 인생사주 신청서는 CTA를 눌렀을 때 열린다 (랜딩을 먼저 보여주기 위해) */
 function revealLifePanel(){
@@ -1897,8 +1895,6 @@ function initPdf(){
   if(!form) return;
   $$('[data-next]',form).forEach(function(b){ b.addEventListener('click',function(){ gotoPdf(parseInt(b.getAttribute('data-next'),10)); }); });
   $$('[data-prev]',form).forEach(function(b){ b.addEventListener('click',function(){ gotoPdf(parseInt(b.getAttribute('data-prev'),10)); }); });
-  var q=$('#lz-q');
-  q.addEventListener('input',function(){ $('#lz-qcount').textContent=q.value.length; });
   form.addEventListener('submit',function(e){ e.preventDefault(); submitPdf(); });
   var lr=$('#lzLeapRow'); if(lr) lr.style.display='none';
   if($('#lz-y')) fillYears($('#lz-y'),1920,'연도');
@@ -1940,13 +1936,11 @@ function chipLabel(box,attr,map){
 function buildPdfSummary(){
   var b=readPdfBase();
   if(b.err){ $('#lz-err4').textContent=b.err; $('#lz-err4').hidden=false; return false; }
-  var q=($('#lz-q').value||'').trim();
   var marryMap={single:'미혼',dating:'연애 중',married:'기혼',etc:'말하고 싶지 않음'};
   var kidMap={none:'없음',plan:'계획 중',have:'있음'};
   var stageMap={'':'선택 안 함',student:'학생',job:'취업 준비',work:'직장 생활',own:'사업·프리랜서',home:'가정·육아',rest:'쉬는 중'};
   var h='<b>'+esc(b.name)+'</b> · '+b.y+'.'+pad2(b.m)+'.'+pad2(b.d)+' '+(b.hasTime?hourLabel(b.hourIndex):'시간 모름')+' · '+(b.gender==='f'?'여성':'남성')+' · '+b.regionName+
-    '<br>현재 상황 '+chipLabel('#lzStage','data-s',stageMap)+' · 결혼 '+chipLabel('#lzMarry','data-m',marryMap)+' · 자녀 '+chipLabel('#lzChild','data-c',kidMap)+
-    (q?'<br>질문 — '+esc(q):'<br>질문 — 없음(기본 구성)');
+    '<br>현재 상황 '+chipLabel('#lzStage','data-s',stageMap)+' · 결혼 '+chipLabel('#lzMarry','data-m',marryMap)+' · 자녀 '+chipLabel('#lzChild','data-c',kidMap);
   $('#lz-summary').innerHTML=h;
   return true;
 }
@@ -1956,7 +1950,7 @@ function makeOrder(b,email,phone,from){
     name:b.name,date:b.y+'-'+pad2(b.m)+'-'+pad2(b.d),hasTime:b.hasTime,hourIndex:b.hourIndex,
     gender:b.gender,tsoff:b.tsoff,regionName:b.regionName,regionKey:b.regionKey,cal:state.pcal,
     stage:stage?stage.getAttribute('data-s'):'',marry:marry?marry.getAttribute('data-m'):'single',
-    kid:kid?kid.getAttribute('data-c'):'none',q:($('#lz-q').value||'').trim(),email:email,phone:phone||'',
+    kid:kid?kid.getAttribute('data-c'):'none',email:email,phone:phone||'',
     product:CFG.brandName+' 인생사주 리포트',priceRegular:PRICE.lifeList,price:themeCredit()?PRICE.life:PRICE.lifeSale,
     themePaid:themeCredit(),status:'결제대기',from:from||'form'};
 }
@@ -2056,7 +2050,7 @@ function completePayment(){
     saju_input:sajuOf({name:o.name,y:parseInt(String(o.date).slice(0,4),10),m:parseInt(String(o.date).slice(5,7),10),d:parseInt(String(o.date).slice(8,10),10),
       hasTime:!!o.hasTime,hourIndex:o.hourIndex||0,gender:o.gender||'f',tsoff:o.tsoff||0,
       regionName:o.regionName||'',regionKey:o.regionKey||'',cal:o.cal||'solar',lunar:null,
-      theme:'general',tab:'life',ctx:{stage:o.stage||'',marry:o.marry||'single',kid:o.kid||'none',question:o.q||''}}),
+      theme:'general',tab:'life',ctx:{stage:o.stage||'',marry:o.marry||'single',kid:o.kid||'none'}}),
     amount:Number(o.price||PRICE.lifeSale), status:'paid',
     payment_id:String(o.paymentId||''), access_token:newToken(),
     created_at:o.at||new Date().toISOString(), pay_mode:(o.payMode==='admin'?'admin':'pg')
@@ -2103,7 +2097,7 @@ var ADMIN_OK=false, lastOrder=null, curBookName='';
 function sampleEntry(){
   return {id:'SAMPLE-01',name:'김서연',date:'1993-05-14',hasTime:true,hourIndex:4,gender:'f',
     tsoff:-32,regionName:'서울 · 인천 · 경기',cal:'solar',stage:'work',marry:'married',kid:'plan',
-    q:'올해 안에 둘째를 준비해도 될까요? 시기와 몸의 리듬이 궁금합니다.',email:'sample@sajubom.kr',phone:'010-0000-0000',status:'샘플'};
+    email:'sample@sajubom.kr',phone:'010-0000-0000',status:'샘플'};
 }
 function setSheetMode(mode){
   var sh=$('#adminSheet'); if(!sh) return;
@@ -2419,7 +2413,7 @@ function entryToInput(o){
   if(o&&o.saju_input&&o.saju_input.y) return inputOf(o.saju_input);
   return {name:o.name,y:parseInt(String(o.date).slice(0,4),10),m:parseInt(String(o.date).slice(5,7),10),d:parseInt(String(o.date).slice(8,10),10),
     hasTime:!!o.hasTime,hourIndex:o.hourIndex||0,gender:o.gender||'f',tsoff:o.tsoff||0,regionName:o.regionName||'',
-    theme:'general',tab:'life',ctx:{marry:o.marry||'single',kid:o.kid||'none',stage:o.stage||'',question:o.q||''}};
+    theme:'general',tab:'life',ctx:{marry:o.marry||'single',kid:o.kid||'none',stage:o.stage||''}};
 }
 /* 주문 한 건 → 책자 뷰어가 받는 형식 */
 function orderAsEntry(o){
@@ -2606,8 +2600,14 @@ function calibratePdfText(scale){
       '<table style="width:90mm;margin:0"><tr><td style="height:13mm">가나다라</td><td style="height:13mm">마바사</td></tr></table>'+
       '</div>';
     host.appendChild(probe);
-    function done(){ try{ if(probe.parentNode) probe.parentNode.removeChild(probe); }catch(e){} res(PDF_FX); }
-    fontsReady(1200).then(function(){
+    var finished=false, tmr=setTimeout(function(){ done(); },5000);
+    function done(){
+      if(finished) return; finished=true; clearTimeout(tmr);
+      try{ if(probe.parentNode) probe.parentNode.removeChild(probe); }catch(e){}
+      res(PDF_FX);
+    }
+    function run(){
+      if(finished) return;
       var pr, pillBox, cellBox;
       try{
         pr=probe.getBoundingClientRect();
@@ -2617,15 +2617,26 @@ function calibratePdfText(scale){
         pillBox={x:tr.x-pr.x,y:tr.y-pr.y,w:tr.width,h:tr.height};
         cellBox={x:cr.x-pr.x,y:cr.y-pr.y,w:cr.width,h:cr.height};
       }catch(e){ done(); return; }
-      window.html2canvas(probe,{scale:scale,backgroundColor:'#F6F1E7',useCORS:true,allowTaint:false,
-        logging:false,removeContainer:true,imageTimeout:3500}).then(function(cv){
-        var a=fxShift(fxTextRows(cv,pillBox,scale),scale);
-        var b=fxShift(fxTextRows(cv,cellBox,scale),scale);
-        if(a) PDF_FX.pill=a;
-        if(b) PDF_FX.cell=b;
+      var call;
+      try{
+        call=window.html2canvas(probe,{scale:scale,backgroundColor:'#F6F1E7',useCORS:true,allowTaint:false,
+          logging:false,removeContainer:true,imageTimeout:3500,
+          ignoreElements:pdfIgnoreOutside(probe)});
+      }catch(e){ done(); return; }
+      call.then(function(cv){
+        if(finished) return;
+        try{
+          var a=fxShift(fxTextRows(cv,pillBox,scale),scale);
+          var b=fxShift(fxTextRows(cv,cellBox,scale),scale);
+          if(a) PDF_FX.pill=a;
+          if(b) PDF_FX.cell=b;
+        }catch(e){}
         done();
       }).catch(function(){ done(); });
-    });
+    }
+    try{
+      fontsReady(1200).then(run).catch(function(){ done(); });
+    }catch(e){ done(); }
   });
 }
 function fxWrapText(el,shift){
@@ -2731,6 +2742,17 @@ function fontsReady(ms){
     }catch(e){ fin(); }
   });
 }
+function pdfIgnoreOutside(scope){
+  return function(el){
+    if(!el||el===scope) return false;
+    try{
+      if(!document.body||!document.body.contains(el)) return false;
+      if(scope.contains&&scope.contains(el)) return false;
+      if(el.contains&&el.contains(scope)) return false;
+    }catch(e){ return false; }
+    return true;
+  };
+}
 /* 한 장을 그린다. 8초 안에 끝나지 않으면 멈춘 것으로 보고 PDF를 중단한다. */
 function renderPageOnce(page,scale){
   return new Promise(function(res,rej){
@@ -2751,19 +2773,41 @@ function renderPageOnce(page,scale){
       imageTimeout:3500,
       /* 이 지면 밖(랜딩 화면·다른 쪽·진행 카드)은 복제하지 않는다 — 아이폰이 여기서 멈춘다.
          단 head의 스타일·폰트 링크는 반드시 남긴다(지우면 지면이 CSS 없이 조판된다). */
-      ignoreElements:function(el){
-        if(!el||el===page) return false;
-        try{
-          if(!document.body||!document.body.contains(el)) return false;
-          if(page.contains&&page.contains(el)) return false;
-          if(el.contains&&el.contains(page)) return false;
-        }catch(e){ return false; }
-        return true;
-      },
+      ignoreElements:pdfIgnoreOutside(page),
       onclone:function(doc){ fxApplyClone(doc); }
     };
     try{ window.html2canvas(page,opts).then(ok).catch(bad); }catch(e){ bad(e); }
   });
+}
+function isIOSDevice(){
+  try{
+    return /iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  }catch(e){ return false; }
+}
+function isInAppBrowser(){
+  try{ return /KAKAOTALK|NAVER|DaumApps|Instagram|FBAN|FBAV|Line\/|MicroMessenger/i.test(navigator.userAgent||''); }catch(e){ return false; }
+}
+function showPdfFallbackLink(url,filename){
+  var note=$('#pdfNote'); if(!note) return;
+  var msg=isInAppBrowser()
+    ? '인앱 브라우저에서는 자동 저장이 막힐 수 있습니다. <a href="'+url+'" target="_blank" rel="noopener">PDF 열기</a>를 눌러 저장하거나 Safari/Chrome에서 다시 받아 주세요.'
+    : '저장이 시작되지 않으면 <a href="'+url+'" target="_blank" rel="noopener">PDF 열기</a>를 눌러 저장해 주세요.';
+  note.innerHTML=msg;
+}
+function savePdfFile(doc,filename){
+  if(isIOSDevice()||isInAppBrowser()){
+    var blob=doc.output('blob');
+    var url=URL.createObjectURL(blob);
+    try{
+      var a=document.createElement('a');
+      a.href=url; a.download=filename; a.rel='noopener'; a.style.display='none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ if(a.parentNode) a.parentNode.removeChild(a); }catch(e){} },60000);
+    }catch(e){}
+    showPdfFallbackLink(url,filename);
+    return;
+  }
+  doc.save(filename);
 }
 function makePdf(host,name){
   return new Promise(function(resolve,reject){
@@ -2791,9 +2835,10 @@ function makePdf(host,name){
       restoreDom();
       prog('파일을 저장하고 있어요…',0.99,'');
       setTimeout(function(){
-        try{ doc.save(CFG.brandName+'-인생사주-'+safeName(name)+'.pdf'); }
+        var filename=CFG.brandName+'-인생사주-'+safeName(name)+'.pdf';
+        try{ savePdfFile(doc,filename); }
         catch(e){ reject(e); return; }
-        prog('PDF가 저장되었습니다',1,'다운로드 폴더에서 확인해 주세요. 인앱 브라우저에서는 저장 위치가 다를 수 있습니다.');
+        prog('PDF가 저장되었습니다',1,'다운로드 폴더에서 확인해 주세요. 인앱 브라우저에서는 아래 링크로도 열 수 있습니다.');
         setTimeout(progOff,1500);
         resolve(true);
       },140);
@@ -2824,7 +2869,7 @@ function makePdf(host,name){
         setTimeout(step,10);
       }).catch(fail);
     }
-    fontsReady(1500).then(function(){ return calibratePdfText(scale); }).then(function(){ parkPages(); setTimeout(step,60); });
+    fontsReady(1500).then(function(){ return calibratePdfText(scale); }).then(function(){ parkPages(); setTimeout(step,60); }).catch(fail);
   });
 }
 /* =====================================================================

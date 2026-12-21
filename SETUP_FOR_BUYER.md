@@ -61,7 +61,7 @@ address: '경기도 화성시 병점구 효행로 1068', // 사업장 주소
 phone: '010-2621-0110',                   // 고객 문의 전화
 email: 'sajutome@gmail.com',              // 고객 문의 메일 (환불 요청도 이 주소로 옵니다)
 kakaoChatUrl: '',                         // 카카오톡 채널 주소가 있으면 넣기 (없으면 이메일 버튼만)
-prices: { theme:3900, life:19900, lifeSale:23800, lifeList:99000 },  // 가격
+prices: { theme:6900, life:16900, lifeSale:23800, lifeList:99000 },  // 가격
 portone: { storeId:'…', channelKey:'…' }, // 4단계에서 발급
 supabase: { url:'', anonKey:'' },         // 3단계에서 입력
 adminPassword: '0808'                     // 관리자 화면 비밀번호 — 꼭 바꾸세요
@@ -127,9 +127,9 @@ supabase secrets set \
   PORTONE_API_SECRET=내_포트원_V2_API_SECRET \
   SITE_URL=https://내도메인/ \
   BRAND_NAME=사주봄 \
-  PRICE_THEME=3900 \
+  PRICE_THEME=6900 \
   PRICE_LIFE_SALE=23800 \
-  PRICE_LIFE_UPSELL=19900 \
+  PRICE_LIFE_UPSELL=16900 \
   ADMIN_PASSWORD=내_관리자_비밀번호 \
   RESEND_API_KEY=re_내키 \
   MAIL_FROM="사주봄 <no-reply@내도메인>"

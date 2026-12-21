@@ -11,7 +11,7 @@ create extension if not exists pgcrypto;
 -- ---------------------------------------------------------------------------
 create table if not exists public.sajubom_orders (
   id           text primary key default ('SB' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6))),
-  product_type text not null check (product_type in ('theme', 'life')),   -- theme=3,900원 테마 풀이 / life=인생사주 리포트
+  product_type text not null check (product_type in ('theme', 'life')),   -- theme=6,900원 테마 풀이 / life=인생사주 리포트
   theme_key    text,                                                     -- 'general:newyear' 같은 테마:탭 표시
   buyer_name   text,
   buyer_email  text,

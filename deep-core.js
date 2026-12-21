@@ -436,7 +436,8 @@ function yearRead(R,y){
   bits.push(y+'년 '+ganzhiOf(ix)+' — '+stT(s)+j(STEM_KO[s],'은는')+' '+elTxt(sel)+'의 기운으로 <b>'+g+'</b>, '+brT(b)+j(BR_KO[b],'은는')+' '+elTxt(bel)+'의 기운으로 <b>'+S.tenGod(R.dStem,(S.BR_MAIN?S.BR_MAIN[b]:[9,5,0,1,4,2,3,5,6,7,4,8][b]))+'</b>입니다.');
   if(rels.length){ var POSN={'년주':'태어난 해','월주':'태어난 달','일주':'나','시주':'태어난 시간'};
     var RWY={'육합':'어울림','삼합':'큰 어울림','방합':'한쪽으로 모임','충':'부딪힘','형':'얽힘','파':'끊김','해':'어긋남','원진':'서운함','동일':'같은 글자'};
-    bits.push('내 사주에서는 '+rels.map(function(r){ var pn=POSN[r.pos]||'다른'; return pn+(pn==='나'?'':' 자리')+'와 '+(RWY[r.type]||r.type); }).join(', ')+'으로 만납니다.'); }
+    var relTxt=rels.map(function(r){ var pn=POSN[r.pos]||'다른'; return pn+(pn==='나'?'':' 자리')+'와 '+(RWY[r.type]||r.type); }).join(', ');
+    bits.push('내 사주에서는 '+S.josaRo(relTxt)+' 만납니다.'); }
   else bits.push('내 사주 안에서 크게 부딪히는 자리는 없습니다.');
   bits.push(yong?'용신 '+EL_KO[d.yong]+j(EL_KO[d.yong],'이가')+' 직접 들어와 막힌 것이 풀리는 해입니다.':(hee?'희신 '+EL_KO[d.heesin]+j(EL_KO[d.heesin],'이가')+' 들어와 용신을 받쳐줍니다.':(gi?'기신 '+EL_KO[d.gisin]+j(EL_KO[d.gisin],'이가')+' 들어오는 해라 벌인 일이 늦게 정리됩니다.':(gu?'구신 '+EL_KO[d.gusin]+j(EL_KO[d.gusin],'이가')+' 들어와 애쓴 만큼 남지 않기 쉬운 해입니다.':'용신도 기신도 직접 들어오지 않아 평소의 구조가 그대로 이어집니다.'))));
   if(isGong) bits.push('이 해의 '+brT(b)+j(BR_KO[b],'은는')+' 비어 있는 자리라 약속이 미뤄지거나 문서가 늦어질 수 있습니다.');
@@ -720,7 +721,9 @@ function fixJosa(t){
     t=t.replace(new RegExp(w+'는(?![가-힣])','g'),w+'은');
     t=t.replace(new RegExp(w+'를(?![가-힣])','g'),w+'을');
     t=t.replace(new RegExp(w+'와(?![가-힣])','g'),w+'과');
-    t=t.replace(new RegExp(w+'로(?![가-힣])','g'),w+'으로');
+    var _wc=w.charCodeAt(w.length-1),_jong=(_wc>=0xAC00&&_wc<=0xD7A3)?((_wc-0xAC00)%28):0;
+    if(_jong===8) t=t.replace(new RegExp(w+'으로(?![가-힣])','g'),w+'로');
+    else t=t.replace(new RegExp(w+'로(?![가-힣])','g'),w+'으로');
     t=t.replace(new RegExp(w+'라(?![가-힣])','g'),w+'이라');
   }
   for(var j=0;j<JOSA_SOFT.length;j++){
@@ -821,6 +824,39 @@ function plainPass(html){
   t=fixJosa(t);
   return t;
 }
+/* 받침에 맞춰 조사를 고친다 — 글자(한자) 표기나 굵은 글씨 태그 뒤에서도
+   마지막 한글 음절의 받침을 기준으로 삼는다. */
+function fixParticleHtml(html){
+  var INLINE='(?:</?(?:b|strong|em|i|span|mark)(?:\\s[^>]*)?>)*';
+  var INLINE1='(?:</?(?:b|strong|em|i|span|mark)(?:\\s[^>]*)?>)+';
+  var pairs={'이':'이가','가':'이가','은':'은는','는':'은는','을':'을를','를':'을를','과':'과와','와':'과와'};
+  function hb(ch){ var c=ch.charCodeAt(0); return c>=0xAC00&&c<=0xD7A3&&((c-0xAC00)%28)!==0; }
+  function rl(ch){ var c=ch.charCodeAt(0); return c>=0xAC00&&c<=0xD7A3&&((c-0xAC00)%28)===8; }
+  function pick(ch,p){
+    if(p==='으로'||p==='로') return (hb(ch)&&!rl(ch))?'으로':'로';
+    if(p==='이에요'||p==='예요') return hb(ch)?'이에요':'예요';
+    var pr=pairs[p]; if(!pr) return p;
+    return hb(ch)?pr.charAt(0):pr.charAt(1);
+  }
+  var PARTS='으로|로|이에요|예요|이|가|은|는|을|를|과|와';
+  /* 1) 한글(한자) 표기 뒤 조사 — 괄호 앞 한글 음절의 받침을 본다.
+        예: 화(火)가 · 목(木)이 · 수(水)로 · 신(申)과 · 사(巳)와 */
+  var rePar=new RegExp('([가-힣])'+INLINE+'\\s*\\(([^()<>]{1,24})\\)'+INLINE+'('+PARTS+')(?![가-힣])','g');
+  html=html.replace(rePar,function(m,ch,inn,p){ var w=pick(ch,p); return w===p?m:(m.slice(0,m.length-p.length)+w); });
+  /* 2) 굵은 글씨 등 인라인 태그로 표시된 말 뒤 조사 */
+  var reTag=new RegExp('([가-힣])'+INLINE1+'('+PARTS+')(?![가-힣])','g');
+  html=html.replace(reTag,function(m,ch,p){ var w=pick(ch,p); return w===p?m:(m.slice(0,m.length-p.length)+w); });
+  /* 3) 태그 없이 붙은 사주 용어(오행·천간·지지·십신·신살 등) 뒤 조사 */
+  var TERMS=['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인','비겁','식상','재성','관성','인성',
+    '천을귀인','도화살','홍염살','역마살','화개살','도화','역마','화개','금여','양인','문창','홍염','백호','괴강',
+    '나무','흙','쇠',
+    '목','화','토','금','수','갑','을','병','정','무','기','경','신','임','계','자','축','인','묘','진','사','오','미','유','술','해'];
+  TERMS=TERMS.sort(function(a,b){return b.length-a.length;});
+  var reV=new RegExp('(^|[^가-힣])('+TERMS.join('|')+')('+PARTS+')(?![가-힣])','g');
+  html=html.replace(reV,function(m,pre,term,p){ var w=pick(term.charAt(term.length-1),p); return pre+term+(w===p?p:w); });
+  return html;
+}
+
 S.fixPost=function(html){
   if(!html) return html;
   var KO={'木':'목','火':'화','土':'토','金':'금','水':'수'};
@@ -837,6 +873,7 @@ S.fixPost=function(html){
          .replace(/태어난 해은/g,'태어난 해는').replace(/태어난 해을/g,'태어난 해를').replace(/태어난 해이/g,'태어난 해가')
          .replace(/일주는/g,'나의 자리는').replace(/일주가/g,'나의 자리가')
          .replace(/중심 글자이/g,'중심 글자가').replace(/중심 글자을/g,'중심 글자를').replace(/중심 글자은/g,'중심 글자는').replace(/중심 글자과/g,'중심 글자와');
+  out=fixParticleHtml(out);
   return out;
 };
 S.plainText=plainPass;

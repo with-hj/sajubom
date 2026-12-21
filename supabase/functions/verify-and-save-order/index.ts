@@ -8,7 +8,7 @@
        themeKey:   "general:newyear",             // 선택
        buyer:      { name, email, phone },        // 선택
        sajuInput:  { y,m,d,hasTime,... },         // 주문에 담아 둘 사주 정보
-       amount:     3900,                          // 선택 — 보내면 실제 결제액과 대조한다
+       amount:     6900,                          // 선택 — 보내면 실제 결제액과 대조한다
        accessToken:"32자리 hex"                    // 선택 — 손님 기기가 만든 토큰을 그대로 쓴다
      }
 
@@ -22,9 +22,9 @@
      PORTONE_API_SECRET          포트원 V2 API Secret (필수)
      SITE_URL                    https://내사이트주소/     (링크 만들 때 사용)
      BRAND_NAME                  사주봄                   (메일 제목·본문)
-     PRICE_THEME                 3900                     (기본 3900)
+     PRICE_THEME                 6900                     (기본 6900)
      PRICE_LIFE_SALE             23800                    (테마 없이 리포트만 살 때)
-     PRICE_LIFE_UPSELL           19900                    (테마 결제 후 업셀가)
+     PRICE_LIFE_UPSELL           16900                    (테마 결제 후 업셀가)
      RESEND_API_KEY              re_…                     (없으면 메일을 보내지 않는다)
      MAIL_FROM                   사주봄 <no-reply@내도메인>  (Resend 인증 도메인)
    ========================================================================= */
@@ -45,9 +45,9 @@ const MAIL_FROM = Deno.env.get('MAIL_FROM') || '사주봄 <onboarding@resend.dev
 const SITE_URL = (Deno.env.get('SITE_URL') || '').replace(/\/+$/, '');
 const BRAND = Deno.env.get('BRAND_NAME') || '사주봄';
 
-const PRICE_THEME = Number(Deno.env.get('PRICE_THEME') || 3900);
+const PRICE_THEME = Number(Deno.env.get('PRICE_THEME') || 6900);
 const PRICE_LIFE_SALE = Number(Deno.env.get('PRICE_LIFE_SALE') || 23800);
-const PRICE_LIFE_UPSELL = Number(Deno.env.get('PRICE_LIFE_UPSELL') || 19900);
+const PRICE_LIFE_UPSELL = Number(Deno.env.get('PRICE_LIFE_UPSELL') || 16900);
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {

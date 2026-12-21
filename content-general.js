@@ -50,7 +50,7 @@ function plainYearWhy(R,r){
   var t=r.rels.map(function(x){ return x.type; }).join('·');
   var bits=[];
   bits.push(NY+'년의 글자는 '+r.gz+'이고, 당신에게는 '+r.g+' 자리로 들어옵니다.');
-  if(r.rels.length) bits.push('네 기둥과는 '+rel+'에서 '+t+'으로 만나, 그 자리의 일이 눈에 띄게 움직입니다.');
+  if(r.rels.length) bits.push('네 기둥과는 '+rel+'에서 '+S.josaRo(t)+' 만나, 그 자리의 일이 눈에 띄게 움직입니다.');
   else bits.push('네 기둥과 크게 부딪히지도 얽히지도 않아, 평소의 흐름이 그대로 이어집니다.');
   if(r.yong) bits.push('이 해에는 당신에게 힘이 되는 기운이 직접 들어옵니다. 미뤄둔 일이 풀리는 쪽으로 쓰세요.');
   else if(r.gi) bits.push('이 해에는 조심할 기운이 함께 들어옵니다. 벌이기보다 지키는 쪽이 오래 남습니다.');
@@ -79,8 +79,8 @@ function nyElem(R,c,input,name){
   h+=H('가장 얇은 기운 — '+EL_KO[c.leastI]+'('+S.EL_HAN[c.leastI]+')');
   h+='<p>2027년에는 이 기운이 들어오는 달에 몸이 먼저 반응합니다. '+S.EL_DEEP[c.leastI].part+' 쪽이 먼저 피곤해집니다. 이건 타고난 약점이 아니라 <b>평생 조금씩 채워야 하는 자리</b>입니다.</p>';
   h+=H('그래서 이 사람은 어떤 사람인가');
-  h+='<p>2027년에는 이 균형이 달마다 흔들립니다. '+EL_KO[c.mostI]+'이 두 번 들어오는 달에는 성격의 같은 면이 크게 나오니, 그 달의 말과 결정을 한 번 더 살피세요.</p>';
-  h+='<p>이 사주는 해마다 기운이 한 쪽으로 쏠릴 때 성격의 같은 면이 튀어나옵니다. 2027년에는 '+EL_KO[c.mostI]+'이 들어오는 달에 그 면이 가장 크게 드러납니다.</p>';
+  h+='<p>2027년에는 이 균형이 달마다 흔들립니다. '+elK(c.mostI)+S.josaP(EL_KO[c.mostI],'이가')+' 두 번 들어오는 달에는 성격의 같은 면이 크게 나오니, 그 달의 말과 결정을 한 번 더 살피세요.</p>';
+  h+='<p>이 사주는 해마다 기운이 한 쪽으로 쏠릴 때 성격의 같은 면이 튀어나옵니다. 2027년에는 '+elK(c.mostI)+S.josaP(EL_KO[c.mostI],'이가')+' 들어오는 달에 그 면이 가장 크게 드러납니다.</p>';
   h+=H('2027년에 채우면 좋은 것');
   h+='<p>'+EL_KO[c.yongEl]+'('+S.EL_HAN[c.yongEl]+') 기운입니다. 거창한 의식이 아니라, '+S.EL_DEEP[c.yongEl].habit+' 같은 하루의 습관입니다. 색은 '+S.EL_DEEP[c.yongEl].color+', 방향은 '+S.EL_DEEP[c.yongEl].dir+'이 편합니다.</p>';
   h+='<table class="tbl"><tr><th>항목</th><th>2027년에 채울 것</th></tr>'+
@@ -101,7 +101,7 @@ function nyPeople(R,c,input,name){
   h+='<p>사람에게 지치는 방식은 사람마다 다릅니다. 당신이 어떤 자리에서 말수가 줄어드는지, 여덟 글자는 그 장면을 정확히 기억하고 있습니다.</p>';
   h+=H('이 사주가 사람을 대하는 기본값');
   h+='<p>중심이 되는 기운은 <b>'+c.topGrp+'</b>입니다. 그래서 사람을 사귈 때도 이 방식이 먼저 나옵니다. '+S.GOD_KEY[c.topGodInGrp]+'의 방식으로 다가가고, 그 방식이 통하지 않는 자리에서는 서둘러 문을 닫습니다.</p>';
-  h+='<p>2027년에는 이 기본값이 사람 앞에서 더 크게 나옵니다. 특히 '+EL_KO[c.mostI]+'이 들어오는 달에는 말이 먼저 나가니, 한 박자 늦추는 연습이 그해의 숙제입니다.</p>';
+  h+='<p>2027년에는 이 기본값이 사람 앞에서 더 크게 나옵니다. 특히 '+elK(c.mostI)+S.josaP(EL_KO[c.mostI],'이가')+' 들어오는 달에는 말이 먼저 나가니, 한 박자 늦추는 연습이 그해의 숙제입니다.</p>';
   h+=H('곁에 있으면 편해지는 사람');
   h+='<p>'+S.EL_PERSON[c.yongEl]+' — 이 사주는 이 결을 가진 사람 곁에서 어깨의 힘이 빠집니다. 직업이나 나이가 아니라 <b>말의 속도와 온도</b>가 맞는 사람입니다. '+S.EL_DEEP[c.yongEl].dir+' 방향의 모임, '+S.EL_DEEP[c.yongEl].color+' 계열의 공간에서 이런 사람을 만날 확률이 높습니다.</p>';
   h+=H('부딪히는 지점');
@@ -326,7 +326,7 @@ function nyGuide(R,c,input,name){
   h+=H('1주 — 관찰');
   h+='<p>아무것도 바꾸지 않습니다. 아침에 눈뜨자마자 몸의 상태를 세 단어로 적고, 저녁에 “오늘 기운이 가장 오래 간 시간”을 한 줄로 남기세요. 일주일이면 내가 어디서 지치는지 보입니다.</p>';
   h+=H('2주 — 하나만 바꾸기');
-  h+='<p>'+elK(c.yongEl)+' 기운을 채우는 일 하나. 새로 사지 말고 있던 것의 자리를 옮기는 것으로 시작하세요 — '+d.space+'. 식탁에 '+d.food+'를 한 번 올려보고 몸의 반응만 확인하면 충분합니다.</p>';
+  h+='<p>'+elK(c.yongEl)+' 기운을 채우는 일 하나. 새로 사지 말고 있던 것의 자리를 옮기는 것으로 시작하세요 — '+d.space+'. 식탁에 '+d.food+S.josaP(d.food,'을를')+' 한 번 올려보고 몸의 반응만 확인하면 충분합니다.</p>';
   h+=H('3주 — 경계 세우기');
   h+='<p>이 사주의 무기인 '+S.GOD_KEY[c.topGodInGrp]+'은 과해지기 쉬운 자리이기도 합니다. 이번 주에는 <b>거절 한 번, 결정 미루기 한 번</b>을 일부러 해보세요. 미루는 연습은 게으름이 아니라 판단을 정확하게 만드는 일입니다.</p>';
   h+=H('4주 — 다시 읽기');
@@ -344,7 +344,7 @@ function life1(R,c,input,name){
   var dd=D(R);
   var h=facts(R);
   h='<p>태어난 날의 여덟 글자는 바뀌지 않습니다. 그래서 이 장은 “올해 어떻게 될까”가 아니라 <b>“나는 어떤 사람인가”</b>를 끝까지 파고듭니다.</p>'+h;
-  h+='<p>'+esc(name)+' 님의 여덟 글자는 <b>'+C.gzP(R.dStem,R.dBranch)+'일주</b>입니다. '+S.lineup(R)+'. 이 사주를 한 문장으로 줄이면 “'+S.GOD_KEY[c.topGodInGrp]+'으로 버티는 사람”입니다.</p>';
+  h+='<p>'+esc(name)+' 님의 여덟 글자는 <b>'+C.gzP(R.dStem,R.dBranch)+'일주</b>입니다. '+S.lineup(R)+'. 이 사주를 한 문장으로 줄이면 “'+S.josaRo(S.GOD_KEY[c.topGodInGrp])+' 버티는 사람”입니다.</p>';
   h+=pillarDetail(R);
   h+=H('일간이 말하는 삶의 태도');
   h+='<p>'+S.DAY_MASTER[R.dStem][0]+' — 이것이 이 사주의 바탕입니다. '+S.ILJU[R.dIdx][1]+'</p>';
@@ -386,8 +386,8 @@ function life3(R,c,input,name){
   h+=facts(R);
   h+=H('오행의 무게')+'<p>여덟 글자(시간을 모르면 여섯 글자)의 오행을 세어보면 이렇게 나뉩니다. 가장 두터운 기운은 '+elB(c.mostI)+' '+R.pct[c.mostI].toFixed(1)+'%, 가장 얇은 기운은 '+elB(c.leastI)+' '+R.pct[c.leastI].toFixed(1)+'%입니다.</p>';
   h+=elMeter(R);
-  h+=H('가장 강한 기운 — '+S.EL_KO[c.mostI])+'<p>'+S.EL_DEEP[c.mostI].over+'</p>';
-  h+=H('가장 약한 기운 — '+S.EL_KO[c.leastI])+'<p>'+S.EL_DEEP[c.leastI].under+'</p>';
+  h+=H('가장 강한 기운 — '+elK(c.mostI))+'<p>'+S.EL_DEEP[c.mostI].over+'</p>';
+  h+=H('가장 약한 기운 — '+elK(c.leastI))+'<p>'+S.EL_DEEP[c.leastI].under+'</p>';
   h+=H('중심 글자의 힘은 어느 쪽인가');
   h+='<p>'+S.strengthText(R)+'</p>';
   h+=H('그래서 필요한 것과 피할 것');
@@ -434,7 +434,7 @@ function life6(R,c,input,name){
   h+=H('평생의 인연');
   h+='<p>배우자 자리인 일지 '+bj(R.dBranch,'은는')+' <b>'+S.SPOUSE[R.dBranch]+'</b>을 가리킵니다.</p>';
   h+='<p>일지의 기운 단계는 <b>'+S.stage12(R.dStem,R.dBranch)+'</b>입니다. 이 단계가 이 사람이 사랑에 들어가는 속도를 정합니다.</p>';
-  if(dohwa.length) h+='<p>인연의 표시로 <b>'+dohwa.map(function(s){return s.name;}).join('·')+'</b>이 '+dohwa[0].pos+'에 있습니다. '+dohwa[0].txt+'</p>';
+  if(dohwa.length){ var dNm=dohwa.map(function(s){return s.name;}).join('·'); h+='<p>인연의 표시로 <b>'+dNm+'</b>'+S.josaP(dNm,'이가')+' '+dohwa[0].pos+'에 있습니다. '+dohwa[0].txt+'</p>'; }
   h+=H('끌리는 사람과 오래 가는 사람');
   h+='<p>이 사주는 <b>처음 끌린 사람</b>과 <b>오래 남는 사람</b>이 다릅니다. 끌림은 속도에서 오고, 오래 감은 리듬에서 옵니다. 결혼을 정할 때는 두 번째 기준으로 보세요.</p>';
   h+=H('평생의 숙제');

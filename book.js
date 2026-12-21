@@ -352,7 +352,7 @@ function introPage(){
 /* ---------------- 목차 ---------------- */
 /* 목차 위에는 제목 대신 한 줄 안내만 — ‘이 책의 지도’ 같은 큰 제목은 두지 않는다 */
 function tocIntro(){
-  return '<p class="toc-lede">스물두 개의 장이 네 부분으로 이어집니다. 관심 있는 장부터 펼쳐 보세요.</p>';
+  return '<p class="toc-lede">스물한 개의 장이 네 부분으로 이어집니다. 관심 있는 장부터 펼쳐 보세요.</p>';
 }
 /* 목차 1쪽에 재물의 마지막 장인 '10-4 문서와 부동산'까지 담아, 문서운이 빠졌다고
    오해하지 않게 한다(2쪽에는 나머지 장이 들어간다). */
@@ -385,7 +385,7 @@ function summaryPage(){
    '<table><tr><th>항목</th><th>이 사주의 결</th></tr>'+
    '<tr><td class="k">가장 두터운 힘</td><td>'+grpC(c.topGrp).name+' — '+grpC(c.topGrp).keys+S.josaP(grpC(c.topGrp).keys.slice(-1),'이가')+' 이 사주의 중심 재료입니다.</td></tr>'+
    '<tr><td class="k">타고난 성향</td><td>'+godC(c.topGodInGrp).role+' — '+godC(c.topGodInGrp).shadow+'이 이 성향의 이면입니다.</td></tr>'+
-   '<tr><td class="k">채우면 좋은 기운</td><td>'+S.EL_KO[c.yongEl]+' — '+S.EL_DEEP[c.yongEl].color+', '+S.EL_DEEP[c.yongEl].dir+' 쪽.</td></tr>'+
+   '<tr><td class="k">채우면 좋은 기운</td><td>'+elK(c.yongEl)+' — '+S.EL_DEEP[c.yongEl].color+', '+S.EL_DEEP[c.yongEl].dir+' 쪽.</td></tr>'+
    '<tr><td class="k">가장 지치는 순간</td><td>'+STR_CITE[R.strength]+'.</td></tr>'+
    '<tr><td class="k">가장 힘이 실리는 때</td><td>'+R.daeun[best.i].from+'~'+R.daeun[best.i].to+'세 · '+bestG+' — '+(S.DAEUN_KEY[bestG]||'')+'의 10년</td></tr>'+
    '<tr><td class="k">지금 서 있는 자리</td><td>'+R.age+'세 · '+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세의 10년 가운데 '+(R.age-R.daeun[R.curDaeun].from+1)+'년 차</td></tr></table>'+
@@ -406,7 +406,7 @@ function chartPage(){
     h+='<div class="c'+(i===2?' me':'')+'"><div class="lab">'+x[0]+'</div>'+
       '<div class="god">'+(i===2?'일간':S.tenGod(R.dStem,s))+'</div>'+
       '<div class="st">'+S.STEM_HAN[s]+'</div><div class="ko">'+S.STEM_KO[s]+'</div>'+
-      '<div class="st">'+S.BR_HAN[b]+'</div><div class="ko">'+S.BR_KO[b]+' · '+S.EL_KO[S.BR_EL[b]]+'</div></div>';
+      '<div class="st">'+S.BR_HAN[b]+'</div><div class="ko">'+S.BR_KO[b]+' · '+elK(S.BR_EL[b])+'</div></div>';
   });
   h+='</div>';
   // 십성 / 운성 / 신살 표
@@ -598,7 +598,7 @@ function strengthPage(){
    '<p>'+yongWhy+'</p>'+
    '<p>이 기운을 어떻게 생활에 넣는지는 <b>18장 개운 처방</b>에서 색·음식·시간 순서로 한 번만 정리했습니다. 여기서는 왜 이 기운인지만 기억하시면 됩니다.</p>'+
    '<p>가장 넉넉한 기운이 곧 필요한 기운이라면, 억지로 덜어내기보다 <b>잘 쓰는 법</b>을 익히는 쪽이 맞습니다. 반대라면 넘치는 기운을 더 밀어붙이지 않도록 주의하세요. 넘치는 기운이 생활에서 어떻게 드러나는지는 <b>3장</b>에 적어 두었습니다.</p>'+
-   callout('채우는 법','<p>개운은 큰 의식이 아닙니다. 매일 '+S.EL_KO[c.yongEl]+' 쪽으로 조금씩 기울여두면, 일 년 뒤 사주의 균형이 눈에 띄게 달라집니다. '+d.habit.split(',')[0]+' — 이것 하나부터.</p>');
+   callout('채우는 법','<p>개운은 큰 의식이 아닙니다. 매일 '+elK(c.yongEl)+' 쪽으로 조금씩 기울여두면, 일 년 뒤 사주의 균형이 눈에 띄게 달라집니다. '+d.habit.split(',')[0]+' — 이것 하나부터.</p>');
   chapter('yong','06','필요한 기운','채우면 좋은 기운과 보완');
   push(page('06 / YONGSIN',body,{spread:true}));
 }
@@ -633,8 +633,8 @@ function pillarPages(){
     var top=(i===0?'<p class="lead">인생을 네 칸으로 나누면 초년·청년·나·말년입니다. 지금의 습관은 그 네 칸에서 배운 것이 이어지고 있는 것입니다.</p>':'')+
       '<h1>'+df.name+' — <span class="accent">'+gzP(s,b)+'</span></h1>'+
       '<p class="lead">'+df.desc+'</p>'+
-      '<div class="chart4"><div class="c"><div class="lab">천간</div><div class="god">'+g+'</div><div class="st">'+S.STEM_HAN[s]+'</div><div class="ko">'+S.STEM_KO[s]+' · '+S.EL_KO[S.STEM_EL[s]]+'</div></div>'+
-      '<div class="c"><div class="lab">지지</div><div class="god">'+un+'</div><div class="st">'+S.BR_HAN[b]+'</div><div class="ko">'+S.BR_KO[b]+' · '+S.EL_KO[S.BR_EL[b]]+'</div></div>'+
+      '<div class="chart4"><div class="c"><div class="lab">천간</div><div class="god">'+g+'</div><div class="st">'+S.STEM_HAN[s]+'</div><div class="ko">'+S.STEM_KO[s]+' · '+elK(S.STEM_EL[s])+'</div></div>'+
+      '<div class="c"><div class="lab">지지</div><div class="god">'+un+'</div><div class="st">'+S.BR_HAN[b]+'</div><div class="ko">'+S.BR_KO[b]+' · '+elK(S.BR_EL[b])+'</div></div>'+
       '<div class="c"><div class="lab">기운의 갈래</div><div class="god">'+plainGrp(S.GOD_GROUP[g])+'</div><div class="st" style="font-size:18px">'+g+'</div><div class="ko">'+S.GOD_KEY[g]+'</div></div>'+
       '<div class="c"><div class="lab">단계</div><div class="god">'+df.range.split(' · ')[0]+'</div><div class="st" style="font-size:17px">'+df.range.split(' · ')[1]+'</div><div class="ko">'+un+'</div></div></div>';
     /* 기둥마다 다른 각도로 쓴다 — 네 장이 같은 뼈대를 반복하면 표만 바뀐 책처럼 읽힌다 */
@@ -739,7 +739,7 @@ function personalityPages(){
      '<h3>가까운 사람에게 특히</h3><p>'+(c.grp['비겁']>=3?'가까운 사람에게는 자존심을 숨기지 않습니다. 편하다는 뜻이지만, 상대는 그 직설이 오래 남을 수 있습니다.':'가까운 사람에게 다정하지만 문을 여는 데 시간이 걸립니다. 한 번 마음을 열면 오래갑니다.')+'</p>'},
    {t:'기운이 빠져나가는 순간',body:'<p class="lead">'+dm.drain+'</p>'+
      '<h3>지치는 조건</h3><p>이 사주의 중심 기운은 <b>'+grpC(c.topGrp).name+'</b>입니다. '+grpC(c.topGrp).keys+S.josaP(grpC(c.topGrp).keys.slice(-1),'이가')+' 무시당하거나 제대로 쓰이지 못할 때, 몸과 마음이 동시에 지칩니다.</p>'+
-     '<ul><li>'+plainGrp(c.topGrp)+'이 필요 없는 자리</li><li>설명하지 못한 채 결과만 요구받는 상황</li><li>'+S.EL_KO[c.leastI]+'의 결이 결핍된 환경 — '+S.EL_DEEP[c.leastI].part+' 쪽이 먼저 신호를 보냅니다</li></ul>'+
+     '<ul><li>'+plainGrp(c.topGrp)+'이 필요 없는 자리</li><li>설명하지 못한 채 결과만 요구받는 상황</li><li>'+elK(c.leastI)+'의 결이 결핍된 환경 — '+S.EL_DEEP[c.leastI].part+' 쪽이 먼저 신호를 보냅니다</li></ul>'+
      '<p>이 감각이 2주 이상 이어지면 그것은 성격이 아니라 <b>환경의 문제</b>입니다. 이 사주는 참는 힘이 강해 스스로를 늦게 알아챕니다.</p>'},
    {t:'타고난 무기와 조심할 결',body:'<p class="lead">'+dm.weapon+'</p>'+
      '<p>여덟 글자에서 <b>'+c.topGrp+'</b>이 가장 두터우니, 이 무기는 결국 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>에서 나옵니다. 그 힘이 '+godC(c.topGodInGrp).shadow+' 쪽으로 기울면, 같은 재능이 무기가 아니라 부담이 됩니다.</p>'+
@@ -759,7 +759,7 @@ function relationPages(){
   var R=B.R,c=B.c;
   push(page('09 / RELATIONS',secLabel('09','RELATIONS · 관계')+'<h1>사람 사이에서<br><span class="accent">어떤 사람인가</span></h1>'+
     '<p class="lead">관계는 운이 아니라 습관입니다. 그리고 그 습관은 대부분 어릴 때 배운 방식입니다. 이 장은 이 사람이 사람에게 다가가는 순서를 풉니다.</p>'+
-    '<p>이 사주의 대인관계는 <b>'+grpC(c.topGrp).name+'</b>으로 만들어집니다. 이 기운은 '+grpC(c.topGrp).keys+'로 움직이므로, 사람 사이에서도 이 셋이 기준이 됩니다.</p>'+
+    '<p>이 사주의 대인관계는 <b>'+S.josaRo(grpC(c.topGrp).name)+'</b> 만들어집니다. 이 기운은 '+S.josaRo(grpC(c.topGrp).keys)+' 움직이므로, 사람 사이에서도 이 셋이 기준이 됩니다.</p>'+
     '<table><tr><th>관계</th><th>이 사주가 하는 방식</th></tr>'+
     '<tr><td class="k">처음 만날 때</td><td>'+DM_ALT[R.dStem].first+'</td></tr>'+
     '<tr><td class="k">가까워질 때</td><td>'+brC(R.dBranch).relation+'</td></tr>'+
@@ -777,7 +777,7 @@ function relationPages(){
   push(page('09 / BENEFACTOR',secLabel('09','BENEFACTOR · 귀인')+'<h1>이 사람을<br><span class="accent">도와주는 사람</span></h1>'+
     '<p class="lead">귀인은 돈을 주는 사람이 아니라, <b>나를 쓸 자리에 데려다주는 사람</b>입니다. 이 사주에 필요한 기운은 '+elK(c.yongEl)+'입니다.</p>'+
     '<table><tr><th>귀인의 결</th><th>어떤 사람인가</th></tr>'+
-    '<tr><td class="k">기운</td><td>'+S.EL_KO[c.yongEl]+' — '+S.EL_PERSON[c.yongEl]+'</td></tr>'+
+    '<tr><td class="k">기운</td><td>'+elK(c.yongEl)+' — '+S.EL_PERSON[c.yongEl]+'</td></tr>'+
     '<tr><td class="k">만나는 자리</td><td>'+S.EL_DEEP[c.yongEl].dir+' 방향의 모임, '+S.EL_DEEP[c.yongEl].color+' 계열의 공간</td></tr>'+
     '<tr><td class="k">계절</td><td>'+S.EL_DEEP[c.yongEl].season+'에 시작된 인연</td></tr>'+
     '<tr><td class="k">나이</td><td>'+(S.GOD_GROUP[c.topGodInGrp]==='인성'?'나보다 위인 사람':'나와 비슷하거나 아래인 사람')+'</td></tr></table>'+
@@ -1040,8 +1040,8 @@ function healthPages(){
     '<p class="lead">몸은 거짓말을 하지 않습니다. 다만 늘 조용히 말하다가, 어느 날 크게 말합니다. 이 장은 그 조용한 신호를 먼저 읽는 법입니다.</p>'+
     '<p>이 사주의 중심 글자는 '+stemS(R.dStem)+S.josaP(S.STEM_KO[R.dStem],'이가')+'고, 가장 적은 기운은 '+elK(c.leastI)+'입니다. 그 기운이 비면 '+S.EL_DEEP[c.leastI].organ+' 쪽이 먼저 예민해지고, '+S.EL_DEEP[c.leastI].part+'에서 신호가 옵니다.</p>'+
     '<table><tr><th>오행</th><th>장부</th><th>먼저 신호가 오는 곳</th></tr>'+
-    '<tr><td class="k">'+S.EL_KO[c.leastI]+'</td><td>'+S.EL_DEEP[c.leastI].organ+'</td><td>'+S.EL_DEEP[c.leastI].part+'</td></tr>'+
-    '<tr><td class="k">'+S.EL_KO[c.mostI]+'</td><td>'+S.EL_DEEP[c.mostI].organ+'</td><td>'+S.EL_DEEP[c.mostI].part+' (넘치는 쪽)</td></tr></table>'+
+    '<tr><td class="k">'+elK(c.leastI)+'</td><td>'+S.EL_DEEP[c.leastI].organ+'</td><td>'+S.EL_DEEP[c.leastI].part+'</td></tr>'+
+    '<tr><td class="k">'+elK(c.mostI)+'</td><td>'+S.EL_DEEP[c.mostI].organ+'</td><td>'+S.EL_DEEP[c.mostI].part+' (넘치는 쪽)</td></tr></table>'+
     '<h3>체질의 결</h3><p>이 사주는 '+elK(R.dayEl)+'이 바탕이라, '+EL_CITE[R.dayEl].over+'. 그래서 '+S.EL_DEEP[R.dayEl].part+' 쪽이 가장 먼저 신호를 보냅니다.</p>'+
     '<p>'+S.SEASON_RHYTHM[c.leastI][0]+'에 몸이 먼저 반응합니다. 그 계절에는 일정을 20% 먼저 비워두세요.</p>',{spread:true}));
   push(page('14 / HEALTH',secLabel('14','HEALTH · 건강 2')+'<h1>계절과<br><span class="accent">몸의 달력</span></h1>'+

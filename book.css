@@ -286,12 +286,6 @@ mark.hl-key{
   .pg ol li:before{top:.34em;font-size:10.5px}
 }
 
-/* 맞춤 질문 — 손님이 적은 질문 원문 상자 */
-.qbox{border-left:3px solid var(--b-orange);background:rgba(224,100,42,.06);border-radius:0 6px 6px 0;
-  padding:4mm 5mm;margin:1mm 0 2.5mm;font-size:calc(var(--fs) * .96);line-height:1.85;color:#3B3226}
-.qkind{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10.5px;
-  letter-spacing:.02em;color:var(--b-mute);margin:0 0 4mm;line-height:1.7}
-
 /* PDF 파일로 뽑을 때 — 폰 화면에서도 A4 지면 그대로 조판한다 */
 #wl2-book.pdf-shot{width:210mm !important;max-width:none !important;background:#F6F1E7 !important}
 #wl2-book.pdf-shot>.pg{
