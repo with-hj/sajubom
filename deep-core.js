@@ -847,10 +847,12 @@ function fixParticleHtml(html){
   var reTag=new RegExp('([가-힣])'+INLINE1+'('+PARTS+')(?![가-힣])','g');
   html=html.replace(reTag,function(m,ch,p){ var w=pick(ch,p); return w===p?m:(m.slice(0,m.length-p.length)+w); });
   /* 3) 태그 없이 붙은 사주 용어(오행·천간·지지·십신·신살 등) 뒤 조사 */
+  /* v90 · 한 글자 천간·지지·오행(정·인·진·축·병…)은 뺀다 — ‘정가’를 ‘정이’로, ‘인가’를 ‘인이’로
+     바꾸는 것처럼 보통 낱말을 망가뜨렸다. 한 글자 글자는 한자 괄호(정(丁))와 함께 어미가 붙으므로
+     위 1)의 괄호 규칙과 josaP가 이미 맡는다. */
   var TERMS=['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인','비겁','식상','재성','관성','인성',
     '천을귀인','도화살','홍염살','역마살','화개살','도화','역마','화개','금여','양인','문창','홍염','백호','괴강',
-    '나무','흙','쇠',
-    '목','화','토','금','수','갑','을','병','정','무','기','경','신','임','계','자','축','인','묘','진','사','오','미','유','술','해'];
+    '나무','흙','쇠'];
   TERMS=TERMS.sort(function(a,b){return b.length-a.length;});
   var reV=new RegExp('(^|[^가-힣])('+TERMS.join('|')+')('+PARTS+')(?![가-힣])','g');
   html=html.replace(reV,function(m,pre,term,p){ var w=pick(term.charAt(term.length-1),p); return pre+term+(w===p?p:w); });

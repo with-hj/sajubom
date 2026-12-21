@@ -120,8 +120,8 @@ function wedScore(R,c,input){
   else { sc-=0.5; why.push('배우자성이 원국에 뚜렷하지 않습니다'); }
   if(R.strength==='약'){ sc+=2; why.push('일간이 신약해 사람과 환경의 도움이 곧 힘이 됩니다'); }
   if(R.strength==='강'){ sc-=2; why.push('일간이 강해 혼자서도 버티는 힘이 큽니다'); }
-  if(c.grp['인성']>=2){ sc+=1; why.push('인성이 두터워 보호와 안정을 주는 자리가 있습니다'); }
-  if(c.grp['비겁']>=2){ sc-=1; why.push('비겁이 두터워 내 기준이 먼저 서는 사주입니다'); }
+  if(c.grp['인성']>=2){ sc+=1; why.push('배우고 채우는 기운이 강해 보호와 안정을 주는 자리가 있습니다'); }
+  if(c.grp['비겁']>=2){ sc-=1; why.push('사람과 어울리는 기운이 강해 내 기준이 먼저 서는 사주입니다'); }
   var gmDay=d.gmHits.filter(function(x){ return x.pos==='일주'||x.pos==='일지'; });
   if(gmDay.length){ sc-=0.5; why.push('배우자궁이 공망에 걸려 있습니다'); }
   var rels=wedDayRels(R);
@@ -293,7 +293,7 @@ function wd4(R,c,input,name){
     : (starYears.length?'배우자성이 들어오는 <b>'+starYears.map(function(r){return r.y+'년';}).join(', ')+'</b>이 창입니다. 합까지 겹치는 해는 없으니, 만남을 <b>내가 만드는 쪽</b>이 맞습니다.'
       : '앞으로 다섯 해에는 두 조건이 겹치지 않습니다. 이 시기는 배우자를 기다리는 때가 아니라 <b>나의 그릇을 키우는 때</b>입니다. 그릇이 커지면 다음 창에서 만나는 사람의 질이 달라집니다.'))+'</p>';
   h+=H('성급하면 망하는 시기')+'<p>'+(rush.length
-    ? '<b>'+rush.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>은 기신이 들거나 일지와 충이 걸리는 해입니다. 이 해의 결정은 감정이 앞서기 쉬워, 결혼을 서두르면 <b>생활의 조건을 확인하지 않은 채</b> 시작하게 됩니다. 예식은 가능하지만 계약·이사·양가 협의는 한 박자 늦추세요.'
+    ? '<b>'+rush.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>은 조심할 기운이 들거나 나의 자리와 부딪히는 해입니다. 이 해의 결정은 감정이 앞서기 쉬워, 결혼을 서두르면 <b>생활의 조건을 확인하지 않은 채</b> 시작하게 됩니다. 예식은 가능하지만 계약·이사·양가 협의는 한 박자 늦추세요.'
     : '앞으로 다섯 해에는 크게 부딪히는 해가 없습니다. 다만 결정을 서두르는 습관이 문제입니다. 이 사주는 설렘이 커지면 조건을 건너뛰는 경향이 있습니다.')+'</p>';
   h+=H('늦으면 고립되는 시기')+'<p>이 사주의 인연은 <b>생활이 안정될수록 늦게 옵니다</b>. 일이 자리를 잡고 혼자의 리듬이 완성되면, 새 사람이 들어올 빈틈이 줄어듭니다. 그래서 마지막 창을 지나면 만남의 <b>횟수</b>가 줄어듭니다. 사람이 없는 것이 아니라 만날 자리가 없어지는 것입니다. '+(starYears.length?'가장 늦은 창은 '+starYears[starYears.length-1].y+'년입니다. 그 전에 자리를 하나는 비워두세요.':'이 사주는 창이 흩어져 있어, 한 해를 정해두고 움직이는 편이 안전합니다.')+'</p>';
   h+=H('프러포즈와 혼인신고의 적기')+'<p>이 사주는 <b>합의 달</b>에 결정하면 마음이 흔들리지 않습니다. 프러포즈는 일지와 합이 걸리는 달, 혼인신고는 두 사람의 일정이 비는 달에 하세요. 반대로 충의 달에 잡은 약속은 뒤에서 한 번 흔들립니다.</p>';
@@ -410,7 +410,7 @@ function dv2(R,c,input,name){
   for(var i=0;i<R.seun.length;i++){
     var r=S.yearRead(R,R.seun[i].year);
     if(r.rels.some(function(x){return x.type==='충';})) danger.push({y:r.y,why:'일지·기둥과 충'});
-    else if(r.grp==='관성'&&S.GOD_GROUP[S.tenGod(R.dStem,R.seun[i].idx%10)]==='관성'&&r.gi) danger.push({y:r.y,why:'기신이 겹친 관성'});
+    else if(r.grp==='관성'&&S.GOD_GROUP[S.tenGod(R.dStem,R.seun[i].idx%10)]==='관성'&&r.gi) danger.push({y:r.y,why:'조심할 기운이 겹친 자리'});
   }
   var h=H('흔들리는 해');
   h+='<p>'+(danger.length?('앞으로 다섯 해 중 <b>'+danger.map(function(o){return o.y+'년('+o.why+')';}).join(', ')+'</b>입니다. 이 해에는 이사·이직·별거 같은 생활 변화가 겹치기 쉬워 작은 갈등이 크게 느껴집니다.'):'앞으로 다섯 해에는 기둥과 직접 충하는 해가 없습니다. 대신 갈등이 쌓이는 구조를 점검하세요.')+'</p>';

@@ -42,6 +42,73 @@ var DAEUN_FIELD={
  '관성':{money:'자리가 돈을 만듭니다. 안정된 수입이 늘고, 큰 지출은 신중해집니다.',work:'승진·자격·책임이 따라옵니다. 압박을 버티면 단단해지고, 안고 있으면 병이 됩니다.',love:'관계의 이름이 정해지고 책임이 커집니다. 결혼·양가 일정이 중심에 옵니다.',health:'압박이 몸으로 옵니다. 어깨·목·혈압을 먼저 보세요. 이 10년은 휴가를 일정에 먼저 넣어야 합니다.'},
  '인성':{money:'큰 투자보다 실력을 사는 쪽이 남습니다. 배움에 쓴 돈이 10년 뒤 자산이 됩니다.',work:'연구·교육·상담·기획처럼 배운 것이 곧 일이 되는 자리가 맞습니다. 결정이 늦어지는 것이 유일한 약점입니다.',love:'마음이 안으로 깊어집니다. 혼자 생각이 길어지니 결론 전에 한 번은 물어보세요.',health:'몸이 예민해지고 잠이 많아집니다. 움직임을 일부러 넣지 않으면 기운이 가라앉습니다.'}
 };
+/* v90 · 해마다의 결 — 같은 십신이라도 그 해 아래 글자가 내 자리와 맺는 관계(충·합·동일·무난)에 따라
+   키워드를 달리 고른다. 그래서 10년마다 같은 열이 기계적으로 되풀이되지 않는다.
+   ‘무난’은 관계가 늘 같게 나오는 자리라 한 번 더, 그 해 아래 글자의 기운(목·화 / 토 / 금·수)에 따라
+   세 가지 결로 갈라 둔다. */
+var YEAR_KEY={
+ '비견':{'무난':['자립','내 페이스','독립'],'합':'내 편 얻기','충':'홀로 서기','동일':'내 길 다시'},
+ '겁재':{'무난':['확장','판 다지기','판 키우기'],'합':'소개로 확장','충':'몫 정리','동일':'판 재정비'},
+ '식신':{'무난':['즐김','재주','취미'],'합':'재주 나눔','충':'새 밥그릇','동일':'취미 재개'},
+ '상관':{'무난':['표현','말솜씨','재능'],'합':'재능 발휘','충':'새 판 짜기','동일':'표현 재점검'},
+ '편재':{'무난':['큰 돈','큰 거래','투자'],'합':'돈길 열림','충':'큰돈 변동','동일':'큰돈 재검토'},
+ '정재':{'무난':['축적','살림','저축'],'합':'저축 결실','충':'살림 재정비','동일':'저축 재확인'},
+ '편관':{'무난':['책임','위기 관리','고비 넘기'],'합':'책임 완수','충':'책임 변동','동일':'책임 재점검'},
+ '정관':{'무난':['자리','직함','자격'],'합':'자리 결실','충':'자리 이동','동일':'절차 재확인'},
+ '편인':{'무난':['몰입','연구','탐구'],'합':'공부 결실','충':'생각 전환','동일':'공부 재개'},
+ '정인':{'무난':['배움','충전','쉼'],'합':'귀인 배움','충':'배움 전환','동일':'배움 재개'}
+};
+function yearKey(gg,tag,el){
+  var m=YEAR_KEY[gg]||YEAR_KEY['비견'];
+  if(tag==='무난'){
+    var k=(el===0||el===1)?0:((el===2)?1:2);
+    return m['무난'][k]||m['무난'][0];
+  }
+  return m[tag]||m['무난'][0]||((S.SEUN_KEY||{})[gg]||'');
+}
+/* 해마다의 결 아래 설명 — 그 10년 안에 실제로 계산된 해만 꺼내 쓴다.
+   대운 자리(i)에 따라 문장 틀을 다섯 가지로 돌리고, 해의 관계(부딪힘·어울림·겹침)가 없는 10년은 없는 대로 쓴다.
+   표 아래 한 문단에 들어가도록 두세 줄 분량으로 짧게 쓴다. */
+function yJoin(a){ return a.map(function(x){return x.y+'년';}).join('·'); }
+function daeunYearNote(i,d,D10,g,rl,stat){
+  var ch=stat['충']||[], ha=stat['합']||[], dg=stat['동일']||[];
+  var nCh=ch.length, nHa=ha.length, nDg=dg.length;
+  var pt=((D10&&D10.phase)||{}).t||'흐르는 10년';
+  var pts=pt.replace(/\s*10년$/,'');
+  var chip=(rl&&rl.chip)?rl.chip:'잔잔한 흐름';
+  var chY=yJoin(ch), haY=yJoin(ha), dgY=yJoin(dg);
+  var v=i%5;
+  if(v===0){
+    return '해마다 날씨가 다르니, <b>'+pts+' 시기</b>인 이 10년도 '+
+      (nCh?'<b>'+chY+'</b>은 판이 바뀌는 해, ':'판이 크게 바뀌는 해는 없고, ')+
+      (nHa?'<b>'+haY+'</b>은 사람을 통해 풀리는 해, ':'사람을 거쳐 풀리는 해는 드물며, ')+
+      (nDg?'<b>'+dgY+'</b>은 미뤄둔 일이 다시 올라오는 해입니다.':'미뤄둔 일이 다시 올라오는 해도 없습니다.');
+  }
+  if(v===1){
+    return '<b>'+d.from+'~'+d.to+'세</b>는 <b>'+pts+' 시기</b>, 해마다 결이 갈립니다. '+
+      (nCh?'<b>'+chY+'</b>은 판을 바꾸는 해, ':'판이 급히 바뀌는 해는 없고, ')+
+      (nHa?'<b>'+haY+'</b>은 사람을 통해 풀리는 해, ':'사람을 거쳐 풀리는 해는 드물며, ')+
+      (nDg?'<b>'+dgY+'</b>은 같은 기운이 겹치는 해입니다.':'같은 기운이 겹치는 해도 없습니다.');
+  }
+  if(v===2){
+    return '<b>'+d.from+'~'+d.to+'세</b>는 <b>'+pts+' 시기</b>. '+
+      (nCh?'<b>'+chY+'</b>에 판을 먼저 바꾸고, ':'판이 급히 바뀌는 해 없이 ')+
+      (nHa?'<b>'+haY+'</b>에 사람을 거쳐 밀고, ':'사람을 거칠 일 적으니 ')+
+      (nDg?'<b>'+dgY+'</b>에는 예전에 심은 것을 다시 챙기세요.':'예전에 심은 것은 스스로 챙기세요.');
+  }
+  if(v===3){
+    return '이 구간은 <b>'+chip+'</b>이지만 해마다 결은 또 다릅니다. '+
+      (nCh?'<b>'+chY+'</b>은 판을 바꾸는 해, ':'판이 급히 바뀌는 해는 없이, ')+
+      (nHa?'<b>'+haY+'</b>은 사람을 통해 풀리는 해, ':'사람을 거칠 해는 드물고, ')+
+      (nDg?'<b>'+dgY+'</b>은 같은 기운이 다시 겹치는 해입니다.':'같은 기운이 겹치는 해도 없습니다.');
+  }
+  var parts=[];
+  if(nCh) parts.push('<b>'+chY+'</b> ‘'+ch[0].kw+'’(판 바뀜)');
+  if(nHa) parts.push('<b>'+haY+'</b> ‘'+ha[0].kw+'’(사람 통해 풀림)');
+  if(nDg) parts.push('<b>'+dgY+'</b> ‘'+dg[0].kw+'’(다시 올라옴)');
+  if(!parts.length) return '키워드는 해의 기운에 부딪힘·어울림·겹침을 얹어 고릅니다. 이 10년은 해마다 잔잔한 결이 이어집니다.';
+  return '키워드는 해의 기운에 부딪힘·어울림·겹침을 얹어 고릅니다. '+parts.join(', ')+'처럼 읽으면 됩니다.';
+}
 /* 한 해의 네 영역 — 16장 연도별 장에서만 쓴다.
    한 줄 요약(SEUN_DEEP)과 같은 문장이 되지 않게, 영역마다 다른 각도로 새로 썼다. */
 var SEUN_FIELD={
@@ -120,12 +187,14 @@ function daeunCycle(i){
       '<p>'+d.from+'~'+d.to+'세를 한 문장으로 줄이면 — <b>'+S.josaRo(S.GOD_KEY[g])+'</b> 벌고, '+S.josaRo(D10.keep)+' 남깁니다.</p>',
       '<p>이 10년의 답은 <b>'+S.GOD_KEY[g]+'</b>입니다. 그 대신 손에 쥐는 것은 '+D10.keep+'입니다.</p>'][i%3]),{spread:true}));
   /* B */
-  var years='';
+  var years='',yrStat={충:[],합:[],동일:[],무난:[]};
   for(var y=R.y+d.from;y<=R.y+d.to;y++){
     var idx=S.mod(y-4,60), gg=S.tenGod(R.dStem,idx%10);
     var diff=S.mod(idx%12-R.dBranch,12);
     var tag=(diff===6?'충':(diff===0?'동일':((diff===4||diff===8)?'합':'무난')));
-    years+='<tr><td class="k">'+y+'</td><td>'+(y-R.y)+'세</td><td><span class="tw">'+gzP(idx%10,idx%12)+' · '+gg+'</span></td><td style="font-size:11.5px">'+(S.relChip?S.relChip(tag):tag)+'</td><td style="font-size:11.5px">'+S.SEUN_KEY[gg]+'</td></tr>';
+    var kw=yearKey(gg,tag,S.BR_EL[idx%12]);
+    yrStat[tag].push({y:y,kw:kw});
+    years+='<tr><td class="k">'+y+'</td><td>'+(y-R.y)+'세</td><td><span class="tw">'+gzP(idx%10,idx%12)+' · '+gg+'</span></td><td style="font-size:11.5px">'+(S.relChip?S.relChip(tag):tag)+'</td><td style="font-size:11.5px">'+kw+'</td></tr>';
   }
   push(page(label,secLabel('15','DAEWOON · 네 영역')+'<h2>이 10년, 영역별로</h2>'+
     '<table><tr><th>영역</th><th>이 10년의 결</th></tr>'+
@@ -137,7 +206,7 @@ function daeunCycle(i){
     '<h3>해마다의 결</h3>'+
     '<table><colgroup><col style="width:11%"><col style="width:10%"><col style="width:33%"><col style="width:20%"><col></colgroup>'+
     '<tr><th>해</th><th>나이</th><th>그 해의 글자</th><th>내 자리와</th><th>키워드</th></tr>'+years+'</table>'+
-    '<p>해마다 날씨가 다르니, <b>'+D10.phase.t+'</b>인 이 10년 안에서도 <b>변화·이동 많음</b>이 붙은 해는 판이 바뀌고 <b>잘 맞는 흐름</b>이 붙은 해는 사람을 통해 일이 풀립니다.</p>',{spread:true}));
+    '<p>'+daeunYearNote(i,d,D10,g,rl,yrStat)+'</p>',{spread:true}));
   /* C */
   push(page(label,secLabel('15','DAEWOON · 사용법')+'<h2>이 10년을 쓰는 법</h2>'+
     '<h3>먼저 할 세 가지</h3><ol>'+
@@ -470,12 +539,76 @@ function riskyText(R,c,n,variant){
   return out.length?('조심할 달은 '+out.join(', ')+'입니다.'+tail):'앞으로 '+(n||12)+'개월 안에는 일지와 정면으로 부딪히는 달이 없습니다. 그래서 계획을 미룰 이유도 없습니다.';
 }
 
-/* ---------------- 19장 검수 ---------------- */
+/* ---------------- 19장 당신 인생의 진짜 봄날 ---------------- */
+function finalePage(){
+  var R=B.R, c=B.c;
+  var rawName=String(B.name||'').trim();
+  var anon=(!rawName||rawName==='고객'||rawName==='당신');
+  var nm=anon?'당신':esc(rawName);
+  var who=anon?'당신':nm+' 님';
+  var d=S.deep(R);
+  var dm=S.DAY_MASTER[R.dStem]||['',''];
+  var il=S.ILJU[R.dIdx]||['',''];
+  var best=S.bestDaeun(R,c), bn=R.daeun[best.i], bg=S.tenGod(R.dStem,bn.idx%10);
+  var bgz=gzP(bn.idx%10,bn.idx%12);
+  var D10=(S.DAEUN10||{})[bg]||{}, phase=D10.phase||{};
+  var bFrom=R.y+bn.from, bTo=R.y+bn.to;
+  var yong=c.yongEl, yK=elK(yong), yD=S.EL_DEEP[yong]||{};
+  var whoPoss=who==='당신'?'당신의':who+'의';
+  /* 앞으로 15년 — 문이 열리는 해와 기운이 받쳐 주는 해 */
+  var nowY=(new Date()).getFullYear(), y0=Math.max(2027,nowY), opens=[], rest=[], yy, rr;
+  for(yy=y0; yy<=y0+15; yy++){
+    rr=S.yearRead(R,yy);
+    if(rr.tone==='open') opens.push(rr); else if(rr.tone==='mixed') rest.push(rr);
+  }
+  opens.sort(function(a,b){ return b.score-a.score; });
+  rest.sort(function(a,b){ return b.score-a.score; });
+  var picks=opens.slice(0,3);
+  var mainOpen=picks.length;
+  if(picks.length<2){
+    for(var k=0;k<rest.length&&picks.length<3;k++){ if(rest[k].score>=1.2) picks.push(rest[k]); }
+  }
+  picks.sort(function(a,b){ return a.y-b.y; });
+  function yrTxt(a){ return a.y+'년 '+gzP(a.stem,a.branch)+' · '+a.g; }
+  var goodTxt='';
+  if(mainOpen>0){
+    goodTxt+='앞으로 문이 크게 열리는 해는 <b>'+picks.slice(0,mainOpen).map(yrTxt).join(', ')+'</b>입니다. 이 해에는 사주를 틔워 주는 기운이 직접 들어와 막힌 일이 풀리고 새 문이 열립니다.';
+    var extras=picks.slice(mainOpen);
+    if(extras.length) goodTxt+=' 그 옆에서 기운을 받쳐 주는 해는 '+extras.map(yrTxt).join(', ')+'입니다.';
+  } else if(picks.length){
+    goodTxt+='앞으로 10여 년 사이에 가장 기운이 좋은 해는 <b>'+picks.map(yrTxt).join(', ')+'</b>입니다. 사주를 틔워 주는 기운이 직접 들어오지는 않아도, 준비해 둔 것을 꺼내기에 좋은 흐름입니다.';
+  }
+  /* 가장 힘이 실리는 10년 안에서 흐름이 좋은 해 하나를 더 이어 준다 */
+  var overlap=null, i;
+  for(i=0;i<picks.length;i++){ if(picks[i].y>=bFrom&&picks[i].y<=bTo){ overlap=picks[i]; break; } }
+  if(overlap) goodTxt+=' 그중 <b>'+overlap.y+'년</b>은 가장 힘이 실리는 '+bn.from+'~'+bn.to+'세의 10년 안에 들어, 봄날이 한껏 피는 해입니다.';
+  else {
+    var bw0=Math.max(y0,bFrom), bw1=Math.min(bTo,bw0+10), bw=null;
+    for(yy=bw0; yy<=bw1; yy++){ rr=S.yearRead(R,yy); if(!bw||rr.score>bw.score) bw=rr; }
+    if(bw&&bw.score>=0.5) goodTxt+=' 가장 힘이 실리는 '+bn.from+'~'+bn.to+'세의 10년 안에서는 <b>'+bw.y+'년 '+gzP(bw.stem,bw.branch)+' · '+bw.g+'</b>이 흐름이 가장 좋습니다.';
+  }
+  var body=secLabel('19','FINALE · 당신 인생의 진짜 봄날')+
+    '<h1>'+who+' 인생의<br><span class="accent">진짜 봄날은</span></h1>'+
+    '<p class="lead">봄날은 한 날에 오지 않습니다. 이 사주 안에 이미 들어 있는 씨앗이 맞는 계절을 만나 피는 시간 — 그 계절과 꽃의 모습을 한 장에 담았습니다.</p>'+
+    '<h3>봄이 될 씨앗 — 타고난 본바탕</h3>'+
+    '<p>이 사주의 중심 글자는 <b>'+stemS(R.dStem)+'</b>, '+dm[0]+'의 기질입니다. 아래 글자 '+brS(R.dBranch)+' 위에 앉아 <b>'+il[0]+'</b>의 결을 이루고, 가장 두터운 힘은 <b>'+B.grpC(c.topGrp).name+'</b>, 그 힘이 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>로 드러납니다. '+il[1]+'</p>'+
+    '<h3>봄날이 가장 크게 오는 때</h3>'+
+    '<p>가장 힘이 실리는 황금 10년은 <b>'+bn.from+'~'+bn.to+'세</b>, '+bgz+' · <b>'+bg+'</b>의 시기입니다. <b>'+((phase.t)||'흐르는 10년')+'</b>입니다. '+String(phase.b||'').split('. ')[0]+'. 이 10년이 이 사람 인생의 꽃이 가장 크게 피는 계절입니다.</p>'+
+    '<h3>봄을 틔우는 한 가지 기운</h3>'+
+    '<p>이 사주를 틔워 주는 기운은 <b>'+yK+'</b>입니다. '+yD.habit+' — 매일의 이 작은 습관이 막힌 자리를 열어, 봄이 들어올 문을 만듭니다. '+yK+'의 색은 '+yD.color+', 방향은 '+yD.dir+'입니다.</p>'+
+    '<h3>앞으로 다가오는 좋은 해</h3>'+
+    '<p>'+goodTxt+'</p>'+
+    callout('진짜 봄날의 한 줄','<p>'+whoPoss+' 봄날은 <b>'+bn.from+'~'+bn.to+'세</b>, <b>'+bg+'</b>의 계절에 가장 크게 핍니다. 그 꽃을 오래 보게 하는 것은 <b>'+yK+'</b>의 기운을 매일 곁에 두는 일입니다. 봄은 먼 곳에서 오지 않습니다 — 이미 이 사주 안에 있던 씨앗이, 맞는 계절을 만나 피는 것입니다.</p>');
+  chapter('finale','19','당신 인생의 진짜 봄날','타고난 결·황금 10년·틔우는 기운·좋은 해');
+  push(page('19 / FINALE',body,{spread:true}));
+}
+
+/* ---------------- 20장 검수 ---------------- */
 function signPages(){
-  chapter('review','19','검수 확인서 · 맺음말','원국 확인과 발행');
+  chapter('review','20','검수 확인서 · 맺음말','원국 확인과 발행');
   var R=B.R,c=B.c;
   var today=new Date();
-  push(page('19 / REVIEW',secLabel('19','MASTER REVIEW · 검수')+'<h1>원국 검수<br><span class="accent">확인서</span></h1>'+
+  push(page('20 / REVIEW',secLabel('20','MASTER REVIEW · 검수')+'<h1>원국 검수<br><span class="accent">확인서</span></h1>'+
     '<table><tr><th>항목</th><th>확인</th></tr>'+
     '<tr><td class="k">이름</td><td>'+esc(B.name)+'</td></tr>'+
     '<tr><td class="k">생년월일</td><td>'+R.y+'.'+n2(R.m)+'.'+n2(R.d)+' ('+(B.input.cal==='lunar'?'음력':'양력')+')</td></tr>'+
@@ -488,7 +621,7 @@ function signPages(){
     '<tr><td class="k">발행일</td><td>'+today.getFullYear()+'.'+n2(today.getMonth()+1)+'.'+n2(today.getDate())+'</td></tr></table>'+
     '<p>위 원국과 대운은 입력된 생년월일·시간·지역을 기준으로 계산되었습니다. 생년월일이 다르거나 시간이 추정이라면 책자의 1장(총평)과 15장(평생 대운)을 우선 확인하시고, 필요한 경우 재발행을 요청하세요.</p>'+
     '<div class="sign"><div class="row"><span>검수</span><span class="sig">사주봄</span></div><div class="row"><span>판독</span><span>사주명리 기반 참고 해석</span></div><div class="row"><span>문의</span><span>sajutome@gmail.com</span></div></div>',{spread:true}));
-  push(page('19 / REVIEW',secLabel('19','CLOSING · 맺음말')+'<h1>이 책을 덮으며</h1>'+
+  push(page('20 / REVIEW',secLabel('20','CLOSING · 맺음말')+'<h1>이 책을 덮으며</h1>'+
     '<p class="lead">사주는 바꿀 수 없습니다. 하지만 오늘 저녁 무엇을 하는지는 바꿀 수 있습니다. 이 책은 그 한 칸을 위해 쓴 글입니다.</p>'+
     '<p>'+esc(B.name)+' 님의 여덟 글자는 '+gzP(R.dStem,R.dBranch)+'일주입니다. 이 책에서 가장 중요한 문장은 아마 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>에 대한 설명일 것입니다. 그 힘이 쓰이는 자리에서 이 사주는 오래 갑니다.</p>'+
     '<p>두 번째로 중요한 것은 '+elK(c.yongEl)+'입니다. '+S.EL_DEEP[c.yongEl].habit+' — 이 한 가지를 3개월 지켜보세요. 사주는 큰 사건으로 바뀌지 않고, 매일의 작은 기울기로 바뀝니다.</p>'+
@@ -499,9 +632,9 @@ function signPages(){
 
 /* ---------------- 부록 ---------------- */
 function appendPages(){
-  chapter('appendix','20','부록 · 이용 안내','운성 표와 발행 정보');
+  chapter('appendix','21','부록 · 이용 안내','운성 표와 발행 정보');
   var R=B.R,c=B.c;
-  push(page('20 / APPENDIX',secLabel('20','APPENDIX · 부록')+'<h1>십이운성<br><span class="accent">한눈에</span></h1>'+
+  push(page('21 / APPENDIX',secLabel('21','APPENDIX · 부록')+'<h1>십이운성<br><span class="accent">한눈에</span></h1>'+
     '<table><tr><th>단계</th><th>의미</th></tr>'+
     '<tr><td class="k">장생</td><td>새로 시작하는 힘. 배우고 자라는 자리</td></tr>'+
     '<tr><td class="k">목욕</td><td>감정이 많고 인연이 잦은 자리</td></tr>'+
@@ -516,17 +649,17 @@ function appendPages(){
     '<tr><td class="k">태</td><td>아직 드러나지 않은 가능성</td></tr>'+
     '<tr><td class="k">양</td><td>받아들이고 돌보는 힘</td></tr></table>'+
     '<h3>오행의 상생과 상극</h3><p>목생화 · 화생토 · 토생금 · 금생수 · 수생목 — 이 순서로 기운이 흐릅니다. 반대로 목극토 · 토극수 · 수극화 · 화극금 · 금극목은 서로를 누르는 관계입니다.</p>',{spread:true}));
-  push(page('20 / APPENDIX',secLabel('20','APPENDIX · 이용 안내')+'<h1>이 책에 대하여</h1>'+
+  push(page('21 / APPENDIX',secLabel('21','APPENDIX · 이용 안내')+'<h1>이 책에 대하여</h1>'+
     '<p class="lead">이 책자는 사주봄이 사주명리 상징을 생활의 언어로 옮겨 만든 참고 해석입니다.</p>'+
-    '<ul><li>수록 범위 — 원국·오행·십성·십이운성·신살·격국, 8개 삶의 영역, 평생 대운 9구간, 2027~2031 세운, 2027년 월력, 개운 처방</li>'+
+    '<ul><li>수록 범위 — 원국·오행·십성·십이운성·신살·격국, 8개 삶의 영역, 평생 대운 9구간, 2027~2031 세운, 2027년 월력, 개운 처방, 진짜 봄날</li>'+
     '<li>계산 방식 — 년주는 입춘, 월주는 절기, 일주는 1900년 1월 1일 갑술일 기준, 시주는 오자둔법. 출생 지역의 경도 차이는 시주 계산에 반영했습니다.</li>'+
     '<li>주의 — 의학적 진단, 법률·투자 판단, 결혼·이혼 등 중대한 결정의 근거로 사용할 수 없습니다.</li>'+
     '<li>재발행 — 생년월일·시간·지역이 달라지면 같은 책을 다시 만들 수 있습니다.</li></ul>'+
     '<p class="note">사주봄 · 2026 · sajutome@gmail.com</p>'+
     callout('기록','<p>이 책의 원국은 '+R.y+'.'+n2(R.m)+'.'+n2(R.d)+' '+(R.hIdxP!=null?S.BR_HAN[R.hIdxP%12]+'시':'시간 미상')+' · '+gzP(R.dStem,R.dBranch)+'일주 기준입니다.</p>'),{spread:true}));
   var d=S.EL_DEEP[c.yongEl];
-  chapter('appendix2','21','30일 실천 가이드','관찰·이행·경계·재독');
-  push(page('21 / 30 DAYS',secLabel('21','THIRTY DAYS · 실천')+'<h1>이 책을 덮은 뒤,<br><span class="accent">서른 번의 선택</span></h1>'+
+  chapter('appendix2','22','30일 실천 가이드','관찰·이행·경계·재독');
+  push(page('22 / 30 DAYS',secLabel('22','THIRTY DAYS · 실천')+'<h1>이 책을 덮은 뒤,<br><span class="accent">서른 번의 선택</span></h1>'+
     '<p class="lead">사주는 바뀌지 않습니다. 바뀌는 것은 매일 어느 쪽으로 조금씩 기우는가입니다. 이 책에서 읽은 결론을 마음이 아니라 <b>습관</b>에 옮기는 서른 날의 순서를 적어둡니다.</p>'+
     '<h3>1주 — 관찰</h3><p>이번 주에는 아무것도 바꾸지 않습니다. 대신 아침에 눈뜨자마자 몸의 상태를 세 단어로 적고, 저녁에 “오늘 에너지가 가장 오래 간 시간”을 한 줄로 남기세요. 이 사주는 느낌을 말로 옮길 때 스스로를 조금 다르게 읽습니다. 기록이 쌓이면 그것이 교정이 됩니다.</p>'+
     '<h3>2주 — 하나만 바꾸기</h3><p>필요한 기운은 '+elK(c.yongEl)+'입니다. 색은 '+d.color+', 방위는 '+d.dir+'. 새로 사지 말고 있던 것의 자리를 옮기는 것으로 시작하세요 — '+d.space+'. 식탁에는 '+d.food+S.josaP(d.food,'을를')+' 한 번 올려보고, 몸이 어떻게 반응하는지만 확인하면 충분합니다.</p>'+
@@ -544,6 +677,7 @@ M.sections=function(){
   seunPages();
   monthPages();
   remedyPages();
+  finalePage();
   signPages();
   appendPages();
 };

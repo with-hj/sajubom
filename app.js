@@ -322,6 +322,7 @@ function init(){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var m=$('#pwModal'); if(m&&m.classList.contains('on')) closePwModal(); } });
   if($('#admClose')) $('#admClose').addEventListener('click',closeBookSheet);
   if($('#admBack')) $('#admBack').addEventListener('click',function(){
+    scrubHide();
     $('#admBookView').style.display='none'; $('#admListView').style.display='block';
   });
   $$('.adm-tab').forEach(function(b){
@@ -329,11 +330,13 @@ function init(){
       $$('.adm-tab').forEach(function(x){x.classList.remove('on');});
       b.classList.add('on');
       if(b.getAttribute('data-adm')==='sample') openBook(sampleEntry(),'admin');
-      else { $('#admBookView').style.display='none'; $('#admListView').style.display='block'; loadAdmin(); }
+      else { scrubHide(); $('#admBookView').style.display='none'; $('#admListView').style.display='block'; loadAdmin(); }
     });
   });
   if($('#pdfPrint')) $('#pdfPrint').addEventListener('click',function(){ window.print(); });
   if($('#pdfDl')) $('#pdfDl').addEventListener('click',downloadBookPdf);
+  /* v90 · 리포트 우측 퀵 이동 스크러버 */
+  initBookScrub();
   /* 미리보기 3장 — 클릭하면 원본 크기로 크게 보기 */
   initLightbox();
 
@@ -1680,14 +1683,12 @@ var PW_HOOK={
 /* ---------------- 테마 결제 → 인생사주 리포트 업셀 ---------------- */
 /* v78 · 결과 맨 아래 업셀 카드 : 지금 보고 있는 테마 이름을 그대로 부르고, 안내 금액은 실제 결제액과 맞춘다 */
 function rdMoreMarkup(T,locked){
-  var tn=esc(T.name), paid=themeCredit();
+  var tn=esc(T.name);
   var h='<div class="panel" id="rdMore" style="margin-top:18px;text-align:center">';
   h+='<h3 style="font-size:17px">'+(locked?'한 장면이 아닌,<br>평생을 읽어보시겠어요':'여기까지가 '+tn+'의 결입니다')+'</h3>';
-  h+='<p class="ph up-copy" style="margin-bottom:8px"><span class="pnw">'+tn+' 풀이는 <b>'+won(PRICE.theme)+'</b>.</span><br>'+
-     '하지만 당신 인생의 봄날이 담긴<br>평생 이야기는 <b>'+won(PRICE.life)+'</b>만 더하면<br>인생사주 리포트로 받아보실 수 있어요.</p>';
-  h+='<p class="ph up-sum" style="margin-bottom:14px">정가 <s>'+won(PRICE.lifeList)+'</s> → <b>'+won(PRICE.lifeSale)+'</b>'+(paid
-      ? '<br><span class="up-eq">테마 결제 '+won(PRICE.theme)+'을 빼면 '+won(PRICE.life)+'</span>'
-      : '<br><span class="up-eq">테마 풀이 '+won(PRICE.theme)+' + '+won(PRICE.life)+'</span>')+'</p>';
+  /* v90 · 테마 안내(‘OO 풀이는 6,900원. 하지만’)와 하단 계산식 줄은 걷어내고, 더하는 금액과 정가를 크게 보인다 */
+  h+='<p class="ph up-copy">당신 인생의 봄날이 담긴<br>평생 이야기는 <b class="up-amt">'+won(PRICE.life)+'</b>만 더하면<br>인생사주 리포트로 받아보실 수 있습니다.</p>';
+  h+='<p class="ph up-sum"><span class="up-label">정가</span> <s>'+won(PRICE.lifeList)+'</s> <span class="up-arrow">→</span> <b>'+won(PRICE.lifeSale)+'</b></p>';
   h+='<button type="button" class="btn btn-gold btn-block" data-goto-pdf>📜 인생사주 리포트 받아보기</button>';
   return h+'</div>';
 }
@@ -1701,20 +1702,32 @@ function themeCredit(){
 function setThemeCredit(v){
   try{ if(v) localStorage.setItem(THEME_PAID_KEY,'1'); else localStorage.removeItem(THEME_PAID_KEY); }catch(e){}
 }
-function upsellMarkup(){
-  return '<p class="up-tag">테마 결제 '+won(PRICE.theme)+' 할인 적용</p>'+
-    '<p class="tt">방금 읽은 것은<br>한 장면이었습니다</p>'+
-    '<p class="pp">타고난 기질부터 평생 대운 9구간·앞으로 10년·문서와 부동산까지, 인생 전체를 한 권에 담았습니다.<br>정가 <b>'+won(PRICE.lifeList)+'</b>인 리포트를 지금 <b>'+won(PRICE.lifeSale)+'</b>에, 방금 결제한 <b>'+won(PRICE.theme)+'</b>을 빼면 이 가격입니다.</p>'+
-    '<div class="up-price"><s>'+won(PRICE.lifeList)+'</s><b>'+won(PRICE.life)+'</b></div>'+
+/* v90 · 테마 결과 끝 업셀 카드 — 제목·첫 줄은 테마(탭)에 맞춰 감동적으로, 계산 문구는 걷어낸다 */
+function upsellLine(theme,tab){
+  if(theme==='wealth') return (tab==='job')
+    ? '일의 갈림길에서 필요한 건 더 많은 고민이 아니라, 내 계절이 어디쯤 와 있는지 아는 것입니다.'
+    : '돈의 흐름도 결국, 내 인생이 지금 어느 계절을 지나고 있는지에 달려 있습니다.';
+  if(theme==='love') return '인연의 온도도 결국, 내 마음이 지금 어떤 계절에 서 있는지에 따라 달라집니다.';
+  if(theme==='marriage') return '두 사람이 함께 걸어갈 길의 답도, 각자의 인생 계절을 나란히 펼쳐 볼 때 비로소 보입니다.';
+  if(theme==='baby') return '새로운 생명을 기다리는 시간은, 내 인생에서 가장 따뜻한 봄이 찾아오는 순서와 닮아 있습니다.';
+  return '한 해의 운세는 작은 예고편일 뿐, 진짜 이야기는 인생 전체의 흐름 속에 담겨 있습니다.';
+}
+function upsellMarkup(theme,tab){
+  theme=theme||(state.input&&state.input.theme)||state.theme||'general';
+  tab=tab||(state.input&&state.input.tab)||state.tab||'';
+  return '<p class="tt">방금 본 것은,<br>봄날의 첫 장이었습니다</p>'+
+    '<p class="pp">'+esc(upsellLine(theme,tab))+'<br>당신 인생의 봄날이 담긴 평생 이야기를 지금 <b class="up-amt">'+won(PRICE.life)+'</b>만 더해서 한 권의 리포트로 만나보세요.</p>'+
+    '<div class="up-price"><em>지금 더하시면</em><b>'+won(PRICE.life)+'</b></div>'+
+    '<p class="up-aux"><span class="ua-main">정가 <s>'+won(PRICE.lifeList)+'</s> → <b>'+won(PRICE.lifeSale)+'</b></span><span class="ua-sub">방금 보신 테마 금액 자동 할인</span></p>'+
     '<div class="up-list"><span>평생 대운 9구간</span><span>앞으로 10년</span><span>문서·부동산</span><span>30일 실천 가이드</span></div>'+
-    '<button type="button" class="btn btn-gold btn-block" data-theme-upgrade>+'+won(PRICE.life)+'으로 인생사주 리포트 받기</button>'+
+    '<button type="button" class="btn btn-gold btn-block" data-theme-upgrade><span class="btn-lbl">📜 '+won(PRICE.life)+'으로 인생사주 리포트 받기</span></button>'+
     '<p class="small">방금 입력한 사주 정보 그대로 이어집니다</p>';
 }
 function addUpsellCard(host){
   if(!host||document.getElementById('rdUpsell')) return;
   var up=document.createElement('div');
   up.className='upsell fade-in'; up.id='rdUpsell';
-  up.innerHTML=upsellMarkup();
+  up.innerHTML=upsellMarkup(state.input&&state.input.theme,state.input&&state.input.tab);
   tidyText(up);
   up.addEventListener('click',function(e){
     if(e.target.closest('[data-theme-upgrade]')) themeUpgradeToLife();
@@ -2115,6 +2128,7 @@ function openSheet(){
 }
 function closeBookSheet(){
   var sh=$('#adminSheet'); if(!sh) return;
+  scrubHide();
   sh.classList.remove('on'); sh.setAttribute('aria-hidden','true');
   document.body.classList.remove('lock');
 }
@@ -2444,6 +2458,179 @@ function bindToc(host){
     row.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ go(e); } });
   });
 }
+/* =====================================================================
+   v90 · 리포트 우측 퀵 이동 스크러버 (#bookScrub)
+   — 100쪽이 넘는 리포트(#wl2-book)를 오르내릴 때 오른쪽 가장자리의 가는 바를
+     누르거나 끌면 그 위치의 페이지로 실시간으로 옮겨 준다. 손잡이 옆 말풍선에는
+     그 페이지의 장 이름과 쪽수가 뜨고, 손을 떼면 사라진다.
+   ===================================================================== */
+var SCRUB={on:false,drag:false,pid:null,pages:[],tops:[],frac:0,thumbY:0,trackH:0,thumbH:46};
+function scrubParts(){
+  return {sh:$('#adminSheet'),host:$('#wl2-book'),bar:$('#bookScrub'),th:$('#scrubThumb'),tip:$('#scrubTip')};
+}
+function scrubNorm(s){ return String(s||'').replace(/[\s·,.\-–—:()~]/g,''); }
+function scrubChapter(pg,idx){
+  var chs=(window.BOOK&&BOOK.chapters)||[], pi=idx+1, ch=null, i;
+  /* 지면 머리표의 번호가 장 번호와 같으면 그것을 먼저 믿는다(장 첫 장이 앞 장 소개면과 이어지는 경우 보정) */
+  var sl=pg.querySelector('.sec-label'), num='';
+  if(sl){ var spn=sl.querySelector('span'); if(spn) num=String(spn.textContent||'').trim(); }
+  if(num){ for(i=0;i<chs.length;i++){ if(String(chs[i].no)===num) return chs[i]; } }
+  for(i=0;i<chs.length;i++){ if(chs[i].page<=pi) ch=chs[i]; }
+  return ch;
+}
+function scrubLabel(pg,idx){
+  var ch=scrubChapter(pg,idx);
+  var h=pg.querySelector('h2')||pg.querySelector('h1'), head='';
+  if(h){ head=String(h.innerText||h.textContent||'').replace(/\s+/g,' ').trim(); }
+  if(ch){
+    var base=ch.no+' '+ch.title;
+    if(head){
+      var nh=scrubNorm(head), nt=scrubNorm(ch.title);
+      if(nh===nt || nh.replace(/의/g,'')===nt.replace(/의/g,'')) base=ch.no+' '+head;
+      else if(head.length<=14 && (base.length+3+head.length)<=30 && nh.indexOf(nt)<0 && nt.indexOf(nh)<0) base+=' · '+head;
+    }
+    return base;
+  }
+  if(idx===0) return '표지';
+  var sl=pg.querySelector('.sec-label');
+  if(sl){
+    var t=String(sl.textContent||'').replace(/\s+/g,' ').trim();
+    t=t.replace(/^(PROLOGUE|CONTENTS|[0-9A-Za-z\-]{1,8})\s*/,'').trim();
+    if(t) return t;
+  }
+  return '리포트';
+}
+function scrubPageNo(pg,idx){
+  var pn=pg.querySelector('.pn');
+  if(pn){ var t=String(pn.textContent||'').replace(/\s+/g,' ').trim(); if(t) return t+'쪽'; }
+  return idx===0?'표지':((idx+1)+'쪽');
+}
+/* 페이지 위치와 바의 세로 자리를 잰다 — 머리말·툴바·안내문과 겹치지 않게 그 아래에서 시작 */
+function scrubMeasure(){
+  var p=scrubParts(), sh=p.sh, host=p.host, bar=p.bar;
+  if(!sh||!host||!bar) return false;
+  var pgs=[], kids=host.children, i;
+  for(i=0;i<kids.length;i++){ if(kids[i].classList&&kids[i].classList.contains('pg')) pgs.push(kids[i]); }
+  if(!pgs.length) return false;
+  var sr=sh.getBoundingClientRect(), scroll=sh.scrollTop, tops=[];
+  for(i=0;i<pgs.length;i++){ tops.push(Math.round(pgs[i].getBoundingClientRect().top - sr.top + scroll)); }
+  SCRUB.pages=pgs; SCRUB.tops=tops;
+  var top=56;
+  var hd=sh.querySelector('.sheet-hd');
+  if(hd){ var hr=hd.getBoundingClientRect(); if(hr.height>0) top=Math.max(top,hr.height+14); }
+  var skip=['#admBookView .pdf-toolbar','#pdfNote','#admBookMeta'];
+  for(i=0;i<skip.length;i++){
+    var el=document.querySelector(skip[i]);
+    if(!el||el.offsetHeight===0) continue;
+    var cs=window.getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden') continue;
+    var r=el.getBoundingClientRect();
+    var docBottom=r.bottom - sr.top + scroll;
+    var cap=Math.round(window.innerHeight*0.46);
+    if(docBottom+10>top) top=Math.min(docBottom+10,cap);
+  }
+  top=Math.min(top,Math.round(window.innerHeight*0.46));
+  bar.style.top=Math.round(top)+'px';
+  bar.style.bottom='18px';
+  return true;
+}
+function scrubUpdate(){
+  var p=scrubParts(), sh=p.sh, bar=p.bar, th=p.th;
+  if(!sh||!bar||!th||!bar.classList.contains('on')) return;
+  var H=bar.clientHeight, thH=th.offsetHeight||46;
+  var max=sh.scrollHeight-sh.clientHeight;
+  var frac=max>0?Math.max(0,Math.min(1,sh.scrollTop/max)):0;
+  var y=Math.round(frac*Math.max(0,H-thH));
+  th.style.transform='translate3d(0,'+y+'px,0)';
+  SCRUB.frac=frac; SCRUB.thumbY=y; SCRUB.trackH=H; SCRUB.thumbH=thH;
+  if(SCRUB.drag) scrubTipMove();
+}
+function scrubTipMove(){
+  var p=scrubParts(), bar=p.bar, tip=p.tip; if(!bar||!tip) return;
+  var r=bar.getBoundingClientRect();
+  var cy=r.top+(SCRUB.thumbY||0)+(SCRUB.thumbH||46)/2;
+  var th=tip.offsetHeight||54, vh=window.innerHeight;
+  var top=Math.max(8,Math.min(vh-th-8,Math.round(cy-th/2)));
+  tip.style.top=top+'px';
+  tip.style.right=Math.round(window.innerWidth-r.left+8)+'px';
+}
+function scrubTipShow(){
+  var p=scrubParts(), sh=p.sh, tip=p.tip; if(!sh||!tip) return;
+  if(!SCRUB.pages.length && !scrubMeasure()) return;
+  var hd=sh.querySelector('.sheet-hd'), hdr=hd?hd.getBoundingClientRect().height:0;
+  var y=sh.scrollTop+hdr+8, idx=0, tops=SCRUB.tops, i;
+  for(i=0;i<tops.length;i++){ if(tops[i]<=y) idx=i; else break; }
+  var pg=SCRUB.pages[idx]; if(!pg) return;
+  var tEl=$('#scrubTipT'), pEl=$('#scrubTipP');
+  if(tEl) tEl.textContent=scrubLabel(pg,idx);
+  if(pEl) pEl.textContent=scrubPageNo(pg,idx);
+  tip.classList.add('on'); tip.setAttribute('aria-hidden','false');
+  scrubTipMove();
+}
+function scrubSeek(clientY){
+  var p=scrubParts(), sh=p.sh, bar=p.bar; if(!sh||!bar) return;
+  var r=bar.getBoundingClientRect(), H=r.height, thH=SCRUB.thumbH||46;
+  var f=(clientY-r.top-thH/2)/Math.max(1,H-thH);
+  f=Math.max(0,Math.min(1,f));
+  var max=sh.scrollHeight-sh.clientHeight;
+  sh.scrollTop=Math.round(f*Math.max(0,max));
+  scrubUpdate();
+  scrubTipShow();
+}
+function scrubDown(e){
+  var p=scrubParts(), bar=p.bar; if(!bar||!bar.classList.contains('on')) return;
+  if(e.pointerType==='mouse' && e.button!==0) return;
+  SCRUB.drag=true; SCRUB.pid=(e.pointerId!=null?e.pointerId:null);
+  bar.classList.add('active');
+  try{ if(e.pointerId!=null&&bar.setPointerCapture) bar.setPointerCapture(e.pointerId); }catch(err){}
+  if(e.preventDefault) e.preventDefault();
+  scrubMeasure();
+  scrubSeek(e.clientY);
+}
+function scrubMove(e){
+  if(!SCRUB.drag) return;
+  if(SCRUB.pid!=null && e.pointerId!==SCRUB.pid) return;
+  if(e.preventDefault) e.preventDefault();
+  scrubSeek(e.clientY);
+}
+function scrubUp(e){
+  if(!SCRUB.drag) return;
+  SCRUB.drag=false; SCRUB.pid=null;
+  var p=scrubParts();
+  if(p.bar){
+    p.bar.classList.remove('active');
+    try{ if(e&&e.pointerId!=null&&p.bar.releasePointerCapture) p.bar.releasePointerCapture(e.pointerId); }catch(err){}
+  }
+  if(p.tip){ p.tip.classList.remove('on'); p.tip.setAttribute('aria-hidden','true'); }
+}
+function scrubOnScroll(){ if(!SCRUB.drag) scrubUpdate(); }
+function scrubRefresh(){ if(SCRUB.on){ scrubMeasure(); scrubUpdate(); } }
+function scrubShow(){
+  var p=scrubParts(); if(!p.bar||!p.host) return;
+  var bv=$('#admBookView'); if(bv&&bv.style.display==='none') return;
+  if(!p.host.querySelector('.pg')) return;
+  p.bar.classList.add('on'); p.bar.setAttribute('aria-hidden','false');
+  SCRUB.on=true;
+  scrubMeasure(); scrubUpdate();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ scrubRefresh(); });
+}
+function scrubHide(){
+  var p=scrubParts();
+  if(p.bar){ p.bar.classList.remove('on'); p.bar.classList.remove('active'); p.bar.setAttribute('aria-hidden','true'); }
+  if(p.tip){ p.tip.classList.remove('on'); p.tip.setAttribute('aria-hidden','true'); }
+  SCRUB.on=false; SCRUB.drag=false; SCRUB.pid=null;
+}
+function initBookScrub(){
+  var bar=$('#bookScrub'), sh=$('#adminSheet');
+  if(!bar||!sh) return;
+  bar.addEventListener('pointerdown',scrubDown);
+  bar.addEventListener('pointermove',scrubMove);
+  bar.addEventListener('pointerup',scrubUp);
+  bar.addEventListener('pointercancel',scrubUp);
+  bar.addEventListener('lostpointercapture',function(e){ if(SCRUB.drag) scrubUp(e); });
+  sh.addEventListener('scroll',scrubOnScroll,{passive:true});
+  window.addEventListener('resize',function(){ if(SCRUB.on&&!SCRUB.drag){ scrubMeasure(); scrubUpdate(); } });
+  window.addEventListener('orientationchange',function(){ setTimeout(function(){ if(SCRUB.on){ scrubMeasure(); scrubUpdate(); } },250); });
+}
 function openBook(o,mode,after){
   if(!o) return;
   mode=(mode==='admin'&&ADMIN_OK)?'admin':'cust';
@@ -2459,6 +2646,7 @@ function openBook(o,mode,after){
   var host=$('#wl2-book');
   host.innerHTML='<p style="color:#c9bda6">책자를 조판하는 중입니다…</p>';
   var sh=$('#adminSheet'); sh.scrollTop=0;
+  scrubHide();
   setTimeout(function(){
     try{
       var res=window.BOOK.build(R,inp,curBookName);
@@ -2467,12 +2655,13 @@ function openBook(o,mode,after){
       bindToc(host);
       if(window.BOOK&&window.BOOK.fit){
         window.BOOK.fit(host);
-        if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ window.BOOK.fit(host); });
-        setTimeout(function(){ window.BOOK.fit(host); },900);
+        if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ window.BOOK.fit(host); scrubRefresh(); });
+        setTimeout(function(){ window.BOOK.fit(host); scrubRefresh(); },900);
       }
       var dtx=inp.y?(inp.y+'.'+pad2(inp.m)+'.'+pad2(inp.d)):String(o.date||'');
       $('#admBookMeta').innerHTML='<b style="color:#ecd6a6">'+esc(curBookName)+'</b> · '+dtx+' · '+(inp.hasTime?hourLabel(inp.hourIndex):'시간 모름')+' · '+
         'A4 '+res.pages+'장 · 원국 '+S.STEM_KO[R.dStem]+S.BR_KO[R.dBranch]+'일주';
+      scrubShow();
       if(typeof after==='function') setTimeout(after,60);
     }catch(ex){
       host.innerHTML='<p style="color:#e79a72">책자를 만들지 못했습니다: '+esc(ex.message)+'</p>';
