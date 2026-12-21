@@ -71,6 +71,11 @@ function publicOrder(row: Record<string, unknown>) {
     amount: row.amount,
     status: row.status,
     created_at: row.created_at,
+    paid_at: row.paid_at || row.created_at,
+    unlocked_at: row.unlocked_at || null,
+    sent_at: row.sent_at || null,
+    delivery_status: row.delivery_status || 'pending',
+    report_state: row.report_state || 'unlocked',
     access_token: row.access_token,
   };
 }
@@ -97,7 +102,9 @@ function mailHtml(opts: {
       결제 금액 <b>${won(opts.amount)}</b> · 접수번호 <b>${opts.orderId}</b>
     </p>
     <p style="margin:0 0 20px;font-size:14px;line-height:1.8;color:#4a4238">
-      아래 버튼을 누르면 리포트를 바로 다시 열어볼 수 있습니다.<br>
+      ${opts.productLabel === '인생사주 리포트'
+        ? '사주명리 전문 검수·조판을 거쳐 <b>1시간 내(평균 30분)</b> 입력하신 이 메일로 완성본을 다시 보내드립니다.<br>아래 버튼은 발송되는 시점부터 열람하실 수 있습니다.'
+        : '아래 버튼을 누르면 풀이를 바로 다시 열어볼 수 있습니다.'}<br>
       이 링크는 나만의 주소이니 다른 사람에게는 보내지 마세요.
     </p>
     <p style="margin:0 0 22px"><a href="${opts.link}" style="display:inline-block;background:#B5472C;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 22px;border-radius:10px">내 리포트 다시 보기</a></p>
@@ -167,6 +174,15 @@ Deno.serve(async (req) => {
   const tokenIn = String(body.accessToken || '');
   const accessToken = /^[a-f0-9]{32}$/i.test(tokenIn) ? tokenIn : crypto.randomUUID().replace(/-/g, '');
 
+  /* v92 · 인생사주 리포트는 결제 후 30분 대기(검수·조판) 뒤 열람. 테마는 즉시 열람. */
+  const WAIT_MIN = Number(Deno.env.get('REPORT_WAIT_MINUTES') || 30);
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+  const isLife = productType === 'life';
+  const unlockedIso = new Date(nowMs + (isLife ? WAIT_MIN * 60000 : 0)).toISOString();
+  const memberIn = String(body.memberId || '').trim();
+  const memberId = /^[0-9a-f-]{36}$/i.test(memberIn) ? memberIn : null;
+
   const row = {
     product_type: productType,
     theme_key: String(body.themeKey || (productType === 'life' ? 'life' : '')).slice(0, 120),
@@ -178,6 +194,12 @@ Deno.serve(async (req) => {
     status: 'paid',
     payment_id: paymentId,
     access_token: accessToken,
+    paid_at: nowIso,
+    unlocked_at: unlockedIso,
+    sent_at: isLife ? null : nowIso,
+    delivery_status: isLife ? 'waiting' : 'sent',
+    report_state: isLife ? 'waiting' : 'unlocked',
+    member_id: memberId,
   };
 
   const { data: saved, error } = await db.from('sajubom_orders').insert(row).select('*').single();

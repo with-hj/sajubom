@@ -215,3 +215,27 @@ A. `assets/` 폴더의 같은 이름 파일을 덮어쓰면 됩니다. (`assets/
 ## 파일 버전
 
 - `v88` — 판매용 완제품: `config.js` 설정 분리, 주문·매출 DB(supabase/), 결제 검증 Edge Function, 고객 다시 보기 링크, 관리자 매출 대시보드(요약·필터·CSV·환불), 무료 체험 링크(`vip.js`) 제거
+
+---
+
+## v92 · 카카오 로그인 · 1:1 문의 · 리포트 30분 발송/열람 (선택 연동)
+
+v92는 설정이 비어 있어도 예전처럼 동작합니다(이 기기 저장 모드). 서버 기능을 켜려면 아래 순서대로 채웁니다.
+
+1. **Supabase** — `supabase/schema.sql` 전체를 SQL Editor에 붙여 넣고 RUN (v92 추가분: 발송·열람 시각 컬럼, `sajubom_members`, `sajubom_inquiries`).
+2. **Edge Functions 배포** (Supabase CLI)
+   - `verify-and-save-order` (수정됨) · `get-order` (수정됨) · `admin-orders` (수정됨 — 가입자 탭)
+   - `kakao-login` (신규) — 카카오 토큰 검증 → 회원 생성
+   - `submit-inquiry` (신규) — 1:1 문의 저장 (선택: `OWNER_EMAIL` 로 알림 메일)
+   - `send-report` (신규) — 발송·즉시발송·재발송·예약발송
+3. **시크릿** (`supabase secrets set …`)
+   `ADMIN_PASSWORD` · `CRON_SECRET` · `RESEND_API_KEY` · `MAIL_FROM` · `SITE_URL` · `OWNER_EMAIL` (선택) · `REPORT_WAIT_MINUTES` (기본 30)
+4. **예약발송(30분 뒤)** — Supabase Database > Cron 에 5분마다 `send-report` 의 `{action:'due', cronSecret:'…'}` 를 부르는 HTTP 작업 하나를 등록합니다. (파일 첫 주석에 SQL 예시)
+5. **config.js**
+   - `supabase.url` / `supabase.anonKey` — Supabase 프로젝트 값
+   - `kakao.jsKey` — 카카오 Developers > 내 애플리케이션 > JavaScript 키 (사이트 도메인 등록 필요)
+   - `reportWaitMinutes` — 기본 30분
+6. **동작 요약**
+   - 테마(6,900원): 결제 즉시 열람
+   - 인생사주 리포트(23,800원 / 16,900원): 결제 후 `발송 대기중` → 30분 뒤(설정값) 열람 가능 + 메일 발송. 관리자 모드는 즉시 열람.
+   - 관리자 화면 [매출·주문]에서 **[즉시발송] / [재발송]** 으로 대기 상태를 바로 열어 줄 수 있습니다.

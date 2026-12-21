@@ -14,8 +14,9 @@
    ② siteUrl 을 내 사이트 주소로 바꾼다. (예: https://sajubom.co.kr/)
       결제 후 고객에게 보내는 ‘다시 보기 링크’와 안내 메일 주소가 이 값으로 만들어진다.
    ③ portone.storeId · portone.channelKey 를 내 포트원 상점/채널 값으로 바꾼다.
-   ④ supabase.url · supabase.anonKey 를 넣으면 주문·매출이 서버 DB에 쌓인다.
+   ④ supabase.url · supabase.anonKey 를 넣으면 주문·매출·회원·문의가 서버 DB에 쌓인다.
       비워 두면 예전처럼 손님 기기(브라우저)에만 쌓인다. (SETUP_FOR_BUYER.md 3단계)
+   ④-1 kakao.jsKey 를 함께 넣으면 결제 전 카카오 로그인 게이트가 켜진다.
    ⑤ adminPassword 를 내 비밀번호로 바꾼다. (관리자 화면 여는 비밀번호)
 
    ※ 가격은 네 가지입니다.
@@ -28,7 +29,7 @@
 window.SAJUBOM_CONFIG = {
 
   /* ---- 사이트 ---- */
-  version: '91',
+  version: '92',
   brandName: '사주봄',
   siteUrl: 'https://with-hj.github.io/sajubom/',
 
@@ -69,11 +70,23 @@ window.SAJUBOM_CONFIG = {
     channelKey: 'channel-key-f8ad861f-28c7-4bc8-94bb-afa435d1c784'
   },
 
-  /* ---- Supabase (주문·매출 DB) — 비워 두면 이 기기 저장 모드로 동작 ---- */
+  /* ---- Supabase (주문·매출·회원 DB) — 비워 두면 이 기기 저장 모드로 동작 ---- */
   supabase: {
     url: '',                             /* 예: https://abcdefgh.supabase.co */
     anonKey: ''                          /* 예: eyJhbGciOiJIUzI1NiIs... (anon public key) */
   },
+
+  /* ---- 카카오 로그인 (JS SDK) ----
+     kakao.jsKey 에 카카오 JavaScript 키를 넣고, supabase.url·anonKey 와 함께
+     Edge Function(kakao-login)을 배포하면 결제 전 ‘1초 카카오 로그인’ 게이트가 켜진다.
+     비워 두면 로그인 없이 예전처럼 기기 저장 모드로 동작한다. */
+  kakao: {
+    jsKey: ''                            /* 예: 카카오 Developers > JavaScript 키 (35자리) */
+  },
+
+  /* ---- 인생사주 리포트 발송 대기(분) — 결제 후 이 시간이 지나면 웹 열람 열림 ---- */
+  reportWaitMinutes: 30,
+  reportDeliveryNote: '사주명리 전문 검수·조판 후 1시간 내 입력하신 메일로 발송해 드립니다.',
 
   /* ---- 관리자 화면 비밀번호 ---- */
   adminPassword: '0808'

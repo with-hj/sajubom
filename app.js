@@ -329,12 +329,15 @@ function init(){
     b.addEventListener('click',function(){
       $$('.adm-tab').forEach(function(x){x.classList.remove('on');});
       b.classList.add('on');
-      if(b.getAttribute('data-adm')==='sample') openBook(sampleEntry(),'admin');
-      else { scrubHide(); $('#admBookView').style.display='none'; $('#admListView').style.display='block'; loadAdmin(); }
+      ADM.tab=b.getAttribute('data-adm')||'list';
+      ADM.q=''; ADM.filter='all';
+      scrubHide();
+      $('#admBookView').style.display='none'; $('#admListView').style.display='block';
+      if(ADM.tab==='members'){ if(!ADM.membersLoaded) loadAdminMembers(); else renderAdminDash(); }
+      else loadAdmin();
     });
   });
   if($('#pdfPrint')) $('#pdfPrint').addEventListener('click',function(){ window.print(); });
-  if($('#pdfDl')) $('#pdfDl').addEventListener('click',downloadBookPdf);
   /* v90 · 리포트 우측 퀵 이동 스크러버 */
   initBookScrub();
   initResScrub();
@@ -343,6 +346,9 @@ function init(){
 
   /* v53 · 우측 서랍 메뉴(≡) */
   initDrawer();
+
+  /* v92 · 1:1 문의 폼 */
+  initContact();
 
   /* v73 · 이용약관 · 개인정보처리방침 · 환불규정 */
   initLegal();
@@ -1287,6 +1293,7 @@ function normalizeOrder(o){
   }
   if(!out.saju_input) out.saju_input={};
   if(!out.access_token) out.access_token='';
+  if(!out.paid_at) out.paid_at=out.created_at||'';
   return out;
 }
 function orders(){
@@ -1319,10 +1326,13 @@ function persistOrder(o){
   return fnPost('verify-and-save-order',{
     paymentId:o.payment_id, productType:o.product_type, themeKey:o.theme_key||'',
     buyer:{name:o.buyer_name||'',email:o.buyer_email||'',phone:o.buyer_phone||''},
-    sajuInput:o.saju_input||{}, amount:Number(o.amount||0), accessToken:o.access_token||''
+    sajuInput:o.saju_input||{}, amount:Number(o.amount||0), accessToken:o.access_token||'',
+    memberId:(window.SJ_MEMBER&&window.SJ_MEMBER.get()&&window.SJ_MEMBER.get().id)||null,
+    unlockedAt:o.unlocked_at||null
   }).then(function(d){
     var s=d&&d.order; if(!s||!s.id) return o;
-    var merged=Object.assign({},o,{id:String(s.id),access_token:s.access_token||o.access_token,status:s.status||o.status});
+    var merged=Object.assign({},o,{id:String(s.id),access_token:s.access_token||o.access_token,status:s.status||o.status,
+      unlocked_at:s.unlocked_at||o.unlocked_at,sent_at:s.sent_at||o.sent_at,delivery_status:s.delivery_status||o.delivery_status,paid_at:s.paid_at||o.paid_at});
     if(String(merged.id)!==String(o.id)) removeOrderLocal(o.id);
     saveOrderLocal(merged);
     return merged;
@@ -1422,7 +1432,7 @@ function payErrHTML(){ return '<p class="pc-err" data-pay-err hidden></p>'; }
 /* v77 · KG이니시스 사전심사 필수 항목 — 서비스 제공기간·교환/환불/취소를 결제 창 안에서 바로 보이게 */
 function paySpecHTML(kind){
   var rows=(kind==='life')
-    ? [['제공기간','결제 완료 즉시 전체 열람 · PDF 소장본 저장'],
+    ? [['제공기간','결제 후 1시간 내 메일 발송 · 발송 시점부터 웹 열람 · 인쇄/PDF 소장'],
        ['교환·환불','열람 시작 전 전액 환불 · 시작 후 청약철회 제한']]
     : [['제공기간','결제 완료 즉시 온라인 열람'],
        ['교환·환불','열람 시작 전 전액 환불 · 시작 후 청약철회 제한']];
@@ -1535,6 +1545,10 @@ function onThemePay(el){
   var c=payContactOf(el);
   if(c.err){ payErr(el,c.err); if(c.focus){ try{ c.focus(); }catch(e){} } return; }
   saveContact(c.email,c.phone);
+  if(!ADMIN_OK&&window.SJ_MEMBER&&window.SJ_MEMBER.configured()&&!window.SJ_MEMBER.isLoggedIn()){
+    window.SJ_MEMBER.openLoginModal(function(){ onThemePay(el); });
+    return;
+  }
   var inp=state.input||{};
   startPay({
     kind:'theme', host:el, amount:PRICE.theme, orderName:CFG.brandName+' 테마별 풀이',
@@ -2017,14 +2031,14 @@ function showPayStep(o){
   p.innerHTML='<div class="pay-box fade-in">'+
     '<div class="pay-tag">주문 확인</div>'+
     '<h3>'+CFG.brandName+' 인생사주 리포트</h3>'+
-    '<p class="pay-sub">결제 즉시 화면에서 전체를 열람하고 PDF 소장본으로 저장하는 리포트입니다.</p>'+
+    '<p class="pay-sub">결제 후 <b>사주명리 전문 검수·조판</b>을 거쳐 <b>1시간 내</b> 입력하신 메일로 발송해 드립니다. 발송 시점부터 웹에서도 전체를 열람하실 수 있습니다.</p>'+
     '<div class="pay-rows">'+payRowsHTML(o)+'</div>'+
-    (ADMIN_OK?'':'<p class="pay-test">안전결제 · 결제 즉시 열람</p>')+
+    (ADMIN_OK?'':'<p class="pay-test">안전결제 · 검수·조판 후 1시간 내 메일 발송 · 발송 시점부터 웹 열람</p>')+
     (ADMIN_OK?'<p class="pc-admin">관리자 모드 · 결제 없이 접수합니다</p>':((needContact?'<p class="pc-cap">결제 확인서를 받으실 이메일과 휴대폰</p>':'')+(needContact?payContactHTML(o.email,o.phone):'')+paySpecHTML('life')+payConsentHTML()))+
     payErrHTML()+
     '<button type="button" class="btn btn-verm btn-block" data-pay-go>'+won(o.price||PRICE.lifeSale)+' 결제하기</button>'+
     '<button type="button" class="btn btn-line btn-block" id="payBack" style="margin-top:8px">이전으로</button>'+
-    '<p class="pay-note">결제를 마치면 리포트를 바로 펼쳐보고 PDF로 저장하실 수 있습니다.</p>'+
+    '<p class="pay-note">결제 후 약 30분~1시간 내 발송(메일에 다시 보기 링크 포함) · 발송 시점부터 웹 열람과 인쇄/PDF 소장 가능</p>'+
     '</div>';
   bindPayUI(p,function(){ onLifePay(p); });
   tidyText(p);
@@ -2048,6 +2062,10 @@ function onLifePay(host){
   var c=payContactOf(host,o);
   if(c.err){ payErr(host,c.err); if(c.focus){ try{ c.focus(); }catch(e){} } return; }
   o.email=c.email; o.phone=c.phone; saveContact(c.email,c.phone);
+  if(window.SJ_MEMBER&&window.SJ_MEMBER.configured()&&!window.SJ_MEMBER.isLoggedIn()){
+    window.SJ_MEMBER.openLoginModal(function(){ onLifePay(host); });
+    return;
+  }
   startPay({
     kind:'life', host:host, amount:o.price||PRICE.lifeSale, orderName:CFG.brandName+' 인생사주 리포트', order:o,
     customer:pgCustomer(o.name,c.email,c.phone),
@@ -2058,9 +2076,16 @@ function onLifePay(host){
   });
 }
 /* v88 · 결제가 끝나면 주문 한 건을 표준 형식으로 남기고, 다시 보기 링크를 만들어 준다 */
+function reportWaitMs(){
+  var cfg=window.SAJUBOM_CONFIG||{};
+  return Number(cfg.reportWaitMinutes||30)*60000;
+}
 function completePayment(){
   var o=pendingOrder; if(!o) return;
-  o.status='결제완료'; o.paidAt=new Date().toISOString();
+  var nowIso=new Date().toISOString();
+  o.status='결제완료'; o.paidAt=nowIso;
+  var isAdmin=(o.payMode==='admin');
+  var unlockIso=new Date(Date.parse(nowIso)+(isAdmin?0:reportWaitMs())).toISOString();
   var order={
     id:o.id||newOrderId(), product_type:'life', theme_key:'life',
     buyer_name:o.name||'', buyer_email:o.email||'', buyer_phone:o.phone||'',
@@ -2070,8 +2095,13 @@ function completePayment(){
       theme:'general',tab:'life',ctx:{stage:o.stage||'',marry:o.marry||'single',kid:o.kid||'none'}}),
     amount:Number(o.price||PRICE.lifeSale), status:'paid',
     payment_id:String(o.paymentId||''), access_token:newToken(),
-    created_at:o.at||new Date().toISOString(), pay_mode:(o.payMode==='admin'?'admin':'pg')
+    created_at:o.at||nowIso, paid_at:nowIso,
+    unlocked_at:unlockIso, sent_at:(isAdmin?nowIso:null),
+    delivery_status:(isAdmin?'sent':'waiting'), report_state:(isAdmin?'unlocked':'waiting'),
+    pay_mode:(isAdmin?'admin':'pg')
   };
+  var mem=window.SJ_MEMBER&&window.SJ_MEMBER.get&&window.SJ_MEMBER.get();
+  if(mem&&mem.id) order.member_id=mem.id;
   pendingOrder=null;
   lastOrder=order;
   showDone(order);
@@ -2094,19 +2124,48 @@ function showDone(order){
   if(!d) return;
   d.classList.add('on');
   lastOrder=order;
-  d.innerHTML='<div class="done-box fade-in"><div class="ok">✓</div><h3>결제 및 접수가 완료되었습니다</h3>'+
-    '<div class="num">접수번호 '+esc(order.id)+' · '+(order.pay_mode==='admin'?'관리자 접수':'결제 완료 '+won(order.amount||0))+'</div>'+
-    '<p>'+esc(b.name)+' 님의 인생사주 리포트가 완성되었습니다. 지금 바로 전체를 펼쳐보고 PDF 소장본으로 저장하실 수 있습니다.</p>'+
-    '<button type="button" class="btn btn-gold btn-block" style="margin-top:14px" data-cust-view>내 인생사주 리포트 보기</button>'+
-    '<button type="button" class="btn btn-verm btn-block" style="margin-top:8px" data-cust-pdf>PDF 파일 다운로드</button>'+
-    '<p class="pdf-note">PDF는 이 기기의 다운로드 폴더로 저장됩니다. 인앱 브라우저에서 저장이 안 될 경우 Safari/Chrome으로 열어주세요.</p>'+
-    '<div id="rvLinkBox" class="rv-box"><p class="rv-wait">다시 보기 링크를 만드는 중입니다…</p></div>'+
-    '<button type="button" class="btn btn-line btn-block" style="margin-top:10px" data-goto-top>처음으로</button></div>';
+  var M=window.SJ_MEMBER||null;
+  var unlocked=M?M.isUnlocked(order):true;
+  var isAdmin=(order.pay_mode==='admin');
+  if(unlocked){
+    d.innerHTML='<div class="done-box fade-in"><div class="ok">✓</div><h3>결제 및 접수가 완료되었습니다</h3>'+
+      '<div class="num">접수번호 '+esc(order.id)+' · '+(isAdmin?'관리자 접수(즉시 열람)':'결제 완료 '+won(order.amount||0))+'</div>'+
+      '<p>'+esc(b.name)+' 님의 인생사주 리포트가 완성되었습니다. 지금 바로 전체를 펼쳐보실 수 있습니다.</p>'+
+      '<button type="button" class="btn btn-gold btn-block" style="margin-top:14px" data-cust-view>내 인생사주 리포트 보기</button>'+
+      '<p class="pdf-note">리포트 화면의 “인쇄 / PDF로 소장”으로 책자형 PDF를 저장하실 수 있습니다.</p>'+
+      '<div id="rvLinkBox" class="rv-box"><p class="rv-wait">다시 보기 링크를 만드는 중입니다…</p></div>'+
+      '<button type="button" class="btn btn-line btn-block" style="margin-top:10px" data-goto-top>처음으로</button></div>';
+  } else {
+    var waitTxt=(M&&M.remainText(order))||'약 30분 후 열람 가능';
+    var atTxt=(M&&M.unlockTimeText(order))||'';
+    d.innerHTML='<div class="done-box fade-in"><div class="ok">✓</div><h3>결제 및 접수가 완료되었습니다</h3>'+
+      '<div class="num">접수번호 '+esc(order.id)+' · 결제 완료 '+won(order.amount||0)+'</div>'+
+      '<p>'+esc(b.name)+' 님의 인생사주 리포트를 <b>사주명리 전문 검수·조판</b> 중입니다.<br>'+
+      '<b>1시간 내</b>(평균 30분) <b>'+esc(order.buyer_email||'입력하신 이메일')+'</b>로 발송해 드리며, 발송되는 시점부터 이 화면에서도 열람하실 수 있습니다.</p>'+
+      '<div class="mp-ord" style="text-align:left;margin-top:12px"><div class="prod"><b>인생사주 리포트</b><span class="st wait">발송 대기중</span></div>'+
+      '<span class="who">'+esc(b.name||'')+' · 열람 예정 '+(atTxt?('약 <b>'+atTxt+'</b>'):'약 30분 후')+'</span>'+
+      '<span class="m" data-wait-left>'+esc(waitTxt)+'</span></div>'+
+      '<button type="button" class="btn btn-gold btn-block" style="margin-top:12px" data-wait-mypage>마이페이지에서 확인하기</button>'+
+      '<p class="pdf-note">메일을 받지 못하셨다면 문의하기 또는 '+esc(CFG.email||'')+' 로 알려주세요.</p>'+
+      '<div id="rvLinkBox" class="rv-box"><p class="rv-wait">다시 보기 링크를 만드는 중입니다…</p></div>'+
+      '<button type="button" class="btn btn-line btn-block" style="margin-top:10px" data-goto-top>처음으로</button></div>';
+  }
   tidyText(d);
   $$('[data-cust-view]').forEach(function(x){ x.addEventListener('click',function(){ openCustomerReport(); }); });
-  $$('[data-cust-pdf]').forEach(function(x){ x.addEventListener('click',function(){ openCustomerReport(function(){ downloadBookPdf(); }); }); });
+  $$('[data-wait-mypage]').forEach(function(x){ x.addEventListener('click',function(){ openMyPage(); }); });
   $$('[data-goto-top]').forEach(function(x){ x.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); }); });
   try{ d.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+  /* 대기 중이면 30초마다 남은 시간 갱신, 열리면 화면을 다시 그린다 */
+  if(!unlocked){
+    var tick=function(){
+      var cur=$('[data-wait-left]');
+      if(!cur) return;
+      var oo=lastOrder||order;
+      if(M&&!M.isUnlocked(oo)){ cur.textContent=M.remainText(oo)||'곧 열립니다'; setTimeout(tick,30000); }
+      else { showDone(oo); }
+    };
+    setTimeout(tick,30000);
+  }
 }
 
 /* ---------------- 관리자 · 고객 리포트 뷰어 ---------------- */
@@ -2127,6 +2186,7 @@ function setSheetMode(mode){
 }
 function openSheet(){
   var sh=$('#adminSheet'); if(!sh) return;
+  if(typeof rscrubHide==='function') rscrubHide();
   sh.classList.add('on'); sh.setAttribute('aria-hidden','false');
   document.body.classList.add('lock');
 }
@@ -2138,7 +2198,7 @@ function closeBookSheet(){
 }
 function openAdmin(){
   if(!ADMIN_OK) return;
-  setSheetMode('admin'); openSheet(); loadAdmin();
+  setSheetMode('admin'); ADM.tab='list'; openSheet(); loadAdmin();
 }
 
 /* ---------------- 관리자 비밀번호 ---------------- */
@@ -2188,7 +2248,18 @@ function onPwSubmit(e){
    — 주문을 누르면 고객 리포트(테마 풀이 / 108쪽 책자)가 열리고, 상태 변경·CSV 저장
    — config.js 의 supabase 가 연결돼 있으면 서버 DB(admin-orders)에서, 아니면 이 기기 기록에서
    ===================================================================== */
-var ADM={filter:'all',q:'',orders:[],summary:null,source:'local',loading:false,err:''};
+var ADM={tab:'list',filter:'all',q:'',orders:[],members:[],membersLoaded:false,summary:null,source:'local',loading:false,err:''};
+function admM(){ return window.SJ_MEMBER||null; }
+function admIsWaiting(o){
+  var M=admM();
+  if(!o||o.product_type!=='life'||o.status!=='paid') return false;
+  return M?!M.isUnlocked(o):false;
+}
+function admDeliveryBadge(o){
+  if(!o||o.product_type!=='life') return '';
+  if(o.status!=='paid') return '';
+  return o.sent_at?'<i class="ad-s ok">발송완료</i>':'<i class="ad-s wait">발송대기</i>';
+}
 function mergeOrders(serverList){
   var map={},out=[],i;
   for(i=0;i<(serverList||[]).length;i++){ var s=normalizeOrder(serverList[i]); if(s&&s.id) map[s.id]=s; }
@@ -2198,30 +2269,61 @@ function mergeOrders(serverList){
   out.sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
   return out;
 }
+function localMembersFromOrders(list){
+  var map={},out=[];
+  (list||[]).forEach(function(o){
+    if(!o||o.status==='refunded') return;
+    var key=String(o.buyer_email||o.buyer_name||'unknown').toLowerCase();
+    if(!map[key]){ map[key]={id:'local-'+key, nickname:o.buyer_name||'이름 없음', email:o.buyer_email||'', created_at:o.created_at||'', total_amount:0, orders_count:0, purchases:[]}; out.push(map[key]); }
+    var m=map[key]; m.total_amount+=Number(o.amount||0); m.orders_count++;
+    m.purchases.push({id:o.id, label:mpTabName(o), amount:Number(o.amount||0), created_at:o.created_at||'', status:o.status});
+    if(String(o.created_at||'')<String(m.created_at||'9999')) m.created_at=o.created_at||m.created_at;
+  });
+  out.sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
+  return out;
+}
 function loadAdmin(){
   ADM.loading=true; ADM.err='';
-  if(!SERVER_ON){ ADM.source='local'; ADM.orders=orders(); ADM.summary=null; ADM.loading=false; renderAdminDash(); return; }
+  if(!SERVER_ON){
+    ADM.source='local'; ADM.orders=orders(); ADM.summary=null; ADM.members=localMembersFromOrders(ADM.orders); ADM.membersLoaded=true;
+    ADM.loading=false; renderAdminDash(); return;
+  }
   ADM.source='server'; renderAdminDash();
   fnPost('admin-orders',{action:'list',password:CFG.adminPassword,limit:500}).then(function(d){
     ADM.orders=mergeOrders((d&&d.orders)||[]);
     ADM.summary=(d&&d.summary)||null;
     ADM.loading=false; ADM.source='server'; ADM.err='';
     try{ localStorage.setItem('cl_orders',JSON.stringify(ADM.orders.slice(0,300))); }catch(e){}
-    renderAdminDash();
+    if(ADM.membersLoaded){ renderAdminDash(); return; }
+    return loadAdminMembers();
   }).catch(function(e){
     ADM.loading=false; ADM.source='local'; ADM.orders=orders(); ADM.summary=null;
+    ADM.members=localMembersFromOrders(ADM.orders); ADM.membersLoaded=true;
     ADM.err=(e&&e.message)||'서버에 연결하지 못했습니다.';
     renderAdminDash();
   });
 }
+function loadAdminMembers(){
+  if(!SERVER_ON){ ADM.members=localMembersFromOrders(ADM.orders); ADM.membersLoaded=true; renderAdminDash(); return Promise.resolve(); }
+  return fnPost('admin-orders',{action:'members',password:CFG.adminPassword,limit:2000}).then(function(d){
+    ADM.members=(d&&d.members)||[];
+    ADM.membersLoaded=true; ADM.membersSummary=(d&&d.summary)||null;
+    renderAdminDash();
+  }).catch(function(e){
+    ADM.members=localMembersFromOrders(ADM.orders); ADM.membersLoaded=true;
+    ADM.membersErr=(e&&e.message)||'가입자 목록을 불러오지 못했습니다.';
+    renderAdminDash();
+  });
+}
 function admSummaryOf(list){
-  var s={total_amount:0,month_amount:0,today_amount:0,count:0,paid_count:0,theme_count:0,life_count:0,refunded_count:0,refunded_amount:0};
+  var s={total_amount:0,month_amount:0,today_amount:0,count:0,paid_count:0,theme_count:0,life_count:0,refunded_count:0,refunded_amount:0,waiting_count:0};
   var now=new Date();
   (list||[]).forEach(function(o){
     var amt=Number(o.amount||0);
     s.count++;
     if(o.product_type==='theme') s.theme_count++; else s.life_count++;
     if(o.status==='refunded'){ s.refunded_count++; s.refunded_amount+=amt; return; }
+    if(admIsWaiting(o)) s.waiting_count++;
     s.paid_count++; s.total_amount+=amt;
     var d=new Date(o.created_at||'');
     if(isNaN(d.getTime())) return;
@@ -2247,14 +2349,17 @@ function fmtStamp(iso){
 function admFiltered(){
   var q=String(ADM.q||'').replace(/[\s-]/g,'').toLowerCase();
   return (ADM.orders||[]).filter(function(o){
-    if(ADM.filter==='paid'&&o.status==='refunded') return false;
+    var wait=admIsWaiting(o);
+    if(ADM.filter==='paid'&&!(o.status==='paid'&&!wait)) return false;
+    if(ADM.filter==='waiting'&&!wait) return false;
     if(ADM.filter==='refunded'&&o.status!=='refunded') return false;
     if(!q) return true;
-    var hay=[o.id,o.buyer_name,o.buyer_email,o.buyer_phone,(o.saju_input&&o.saju_input.name)].join(' ').replace(/[\s-]/g,'').toLowerCase();
+    var hay=[o.id,o.buyer_name,o.buyer_email,o.buyer_phone,(o.saju_input&&o.saju_input.name),mpTabName(o)].join(' ').replace(/[\s-]/g,'').toLowerCase();
     return hay.indexOf(q)>=0;
   });
 }
 function renderAdminDash(){
+  if(ADM.tab==='members'){ renderAdminMembers(); return; }
   var host=$('#admDash'); if(!host) return;
   var list=ADM.orders||[];
   var now=new Date();
@@ -2273,10 +2378,11 @@ function renderAdminDash(){
   h+='<div class="stm-filters">'+
       '<button type="button" class="stm-f on" data-adm-filter="all">전체 <span data-fcount="all">0</span></button>'+
       '<button type="button" class="stm-f" data-adm-filter="paid">결제완료 <span data-fcount="paid">0</span></button>'+
+      '<button type="button" class="stm-f" data-adm-filter="waiting">발송대기 <span data-fcount="waiting">0</span></button>'+
       '<button type="button" class="stm-f" data-adm-filter="refunded">환불 <span data-fcount="refunded">0</span></button>'+
      '</div>';
   h+='<div class="stm-find">'+
-      '<input type="search" id="admQ" class="stm-q" placeholder="이름 · 연락처 · 이메일 검색" value="'+esc(ADM.q||'')+'">'+
+      '<input type="search" id="admQ" class="stm-q" placeholder="이름 · 연락처 · 이메일 · 상품 검색" value="'+esc(ADM.q||'')+'">'+
       '<button type="button" class="btn btn-gold btn-sm" data-adm-csv>CSV 저장</button>'+
      '</div>';
   h+='<p class="adm-note" id="admSrc">'+(ADM.source==='server'?'서버 DB에서 불러왔습니다.':'서버 DB 연결 전 — 이 기기에 저장된 주문만 보입니다.')+
@@ -2311,9 +2417,10 @@ function renderAdminRows(){
   set('stmLife',sum.life_count||0);
   set('stmRf',sum.refunded_count||0);
   var rw=document.getElementById('stmRfWrap'); if(rw) rw.hidden=!(sum.refunded_count>0);
+  var localSum=admSummaryOf(list);
   $$('#admDash [data-fcount]').forEach(function(el){
     var k=el.getAttribute('data-fcount');
-    el.textContent=(k==='all'?list.length:(k==='paid'?(sum.paid_count||0):(sum.refunded_count||0)));
+    el.textContent=(k==='all'?localSum.count:(k==='paid'?(localSum.paid_count-localSum.waiting_count):(k==='waiting'?localSum.waiting_count:localSum.refunded_count)));
   });
   var src=$('#admSrc');
   if(src){
@@ -2324,23 +2431,29 @@ function renderAdminRows(){
   }
   var host=$('#admRows'); if(!host) return;
   if(!shown.length){
-    host.innerHTML='<div class="adm-empty">'+(ADM.loading?'':'아직 주문이 없습니다.<br>결제가 들어오면 이 자리에 쌓입니다.')+'</div>';
+    host.innerHTML='<div class="adm-empty">'+(ADM.loading?'':'주문이 없습니다.<br>결제가 들어오면 이 자리에 쌓입니다.')+'</div>';
     return;
   }
+  var M=admM();
   var h='<div class="stm-list">';
   shown.forEach(function(o){
     var nm=esc(o.buyer_name||(o.saju_input&&o.saju_input.name)||'이름 없음');
-    var sub=(o.product_type==='theme'?'테마 풀이':'인생사주 리포트')+
-      (o.product_type==='theme'&&o.theme_key?' · '+esc(themeLabel(o.theme_key)):'')+
-      ' · '+esc(o.buyer_phone||o.buyer_email||'연락처 없음');
+    var sub=esc(mpTabName(o))+' · '+esc(o.buyer_phone||o.buyer_email||'연락처 없음');
+    var life=(o.product_type==='life');
+    var badges='';
+    if(o.status==='refunded') badges='<i class="ad-s refunded">환불</i>';
+    else if(life) badges=o.sent_at?'<i class="ad-s ok">발송완료</i>':'<i class="ad-s wait">발송대기</i>';
+    else badges='<i class="ad-s theme">결제완료</i>';
     h+='<div class="ad-row'+(o.status==='refunded'?' rf':'')+'">'+
         '<button type="button" class="ad-main" data-order="'+esc(o.id)+'">'+
           '<span class="ad-n"><b>'+nm+'</b><i>'+sub+'</i><em class="ad-d">'+esc(fmtDay(o.created_at))+'</em></span>'+
-          '<span class="ad-r"><b class="ad-a">'+won(o.amount||0)+'</b><i class="ad-s '+o.status+'">'+stLabel(o.status)+'</i></span>'+
+          '<span class="ad-r"><b class="ad-a">'+won(o.amount||0)+'</b><span style="display:flex;gap:4px;justify-content:flex-end">'+badges+'</span></span>'+
         '</button>'+
         '<span class="ad-bar">'+
           '<button type="button" class="ad-tg" data-toggle="'+esc(o.id)+'" data-status="'+esc(o.status)+'">'+(o.status==='refunded'?'결제완료로':'환불 처리')+'</button>'+
           '<button type="button" class="ad-tg ad-cp" data-copy="'+esc(o.id)+'"'+(o.access_token?'':' disabled')+'>다시 보기 링크</button>'+
+          (life?'<button type="button" class="ad-tg" data-send="'+esc(o.id)+'" data-mode="resend">재발송</button>':'')+
+          (life?'<button type="button" class="ad-tg" data-send="'+esc(o.id)+'" data-mode="now">즉시발송</button>':'')+
         '</span>'+
       '</div>';
   });
@@ -2359,6 +2472,88 @@ function renderAdminRows(){
       if(!o){ alert('주문을 찾지 못했습니다.'); return; }
       copyText(returnURL(o),b);
     });
+  });
+  $$('#admRows [data-send]').forEach(function(b){
+    b.addEventListener('click',function(){ sendOrderReport(b.getAttribute('data-send'),b.getAttribute('data-mode'),b); });
+  });
+}
+function sendOrderReport(id,mode,btn){
+  var list=ADM.orders||[], o=null, i;
+  for(i=0;i<list.length;i++){ if(String(list[i].id)===String(id)){ o=list[i]; break; } }
+  if(!o){ alert('주문을 찾지 못했습니다.'); return; }
+  var nowIso=new Date().toISOString();
+  if(btn){ btn.disabled=true; btn.textContent=(mode==='now'?'즉시 발송 중…':'재발송 중…'); }
+  function localMark(){
+    o.unlocked_at=(mode==='now'?nowIso:(o.unlocked_at||nowIso));
+    o.sent_at=nowIso; o.delivery_status='sent';
+    var loc=orders();
+    for(var j=0;j<loc.length;j++){ if(String(loc[j].id)===String(id)){ loc[j].unlocked_at=o.unlocked_at; loc[j].sent_at=nowIso; loc[j].delivery_status='sent'; } }
+    try{ localStorage.setItem('cl_orders',JSON.stringify(loc)); }catch(e){}
+    ADM.err=''; renderAdminDash();
+    if(window.SJ_MEMBER) SJ_MEMBER.toast(mode==='now'?'즉시 발송 처리했습니다. 이제 고객이 열람할 수 있습니다.':'재발송 처리했습니다.');
+  }
+  if(!SERVER_ON||o.pay_mode==='admin'){ localMark(); return; }
+  fnPost('send-report',{password:CFG.adminPassword,id:id,action:(mode==='now'?'send-now':'resend')}).then(function(d){
+    o.unlocked_at=(d&&d.unlocked_at)||nowIso;
+    o.sent_at=(d&&d.sent_at)||nowIso; o.delivery_status='sent';
+    localMark();
+  }).catch(function(e){
+    if(btn){ btn.disabled=false; btn.textContent=(mode==='now'?'즉시발송':'재발송'); }
+    alert('발송을 요청하지 못했습니다: '+((e&&e.message)||'서버 오류')+'\n(메일 발송 함수 send-report 가 배포되어 있는지 확인해 주세요.)');
+  });
+}
+/* ---------------- 가입자 탭 ---------------- */
+function renderAdminMembers(){
+  var host=$('#admDash'); if(!host) return;
+  var q=String(ADM.q||'').replace(/\s/g,'').toLowerCase();
+  var list=ADM.members||[];
+  var now=new Date();
+  var total=list.length, today=0, buyers=0, sumAmount=0;
+  list.forEach(function(m){
+    var d=new Date(m.created_at||'');
+    if(!isNaN(d.getTime())&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate()) today++;
+    if(Number(m.orders_count||0)>0 || Number(m.total_amount||0)>0) buyers++;
+    sumAmount+=Number(m.total_amount||0);
+  });
+  var shown=list.filter(function(m){
+    if(!q) return true;
+    var hay=[m.nickname,m.email,m.id].join(' ').replace(/\s/g,'').toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  var h='';
+  h+='<div class="mb-cards">'+
+      '<div class="mb-c"><span>총 가입자</span><b>'+total+'</b></div>'+
+      '<div class="mb-c"><span>오늘 신규</span><b>'+today+'</b></div>'+
+      '<div class="mb-c"><span>구매 회원</span><b>'+buyers+'</b></div>'+
+     '</div>';
+  h+='<div class="stm-find">'+
+      '<input type="search" id="mbQ" class="stm-q" placeholder="이름 · 이메일 검색" value="'+esc(ADM.q||'')+'">'+
+     '</div>';
+  h+='<p class="adm-note" id="admSrc">'+(ADM.source==='server'?'서버 회원 DB에서 불러왔습니다.':'서버 DB 연결 전 — 이 기기의 구매 기록으로 만든 목록입니다.')+
+     (ADM.membersErr?'<br>'+esc(ADM.membersErr):'')+'</p>';
+  if(!shown.length){
+    h+='<div class="adm-empty">'+(ADM.loading?'불러오는 중입니다…':(q?'검색 결과가 없습니다.':'아직 가입자가 없습니다.<br>카카오 로그인을 연결하면 이 자리에 쌓입니다.'))+'</div>';
+  }else{
+    h+='<div id="mbRows">';
+    shown.forEach(function(m){
+      var buys=(m.purchases||[]).map(function(p){ return esc(p.label)+(p.amount?' '+won(p.amount):''); }).join(' · ');
+      h+='<div class="mb-row">'+
+          '<div class="mb-top"><b>'+esc(m.nickname||'이름 없음')+'</b><i>'+esc(fmtDay(m.created_at))+' 가입</i></div>'+
+          '<span class="mb-mail">'+esc(m.email||'이메일 없음')+'</span>'+
+          '<div class="mb-meta"><span>누적 결제 <b>'+won(m.total_amount||0)+'</b></span><span>구매 <b>'+(m.orders_count||0)+'</b>건</span></div>'+
+          '<div class="mb-buys">'+(buys||'구매 내역 없음')+'</div>'+
+        '</div>';
+    });
+    h+='</div>';
+  }
+  host.innerHTML=h;
+  var inp=$('#mbQ');
+  if(inp) inp.addEventListener('input',function(){
+    ADM.q=inp.value;
+    /* 입력칸 포커스 유지 — 목록 영역만 다시 그린다 */
+    var pos=inp.selectionStart;
+    renderAdminMembers();
+    var again=$('#mbQ'); if(again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(e){} }
   });
 }
 function openAdminOrder(id){
@@ -2645,6 +2840,8 @@ function initBookScrub(){
 var RSCRUB={on:false,drag:false,pid:null,secs:[],tops:[],thumbY:0,thumbH:44,tipT:null};
 function rscrubParts(){ return {bar:$('#resScrub'),th:$('#resScrubThumb'),tip:$('#resScrubTip')}; }
 function rscrubActive(){
+  var sh=$('#adminSheet'); if(sh&&sh.classList.contains('on')) return false;
+  if(document.body&&document.body.classList.contains('lock')) return false;
   var rv=$('#resultView'); if(!rv) return false;
   if(!rv.querySelector('.ch')) return false;
   if(!rv.offsetWidth && !rv.offsetHeight) return false;
@@ -2890,11 +3087,34 @@ function showReturned(o){
     return;
   }
   lastOrder=o;
+  if(window.SJ_MEMBER && !window.SJ_MEMBER.isUnlocked(o)){ showReportWaiting(o); return; }
   openBook(orderAsEntry(o),'cust');
 }
+function showReportWaiting(o){
+  var M=window.SJ_MEMBER||null;
+  var at=M?M.unlockTimeText(o):'';
+  var left=M?M.remainText(o):'곧 열립니다';
+  var rv=$('#resultView'); if(!rv) return;
+  rv.innerHTML='<div class="panel rv-err"><h3>인생사주 리포트를 준비하고 있습니다</h3>'+
+    '<p class="ph">사주명리 전문 검수·조판 후 <b>1시간 내</b> 입력하신 메일로 발송해 드립니다.<br>발송되는 시점부터 이 화면에서도 열람하실 수 있습니다.</p>'+
+    '<div class="mp-ord" style="text-align:left;margin:12px auto 14px;max-width:340px"><div class="prod"><b>인생사주 리포트</b><span class="st wait">발송 대기중</span></div>'+
+    '<span class="who">'+esc(o.buyer_name||(o.saju_input&&o.saju_input.name)||'')+' · 열람 예정 '+(at?('약 <b>'+at+'</b>'):'약 30분 후')+'</span>'+
+    '<span class="m" data-wait-left>'+esc(left)+'</span></div>'+
+    '<button type="button" class="btn btn-gold btn-block" data-wait-check>지금 확인하기</button>'+
+    '<button type="button" class="btn btn-line btn-block" style="margin-top:8px" data-wait-mp>마이페이지에서 보기</button></div>';
+  tidyText(rv);
+  var ck=$('[data-wait-check]',rv); if(ck) ck.addEventListener('click',function(){ if(window.SJ_MEMBER&&window.SJ_MEMBER.isUnlocked(o)) openCustomerReport(); else { var el=$('[data-wait-left]',rv); if(el) el.textContent=window.SJ_MEMBER?window.SJ_MEMBER.remainText(o):''; } });
+  var mp=$('[data-wait-mp]',rv); if(mp) mp.addEventListener('click',function(){ openMyPage(); });
+  try{ setTrack('read'); var y=rv.getBoundingClientRect().top+window.pageYOffset-146; window.scrollTo({top:y,behavior:'smooth'}); }catch(e){}
+  setTimeout(function(){
+    var el=$('[data-wait-left]');
+    if(el&&window.SJ_MEMBER&&!window.SJ_MEMBER.isUnlocked(o)) el.textContent=window.SJ_MEMBER.remainText(o)||'곧 열립니다';
+  },30000);
+}
 function openCustomerReport(after){
-  var o=lastOrder||orders()[0];
+  var o=lastOrder||orders().filter(function(x){ return !window.SJ_MEMBER||!window.SJ_MEMBER.isTestOrder(x); })[0];
   if(!o){ alert('신청 내역을 찾지 못했습니다. 신청 완료 화면에서 다시 열어주세요.'); return; }
+  if(o.product_type==='life' && window.SJ_MEMBER && !window.SJ_MEMBER.isUnlocked(o)){ showReportWaiting(o); return; }
   openBook(o,'cust',after);
 }
 
@@ -3332,25 +3552,59 @@ function fmtDay(iso){
   if(isNaN(d.getTime())) return String(iso).replace(/-/g,'.');
   return d.getFullYear()+'.'+pad2(d.getMonth()+1)+'.'+pad2(d.getDate());
 }
+function mpTabName(o){
+  if(!o) return '사주 풀이';
+  if(o.product_type!=='theme') return '인생사주 리포트';
+  var parts=String(o.theme_key||'').split(':'); var t=parts[1];
+  var tab=(t&&CT.TABS[t])?(CT.TABS[t].pill||CT.TABS[t].name):'';
+  if(tab) return tab;
+  var th=CT.THEMES[parts[0]]; return th?(th.short||th.name):'테마 풀이';
+}
+function mpThemeOf(o){
+  if(!o||o.product_type!=='theme') return '';
+  var parts=String(o.theme_key||'').split(':'); var th=CT.THEMES[parts[0]];
+  return th?(th.name||th.short||''):'';
+}
+function mpOwnerLine(o){
+  var si=(o&&o.saju_input)||{}, bits=[];
+  var nm=si.name||o.buyer_name||''; if(nm) bits.push(nm);
+  if(si.y) bits.push(si.y+'.'+pad2(si.m||1)+'.'+pad2(si.d||1));
+  else if(o&&o.date) bits.push(String(o.date).replace(/-/g,'.'));
+  if(si.gender) bits.push(si.gender==='f'?'여성':'남성');
+  return bits.join(' · ')||'사주 정보 없음';
+}
 function myPageHTML(){
-  var os=orders(), paid=themeCredit(), em=savedEmail(), ph=savedPhone();
+  var M=window.SJ_MEMBER||null;
+  var all=orders();
+  var os=M?M.cleanOrders(all):all;
+  var paid=themeCredit(), em=savedEmail(), ph=savedPhone();
   var h='';
-  h+='<div class="mp-sec"><h4>인생사주 리포트</h4>';
+  if(M) h+=M.accountHTML();
+  h+='<div class="mp-sec"><h4>내 구매 내역</h4>';
   if(os.length){
     h+=os.map(function(o){
+      var bd=M?M.badgeOf(o):{t:stLabel(o.status),c:''};
+      var life=(o.product_type==='life');
+      var unlocked=(!M)||M.isUnlocked(o);
+      var sub=[]; var thNm=mpThemeOf(o); if(thNm) sub.push(thNm);
+      sub.push(fmtDay(o.created_at||o.paidAt||o.date));
+      var btn;
+      if(bd.c==='rf') btn='<button type="button" class="go" disabled>환불 처리됨</button>';
+      else if(life&&!unlocked) btn='<button type="button" class="go" disabled>'+esc(M.remainText(o)||'발송 대기중')+'</button>';
+      else btn='<button type="button" class="go" data-mp-open="'+esc(o.id||'')+'">'+(life?'리포트 열람':'풀이 다시 보기')+'</button>';
       return '<div class="mp-ord">'+
-        '<div class="n"><b>'+esc(o.buyer_name||o.name||'이름 없음')+'</b><span class="st">'+esc(stLabel(o.status))+'</span></div>'+
-        '<span class="m">'+esc(o.id||'-')+' · '+esc(fmtDay(o.created_at||o.at||o.paidAt||o.date))+'</span>'+
-        '<div class="row"><span class="pr">'+won(o.amount||o.price||0)+'</span>'+
-        '<button type="button" class="go" data-mp-open="'+esc(o.id||'')+'">리포트 열람</button></div>'+
+        '<div class="prod"><b>'+esc(mpTabName(o))+'</b><span class="st '+esc(bd.c)+'">'+esc(bd.t)+'</span></div>'+
+        '<span class="who">'+esc(mpOwnerLine(o))+'</span>'+
+        '<span class="m">'+esc(sub.join(' · '))+' · '+esc(o.id||'-')+'</span>'+
+        '<div class="row"><span class="pr">'+won(o.amount||0)+'</span>'+btn+'</div>'+
       '</div>';
     }).join('');
   }else{
-    h+='<p class="mp-empty">아직 신청한 리포트가 없습니다.</p>';
+    h+='<p class="mp-empty">아직 구매하신 사주가 없습니다.<br>테마 풀이를 결제하면 이 자리에서 평생 다시 볼 수 있습니다.</p>';
   }
   h+='</div>';
 
-  h+='<div class="mp-sec"><h4>테마 풀이</h4>'+
+  h+='<div class="mp-sec"><h4>테마 풀이 이용권</h4>'+
      '<p class="mp-line"><span>테마 풀이 이용권</span><b class="'+(paid?'gold':'')+'">'+(paid?'보유 중':'없음')+'</b></p>'+
      (paid?'<p class="mp-line"><span>인생사주 리포트 결제가</span><b class="gold">'+won(PRICE.life)+'</b></p>':'')+
      '</div>';
@@ -3369,11 +3623,19 @@ function bindMyPage(){
   $$('#mpBody [data-mp-open]').forEach(function(b){
     b.addEventListener('click',function(){
       var id=b.getAttribute('data-mp-open'), list=orders(), o=null;
-      for(var i=0;i<list.length;i++){ if(list[i].id===id){ o=list[i]; break; } }
+      for(var i=0;i<list.length;i++){ if(String(list[i].id)===String(id)){ o=list[i]; break; } }
       if(!o) return;
       lastOrder=o;
+      var M=window.SJ_MEMBER;
+      if(o.product_type!=='theme' && M && !M.isUnlocked(o)){
+        M.toast('인생사주 리포트 발송 대기중입니다. '+(M.remainText(o)||''));
+        return;
+      }
       closeMyPage(false);
-      try{ openCustomerReport(); }catch(e){}
+      try{
+        if(o.product_type==='theme') showReturned(o);
+        else openCustomerReport();
+      }catch(e){ if(window.console) console.error(e); }
     });
   });
 }
@@ -3386,6 +3648,11 @@ function openMyPage(){
   drSyncLock(); bindMyPage();
   try{ $('#mpClose').focus({preventScroll:true}); }catch(e){}
 }
+window.SJ_REFRESH_MP=function(){
+  var m=$('#mpModal'); if(!m||!m.classList.contains('on')) return;
+  var body=$('#mpBody'); if(!body) return;
+  body.innerHTML=myPageHTML(); tidyText(body); bindMyPage();
+};
 function closeMyPage(focusBack){
   var m=$('#mpModal'); if(!m||!m.classList.contains('on')) return;
   m.classList.remove('on'); m.setAttribute('aria-hidden','true');
@@ -3395,6 +3662,12 @@ function closeMyPage(focusBack){
 /* ---------------- 문의하기 ---------------- */
 function openContact(){
   var m=$('#ctModal'); if(!m) return;
+  var emEl=$('#ctEmail');
+  if(emEl&&!emEl.value){
+    var mem=(window.SJ_MEMBER&&window.SJ_MEMBER.get())||null;
+    emEl.value=(mem&&mem.email)||savedEmail()||'';
+  }
+  if(typeof ctShowErr==='function') ctShowErr('');
   m.classList.add('on'); m.setAttribute('aria-hidden','false');
   drSyncLock();
   try{ $('#ctClose').focus({preventScroll:true}); }catch(e){}
@@ -3404,6 +3677,52 @@ function closeContact(focusBack){
   m.classList.remove('on'); m.setAttribute('aria-hidden','true');
   drSyncLock();
   if(focusBack!==false){ try{ $('#menuBtn').focus({preventScroll:true}); }catch(e){} }
+}
+function ctShowErr(msg){
+  var e=$('#ctErr'); if(!e) return;
+  if(!msg){ e.hidden=true; e.textContent=''; return; }
+  e.hidden=false; e.textContent=msg;
+}
+function initContact(){
+  var copy=$('#ctCopyMail');
+  if(copy) copy.addEventListener('click',function(){
+    var M=window.SJ_MEMBER;
+    if(M&&M.copyText) M.copyText(CFG.email||'sajutome@gmail.com',copy);
+  });
+  var form=$('#ctForm'); if(!form) return;
+  form.addEventListener('submit',function(e){
+    if(e&&e.preventDefault) e.preventDefault();
+    var emEl=$('#ctEmail'), msgEl=$('#ctMsg'), btn=$('#ctSend'), okEl=$('#ctOk'), fb=$('#ctFallback');
+    var em=String(emEl?emEl.value:'').trim(), msg=String(msgEl?msgEl.value:'').trim();
+    ctShowErr('');
+    if(okEl) okEl.hidden=true;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ ctShowErr('답변 받으실 이메일 주소를 정확히 적어 주세요.'); if(emEl) try{ emEl.focus(); }catch(x){} return; }
+    if(msg.length<5){ ctShowErr('문의 내용을 다섯 글자 이상 적어 주세요.'); if(msgEl) try{ msgEl.focus(); }catch(x){} return; }
+    var M=window.SJ_MEMBER;
+    function done(){
+      if(btn){ btn.disabled=false; btn.textContent='1:1 문의 남기기'; }
+    }
+    if(btn){ btn.disabled=true; btn.textContent='보내는 중…'; }
+    if(!M||!M.submitInquiry){
+      done();
+      if(fb){ fb.hidden=false; fb.innerHTML='지금은 문의 접수 서버가 준비 중입니다.<br>위 <b>이메일 주소를 복사</b>해 아래 내용과 함께 보내주세요.'; }
+      return;
+    }
+    M.submitInquiry(em,msg).then(function(){
+      done();
+      if(msgEl) msgEl.value='';
+      if(fb) fb.hidden=true;
+      if(okEl){ okEl.hidden=false; okEl.textContent='문의가 접수되었습니다. 확인하는 대로 '+em+' 로 답장드립니다.'; }
+      saveContact(em,'');
+    }).catch(function(err){
+      done();
+      if(err&&err.fallback){
+        if(fb){ fb.hidden=false; fb.innerHTML='지금은 문의 접수 서버가 준비 중입니다.<br>위 <b>이메일 주소를 복사</b>해 아래 내용과 함께 보내주세요.'; }
+        return;
+      }
+      ctShowErr('문의를 보내지 못했습니다: '+((err&&err.message)||'잠시 후 다시 시도해 주세요.'));
+    });
+  });
 }
 /* ---------------- v73 · 이용약관 · 개인정보처리방침 · 환불규정 ---------------- */
 var LG_DOCS={

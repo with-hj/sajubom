@@ -87,3 +87,85 @@ grant execute on function public.sajubom_summary(text) to service_role;
 -- 4) (선택) 확인용 — 방금 만든 표가 보이는지
 -- ---------------------------------------------------------------------------
 select count(*) as orders_now from public.sajubom_orders;
+
+-- =========================================================================
+--  v92 추가 — 회원(카카오 로그인) · 1:1 문의 · 리포트 발송 대기(30분) · 발송 기록
+-- =========================================================================
+
+-- 1) 주문에 발송·열람 시각과 회원 연결을 붙인다
+alter table public.sajubom_orders add column if not exists paid_at         timestamptz;
+alter table public.sajubom_orders add column if not exists unlocked_at     timestamptz;   -- 이 시각부터 웹 열람 열림 (결제+30분)
+alter table public.sajubom_orders add column if not exists sent_at         timestamptz;   -- 리포트 메일이 실제로 나간 시각
+alter table public.sajubom_orders add column if not exists delivery_status text not null default 'pending'; -- pending | sent
+alter table public.sajubom_orders add column if not exists report_state    text not null default 'unlocked'; -- waiting | unlocked
+alter table public.sajubom_orders add column if not exists member_id       uuid;
+
+-- 기존 주문은 이미 열람하던 주문이므로 그대로 unlocked 로 둔다
+update public.sajubom_orders set paid_at = coalesce(paid_at, created_at) where paid_at is null;
+create index if not exists sajubom_orders_member_idx on public.sajubom_orders(member_id);
+create index if not exists sajubom_orders_due_idx on public.sajubom_orders(product_type, status, sent_at)
+  where product_type = 'life' and sent_at is null;
+
+-- 2) 회원 — 카카오 로그인(kakao-login Edge Function)이 만든다
+create table if not exists public.sajubom_members (
+  id            uuid primary key default gen_random_uuid(),
+  kakao_id      text unique not null,
+  nickname      text not null default '',
+  email         text,
+  provider      text not null default 'kakao',
+  created_at    timestamptz not null default now(),
+  last_login_at timestamptz
+);
+create index if not exists sajubom_members_email_idx on public.sajubom_members(lower(email));
+alter table public.sajubom_members enable row level security;
+revoke all on public.sajubom_members from anon, authenticated;
+grant  all on public.sajubom_members to service_role;
+drop policy if exists sajubom_members_no_public on public.sajubom_members;
+create policy sajubom_members_no_public on public.sajubom_members
+  for all to anon, authenticated using (false) with check (false);
+
+-- 3) 1:1 문의 — submit-inquiry Edge Function 이 한 줄씩 쌓는다
+create table if not exists public.sajubom_inquiries (
+  id         bigserial primary key,
+  email      text not null,
+  message    text not null,
+  member_id  uuid,
+  page       text,
+  status     text not null default 'new',   -- new | answered
+  created_at timestamptz not null default now()
+);
+create index if not exists sajubom_inquiries_created_idx on public.sajubom_inquiries(created_at desc);
+alter table public.sajubom_inquiries enable row level security;
+revoke all on public.sajubom_inquiries from anon, authenticated;
+grant  all on public.sajubom_inquiries to service_role;
+drop policy if exists sajubom_inquiries_no_public on public.sajubom_inquiries;
+create policy sajubom_inquiries_no_public on public.sajubom_inquiries
+  for all to anon, authenticated using (false) with check (false);
+
+-- 4) 매출 요약에 ‘발송대기 건수’를 더한다
+create or replace function public.sajubom_summary(tz text default 'Asia/Seoul')
+returns json
+language sql
+security definer
+set search_path = public
+as $$
+  with o as (
+    select amount, status, product_type, report_state, (created_at at time zone tz) as local_at
+    from public.sajubom_orders
+  )
+  select json_build_object(
+    'count',          (select count(*) from o),
+    'paid_count',     (select count(*) from o where status = 'paid'),
+    'refunded_count', (select count(*) from o where status = 'refunded'),
+    'waiting_count',  (select count(*) from o where status = 'paid' and report_state = 'waiting'),
+    'theme_count',    (select count(*) from o where product_type = 'theme'),
+    'life_count',     (select count(*) from o where product_type = 'life'),
+    'total_amount',   coalesce((select sum(amount) from o where status = 'paid'), 0),
+    'month_amount',   coalesce((select sum(amount) from o where status = 'paid'
+                                 and local_at >= date_trunc('month', (now() at time zone tz))), 0),
+    'today_amount',   coalesce((select sum(amount) from o where status = 'paid'
+                                 and local_at >= date_trunc('day',   (now() at time zone tz))), 0)
+  );
+$$;
+revoke all on function public.sajubom_summary(text) from anon, authenticated;
+grant execute on function public.sajubom_summary(text) to service_role;

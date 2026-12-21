@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
   const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
   const { data, error } = await db
     .from('sajubom_orders')
-    .select('id, product_type, theme_key, buyer_name, saju_input, amount, status, created_at, access_token')
+    .select('id, product_type, theme_key, buyer_name, buyer_email, saju_input, amount, status, created_at, paid_at, unlocked_at, sent_at, delivery_status, report_state, access_token')
     .eq('id', id)
     .maybeSingle();
 
