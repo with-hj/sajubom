@@ -275,9 +275,15 @@ mark.hl-key{
   #wl2-book:not(.pdf-shot)>.pg{--fs:15.5px !important}
   #wl2-book>.pg{width:100%;height:auto;max-height:none;min-height:auto;padding:20px 18px 16px;border-radius:12px;font-size:var(--fs,15.5px)}
   #wl2-book>.pg.cover{height:295mm;max-height:none;padding:0}
-  .pg h1{font-size:24px}
+  /* v93 · 표지 서문이 폰에서 '풀어,'만 다음 줄로 떨어지지 않게 — 좌우 여백을 줄이고 글자를 폭에 맞춰 고정 2줄로 */
+  #wl2-book:not(.pdf-shot)>.pg.cover .inner{padding-left:12mm;padding-right:12mm}
+  #wl2-book:not(.pdf-shot)>.pg.cover .epi p{font-size:clamp(11px,3.15vw,13.5px);letter-spacing:.04em;white-space:nowrap}
+  #wl2-book:not(.pdf-shot)>.pg.cover .box{margin:0 2mm;padding:5mm 4mm}
+  #wl2-book:not(.pdf-shot)>.pg.cover .box .d{font-size:clamp(10.5px,3vw,11.5px);letter-spacing:.06em;word-break:keep-all}
+  #wl2-book:not(.pdf-shot)>.pg.cover .cover-ft{font-size:clamp(7.5px,2.1vw,9px);letter-spacing:.16em;white-space:nowrap}
   .mgrid{grid-template-columns:1fr}
   .chart4{grid-template-columns:repeat(4,1fr)}
+  .pg h1{font-size:24px}
   .pg ul li,.pg ol li{font-size:1em;line-height:1.85;overflow-wrap:anywhere}
   .pg ul li{margin-bottom:2.4mm;padding-left:15px}
   .pg ol li{margin-bottom:2.8mm;padding-left:23px}

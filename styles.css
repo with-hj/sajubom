@@ -2067,3 +2067,8 @@ span.mnw{display:inline;font-size:inherit;color:inherit;font-weight:inherit;font
 .mb-meta b{color:#E7CD97}
 .mb-buys{margin-top:6px;font-size:11px;line-height:1.6;color:#9a8d78}
 .adm-tabs .adm-tab{display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ---------- v93 · 브랜드 문구 — 폰에서 '풀어,'만 다음 줄로 떨어지지 않게 고정 2줄 ---------- */
+@media screen and (max-width:480px){
+  .brand-note p{white-space:nowrap}
+}
