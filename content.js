@@ -65,9 +65,10 @@ function elMeter(R){
 function godTable(c){
   var order=['비겁','식상','재성','관성','인성'];
   var role={'비겁':'나·동료·자존심','식상':'재능·표현·결과물','재성':'돈·현실·성과','관성':'자리·규칙·책임','인성':'배움·휴식·보호'};
-  var h='<table class="tbl"><tr><th>묶음</th><th>개수</th><th>담당</th></tr>';
-  for(var i=0;i<5;i++){ var k=order[i];
-    h+='<tr><td><b>'+k+'</b></td><td>'+c.grp[k]+'</td><td style="font-size:13px;color:#5a5145">'+role[k]+'</td></tr>';
+  var hid=(c.hid&&c.hid.grp)||null;
+  var h='<table class="tbl"><tr><th>묶음</th><th>겉</th><th>숨은</th><th>담당</th></tr>';
+  for(var i=0;i<5;i++){ var k=order[i], hn=hid?(hid[k]||0):0;
+    h+='<tr><td><b>'+k+'</b></td><td>'+c.grp[k]+'</td><td>'+(hn?'<b>'+hn+'</b>':'0')+'</td><td style="font-size:13px;color:#5a5145">'+role[k]+'</td></tr>';
   }
   return h+'</table>';
 }

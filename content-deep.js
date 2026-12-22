@@ -206,12 +206,21 @@ function chPeople(R,c,input,name){
   var maxK='비겁', maxV=-1, i;
   for(i=0;i<order.length;i++){ if(g[order[i][0]]>maxV){ maxV=g[order[i][0]]; maxK=order[i][0]; } }
   var zero=order.filter(function(o){return g[o[0]]===0;}).map(function(o){return o[0];});
+  /* v93 · 겉이 0개인 자리는 품은 기운(지장간)에 숨어 있는지까지 갈라 본다 */
+  var zeroHid=zero.filter(function(k){ return S.hid(R,k)>0; });
+  var zeroNone=zero.filter(function(k){ return S.hid(R,k)===0; });
+  function hidLine(k){ return '<b>'+k+'</b>는 '+S.hidWhere(R,k); }
   var h='';
   if(tab==='parent'){
     h+='<p>아이는 부모 두 사람만 보고 자라지 않습니다. 할머니·이모·선생님까지가 아이의 사람 지도이고, 그 지도가 아이의 사회성을 만듭니다.</p>';
     h+=(window.CYV?window.CYV.gods(c,'parent'):godTable(c));
     h+='<p>이 사주는 <b>'+maxK+'</b>가 두터워('+maxV+'개) 아이 곁에서도 그 역할을 먼저 맡습니다. 그래서 그 역할이 지칠 때 아이에게 말이 거칠어집니다.</p>';
-    if(zero.length) h+='<p>비어 있는 자리는 <b>'+zero.join('·')+'</b>입니다. 이 자리는 부모가 억지로 채우기보다 다른 어른이 채워주는 편이 좋습니다. 아이에게 그 자리를 맡아줄 사람이 한 명 있으면, 부모는 자기 자리만 하면 됩니다.</p>';
+    if(zero.length){
+      h+='<p>겉으로 비어 있는 자리는 <b>'+zero.join('·')+'</b>입니다. ';
+      if(zeroHid.length) h+=zeroHid.map(hidLine).join(', ')+' — 겉으로 드러나지 않았을 뿐 품고 있는 기운에 자리가 남아 있으니, 아이 곁에서 그 역할을 잠깐 맡아줄 어른이 한 명 있으면 충분합니다. ';
+      if(zeroNone.length) h+='<b>'+zeroNone.join('·')+'</b>'+S.josaP(zeroNone[zeroNone.length-1],'은는')+' 품고 있는 기운에도 없어, 이 자리는 부모가 억지로 채우기보다 다른 어른이 채워주는 편이 좋습니다. ';
+      h+='아이에게 그 자리를 맡아줄 사람이 한 명 있으면, 부모는 자기 자리만 하면 됩니다.</p>';
+    }
     h+='<p>아이에게 힘이 되는 사람은 <b>'+iko(y)+'</b>의 결입니다 — '+S.EL_PERSON[y]+'. 이런 사람이 곁에 있으면 부모가 못 하는 말을 대신해 줍니다. 아이 앞에서 이 사람 이야기를 한 번 해두세요.</p>';
     h+=UL([
       '아이 앞에서 '+maxK+' 역할을 <b>한 달에 한 번</b>은 다른 어른에게 넘겨보세요.',
@@ -224,7 +233,12 @@ function chPeople(R,c,input,name){
   h+='<p>부부 사이만 보면 반쪽입니다. 두 사람 곁에 누가 서 있는지가 살림의 온도를 바꿉니다. 이 사주의 관계 배분부터 봅니다.</p>';
   h+=(window.CYV?window.CYV.gods(c,'couple'):godTable(c));
   h+='<p>이 사주는 <b>'+maxK+'</b>에 기운이 몰려 있습니다('+maxV+'개). 그래서 '+maxK+' 자리의 사람에게 마음이 쓰이고, 그 관계가 흔들리면 부부 사이의 공기도 같이 흔들립니다.</p>';
-  if(zero.length) h+='<p>반대로 <b>'+zero.join('·')+'</b>는 거의 비어 있습니다. 그 자리의 사람과는 정이 있어도 거리가 좁혀지지 않으니, 그 역할은 배우자에게 맡기는 편이 낫습니다. 혼자 다 하려는 순간이 이 사주가 가장 지치는 지점입니다.</p>';
+  if(zero.length){
+    h+='<p>반대로 <b>'+zero.join('·')+'</b>'+S.josaP(zero[zero.length-1],'은는')+' 겉으로는 비어 있습니다. ';
+    if(zeroHid.length) h+=zeroHid.map(hidLine).join(', ')+' — 겉에 드러나지 않았을 뿐 품고 있는 기운에 숨어 있어, 그 자리의 사람과는 정이 있어도 겉으로는 거리가 좁혀지지 않는 편입니다. 그 역할은 배우자에게 맡기고, 숨어 있는 자리는 오래 아는 사람 사이에서 천천히 꺼내 쓰세요. ';
+    if(zeroNone.length) h+='<b>'+zeroNone.join('·')+'</b>'+S.josaP(zeroNone[zeroNone.length-1],'은는')+' 품고 있는 기운에도 없어, 그 자리의 사람과는 정이 있어도 거리가 좁혀지지 않으니 그 역할은 배우자에게 맡기는 편이 낫습니다. ';
+    h+='혼자 다 하려는 순간이 이 사주가 가장 지치는 지점입니다.</p>';
+  }
   h+='<p>두 사람이 같이 만나는 사람은 <b>'+iko(y)+'</b>의 결이 좋습니다 — '+S.EL_PERSON[y]+'. 집·돈·양가 문제로 결정할 일이 생기면 이 사람을 한 번 거치세요. 결정이 반으로 줄어듭니다.</p>';
   h+=UL([
     maxK+' 자리 — 내가 먼저 챙기고 먼저 손해 보는 쪽이 됩니다. 그게 반복되면 배우자에게 말로 꺼내세요.',

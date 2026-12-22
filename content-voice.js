@@ -104,12 +104,15 @@ var G={
 };
 function gods(c,tab){
   var order=['비겁','식상','재성','관성','인성'], T=G[tab]||G.life;
-  var h='<table class="tbl"><tr><th>묶음</th><th>개수</th><th>담당</th></tr>';
+  var hid=(c.hid&&c.hid.grp)||null;
+  var h='<table class="tbl"><tr><th>묶음</th><th>겉</th><th>숨은</th><th>담당</th></tr>';
   for(var i=0;i<5;i++){
-    var k=order[i];
-    h+='<tr><td><b>'+k+'</b></td><td>'+c.grp[k]+'</td><td style="font-size:13px;color:#5a5145">'+T[k]+'</td></tr>';
+    var k=order[i], hn=hid?(hid[k]||0):0;
+    h+='<tr><td><b>'+k+'</b></td><td>'+c.grp[k]+'</td><td>'+(hn?'<b>'+hn+'</b>':'0')+'</td><td style="font-size:13px;color:#5a5145">'+T[k]+'</td></tr>';
   }
-  return h+'</table>';
+  h+='</table>';
+  h+='<p style="font-size:12px;color:#7a6f5f;line-height:1.65">겉은 위 글자와 아래 글자 본기, 숨은은 아래 글자 속에 품고 있는 기운(중기·여기)에서 센 수입니다. 겉이 0이어도 숨은 수가 있으면 그 기운은 사주 안에 뿌리를 내리고 있습니다.</p>';
+  return h;
 }
 /* 10년 흐름 — 표의 마지막 칸과 문단 속 한 줄을 탭의 말로 쓴다.
    life 탭만 engine의 원문(GOD_DAEUN)을 쓰고, 나머지 탭은 자기 주제로 쓴다.

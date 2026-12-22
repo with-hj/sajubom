@@ -19,8 +19,11 @@ var STEM_HAN=S.STEM_HAN, STEM_KO=S.STEM_KO, BR_HAN=S.BR_HAN, BR_KO=S.BR_KO;
 var STEM_EL=S.STEM_EL, BR_EL=S.BR_EL, EL_KO=S.EL_KO, EL_HAN=S.EL_HAN;
 var GOD_GROUP=S.GOD_GROUP, tenGod=S.tenGod;
 
-var HIDDEN=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,4,6],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
-var HIDDEN_LABEL=['정기','중기','여기'];
+/* v93 · 지장간 표는 engine.js의 HIDDEN_STEMS 하나만 쓴다(중복 제거) */
+var HIDDEN=S.HIDDEN_STEMS||[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,4,6],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
+var HIDDEN_LABEL=S.HIDDEN_LABELS||['본기','중기','여기'];
+function hid(R,grp){ return (S.hid&&R)?S.hid(R,grp):0; }
+function hidWhere(R,grp){ return (S.hidWhere&&R)?S.hidWhere(R,grp):''; }
 
 var STAGE12=['장생','목욕','관대','임관','제왕','쇠','병','사','묘','절','태','양'];
 var STAGE_START=[11,5,2,9,2,9,5,0,8,3];
@@ -474,6 +477,7 @@ function monthWhy(R,y,m){
 function buildDocu(R,c,ctx){
   var ps=ctx.ps;
   var inCnt=c.grp['인성'], jaeCnt=c.grp['재성'], gwanCnt=c.grp['관성'], sikCnt=c.grp['식상'], biCnt=c.grp['비겁'];
+  var hidIn=hid(R,'인성'), hidGwan=hid(R,'관성'), hidJae=hid(R,'재성'); /* v93 · 품은 기운(지장간) 중기·여기 */
   var jeong=c.gc['정인'], pyeon=c.gc['편인'], jeongjae=c.gc['정재'], pyeonjae=c.gc['편재'];
   var toCnt=R.count[2];
   var gmIn=ps.filter(function(p){ return ctx.gmDay.indexOf(p.branch)>=0&&GOD_GROUP[p.bGod]==='인성'; });
@@ -488,9 +492,10 @@ function buildDocu(R,c,ctx){
   });
 
   var score=50;
-  score+= (inCnt===0?-14:(inCnt<=2?12:inCnt===3?4:-4));
-  score+= (gwanCnt===0?-10:(gwanCnt<=2?10:4));
-  score+= (jaeCnt===0?-12:(jaeCnt<=2?10:jaeCnt===3?4:-2));
+  /* v93 · 겉이 0개라도 품고 있는 기운에 숨어 있으면 그 뿌리만큼 감점을 덜한다 */
+  score+= (inCnt===0?-14+(hidIn>0?Math.min(8,hidIn*4):0):(inCnt<=2?12:inCnt===3?4:-4));
+  score+= (gwanCnt===0?-10+(hidGwan>0?Math.min(8,hidGwan*3):0):(gwanCnt<=2?10:4));
+  score+= (jaeCnt===0?-12+(hidJae>0?Math.min(8,hidJae*4):0):(jaeCnt<=2?10:jaeCnt===3?4:-2));
   score+= (toCnt>=2?8:(toCnt===1?3:-2));
   score+= (R.strength==='강'?4:(R.strength==='약'?-4:2));
   var relW=0, relTxt=[];
@@ -514,16 +519,22 @@ function buildDocu(R,c,ctx){
     {k:'jeonse',label:'전세·보증금 계약',why:'',s:0}
   ];
   function setType(k,s,why){ types.forEach(function(t){ if(t.k===k){ t.s=Math.max(0,Math.min(99,Math.round(s))); t.why=why; } }); }
-  setType('live', 40+ (jaeCnt*6)+(gwanCnt*5)+(inCnt*4)+(toCnt*4)+(R.strength==='약'?-10:4)+(gmIn.length?-8:0),
-    (jaeCnt&&gwanCnt&&inCnt?'재성(실물)·관성(명의)·인성(등기)이 모두 있어 <b>사서 명의를 넘기는 순서</b>가 자연스럽습니다.':'세 요소 중 하나가 비어 있어, 매수는 가능하나 명의·자금 순서를 따로 챙겨야 합니다.'));
-  setType('cheong', 40+(gwanCnt*7)+(inCnt*5)+(jeong*3)+(R.strength==='약'?-6:3)+(pyeonjae>=2?-6:0),
-    (gwanCnt>=1?'관성이 있어 <b>공적 절차(청약·심사·자격)</b>에서 유리합니다. 서류를 직접 챙기는 인성도 힘이 됩니다.':'관성이 얇아 청약·심사 같은 절차에서 서류 누락이 생기기 쉬운 구조입니다.'));
+  setType('live', 40+ (jaeCnt*6)+(gwanCnt*5)+(inCnt*4)+(toCnt*4)+(R.strength==='약'?-10:4)+(gmIn.length?-8:0)
+      +(gwanCnt===0&&hidGwan>0?Math.min(6,hidGwan*2):0)+(inCnt===0&&hidIn>0?Math.min(6,hidIn*3):0)+(jaeCnt===0&&hidJae>0?Math.min(6,hidJae*3):0),
+    (jaeCnt&&gwanCnt&&inCnt?'재성(실물)·관성(명의)·인성(등기)이 모두 있어 <b>사서 명의를 넘기는 순서</b>가 자연스럽습니다.'
+      :(jaeCnt&&inCnt&&gwanCnt===0&&hidGwan>0?'실물(재성)·등기(인성)는 있는데 관성은 겉에 없고 '+hidWhere(R,'관성')+'에 숨어 있습니다. 매수는 되지만 <b>명의를 넘기는 순서</b>는 직접 챙겨야 합니다.'
+      :'세 요소 중 하나가 비어 있어, 매수는 가능하나 명의·자금 순서를 따로 챙겨야 합니다.')));
+  setType('cheong', 40+(gwanCnt*7)+(inCnt*5)+(jeong*3)+(R.strength==='약'?-6:3)+(pyeonjae>=2?-6:0)+(gwanCnt===0&&hidGwan>0?Math.min(6,hidGwan*2):0),
+    (gwanCnt>=1?'관성이 있어 <b>공적 절차(청약·심사·자격)</b>에서 유리합니다. 서류를 직접 챙기는 인성도 힘이 됩니다.'
+      :(hidGwan>0?'겉으로 드러난 관성은 없지만 '+hidWhere(R,'관성')+'에 숨어 있어, <b>공적 절차(청약·심사·자격)</b>에 조용히 버티는 힘은 있습니다. 서류를 직접 챙기면 더 안전합니다.'
+      :'관성이 얇아 청약·심사 같은 절차에서 서류 누락이 생기기 쉬운 구조입니다.')));
   setType('rent', 40+(pyeonjae*6)+(sikCnt*5)+(biCnt*3)+(R.strength==='강'?8:-6)+(inCnt?4:0),
     (pyeonjae>=1?'편재가 있어 <b>돌아가는 현금(월세·임대)</b>을 다루는 감각이 있습니다.':'편재가 얇아 임대·수익형은 관리 부담이 먼저 커집니다.'));
-  setType('jeonse', 40+(inCnt*6)+(gwanCnt*4)+(jeong*4)-(gongHits.length*6)-(gmIn.length*10)+(ctx.branchRels.some(function(r){return r.type==='충';})?-8:0),
+  setType('jeonse', 40+(inCnt*6)+(gwanCnt*4)+(jeong*4)-(gongHits.length*6)-(gmIn.length*10)+(ctx.branchRels.some(function(r){return r.type==='충';})?-8:0)+(gwanCnt===0&&hidGwan>0?Math.min(4,hidGwan*2):0),
     (gmIn.length?'인성이 공망이라 <b>보증금·계약서</b>에서 확인이 한 번 더 필요합니다.'
+      :(gwanCnt===0&&hidGwan>0?'관성은 겉에 없지만 '+hidWhere(R,'관성')+'에 숨어 있습니다. <b>등기·확정일자 확인</b>은 직접 하면 보증금 사고를 막을 수 있습니다.'
       :(gwanCnt===0?'관성이 없어 <b>등기·확정일자 확인</b>을 남에게 맡기면 위험합니다. 보증금 계약은 직접 확인하는 쪽이 맞습니다.'
-      :'인성과 관성이 받쳐줘 계약서와 등기 확인만 지키면 보증금 사고는 적은 구조입니다.')));
+      :'인성과 관성이 받쳐줘 계약서와 등기 확인만 지키면 보증금 사고는 적은 구조입니다.'))));
   types.sort(function(a,b){ return b.s-a.s; });
 
   /* 해·달 타이밍 */
@@ -575,11 +586,12 @@ function buildDocu(R,c,ctx){
   if(gmIn.length) traps.push('인성이 공망('+gmIn.map(function(p){return p.pos;}).join('·')+') — 계약서·등기·특약을 <b>내 눈으로</b> 확인하지 않으면 나중에 증명할 것이 남지 않습니다.');
   if(ctx.branchRels.some(function(r){return r.type==='형';})) traps.push('원국에 형(刑)이 있어 서류가 꼬이기 쉽습니다. 잔금일·등기 접수일을 한 사람에게만 맡기지 마세요.');
   if(pyeonjae>=2&&R.strength==='약') traps.push('편재가 많고 일간이 약해 <b>대출로 판을 키우는 방식</b>이 가장 위험합니다. 상환액이 월 소득의 30%를 넘으면 그 매수는 이 사주에 맞지 않습니다.');
-  if(inCnt===0) traps.push('인성이 없어 문서를 “나중에” 보는 습관이 생깁니다. 계약 전 확인 목록 세 가지(등기부·건축물대장·선순위 보증금)를 종이에 적고 가세요.');
+  if(inCnt===0) traps.push(hidIn>0?'인성은 겉에 없지만 '+hidWhere(R,'인성')+'에 숨어 있습니다. 그래도 문서를 “나중에” 보는 습관이 생기기 쉬우니, 계약 전 확인 목록 세 가지(등기부·건축물대장·선순위 보증금)를 종이에 적고 가세요.':'인성이 없어 문서를 “나중에” 보는 습관이 생깁니다. 계약 전 확인 목록 세 가지(등기부·건축물대장·선순위 보증금)를 종이에 적고 가세요.');
   if(inCnt>=4) traps.push('인성이 많아 문서를 오래 검토하다 <b>타이밍</b>을 놓칩니다. 검토 기한을 3일로 정해두세요.');
   if(!traps.length) traps.push('원국 구조가 문서와 자산에 유리하게 짜여 있습니다. 다만 계약 당일 <b>구두 약속</b>을 특약에 넣는 습관은 그대로 두세요.');
 
   return {score:score,grade:grade,bestClean:bestClean,inCnt:inCnt,jaeCnt:jaeCnt,gwanCnt:gwanCnt,sikCnt:sikCnt,biCnt:biCnt,
+    hidIn:hidIn,hidGwan:hidGwan,hidJae:hidJae,
     jeong:jeong,pyeon:pyeon,jeongjae:jeongjae,pyeonjae:pyeonjae,toCnt:toCnt,
     inPos:inPos,jaePos:jaePos,gwanPos:gwanPos,gmIn:gmIn,gmJae:gmJae,gongHits:gongHits,
     types:types,years:years,goodMonths:goodMonths,badMonths:badMonths,traps:traps,
@@ -628,7 +640,17 @@ var ELE_DOMAIN26=[
 ];
 function groupRank(c){
   var order=['비겁','식상','재성','관성','인성'];
-  return order.slice().sort(function(a,b){ return c.grp[b]-c.grp[a]; });
+  /* v93 · 겉 개수가 같으면 품은 기운(지장간) 개수로 순서를 가른다 */
+  return order.slice().sort(function(a,b){
+    var d=c.grp[b]-c.grp[a]; if(d) return d;
+    var h=(c.hid&&c.hid.grp)?(c.hid.grp[b]-c.hid.grp[a]):0; if(h) return h;
+    return order.indexOf(a)-order.indexOf(b);
+  });
+}
+function grpCntTxt(c,g){
+  var n=c.grp[g], h=(c.hid&&c.hid.grp)?(c.hid.grp[g]||0):0;
+  /* v93 · 겉이 0개인데 품은 기운에 숨어 있을 때만 같이 적어 지면 길이를 늘리지 않는다 */
+  return n+'개'+(n===0&&h>0?' · 숨은 '+h+'개':'');
 }
 function careerMap(R){
   var d=deepOf(R), c=d.c;
@@ -656,9 +678,9 @@ function careerMap(R){
   avoid=(CAREER26[giGrp]&&(CAREER26[giGrp]['default']||[])).slice(0,2);
   return {mainGrp:mainGrp,mainGod:mainGod,roles:main.slice(0,8),secondGrp:secondGrp,secondGod:secondGod,sub:sub.slice(0,3),
     biz:biz,avoid:avoid,domain:ELE_DOMAIN26[R.dayEl],bizKey:key,
-    why:'중심 기운은 <b>'+mainGrp+'</b>('+c.grp[mainGrp]+'개)이고 그 안의 별은 <b>'+mainGod+'</b>입니다. '+
+    why:'중심 기운은 <b>'+mainGrp+'</b>('+grpCntTxt(c,mainGrp)+')이고 그 안의 별은 <b>'+mainGod+'</b>입니다. '+
         '일간 '+elTxt(R.dayEl)+'의 결이 맞는 영역은 '+ELE_DOMAIN26[R.dayEl]+' 쪽이고, '+
-        '두 번째 기운인 <b>'+secondGrp+'</b>('+c.grp[secondGrp]+'개)'+S.josaP(secondGrp,'이가')+' 수입의 두 번째 줄이 됩니다.'};
+        '두 번째 기운인 <b>'+secondGrp+'</b>('+grpCntTxt(c,secondGrp)+')'+S.josaP(secondGrp,'이가')+' 수입의 두 번째 줄이 됩니다.'};
 }
 S.groupRank=groupRank;
 S.careerMap=careerMap;
