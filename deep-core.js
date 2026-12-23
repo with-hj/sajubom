@@ -559,6 +559,19 @@ function buildDocu(R,c,ctx){
   years.sort(function(a,b){ return b.score-a.score; });
   var clean=years.filter(function(y){ return !y.why.some(function(w){ return w.indexOf('기신')>=0||w.indexOf('공망')>=0; }); });
   var bestClean=clean.length?clean[0]:null;
+  /* v94 · (6) 시기와 함정 — 올해를 뺀 다음 다섯 해를 연도순 그대로 담는다(2027→2031).
+     기존 years(점수 내림차순 6개)는 다른 장의 첫 창·매매운이 그대로 쓰므로 순서·길이를 바꾸지 않는다. */
+  var cyNext=new Date().getFullYear();
+  var next5=years.filter(function(y){ return y.y>cyNext; }).sort(function(a,b){ return a.y-b.y; });
+  if(next5.length<5) next5=years.slice().sort(function(a,b){ return a.y-b.y; }).slice(-5);
+  var ranked5=next5.slice().sort(function(a,b){ return b.score-a.score; });
+  var clean5=ranked5.filter(function(y){ return !y.why.some(function(w){ return w.indexOf('기신')>=0||w.indexOf('공망')>=0; }); });
+  var winFirst=clean5[0]||null, winSecond=clean5[1]||null;
+  next5.forEach(function(y){
+    y.clean=!y.why.some(function(w){ return w.indexOf('기신')>=0||w.indexOf('공망')>=0; });
+    y.top=(ranked5[0]&&y.y===ranked5[0].y);
+    y.win=(winFirst&&y.y===winFirst.y)?1:((winSecond&&y.y===winSecond.y)?2:0);
+  });
 
   var months=[];
   var now=new Date(), y0=now.getFullYear(), m0=now.getMonth()+1;
@@ -594,7 +607,8 @@ function buildDocu(R,c,ctx){
     hidIn:hidIn,hidGwan:hidGwan,hidJae:hidJae,
     jeong:jeong,pyeon:pyeon,jeongjae:jeongjae,pyeonjae:pyeonjae,toCnt:toCnt,
     inPos:inPos,jaePos:jaePos,gwanPos:gwanPos,gmIn:gmIn,gmJae:gmJae,gongHits:gongHits,
-    types:types,years:years,goodMonths:goodMonths,badMonths:badMonths,traps:traps,
+    types:types,years:years,next5:next5,winFirst:winFirst,winSecond:winSecond,top5:ranked5[0]||null,
+    goodMonths:goodMonths,badMonths:badMonths,traps:traps,
     best:years[0],second:years[1],worst:years[years.length-1]};
 }
 

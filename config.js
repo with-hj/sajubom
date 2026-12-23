@@ -29,7 +29,7 @@
 window.SAJUBOM_CONFIG = {
 
   /* ---- 사이트 ---- */
-  version: '93',
+  version: '94',
   brandName: '사주봄',
   siteUrl: 'https://with-hj.github.io/sajubom/',
 
@@ -38,8 +38,8 @@ window.SAJUBOM_CONFIG = {
   companyNote: '(간이과세자)',           /* 상호 뒤에 붙는 표기 — 없애려면 '' */
   ceoName: '황효진',
   bizNo: '870-17-02481',
-  salesNo: '제2026-화성병점-2471호',
-  address: '경기도 화성시 병점구 효행로 1068',
+  salesNo: '제2026-용인기흥-02089호',
+  address: '경기도 용인시 기흥구 공세로 226',
   phone: '010-2621-0110',
   email: 'sajutome@gmail.com',
   kakaoChatUrl: '',                      /* 예: https://pf.kakao.com/_xxxxx  (없으면 이메일만) */

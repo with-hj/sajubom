@@ -409,8 +409,8 @@ function chartPage(){
       '<div class="st">'+S.BR_HAN[b]+'</div><div class="ko">'+S.BR_KO[b]+' · '+elK(S.BR_EL[b])+'</div></div>';
   });
   h+='</div>';
-  // 십성 / 운성 / 신살 표
-  h+='<table><tr><th>구분</th><th>년주</th><th>월주</th><th>일주</th><th>시주</th></tr>';
+  // 십성 / 운성 / 신살 표 (v94 · 모바일에서 일곱 열이 화면 안에 들어오도록 chart-tbl 클래스)
+  h+='<table class="chart-tbl"><tr><th>구분</th><th>년주</th><th>월주</th><th>일주</th><th>시주</th></tr>';
   var row=function(label,fn){
     var s='<tr><td class="k">'+label+'</td>';
     cells.forEach(function(x){ s+='<td>'+(x[1]==null?'—':fn(x[1]))+'</td>'; });
@@ -423,7 +423,12 @@ function chartPage(){
   h+=row('지장간',function(ix){ return S.deep(R).pillars.filter(function(p){return p.ix===ix;})[0].hidden.map(function(x){return tw_(S.STEM_KO[x.stem]+'('+S.STEM_HAN[x.stem]+')');}).join('<br>'); });
   /* v64 · ‘일주 충(巳亥)’ → ‘일주’ 다음 줄에 ‘충(巳亥)’ (괄호 안에서 끊기지 않게) */
   h+=row('기둥 관계',function(ix){ var p=cells.filter(function(y){return y[1]===ix;})[0]; var rel=relsAt(S.deep(R),p[0]);
-    return rel.length?rel.map(function(s){ var i=s.indexOf(' '); return i<0?tw_(s):tw_(s.slice(0,i))+'<br>'+tw_(s.slice(i+1)); }).join('<br>'):'—'; });
+    /* v94 · ‘부딪힘(巳亥)’은 모바일에서만 ‘부딪힘’ / ‘(巳亥)’ 두 줄로 나뉜다(.rel-p). 데스크톱은 한 덩이 그대로 */
+    return rel.length?rel.map(function(s){ var i=s.indexOf(' '); if(i<0) return tw_(s);
+      var rest=s.slice(i+1), j=rest.indexOf('(');
+      if(j<1) return tw_(s.slice(0,i))+'<br>'+tw_(rest);
+      return tw_(s.slice(0,i))+'<br><span class="tw rel-w">'+rest.slice(0,j)+'</span><span class="tw rel-p">'+rest.slice(j)+'</span>';
+    }).join('<br>'):'—'; });
   h+=row('공망·신살',function(ix){ var p=cells.filter(function(y){return y[1]===ix;})[0]; var g=(S.deep(R).gmHits.filter(function(x){return x.pos===p[0];}).length?'공망':'')+(salsAt(S.deep(R),p[0]).length?(S.deep(R).gmHits.filter(function(x){return x.pos===p[0];}).length?'·':'')+salsAt(S.deep(R),p[0]).join('·'):''); return g||'—'; });
   h+='</table>';
   var body=secLabel('02','ORIGINAL CHART · 원국')+
@@ -873,10 +878,18 @@ function docuPages(){
     callout('결론','<p>이 사주는 <b>'+w.types[0].label+'</b>'+S.josaP(w.types[0].label.slice(-1),'이가')+' 가장 잘 맞고, 그다음이 <b>'+w.types[1].label+'</b>입니다. '+(w.types[0].k==='jeonse'?'큰 빚을 지는 매수보다 안전한 계약에서 힘을 냅니다.':(w.types[0].k==='live'?'사는 순간 명의와 생활이 함께 정리되는 구조입니다.':(w.types[0].k==='cheong'?'공적 절차와 서류에서 이기는 구조입니다.':'돌아가는 현금을 다루는 감각이 있는 구조입니다.')))+'</p>'),{spread:true}));
   push(page('10 / DOCUMENT',secLabel('10','(6) 시기와 함정')+'<h1>언제,<br><span class="accent">무엇을 조심할까</span></h1>'+
     '<p class="lead">시기는 <b>인성(문서)·관성(명의)·재성(자금)</b>이 세운으로 들어오는 해와, <b>지지가 내 기둥과 합·충</b>을 이루는 해로 좁힙니다.</p>'+
-    '<ul>'+(function(){ var L=w.years.slice(0,3); if(w.bestClean&&L.indexOf(w.bestClean)<0) L.push(w.bestClean); return L.map(function(y){
-      return '<li><b>'+y.y+'년 '+y.gz+' · '+y.g+'</b> — '+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+(w.bestClean&&y.y===w.bestClean.y?' → <b>첫 번째 창</b>':'')+'</li>';
-    }).join(''); })()+'</ul>'+
-    '<p>계약을 잡을 첫 번째 창은 <b>'+(w.bestClean?w.bestClean.y+'년 '+w.bestClean.gz:'기신·공망이 겹치지 않는 해가 없어 가장 점수가 높은 해')+'</b>입니다. 기신·공망이 겹치는 해는 계약이 되어도 이자·세금·보수에서 지출이 늘어납니다.</p>'+
+    /* v94 · 점수 순 상위 3개만 자르던 목록을 다음 다섯 해(2027→2031) 전부 연도순으로 — 빠지는 해 없이 */
+    '<ul>'+(w.next5||[]).map(function(y){
+      var b=(y.win===1?' <span class="tag">첫 번째 창</span>':(y.win===2?' <span class="tag">두 번째 창</span>':(y.top&&!w.winFirst?' <span class="tag soft">점수 1위</span>':'')));
+      return '<li><b>'+y.y+'년 '+y.gz+' · '+y.g+'</b> — '+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+b+'</li>';
+    }).join('')+'</ul>'+
+    '<p>'+(w.winSecond
+      ? '계약을 잡을 창은 두 곳입니다 — 첫 번째 창 <b>'+w.winFirst.y+'년 '+w.winFirst.gz+'</b>, 두 번째 창 <b>'+w.winSecond.y+'년 '+w.winSecond.gz+'</b>.'
+      : (w.winFirst
+        ? '계약을 잡을 첫 번째 창은 <b>'+w.winFirst.y+'년 '+w.winFirst.gz+'</b>입니다.'
+        : '기신·공망이 겹치지 않는 해가 없어 가장 점수가 높은 <b>'+(w.top5?w.top5.y+'년 '+w.top5.gz:'해')+'</b>에 계약하되 잔금·등기·대출 조건을 세 번 확인하세요.'))+
+      ((w.top5&&!w.top5.clean&&w.winFirst&&w.top5.y!==w.winFirst.y)?' 점수만 보면 <b>'+w.top5.y+'년 '+w.top5.gz+'</b>가 가장 높지만, 조심할 기운이나 비어 있는 자리가 함께 와서 창으로는 쓰지 않습니다.':'')+
+      ' 기신·공망이 겹치는 해는 계약이 되어도 이자·세금·보수에서 지출이 늘어납니다.</p>'+
     '<p>달까지 좁히면 '+w.goodMonths.map(function(m){ return '<b>'+m.y+'.'+n2(m.m)+' '+m.gz+'</b>'+(m.why.length?'('+m.why.join('·')+')':''); }).join(', ')+'입니다. 가계약·잔금·등기 접수 중 하나를 여기에 잡으세요.</p>'+
     '<p>피할 달은 '+w.badMonths.map(function(m){ return '<b>'+m.y+'.'+n2(m.m)+'</b>'; }).join(', ')+'입니다. '+(w.badMonths[0].why.length?w.badMonths[0].why.join('·')+'이라 그 달의 계약은 뒤에서 흔들립니다.':'')+'</p>',
     {spread:true}));

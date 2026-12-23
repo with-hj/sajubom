@@ -164,13 +164,12 @@ function md5(R,c,input,name){
   var best=w.types[0], second=w.types[1];
   h+='<p>결론은 <b>'+best.label+'</b>'+S.josaP(best.label.slice(-1),'이가')+' 가장 잘 맞고, 그다음이 <b>'+second.label+'</b>입니다. '+(best.k==='jeonse'?'전세·보증금 계약이 1순위라는 것은, 이 사주가 <b>큰 빚을 지는 매수보다 안전한 계약</b>에서 힘을 낸다는 뜻입니다.':(best.k==='live'?'실거주 매수가 1순위라는 것은, 이 사주가 <b>사는 순간 명의와 생활이 함께 정리되는</b> 구조라는 뜻입니다.':(best.k==='cheong'?'청약·분양이 1순위라는 것은, 이 사주가 <b>공적 절차와 서류</b>에서 이긴다는 뜻입니다.':'수익형·임대가 1순위라는 것은, 이 사주가 <b>돌아가는 현금</b>을 다루는 감각이 있다는 뜻입니다.')))+'</p>';
   h+=H('유리한 해와 달 — 이유');
-  var dshow=w.years.slice(0,3);
-  if(w.bestClean&&dshow.indexOf(w.bestClean)<0) dshow.push(w.bestClean);
-  h+='<ul>'+dshow.map(function(y){
-    var clean=!y.why.some(function(x){return x.indexOf('기신')>=0||x.indexOf('공망')>=0;});
-    return '<li><b>'+y.y+'년 '+y.gz+' · '+y.g+'</b> — '+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+(w.bestClean&&y.y===w.bestClean.y?' → <b>이 해가 첫 번째 창</b>입니다.':'')+(clean?'':' — <span style="color:#B5533F">조건이 겹쳐 부담이 큽니다.</span>')+'</li>';
+  /* v94 · 점수 상위 3개만 자르면 연도가 빠진다 — 다음 다섯 해를 연도순 그대로 보여 준다 */
+  h+='<ul>'+(w.next5||[]).map(function(y){
+    var b=(y.win===1?' → <b>이 해가 첫 번째 창</b>입니다.':(y.win===2?' → <b>이 해가 두 번째 창</b>입니다.':''));
+    return '<li><b>'+y.y+'년 '+y.gz+' · '+y.g+'</b> — '+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+(y.clean?'':' — <span style="color:#B5533F">조건이 겹쳐 부담이 큽니다.</span>')+b+'</li>';
   }).join('')+'</ul>';
-  h+='<p>'+(w.bestClean?'실제로 계약을 잡을 첫 번째 창은 <b>'+w.bestClean.y+'년 '+w.bestClean.gz+'</b>입니다. 조심할 기운과 빈 자리가 겹치지 않는 해라 잔금과 등기가 뒤에서 흔들리지 않습니다.':'앞으로 여섯 해 중 조심할 기운과 빈 자리가 겹치지 않는 해가 없습니다. 이때는 <b>가장 점수가 높은 해</b>에 계약하되 잔금·등기·대출 조건을 세 번 확인하세요.')+'</p>';
+  h+='<p>'+((w.winFirst||w.bestClean)?'실제로 계약을 잡을 첫 번째 창은 <b>'+(w.winFirst||w.bestClean).y+'년 '+(w.winFirst||w.bestClean).gz+'</b>입니다. 조심할 기운과 빈 자리가 겹치지 않는 해라 잔금과 등기가 뒤에서 흔들리지 않습니다.':'앞으로 여섯 해 중 조심할 기운과 빈 자리가 겹치지 않는 해가 없습니다. 이때는 <b>가장 점수가 높은 해</b>에 계약하되 잔금·등기·대출 조건을 세 번 확인하세요.')+'</p>';
   h+='<p>서명할 달은 3장 <b>계약운</b>의 목록을 그대로 쓰세요. 그 달 중 하루를 골라 가계약·잔금·등기 접수 가운데 하나만 잡으면 됩니다.</p>';
   h+=H('계약·대출에서 조심할 것');
   h+=UL(['잔금일과 등기 접수일을 <b>서로 다른 사람</b>에게 맡기지 마세요.', '대출 한도는 은행 두 곳에서 받아 비교하세요.', '특약은 말로 정한 뒤 반드시 계약서에 적어 넣으세요.']);
