@@ -53,12 +53,12 @@ SETUP_FOR_BUYER.md  이 안내문
 brandName: '사주봄',                       // 사이트 이름 (머리글·푸터·약관·메일 제목에 모두 반영)
 siteUrl: 'https://with-hj.github.io/sajubom/',  // 내 사이트 주소 (끝에 / 포함)
 companyName: '스앤빅',                     // 상호
-companyNote: '(간이과세자)',                // 상호 뒤 표기 — 필요 없으면 ''
+companyNote: '',                          // 상호 뒤 표기 — 필요 없으면 ''
 ceoName: '황효진',                         // 대표자명
 bizNo: '870-17-02481',                    // 사업자등록번호
 salesNo: '제2026-용인기흥-02089호',          // 통신판매업 신고번호
 address: '경기도 용인시 기흥구 공세로 226', // 사업장 주소 (도로명까지만 표기)
-phone: '010-2621-0110',                   // 고객 문의 전화
+phone: '',                                // 고객 문의 전화 — 비워 두면 이메일만 표기
 email: 'sajutome@gmail.com',              // 고객 문의 메일 (환불 요청도 이 주소로 옵니다)
 kakaoChatUrl: '',                         // 카카오톡 채널 주소가 있으면 넣기 (없으면 이메일 버튼만)
 prices: { theme:6900, life:16900, lifeSale:23800, lifeList:99000 },  // 가격

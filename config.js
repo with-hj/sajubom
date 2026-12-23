@@ -29,18 +29,18 @@
 window.SAJUBOM_CONFIG = {
 
   /* ---- 사이트 ---- */
-  version: '95',
+  version: '96',
   brandName: '사주봄',
   siteUrl: 'https://with-hj.github.io/sajubom/',
 
   /* ---- 사업자 정보 (푸터 · 이용약관 · 개인정보처리방침 · 환불규정 · 문의하기에 자동 반영) ---- */
   companyName: '스앤빅',
-  companyNote: '(간이과세자)',           /* 상호 뒤에 붙는 표기 — 없애려면 '' */
+  companyNote: '',                       /* 상호 뒤에 붙는 표기 — 없애려면 '' */
   ceoName: '황효진',
   bizNo: '870-17-02481',
   salesNo: '제2026-용인기흥-02089호',
   address: '경기도 용인시 기흥구 공세로 226',
-  phone: '010-2621-0110',
+  phone: '',                             /* 고객 문의 전화 — 없으면 이메일만 표기 */
   email: 'sajutome@gmail.com',
   kakaoChatUrl: '',                      /* 예: https://pf.kakao.com/_xxxxx  (없으면 이메일만) */
 
