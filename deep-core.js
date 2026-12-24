@@ -919,8 +919,8 @@ function punchline(R, theme, input){
       if(hf) return '위기는 성격 차이보다, 땅속에 숨은 '+plain+'이 눌리고 제대로 쓰이지 못할 때 먼저 옵니다.';
       return '위기는 겉의 '+sub(GRP_SHORT[O])+' 부딪히는 달에 커지니, 그 달의 말을 반 박자 늦추세요.';
     case 'startup':
-      if(hf&&curSame) return '사업의 씨앗은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+plain+'과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'에 있습니다 — '+qs(hp,'이가')+' 흐름으로 드러나는 구간입니다.';
-      if(hf) return '사업의 씨앗은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+qs(hp,'이가')+' 흐름으로 드러나는 해에 작게 열어 보세요.';
+      if(hf&&curSame) return '사업의 씨앗은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+plain+'과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'에 있습니다 — '+qs(hp,'이가')+' 드러나는 구간이라, 그 기운을 쓰는 사업이 오래 갑니다.';
+      if(hf) return '사업의 씨앗은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+qs(hp,'이가')+' 흐름으로 나오는 해에 작게 열어 보세요.';
       return '사업은 겉의 '+sub(GRP_SHORT[O])+' 재료로 하고, '+GRP_PLAIN[cur?cur.grp:O]+'이 들어오는 해에 첫 손님을 만나게 됩니다.';
     case 'estate':
       if(hf) return '집은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+qs(hp,'이가')+' 문서·명의로 드러나는 해에 계약이 성사됩니다.';
