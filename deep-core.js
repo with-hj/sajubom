@@ -1119,7 +1119,9 @@ var JOSA_SOFT=['자리','표시','여덟 글자','중심 글자'];
 function fixJosa(t){
   for(var i=0;i<JOSA_HARD.length;i++){
     var w=JOSA_HARD[i];
-    t=t.replace(new RegExp(w+'가(?![가-힣])','g'),w+'이');
+    /* v97 · '전문가'를 '전문이'로 바꾸던 오교정 방지 — '문' 뒤 '가'는 '전'으로 시작하는 낱말이 아니면 그대로 둔다 */
+    if(w==='문') t=t.replace(/(^|[^전])문가(?![가-힣])/g,'$1문이');
+    else t=t.replace(new RegExp(w+'가(?![가-힣])','g'),w+'이');
     t=t.replace(new RegExp(w+'는(?![가-힣])','g'),w+'은');
     t=t.replace(new RegExp(w+'를(?![가-힣])','g'),w+'을');
     t=t.replace(new RegExp(w+'와(?![가-힣])','g'),w+'과');
