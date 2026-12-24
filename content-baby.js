@@ -229,7 +229,7 @@ function luckHTML(PR,y,who,label){
 /* ---------------- 임신운 ---------------- */
 function pg1(R,c,input,name){
   var star=starOf(input), info=childStarYears(R,input), pc=partnerChart(input);
-  var h=C.facts(R);
+  var h=S.punchBox(R,'baby',input)+S.layerBlock(R)+C.facts(R);
   h+='<p>아이가 들어오는 문은 <b>'+starName(input)+'</b>이 한 해의 기운으로 서는 때입니다. '+(info.length
     ? '앞으로 다섯 해 중 <b>'+info.map(function(o){return o.y+'년';}).join(', ')+'</b>이 그 문에 해당합니다.'
     : '앞으로 다섯 해에는 자녀의 문이 뚜렷하게 서지 않습니다. 이때는 해보다 <b>몸과 생활의 조건</b>이 중요합니다.')+'</p>';

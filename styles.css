@@ -407,6 +407,23 @@ mark.hl-key{
 @media print{
   mark.hl-key,.ch-key span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }.ch-key span{font-size:15.5px;line-height:1.8}
+/* ---------- v97 · 세 겹 입장 요약 (겉 · 속 · 시기) ---------- */
+.lyr{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin:0 0 16px}
+.lyr-h{font-family:var(--serif);font-size:14.5px;font-weight:700;color:#8a5a34;letter-spacing:.02em;margin-bottom:9px}
+.lyr-r{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.lyr-r:first-of-type{border-top:0;padding-top:2px}
+.lyr-r .k{flex:0 0 86px;font-size:12.5px;font-weight:700;color:#a8743f;line-height:1.6;letter-spacing:-.01em}
+.lyr-r .v{flex:1;min-width:0;font-size:14.5px;line-height:1.78;color:var(--body)}
+.lyr-r .v em{font-style:normal;font-size:12.5px;color:#7d7364;margin-left:2px}
+.lyr-r .v b{color:#8a3d22;font-weight:700}
+.lyr-miss{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.75;color:#6d6252}
+.lyr-miss b{display:block;font-size:12px;color:#a8743f;letter-spacing:.04em;margin-bottom:3px}
+.lyr-punch{margin:0 0 16px}
+.lyr-punch + .lyr{margin-top:0}
+.ch-key.lyr-punch b{color:var(--verm2)}
+.ch-key.lyr-pass{margin:16px 0 0}
+.ch-key.lyr-pass b{color:var(--verm2)}
+@media (max-width:420px){ .lyr-r{display:block} .lyr-r .k{display:block;margin-bottom:2px} }
 .ch-bd .tbl{font-size:14px}
 .ch-bd .tbl th,.ch-bd .tbl td{padding:8px 5px}
 

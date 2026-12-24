@@ -13,7 +13,7 @@ function wedYears(R,input){
 
 /* ---------- 커플 궁합 ---------- */
 function cp1(R,c,input,name){
-  var pc=partnerChart(input),h='';
+  var pc=partnerChart(input),h=S.punchBox(R,'couple',input);
   var dd=S.deep(R);
   if(pc){
     var R2=pc.R, sc=S.coupleScore(R,R2), dd2=S.deep(R2);
@@ -187,7 +187,7 @@ function wd1(R,c,input,name){
   var star=wedStar(input), pos=wedStarPos(R,input);
   var give=c.grp['식상'], take=c.grp['인성'], self=c.grp['비겁'], mate=c.grp[star];
   var style=(give>=2&&take>=2)?'주고받는 사랑':(give>take?'주는 사랑':(take>give?'받는 사랑':'균형을 재는 사랑'));
-  var h=window.CH.facts(R);
+  var h=S.punchBox(R,'marriage',input)+S.layerBlock(R)+window.CH.facts(R);
   h+='<p>'+name+' 님의 사랑은 일지 '+brB(R.dBranch)+'에서 시작됩니다. 일간 '+S.STEM_KO[R.dStem]+'('+S.STEM_HAN[R.dStem]+')'+S.josaP(S.STEM_KO[R.dStem],'은는')+' 밖으로 드러나는 나이고, 일지 '+bj(R.dBranch,'은는')+' 내가 앉는 자리이자 가장 가까이 마주 앉을 사람의 자리인 <b>배우자궁</b>입니다. 그래서 이 사주는 “어떤 사람이 좋은가”보다 <b>어떤 사람 곁에서 내가 편해지는가</b>로 인연을 정합니다.</p>';
   h+=H('배우자궁이 가리키는 사람')+'<p>배우자궁이 가리키는 사람은 <b>'+S.SPOUSE[R.dBranch]+'</b>입니다.</p>';
   h+='<p>이 자리의 기운 단계는 <b>'+stage+'</b>입니다. 이 기운이 연애에서도 그대로 나와서, 마음이 정해지기까지의 속도와 정해진 뒤의 태도를 함께 만듭니다. 그래서 이 사주는 첫 만남에서 판단하기보다 <b>세 번째 만남</b>에서 마음이 정해집니다.</p>';
@@ -401,7 +401,7 @@ function dv1(R,c,input,name){
   var single=C.singleOf(input), dd=S.deep(R);
   var rel=dd.branchRels.filter(function(r){return r.type==='충'||r.type==='형'||r.type==='파';});
   var sal=dd.sals.filter(function(s){return s.key==='yangin'||s.key==='baekho'||s.key==='goegang';});
-  var h=window.CH.facts(R);
+  var h=S.punchBox(R,'divorce',input)+window.CH.facts(R);
   if(single){
     h+='<p>아직 결혼 전이라면 이 탭은 <b>앞으로의 관계에서 반복될 위기 패턴</b>을 미리 보는 용도입니다. 이혼을 전제하지 않고, 이 사주가 관계에서 무너지는 지점을 봅니다.</p>';
   } else {

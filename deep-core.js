@@ -621,22 +621,22 @@ var CAREER26={
  },
  '식상':{
   '식신':['지식콘텐츠 크리에이터(블로그·뉴스레터·유튜브)','온라인 클래스 제작·퍼블리싱','리빙·푸드 콘텐츠 커머스','핸드메이드·굿즈 브랜드','교육 콘텐츠 커리큘럼 설계','요리·베이킹·반찬 사업','원예·반려동물 콘텐츠','독립서점·북큐레이션','푸드 스타일리스트·푸드디렉터','여행·숙박 콘텐츠 기획'],
-  '상관':['숏폼·릴스 IP 기획·운영','브랜드 스토리텔링·크리에이티브 디렉팅','광고·퍼포먼스 마케팅 AE','강의·웨비나·팟캐스트 진행','1인 브랜드 커머스 기획','카피라이터·콘텐츠 에디터','영상 크리에이터·모션그래픽','웹툰·일러스트 작가','공연·뮤지컬 기획','스피치·보이스 코치'],
+  '상관':['숏폼·릴스 PD','브랜드 스토리텔링·크리에이티브 디렉팅','퍼포먼스 마케팅 AE','강의·웨비나·팟캐스트 진행','브랜드 커머스·라이브커머스 기획','카피라이터·콘텐츠 에디터','영상 크리에이터·모션그래픽','웹툰·일러스트 작가','공연·뮤지컬 기획','스피치·보이스 코치'],
   'default':['콘텐츠 제작·퍼블리싱','크리에이터·강연','브랜드 커머스 기획','교육·기획','디자인·영상']
  },
  '재성':{
   '정재':['스마트스토어·브랜드 유통 운영','리테일 MD·상품기획','자산관리·부동산 중개·투자 분석','B2B 영업·거래처 관리','구독·정기결제 커머스','회계·세무·경리 실무','물류·재고 관리','프랜차이즈 매장 운영','보험·금융 설계','구매·소싱 담당'],
-  '편재':['공동구매·셀렉트숍 운영','글로벌 셀링(아마존·쇼피·라쿠텐)','B2B 납품·도매 유통','부동산 임대·수익형 자산 운영','무점포 브랜드·팝업 커머스','수입·유통·무역 에이전트','경매·공매 투자','식자재·농산물 유통','플랫폼 셀러 교육·컨설팅','여행·항공 예약 대행'],
+  '편재':['공동구매·셀렉트숍 운영','글로벌 셀링(아마존·쇼피·라쿠텐)','B2B 납품·도매 유통','라이브커머스·커머스 MD','부동산 임대·수익형 자산 운영','무점포 브랜드·팝업 커머스','수입·유통·무역 에이전트','경매·공매 투자','식자재·농산물 유통','여행·항공 예약 대행'],
   'default':['커머스·유통·영업','자산 운용·중개','B2B 거래 기획','재무·회계','구매·물류']
  },
  '관성':{
-  '정관':['대기업·공공기관 PM/전략기획','인사조직·노무 관리','법률·컴플라이언스·감사','품질·인증·규제 대응','공공사업·정책 용역 PM','공무원·공공기관 사무','학교·교육행정','병원 행정·보험심사','회계법인·감정평가','비영리단체·협회 운영'],
-  '편관':['프로젝트 총괄(PMO)·위기관리','프랜차이즈 본사 운영·슈퍼바이저','생산·물류 운영 관리','보안·안전·리스크 관리','병원·요양 등 규제 산업 운영','건설·현장 관리','군·경·소방·교정','재난·안전 컨설팅','품질보증(QA) 총괄','스타트업 COO·운영총괄'],
+  '정관':['공무원·공공기관 사무(행정·주무관)','대기업·공공기관 PM/전략기획','인사조직·노무 관리','법률·컴플라이언스·감사','품질·인증·규제 대응','공공사업·정책 용역 PM','학교·교육행정','병원 행정·보험심사','회계법인·감정평가','비영리단체·협회 운영'],
+  '편관':['경찰·소방·교정 공무원','보안·안전·리스크 관리','드론·모빌리티 안전관리','재난·안전 컨설팅','프로젝트 총괄(PMO)·위기관리','생산·물류 운영 관리','건설·현장 관리','품질보증(QA) 총괄','프랜차이즈 본사 운영·슈퍼바이저','스타트업 COO·운영총괄'],
   'default':['조직 관리·기획','자격·인증 기반 전문직','운영 시스템 총괄','공공·행정','품질·안전']
  },
  '인성':{
-  '정인':['교육 플랫폼 커리큘럼 운영','에듀테크 콘텐츠 기획·운영','출판·전자책·IP 라이선싱','자격·연수 프로그램 운영','리서치·데이터 분석','도서관·기록물 관리','평생교육·HRD 담당','심리상담·코칭','번역·출판 편집','박물관·문화재 해설'],
-  '편인':['AI 프롬프트·업무 자동화 컨설팅','전문 자문(세무·노무·특허·감정)','번역·감수·교정·에디팅','온라인 강의 런칭·운영','데이터 라벨링·콘텐츠 검수','연구원·랩 매니저','의료·약학 연구 지원','UX 리서치','아카이브·정보 설계','명상·요가·웰니스 지도'],
+  '정인':['교육 플랫폼 커리큘럼 운영','에듀테크 콘텐츠 기획·운영','데이터·GIS 분석','출판·전자책·IP 라이선싱','자격·연수 프로그램 운영','리서치·데이터 분석','도서관·기록물 관리','평생교육·HRD 담당','심리상담·코칭','박물관·문화재 해설'],
+  '편인':['AI 자동화·프롬프트 컨설팅','전문 자문(세무·노무·특허·감정)','번역·감수·교정·에디팅','온라인 강의 런칭·운영','데이터 라벨링·콘텐츠 검수','연구원·랩 매니저','의료·약학 연구 지원','UX 리서치','아카이브·정보 설계','명상·요가·웰니스 지도'],
   'default':['교육·연구·자문','콘텐츠 기획·출판','데이터·리서치','상담·코칭','번역·편집']
  }
 };
@@ -652,6 +652,348 @@ var BIZ26={
 var ELE_DOMAIN26=[
  '기획·출판·교육·콘텐츠','미디어·마케팅·뷰티·F&B','부동산·유통·행정·커머스 운영','금융·법률·IT·엔지니어링','데이터·연구·물류·심리상담'
 ];
+/* ================================================================
+   v97 · 세 겹 입체 분석 — 겉(원국) · 속(지장간) · 시기(대운·세운)
+   ================================================================ */
+var GRPS=['비겁','식상','재성','관성','인성'];
+var GRP_PLAIN={'비겁':'나·동료의 기운','식상':'표현의 기운','재성':'돈의 기운','관성':'자리의 기운','인성':'배움의 기운'};
+var GRP_SHORT={'비겁':'내 힘','식상':'표현','재성':'돈','관성':'자리','인성':'배움'};
+var GRP_PUNCH={'비겁':'내 힘','식상':'표현','재성':'돈','관성':'내 자리(관)','인성':'배움과 문서'};
+var GRP_FLOW={'비겁':'내 힘의 흐름','식상':'표현의 흐름','재성':'돈의 흐름','관성':'자리의 흐름','인성':'배움의 흐름'};
+var GRP_PERSON={'비겁':'내 이름을 걸고 판을 여는 사람','식상':'자유롭게 내 일을 벌이는 사람','재성':'돈과 기회를 현실로 바꾸는 사람','관성':'규칙과 자리 안에서 신뢰를 쌓는 사람','인성':'배우고 정리해 남에게 건네는 사람'};
+var GRP_HIDDEN_WHY={
+ '관성':'겉의 인상은 자유로워 보여도, 안에는 기준·책임·조직의 운이 숨어 있습니다. 공적인 자리·자격·조직의 절차가 인생의 숨은 축을 이루고, 직함은 늦게 따라와도 한 번 자리를 잡으면 오래 버팁니다.',
+ '재성':'겉으로는 돈을 앞세우지 않는 사람 같지만, 안에 돈을 쥐는 감각과 현실감이 숨어 있습니다. 수입의 두 번째 줄이 이 숨은 기운에서 열립니다.',
+ '인성':'겉으로는 배움을 앞세우지 않지만, 안에 자격·문서·배움의 뿌리가 숨어 있습니다. 공부·자격·계약이 당신을 지켜주는 숨은 방패입니다.',
+ '식상':'겉으로 표현이 앞서지 않아도, 안에 만들고 알리는 재능이 숨어 있습니다. 결과물을 꺼내는 순간 사람들이 알아봅니다.',
+ '비겁':'겉으로는 남에게 기대는 사람 같지만, 안에 내 힘으로 서려는 뿌리가 숨어 있습니다. 결정의 순간에 혼자 버티는 힘이 나옵니다.'
+};
+var GRP_OPEN_SENT={
+ '관성':'자리가 실제로 열리는 구간입니다.',
+ '재성':'돈의 크기가 바뀌는 구간입니다.',
+ '식상':'만든 것이 밖으로 나오는 구간입니다.',
+ '인성':'배우고 자격을 쌓는 구간입니다.',
+ '비겁':'내 이름으로 판을 여는 구간입니다.'
+};
+var GRP_NONE_SOLVE={
+ '관성':'자리의 기운은 겉에도 속에도 없습니다. 타고난 조직운이 아니라, 자격·규칙·절차를 스스로 만들고 그 기운이 들어오는 해에 결정을 몰아넣는 방식으로 채워 쓰는 사주입니다.',
+ '재성':'돈의 기운은 겉에도 속에도 없습니다. 큰 돈을 좇기보다 사람·실력·평판이 재산이 되고, 돈의 기운이 들어오는 해에 수입 구조를 정리하는 방식으로 채우는 사주입니다.',
+ '인성':'배움의 기운은 겉에도 속에도 없습니다. 학교·자격보다 현장 경험으로 배우고, 문서·계약은 한 박자 더 확인하는 습관으로 채워 쓰는 사주입니다.',
+ '식상':'표현의 기운은 겉에도 속에도 없습니다. 말과 재주보다 결과물과 기록으로 보여주는 방식, 그리고 표현의 기운이 들어오는 해에 공개하는 방식으로 채워 쓰는 사주입니다.',
+ '비겁':'나·동료의 기운은 겉에도 속에도 없습니다. 혼자 밀어붙이기보다 좋은 시스템·동료·환경에 얹히고, 그 기운이 들어오는 해에 내 이름을 거는 방식으로 채워 쓰는 사주입니다.'
+};
+/* 받침에 맞춰 조사를 고른다 — 값이 괄호·따옴표로 끝나도 마지막 한글 음절로 판단 */
+function hasJongStr(s){ for(var i=s.length-1;i>=0;i--){ var c=s.charCodeAt(i); if(c>=0xAC00&&c<=0xD7A3) return ((c-0xAC00)%28)!==0; } return false; }
+function jp(s, pair){ return hasJongStr(s)?pair[0]:pair[1]; }
+function qs(s, pair){ return "'"+s+"'"+jp(s,pair); }
+function qro(s){ return "'"+s+"'"+jp(s,['으로','로']); }
+function sub(s){ return s+jp(s,['이','가']); }
+function ji(s){ return s+jp(s,['이지만','지만']); }
+
+function daeunList(R){
+  var out=[], cur=R.curDaeun;
+  for(var i=0;i<R.daeun.length;i++){
+    var dn=R.daeun[i], s=dn.idx%10, b=dn.idx%12, god=tenGod(R.dStem,s);
+    out.push({i:i, idx:dn.idx, gz:ganzhiOf(dn.idx), stem:s, branch:b, god:god, grp:GOD_GROUP[god],
+      from:dn.from, to:dn.to, cur:i===cur, next:i===cur+1, past:dn.to<R.age});
+  }
+  return out;
+}
+function runLen(dns, from, grp){
+  var n=0;
+  for(var i=from;i<dns.length&&dns[i];i++){ if(dns[i].grp!==grp) break; n++; }
+  return n;
+}
+/* 겉·속·시기를 한 덩어리로 — 모든 테마가 같은 기준으로 읽는다 */
+function hiddenLayers(R){
+  if(R.__layers) return R.__layers;
+  var c=S.chartCtx(R), hd=c.hid||{grp:{},gc:{},items:[],byGrp:{}};
+  var dns=daeunList(R), cur=dns[R.curDaeun]||null, next=dns[R.curDaeun+1]||null;
+  var yrd=yearRead(R, new Date().getFullYear());
+  var out={outer:{grp:c.grp,gc:c.gc,topGrp:c.topGrp,topGod:c.topGodInGrp},
+    inner:{grp:hd.grp,gc:hd.gc,items:hd.items||[]}, daeun:dns, cur:cur, next:next, year:yrd, grp:{}};
+  GRPS.forEach(function(g){
+    var o=c.grp[g]||0, h=(hd.grp&&hd.grp[g])||0, items=(hd.byGrp&&hd.byGrp[g])||[];
+    var state=(o>0&&h>0)?'both':(o>0?'outer':(h>0?'hidden':'none'));
+    out.grp[g]={grp:g, outer:o, hidden:h, items:items, where:hidWhere(R,g), state:state,
+      curOn:!!(cur&&cur.grp===g), nextOn:!!(next&&next.grp===g),
+      daeunRun:(cur&&cur.grp===g)?runLen(dns,R.curDaeun,g):0,
+      yearOn:(yrd.grp===g)};
+  });
+  R.__layers=out;
+  return out;
+}
+/* 지금 읽어야 할 숨은 기운 — 겉에 없는데 속에 뚜렷하게 숨어 있는 쪽 */
+function hiddenFocus(R){
+  var L=hiddenLayers(R), best=null;
+  GRPS.forEach(function(g){
+    var s=L.grp[g]; if(!s.hidden) return;
+    var sc=s.hidden*2-s.outer+(s.outer===0?3:0)+(s.curOn||s.nextOn?1:0);
+    if(!best||sc>best.sc) best={g:g, sc:sc, outer:s.outer, hidden:s.hidden};
+  });
+  if(!best) return null;
+  if(best.outer===0||best.hidden>=best.outer) return L.grp[best.g];
+  return null;
+}
+function topHiddenGods(R, grp){
+  var ho=S.hiddenOf?S.hiddenOf(R):null, out=[], cnt={};
+  if(!ho||!ho.items) return out;
+  for(var i=0;i<ho.items.length;i++){ var it=ho.items[i]; if(it.grp!==grp) continue;
+    if(!cnt[it.god]){ cnt[it.god]=0; out.push(it.god); } cnt[it.god]++; }
+  out.sort(function(a,b){ return cnt[b]-cnt[a]; });
+  return out;
+}
+function mergeRoles(grp, gods, n){
+  var out=[], cap=n||4, lists=[];
+  (gods||[]).forEach(function(g){ if(CAREER26[grp]&&CAREER26[grp][g]) lists.push(CAREER26[grp][g]); });
+  for(var k=0;k<12&&out.length<cap;k++){
+    for(var i=0;i<lists.length&&out.length<cap;i++){ var v=lists[i][k]; if(v&&out.indexOf(v)<0) out.push(v); }
+  }
+  if(!out.length){ var d=(CAREER26[grp]&&CAREER26[grp]['default'])||[]; out=d.slice(0,cap); }
+  return out;
+}
+/* 겉 0개 + 속 >=1개 — 숨은 직무 블록 */
+function hiddenCareerParts(R){
+  var L=hiddenLayers(R), out=[];
+  GRPS.forEach(function(g){
+    var s=L.grp[g];
+    if(s.hidden>0&&s.outer===0){
+      var gods=topHiddenGods(R,g);
+      out.push({grp:g, hidden:s.hidden, where:s.where, items:s.items, gods:gods,
+        roles:mergeRoles(g,gods,6)});
+    }
+  });
+  out.sort(function(a,b){ return b.hidden-a.hidden || GRPS.indexOf(a.grp)-GRPS.indexOf(b.grp); });
+  return out;
+}
+/* 합격운·시험운·승진운 판별 — 관성(자리)·인성(배움)이 속·대운·세운에 걸리는지 */
+function passLuck(R){
+  if(R.__passluck) return R.__passluck;
+  var L=hiddenLayers(R);
+  var gw=L.grp['관성'], inC=L.grp['인성'], sik=L.grp['식상'], jae=L.grp['재성'];
+  var yrs=[];
+  for(var i=0;i<R.seun.length;i++){
+    var r=yearRead(R,R.seun[i].year);
+    if(r.grp==='관성'||r.grp==='인성') yrs.push({y:r.y, gz:r.gz, g:r.g, grp:r.grp});
+  }
+  var score=0;
+  if(gw.outer>0) score+=1.2;
+  if(gw.hidden>0) score+=1.4;
+  if(gw.curOn) score+=2.2;
+  if(gw.nextOn) score+=1.2;
+  if(inC.outer>0) score+=0.8;
+  if(inC.hidden>0) score+=0.8;
+  if(yrs.length) score+=Math.min(1.2,0.4*yrs.length);
+  var runY=L.cur?L.grp[L.cur.grp].daeunRun*10:0;
+  var out={score:score, open:score>=2.5, years:yrs, gw:gw, inC:inC, sik:sik, jae:jae, runY:runY,
+    curSame:!!(L.cur&&L.cur.grp==='관성'), nextSame:!!(L.next&&L.next.grp==='관성'),
+    combo:((sik.outer+sik.hidden)>=2||(jae.outer+jae.hidden)>=2)};
+  R.__passluck=out;
+  return out;
+}
+function passLuckBlock(R){
+  var L=hiddenLayers(R), p=passLuck(R), gw=p.gw, inC=p.inC, cur=L.cur, next=L.next;
+  var runTxt='';
+  if(cur&&cur.grp==='관성'){
+    runTxt='지금 '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god;
+    if(next&&next.grp==='관성') runTxt+=' → 다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+' — '+p.runY+'년 연속으로 자리의 기운이 들어옵니다';
+    else runTxt+=' — 이 흐름이 자리의 문을 열어 둡니다';
+  } else if(next&&next.grp==='관성'){
+    runTxt=next.from+'~'+next.to+'세 '+next.gz+' '+next.god+' 흐름이 다음 차례입니다';
+  } else if(next&&next.grp==='인성'){
+    runTxt='다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+' 흐름이 배움의 문을 열어 둡니다';
+  }
+  var h='<div class="ch-key lyr-pass"><b>합격운·자리운 — '+(p.open?'열려 있는 구간':'준비가 필요한 구간')+'</b><span>';
+  if(p.open){
+    h+='겉의 자리의 기운은 '+gw.outer+'개'+(gw.hidden?'지만 품은 기운에 '+gw.hidden+'개('+gw.where+') 숨어 있습니다':'입니다')+'. ';
+    if(runTxt) h+='<b>'+runTxt+'</b>. ';
+    if(p.combo) h+='여기에 표현·돈의 기운이 함께 받쳐 주니 <b>자격·기술·경력으로 공적 자리에 들어가는 운</b>입니다 — 시험·자격증·공채·승진 서류를 이 구간에 몰아넣으세요. ';
+    else h+='자격·공채·승진처럼 <b>절차와 서류가 있는 자리</b>에 지원하기 좋은 구간입니다. ';
+    if(p.years.length) h+='한 해로 보면 '+p.years.map(function(r){return r.y+'년 '+r.gz+' — '+r.g;}).join(', ')+'이 문이 열리는 해입니다.';
+    else h+='앞으로 다섯 해에는 자리·배움의 기운이 한 해로 뚜렷하게 서지 않으니, 지금의 흐름 안에서 서류를 먼저 준비하세요.';
+  } else {
+    h+='겉의 자리의 기운은 '+gw.outer+'개'+(gw.hidden?'이고 품은 기운에 '+gw.hidden+'개가 숨어 있습니다':'')+(inC.outer+inC.hidden>0?' · 배움의 기운 '+inC.outer+'개(숨은 '+inC.hidden+'개)':'')+'. ';
+    h+='지금 흐름이 자리를 직접 열어 주지는 않으니, 합격운은 <b>자격·경력·기록</b>으로 만드는 사주입니다 — 자리의 기운이 들어오는 해에 서류가 준비돼 있게 쌓아 두세요.';
+  }
+  h+='</span></div>';
+  return h;
+}
+/* 같은 판정을 한 문장으로 — 취업·합격운 장에서 카드와 겹치지 않게 다른 문장으로 */
+function passLuckLine(R){
+  var p=passLuck(R), L=hiddenLayers(R), gw=p.gw;
+  var s;
+  if(p.open){
+    s='취업·합격의 문은 <b>열려 있는 구간</b>입니다';
+    if(L.cur&&L.cur.grp==='관성') s+=' — '+L.cur.from+'~'+L.cur.to+'세 '+L.cur.gz+' '+L.cur.god+(L.next&&L.next.grp==='관성'?(' → '+L.next.from+'~'+L.next.to+'세 '+L.next.gz+' '+L.next.god+' ('+p.runY+'년 연속)'):'');
+    else if(L.cur&&L.cur.grp==='인성') s+=' — '+L.cur.from+'~'+L.cur.to+'세 '+L.cur.gz+' '+L.cur.god+' 흐름이 배움의 문을 열어 둡니다';
+    s+=(p.combo?'. 표현·돈의 기운이 함께 받쳐 <b>자격·기술·경력으로 공적 자리에 들어가는 운</b>입니다.':'. 절차와 서류가 있는 자리에 지원하기 좋은 구간입니다.');
+    if(p.years.length) s+=' 자리의 기운이 한 해로 서는 해는 '+p.years.map(function(r){return r.y+'년 '+r.gz+' — '+r.g;}).join(', ')+'입니다.';
+  } else {
+    s='취업·합격의 문은 <b>준비가 필요한 구간</b>입니다 — 자격·경력·기록으로 만드는 사주라, 자리의 기운이 한 해로 들어오는 때 서류가 준비돼 있게 쌓아 두세요.';
+  }
+  return '<p>'+s+'</p>';
+}
+function layerBlock(R, opt){
+  var L=hiddenLayers(R), c=L.outer;
+  var outer=GRPS.filter(function(g){return L.grp[g].outer>0;}).sort(function(a,b){return L.grp[b].outer-L.grp[a].outer;});
+  var inner=GRPS.filter(function(g){return L.grp[g].hidden>0;}).sort(function(a,b){return L.grp[b].hidden-L.grp[a].hidden;});
+  var none=GRPS.filter(function(g){return L.grp[g].state==='none';});
+  var outerTxt=outer.map(function(g){return GRP_SHORT[g]+' '+L.grp[g].outer;}).join(' · ');
+  var innerTxt=inner.map(function(g){
+    if(L.grp[g].outer>0) return '';
+    var its=L.grp[g].items.map(function(it){return it.brHan+' 속 '+it.stHan+' '+it.god;}).join(' · ');
+    return GRP_SHORT[g]+' '+L.grp[g].hidden+'<em>('+its+')</em>';
+  }).filter(function(x){return !!x;}).join(' · ');
+  var restIn=inner.filter(function(g){return L.grp[g].outer>0;});
+  var restTxt=restIn.length?('그 밖에 '+restIn.map(function(g){return GRP_SHORT[g]+' '+L.grp[g].hidden;}).join(' · ')+'도 겉을 받쳐 줍니다.'):'';
+  var zeroOuter=inner.filter(function(g){return L.grp[g].outer===0;});
+  var innerNote=zeroOuter.length
+    ? ('겉에 없던 '+zeroOuter.map(function(g){return GRP_SHORT[g]+' '+L.grp[g].hidden+'개';}).join(' · ')+'가 땅속에 숨어 있습니다.'+(restTxt?' '+restTxt:''))
+    : (restTxt||'품은 기운이 겉을 받쳐 줍니다.');
+  var cur=L.cur, next=L.next, runY=cur?L.grp[cur.grp].daeunRun*10:0;
+  var tParts=[];
+  if(cur) tParts.push(cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god);
+  if(next) tParts.push(next.from+'~'+next.to+'세 '+next.gz+' '+next.god);
+  var badges=[];
+  if(cur&&runY>=20) badges.push(runY+'년 연속 '+GRP_PLAIN[cur.grp]);
+  else if(cur) badges.push(GRP_FLOW[cur.grp]);
+  badges.push(L.year.y+'년 '+L.year.gz+' '+L.year.g);
+  var timeNote=(cur&&GRP_OPEN_SENT[cur.grp])?GRP_OPEN_SENT[cur.grp]:'';
+  var h='<div class="lyr">';
+  h+='<div class="lyr-h">세 겹으로 읽는 이 사주</div>';
+  h+='<div class="lyr-r"><span class="k">겉 · 보이는 나</span><span class="v">'+outerTxt+' — <b>'+(GRP_PERSON[c.topGrp]||'')+'</b></span></div>';
+  h+='<div class="lyr-r"><span class="k">속 · 품은 기운</span><span class="v">'+(innerTxt||'—')+'<br>'+innerNote+'</span></div>';
+  h+='<div class="lyr-r"><span class="k">시기 · 지금 흐름</span><span class="v">'+(tParts.join(' → ')||'—')+'<br>'+badges.join(' · ')+(timeNote?' — <b>'+timeNote+'</b>':'')+'</span></div>';
+  if(none.length) h+='<div class="lyr-miss"><b>겉에도 속에도 없어 흐름으로 채워 쓰는 기운</b> — '+none.map(function(g){return GRP_SHORT[g];}).join(' · ')+'. '+GRP_NONE_SOLVE[none[0]]+'</div>';
+  return h+'</div>';
+}
+/* 가슴에 탁 — 영역마다 다른 한 줄 */
+function punchline(R, theme, input){
+  var L=hiddenLayers(R), hf=hiddenFocus(R);
+  var O=L.outer.topGrp, cur=L.cur, next=L.next;
+  var person=GRP_PERSON[O]||('내 '+GRP_SHORT[O]+'으로 사는 사람');
+  var hp=hf?GRP_PUNCH[hf.grp]:'', plain=hf?GRP_PLAIN[hf.grp]:'';
+  var curSame=!!(hf&&cur&&cur.grp===hf.grp), nextSame=!!(hf&&next&&next.grp===hf.grp);
+  var runY=cur?L.grp[cur.grp].daeunRun*10:0;
+  var curFlow=cur?(cur.from+'~'+cur.to+'세 '+cur.gz+' '+GRP_FLOW[cur.grp]):'';
+  var nextFlow=next?(next.from+'세부터 '+next.gz+' '+GRP_FLOW[next.grp]):'';
+  var star=(input&&input.gender==='m')?'재성':'관성';
+  var kidStar=(input&&input.gender==='m')?'관성':'식상';
+  switch(theme){
+    case 'career':
+      if(hf&&curSame&&nextSame) return '겉으론 '+person+' 같지만, 땅속과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'은 단단한 '+qro(hp)+' 당신을 부릅니다.';
+      if(hf&&curSame) return '겉으론 '+person+' 같지만, 땅속에 숨은 '+plain+'이 '+curFlow+'으로 열려 있습니다 — '+qs(hp,'이가')+' 당신의 두 번째 명함입니다.';
+      if(hf&&nextSame) return '겉으론 '+person+' 같지만, '+nextFlow+'과 땅속에 숨은 '+plain+'이 함께 '+qs(hp,'을를')+' 엽니다.';
+      if(hf) return '겉으론 '+person+' 같지만, 땅속에 숨은 '+qs(hp,'이가')+' 당신의 두 번째 명함입니다 — 그 기운이 들어오는 해에 자리가 바뀝니다.';
+      return '겉에 드러난 '+sub(GRP_SHORT[O])+' 직업의 중심이고, '+GRP_PLAIN[cur?cur.grp:O]+'이 흐름으로 들어오는 때에 자리가 하나 더해집니다.';
+    case 'wealth':
+      if(hf&&hf.grp==='재성'&&hf.outer===0) return '겉으론 돈의 기운이 보이지 않지만, 땅속에 숨은 돈의 기운이 '+hf.hidden+'개 — 돈은 겉이 아니라 당신이 오래 버틴 자리에서 따라옵니다.';
+      if(hf&&curSame) return '통장을 채우는 힘은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+plain+'과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'에서 나옵니다 — '+sub(GRP_SHORT[cur.grp])+' 돈으로 바뀌는 구간입니다.';
+      if(hf) return '돈은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+plain+'에서 나옵니다 — 그 기운이 해로 들어오는 때 수입의 문이 열립니다.';
+      return '돈은 겉의 '+GRP_SHORT[O]+'에서 들어오고, '+GRP_FLOW[cur?cur.grp:O]+'이 들어오는 때 그릇이 커집니다.';
+    case 'love':
+      if(hf&&hf.grp===star) return hf.outer===0
+        ? '좋아하는 마음은 먼저 드러나는 사람 같지만, 땅속에 숨은 '+plain+'이 '+hf.hidden+'개 — 한번 마음을 주면 책임으로 오래 가는 쪽입니다.'
+        : '겉의 '+plain+'도, 땅속에 숨은 '+plain+'도 있습니다 — 마음이 두 번 깊어지는 사주라 첫 설렘보다 두 번째 만남에서 오래 갑니다.';
+      if(hf) return '연애의 무대는 겉의 '+ji(GRP_SHORT[O])+', 오래 가는 인연은 땅속에 숨은 '+plain+' 쪽에서 옵니다.';
+      return '인연은 '+GRP_PLAIN[star]+'이 들어오는 해에 문을 엽니다.';
+    case 'marriage':
+      if(hf&&hf.grp===star) return '결혼은 겉의 설렘이 아니라, 땅속에 숨은 '+plain+'이 흐름으로 드러날 때 성사됩니다 — '+sub(hp)+' 배우자 자리를 받칩니다.';
+      if(hf) return '결혼의 문은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+plain+' 쪽에서 열립니다.';
+      return '결혼의 문은 '+GRP_PLAIN[star]+'이 흐름으로 들어오는 때에 열립니다.';
+    case 'baby':
+      if(hf&&hf.grp===kidStar) return '아이는 겉의 조건이 아니라, 땅속에 숨은 '+plain+'이 '+GRP_FLOW[kidStar]+'으로 들어오는 해에 찾아옵니다.';
+      if(hf) return '아이를 맞는 문은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+plain+'이 흐름으로 드러나는 때에 열립니다.';
+      return '아이의 문은 '+GRP_PLAIN[kidStar]+'이 해로 들어오는 때에 열립니다.';
+    case 'sseom':
+      if(hf&&hf.grp===star) return '마음이 있어도 먼저 드러내지 않는 사람 같지만, 땅속에 숨은 '+plain+'이 '+hf.hidden+'개 — 한번 정하면 오래 가는 쪽입니다.';
+      if(hf) return '썸의 속도는 겉의 '+sub(GRP_SHORT[O])+' 정하지만, 마음이 오래 머무는 자리는 땅속에 숨은 '+plain+'이 정합니다.';
+      return '썸은 '+GRP_PLAIN[star]+'이 들어오는 달에 온도가 올라갑니다.';
+    case 'reunion':
+      if(hf) return '재회는 그리움이 아니라, 땅속에 숨은 '+plain+'이 다시 자리를 내줄 때 성립합니다 — 그 전에는 연락보다 규칙이 먼저입니다.';
+      return '재회는 '+GRP_PLAIN[star]+'이 해로 들어오는 때에 문이 열립니다.';
+    case 'couple':
+      if(hf) return '궁합은 겉의 성향이 아니라, 땅속에 숨은 '+plain+'이 두 사람 사이에서 어떻게 쓰이는가로 갈립니다.';
+      return '궁합은 겉의 '+sub(GRP_SHORT[O])+' 맞는지보다 부딪히는 자리를 아는 데서 편해집니다.';
+    case 'divorce':
+      if(hf) return '위기는 성격 차이보다, 땅속에 숨은 '+plain+'이 눌리고 제대로 쓰이지 못할 때 먼저 옵니다.';
+      return '위기는 겉의 '+sub(GRP_SHORT[O])+' 부딪히는 달에 커지니, 그 달의 말을 반 박자 늦추세요.';
+    case 'startup':
+      if(hf&&curSame) return '사업의 씨앗은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+plain+'과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'에 있습니다 — '+qs(hp,'이가')+' 흐름으로 드러나는 구간입니다.';
+      if(hf) return '사업의 씨앗은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+qs(hp,'이가')+' 흐름으로 드러나는 해에 작게 열어 보세요.';
+      return '사업은 겉의 '+sub(GRP_SHORT[O])+' 재료로 하고, '+GRP_PLAIN[cur?cur.grp:O]+'이 들어오는 해에 첫 손님을 만나게 됩니다.';
+    case 'estate':
+      if(hf) return '집은 겉의 '+sub(GRP_SHORT[O])+' 아니라, 땅속에 숨은 '+qs(hp,'이가')+' 문서·명의로 드러나는 해에 계약이 성사됩니다.';
+      return '집은 '+GRP_PLAIN[cur?cur.grp:O]+'이 들어오는 해에 문서·명의 순서를 갖춰 계약합니다.';
+    case 'newyear':
+      var y27=yearRead(R,2027);
+      if(hf) return '2027년 '+y27.gz+'은 '+y27.g+'이 서는 해 — 겉의 '+sub(GRP_SHORT[O])+' 한 번 더 드러나고, 그 뒤에 땅속에 숨은 '+qs(hp,'이가')+' 버티고 있습니다. 올해는 벌이보다 \''+hp+'\'에 실리는 선택이 오래 남습니다.';
+      return '2027년 '+y27.gz+'은 '+y27.g+'이 서는 해 — 겉의 '+sub(GRP_SHORT[O])+' 한 번 더 드러나는 만큼, 그 결에 맞는 일 하나를 끝까지 밀어붙이는 해입니다.';
+    case 'daeun':
+      var dline=cur?(cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god):'';
+      var nline=next?(next.from+'~'+next.to+'세 '+next.gz+' '+next.god):'';
+      var lead='지금은 '+dline+(nline?', 다음은 '+nline:'')+' — ';
+      if(curSame&&nextSame) return lead+runY+'년 동안 '+GRP_FLOW[cur.grp]+'이 이어집니다. 땅속에 숨은 '+qs(hp,'이가')+' 바로 이 흐름으로 드러나는 중입니다.';
+      if(hf) return lead+'땅속에 숨은 '+qs(hp,'이가')+' 이 흐름과 만나는 구간에 인생의 판이 바뀝니다.';
+      return lead+GRP_FLOW[cur?cur.grp:O]+'이 인생의 다음 장을 정합니다.';
+    case 'book':
+      if(hf&&curSame) return '겉은 '+person+', 속은 '+hp+', 시기는 '+runY+'년 '+GRP_SHORT[cur.grp]+'의 흐름 — 세 겹이 같은 곳을 가리키는 사주입니다.';
+      if(hf) return '겉은 '+person+', 속은 '+hp+', 시기는 '+(cur?cur.gz+' '+GRP_FLOW[cur.grp]:'흐름의 문')+' — 세 겹을 함께 읽어야 이 사주가 보입니다.';
+      return '겉은 '+person+', 시기는 '+(cur?cur.gz+' '+GRP_FLOW[cur.grp]:'흐름')+' — 세 겹을 함께 읽어야 이 사주가 보입니다.';
+    default:
+      if(hf&&curSame&&nextSame) return '겉으로 보이는 나는 '+person+'입니다. 그런데 땅속에 숨은 '+plain+'과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'이 같은 곳을 가리킵니다 — 당신은 겉의 인상보다 훨씬 단단한 <b>'+hp+'</b>의 사람입니다.';
+      if(hf&&(curSame||nextSame)) return '겉으로 보이는 나는 '+person+'입니다. 그런데 '+(curSame?('지금 '+cur.gz+' '+GRP_FLOW[cur.grp]) : (next.from+'세부터 열리는 '+next.gz+' '+GRP_FLOW[next.grp]))+'과 땅속에 숨은 '+plain+'이 겹치며 <b>'+hp+'</b>'+jp(hp,'이가')+' 드러납니다.';
+      if(hf) return '겉으로 보이는 나는 '+person+'입니다. 그런데 결정적인 순간에 당신을 움직이는 건 겉이 아니라 땅속에 숨은 <b>'+hp+'</b>입니다.';
+      return '겉의 '+GRP_PLAIN[O]+'이 당신의 무기이고, 없는 기운은 흐름과 선택으로 채워 쓰는 사주입니다.';
+  }
+}
+function punchBox(R, theme, input, label){
+  var t=punchline(R, theme, input);
+  if(!t) return '';
+  return '<div class="ch-key lyr-punch"><b>'+(label||'가슴에 탁 — 이 사주의 숨은 한 줄')+'</b><span>'+t+'</span></div>';
+}
+/* 직업 — 숨은 직무 · 흐름이 여는 직무 · 합격운 블록 */
+function careerHiddenHTML(R){
+  var L=hiddenLayers(R), parts=hiddenCareerParts(R), h='';
+  if(parts.length){
+    h+='<h4>숨은 직무 — 품고 있는 기운이 가리키는 자리</h4>';
+    parts.forEach(function(b,bi){
+      var rl=b.roles.slice(0, bi===0?6:3);
+      h+='<p>겉으로 드러난 '+GRP_PLAIN[b.grp]+'은 <b>0개</b>지만, 품고 있는 기운에 '+b.hidden+'개('+b.where+')가 숨어 있습니다. '+GRP_HIDDEN_WHY[b.grp]+'</p>';
+      h+='<ul>'+rl.map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':x)+'</li>'; }).join('')+'</ul>';
+    });
+  } else {
+    var hf=hiddenFocus(R);
+    if(hf){
+      h+='<h4>숨은 직무 — 겉 위에 얹히는 두 번째 결</h4>';
+      h+='<p>품고 있는 기운에 '+GRP_PLAIN[hf.grp]+'이 '+hf.hidden+'개('+hf.where+') 더 있습니다. '+GRP_HIDDEN_WHY[hf.grp]+'</p>';
+      h+='<ul>'+mergeRoles(hf.grp, topHiddenGods(R,hf.grp), 4).map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>';
+    } else {
+      var nones=GRPS.filter(function(g){return L.grp[g].state==='none';});
+      h+='<h4>숨은 직무 — 흐름으로 채우는 자리</h4>';
+      h+='<p>겉에도 품고 있는 기운에도 뚜렷하게 숨은 기운은 없습니다. '+(nones.length?GRP_NONE_SOLVE[nones[0]]:'')+'</p>';
+    }
+  }
+  var cur=L.cur, next=L.next;
+  if(cur){
+    var inGrp=[], gods=[];
+    [cur,next].forEach(function(dn){ if(!dn) return; if(dn.grp===cur.grp&&gods.indexOf(dn.god)<0) gods.push(dn.god); });
+    var runY=L.grp[cur.grp].daeunRun*10;
+    var dRoles=mergeRoles(cur.grp, gods, 5);
+    var hf2=hiddenFocus(R), sameH=!!(hf2&&(cur.grp===hf2.grp||(next&&next.grp===hf2.grp)));
+    h+='<h4>흐름이 열어 주는 직무 — '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god+(next?(' → '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god):'')+'</h4>';
+    if(next&&next.grp===cur.grp)
+      h+='<p>지금 '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god+', 다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+'도 같은 '+GRP_PLAIN[cur.grp]+' — <b>'+runY+'년 동안 이 흐름이 이어집니다</b>.';
+    else
+      h+='<p>지금은 <b>'+GRP_FLOW[cur.grp]+'</b>'+(next?', 다음은 <b>'+GRP_FLOW[next.grp]+'</b>':'')+'.';
+    if(sameH) h+=' 땅속에 숨은 '+qs(GRP_PUNCH[hf2.grp],'이가')+' '+(cur.grp===hf2.grp?'바로 이 흐름으로 밖으로 나옵니다 — 지금이 그 기운을 직업으로 바꾸는 구간입니다.':'다음 흐름부터 밖으로 나옵니다 — 그때를 위해 지금의 자리에서 준비해 두면 됩니다.');
+    h+='</p>';
+    h+='<ul>'+dRoles.map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':x)+'</li>'; }).join('')+'</ul>';
+  }
+  h+=passLuckBlock(R);
+  return h;
+}
+
 function groupRank(c){
   var order=['비겁','식상','재성','관성','인성'];
   /* v93 · 겉 개수가 같으면 품은 기운(지장간) 개수로 순서를 가른다 */
@@ -690,14 +1032,38 @@ function careerMap(R){
   var avoid=[];
   var giGrp=(function(el){ return el===R.dayEl?'비겁':(el===mod(R.dayEl+1,5)?'식상':(el===mod(R.dayEl+2,5)?'재성':(el===mod(R.dayEl+3,5)?'관성':'인성'))); })(d.gisin);
   avoid=(CAREER26[giGrp]&&(CAREER26[giGrp]['default']||[])).slice(0,2);
+  /* v97 · 겉 1·2위 직무는 그대로 두고, 숨은 직무(지장간)·흐름이 여는 직무·합격운을 따로 붙인다 */
+  var L=hiddenLayers(R), hParts=hiddenCareerParts(R);
+  var daeunRun=null;
+  if(L.cur){
+    var dg=[]; [L.cur,L.next].forEach(function(dn){ if(dn&&dn.grp===L.cur.grp&&dg.indexOf(dn.god)<0) dg.push(dn.god); });
+    daeunRun={grp:L.cur.grp, from:L.cur.from, to:L.cur.to, gz:L.cur.gz, god:L.cur.god,
+      nextGz:L.next?L.next.gz:'', nextGod:L.next?L.next.god:'', nextFrom:L.next?L.next.from:0, nextTo:L.next?L.next.to:0,
+      years:L.grp[L.cur.grp].daeunRun*10, roles:mergeRoles(L.cur.grp, dg, 5)};
+  }
+  var hidWhy='';
+  if(hParts.length) hidWhy='또 다른 한 줄이 있습니다. 겉에 없는 '+hParts.map(function(b){return b.grp+' '+b.hidden+'개('+GRP_SHORT[b.grp]+')';}).join(' · ')+'가 품고 있는 기운에 숨어 있습니다.';
   return {mainGrp:mainGrp,mainGod:mainGod,roles:main.slice(0,8),secondGrp:secondGrp,secondGod:secondGod,sub:sub.slice(0,3),
     biz:biz,avoid:avoid,domain:ELE_DOMAIN26[R.dayEl],bizKey:key,
+    hiddenBlocks:hParts, hiddenFocus:hiddenFocus(R), daeunRun:daeunRun, pass:passLuck(R), hiddenWhy:hidWhy,
     why:'중심 기운은 <b>'+mainGrp+'</b>('+grpCntTxt(c,mainGrp)+')이고 그 안의 별은 <b>'+mainGod+'</b>입니다. '+
         '일간 '+elTxt(R.dayEl)+'의 결이 맞는 영역은 '+ELE_DOMAIN26[R.dayEl]+' 쪽이고, '+
         '두 번째 기운인 <b>'+secondGrp+'</b>('+grpCntTxt(c,secondGrp)+')'+S.josaP(secondGrp,'이가')+' 수입의 두 번째 줄이 됩니다.'};
 }
 S.groupRank=groupRank;
 S.careerMap=careerMap;
+/* v97 내보내기 — 세 겹 입체 분석 */
+S.daeunList=daeunList;
+S.hiddenLayers=hiddenLayers;
+S.hiddenFocus=hiddenFocus;
+S.passLuck=passLuck;
+S.passLuckBlock=passLuckBlock;
+S.passLuckLine=passLuckLine;
+S.layerBlock=layerBlock;
+S.punchline=punchline;
+S.punchBox=punchBox;
+S.careerHidden=careerHiddenHTML;
+S.GRP_PLAIN=GRP_PLAIN; S.GRP_SHORT=GRP_SHORT; S.GRP_FLOW=GRP_FLOW; S.GRP_PUNCH=GRP_PUNCH;
 S.CAREER26=CAREER26;
 
 /* ---------------------------------------------------------------- 표기 교정
@@ -835,6 +1201,8 @@ function plainPass(html){
   t=t.replace(/위 글자이/g,'위 글자가').replace(/위 글자은/g,'위 글자는').replace(/위 글자을/g,'위 글자를').replace(/위 글자과/g,'위 글자와');
   t=t.replace(/(^|[^가-힣])지지/g,'$1아래 글자');
   t=t.replace(/(^|[^가-힣])기둥/g,'$1자리');
+  /* v97 · ‘기둥→자리’로 바뀐 말의 조사 보정 (네 기둥과는 → 네 자리와는) */
+  t=t.replace(/자리이(?![가-힣])/g,'자리가').replace(/자리은(?![가-힣])/g,'자리는').replace(/자리을(?![가-힣])/g,'자리를').replace(/자리과(?![가-힣])/g,'자리와').replace(/자리으로(?![가-힣])/g,'자리로');
   /* 부딪힘·어울림 — ‘충’, ‘합’ 한 글자만 던지지 않는다 (충분·합의 같은 낱말은 건드리지 않게 앞뒤를 확인) */
   t=t.replace(/충\(/g,'부딪힘(').replace(/합\(/g,'어울림(');
   t=t.replace(/(^|[^가-힣])충(?=이|을|은|과|의|으로|이라|입니다|[\s,.·])/g,'$1부딪힘');

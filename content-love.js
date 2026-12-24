@@ -20,7 +20,8 @@ function sm1(R,c,input,name){
   var dd=S.deep(R);
   var stage=S.stage12(R.dStem,R.dBranch);
   var sal=dd.sals.filter(function(s){return s.key==='dohwa'||s.key==='hongyeom'||s.key==='hwagae';});
-  var h=window.CH.facts(R);
+  var h=S.punchBox(R,'sseom',input);
+  h+=window.CH.facts(R);
   h+='<p>'+name+' 님이 좋아할 때 드러나는 신호는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b> 쪽입니다. '+S.loveSignal(R,c)+'</p>';
   h+=H('썸에서 먼저 나오는 것')+'<p>이 사주는 <b>'+S.DAY_MASTER[R.dStem][0]+'</b> 쪽이라, 마음이 있어도 말보다 행동이 먼저 나옵니다. 상대는 그 행동을 알아채지 못할 수 있으니, 한 번은 말로 옮겨야 전달됩니다.</p>';
   h+=H('상대가 읽는 나')+'<p>이 사주는 <b>'+S.DAY_MASTER[R.dStem][0]+'</b> 쪽이라, 처음 만난 사람은 말보다 표정을 먼저 기억합니다. 가까워지면 생각보다 단단한 면이 드러나고요. 그 두 얼굴이 연애에서도 번갈아 나옵니다.</p>';
@@ -110,7 +111,8 @@ function sm7(R,c,input,name){
 function re1(R,c,input,name){
   var dd=S.deep(R);
   var chung=dd.branchRels.filter(function(r){return r.type==='충';});
-  var h=window.CH.facts(R);
+  var h=S.punchBox(R,'reunion',input);
+  h+=window.CH.facts(R);
   h+='<p>재회운은 “돌아올까”보다 <b>다시 이어졌을 때 무엇이 달라지는가</b>로 봅니다. 이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 그리움이 커지면 이유를 잊는 편입니다.</p>';
   h+=window.CH.relBrief(R,'love');
   h+='<p>'+(chung.length?'특히 '+chung.map(function(r){var P={'년주':'태어난 해','월주':'태어난 달','시주':'태어난 시간','일주':'나의 자리'};var a=P[r.a]||r.a,b=P[r.b]||r.b;return a+S.josaP(a,'과와')+' '+b;}).join(', ')+'의 충이 이 사주 안에 이미 있습니다. <b>관계가 끊기고 다시 붙는 일</b>이 구조적으로 반복되는 자리입니다. 그래서 재회는 “한 번 더”가 아니라 <b>규칙을 바꾸는 일</b>이어야 합니다.':'원국에 충이 없어 관계가 끊기는 방식이 급격하지 않습니다. 대신 <b>서서히 식는</b> 쪽이라, 재회도 서서히 시작됩니다.')+'</p>';
@@ -256,7 +258,8 @@ function lv1(R,c,input,name){
   var dd=S.deep(R), star=lvStar(input);
   var inPos=[];
   dd.live.forEach(function(p){ if(S.GOD_GROUP[p.bGod]===star||S.GOD_GROUP[p.sGod]===star) inPos.push(p.pos); });
-  var h=window.CH.facts(R);
+  var h=S.punchBox(R,'love',input)+S.layerBlock(R);
+  h+=window.CH.facts(R);
   h+='<p>'+name+' 님에게 오는 인연은 “어떤 사람이 좋은가”보다 <b>어떤 자리에서 마음이 열리는가</b>로 먼저 정해집니다. 배우자궁인 일지 '+window.CH.bj(R.dBranch,'은는')+' <b>'+S.SPOUSE[R.dBranch]+'</b>을 가리키고, 이 사주의 배우자성은 <b>'+lvStarTitle(input)+'</b>입니다.</p>';
   h+=H('먼저 끌리는 사람')+'<p>'+S.LOVE_ATTRACT[R.dayEl]+'</p>';
   h+=H('실제로 오래 머무는 사람')+'<p>'+S.LOVE_FIT[R.dayEl]+' 그래서 이 사주는 첫 만남의 설렘보다 <b>세 번째 만남의 편안함</b>으로 사람을 정합니다.</p>';

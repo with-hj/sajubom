@@ -381,6 +381,7 @@ function summaryPage(){
   var body=secLabel('01','EXECUTIVE SUMMARY · 총평')+
    '<h1>한 장으로 보는<br><span class="accent">'+esc(B.name)+' 님의 설계도</span></h1>'+tags+
    '<p class="lead">“잘하고 있는데 왜 이렇게 지치지?” — 이 사람의 인생에서 가장 자주 반복되는 장면입니다. 그 이유가 여덟 글자 안에 있습니다.</p>'+
+   callout('가슴에 탁 · 이 사주의 숨은 한 줄','<p>'+S.punchline(R,'book',B.input)+'</p>')+
    '<p>여덟 글자는 <b>'+S.eightChars(R)+'</b>이고, 그중 나를 대표하는 중심은 <b>'+gzP(R.dStem,R.dBranch)+'일주</b>입니다. 중심 글자를 받쳐주는 기운이 '+(R.strength==='강'?'넉넉해서':(R.strength==='약'?'적어서':'고르게 놓여 있어서'))+', 겉으로 드러나는 인상이 실제보다 '+(R.strength==='약'?'부드럽고 담백해':'단단하고 안정돼')+' 보입니다.</p>'+
    '<table><tr><th>항목</th><th>이 사주의 결</th></tr>'+
    '<tr><td class="k">가장 두터운 힘</td><td>'+grpC(c.topGrp).name+' — '+grpC(c.topGrp).keys+S.josaP(grpC(c.topGrp).keys.slice(-1),'이가')+' 이 사주의 중심 재료입니다.</td></tr>'+
@@ -749,6 +750,7 @@ function personalityPages(){
   var dm=S.DM_DEEP[R.dStem];
   var pages=[
    {t:'겉으로 보이는 나',body:'<p class="lead">사람은 자기 얼굴을 직접 보지 못합니다. 대신 남의 반응으로 얼굴을 짐작합니다. 이 장은 그 반응의 이유를 여덟 글자에서 찾습니다.</p>'+
+     S.layerBlock(R)+
      '<p>'+dm.out+'</p>'+
      '<p>사람들이 이 사주를 처음 기억하는 방식은 <b>'+S.EL_PERSON[R.dayEl]+'</b>입니다. '+S.ENV_BY_EL[R.dayEl]+'에서 가장 자연스러워지고, 그 반대 환경에서는 표정부터 굳습니다.</p>'+
      '<h3>첫인상의 재료</h3><p>일간 '+stemS(R.dStem)+S.josaP(S.STEM_KO[R.dStem],'은는')+' '+S.DAY_MASTER[R.dStem][0]+'의 결입니다. 여기에 일지 '+brS(R.dBranch)+S.josaP(S.BR_KO[R.dBranch],'이가')+' 더해져 겉과 속의 온도가 다릅니다. '+brC(R.dBranch).persona+'</p>'+
@@ -816,6 +818,7 @@ function moneyPages(){
     if(S.GOD_GROUP[p.bGod]==='재성') jaeWhere.push(p.pos+' 지지 '+brS(p.branch)+' '+p.bGod);
   });
   var jaeHidTxt=S.hid(R,'재성')?S.hidWhere(R,'재성'):'';
+  var cmh=S.careerMap(R).hiddenBlocks||[];
   push(page('10 / WEALTH',secLabel('10','(1) 돈의 그릇과 들어오는 문')+'<h1>돈의 그릇과<br><span class="accent">들어오는 문</span></h1>'+
     '<p class="lead">돈 이야기는 늘 두 갈래입니다. 얼마를 버느냐, 그리고 얼마를 남기느냐. 이 사주는 후자에서 갈립니다.</p>'+
     '<p>돈의 기운은 <b>'+(jeong+pyeon)+'개</b>(쌓는 돈 '+jeong+' · 도는 돈 '+pyeon+')입니다. '+(pyeon>jeong?'변동형 수입에 강하고 큰 판을 보는 눈이 있습니다.':(jeong>pyeon?'고정형 수입에 강하고 관리에 능합니다.':'고정과 변동이 반반이라 균형 잡힌 운영이 맞습니다.'))+'</p>'+
@@ -824,7 +827,7 @@ function moneyPages(){
     '<table><tr><th>구분</th><th>이 사주의 결</th></tr>'+
     '<tr><td class="k">그릇</td><td>'+(S.WEALTH_VESSEL_GOD[c.topGodInGrp]||'성실함이 그대로 재산이 되는 구조')+'</td></tr>'+
     '<tr><td class="k">새는 곳</td><td>'+(S.WEALTH_LEAK_GOD[c.topGodInGrp]||'사람을 통한 지출에서 계산이 흐려집니다.')+'</td></tr>'+
-    '<tr><td class="k">맞는 일</td><td>'+S.careerMap(R).roles[0]+' · '+S.careerMap(R).roles[1]+'</td></tr>'+
+    '<tr><td class="k">맞는 일</td><td>'+S.careerMap(R).roles[0]+' · '+S.careerMap(R).roles[1]+(cmh.length?'<br>숨은 직무: '+cmh[0].roles[0]+' · '+cmh[0].roles[1]:'')+'</td></tr>'+
     '<tr><td class="k">공망</td><td>'+(d.gmHits.length?d.gmHits.map(function(x){return x.pos;}).join('·')+' — 들어온 돈이 늦게 정산됩니다':(w.gmIn.length?'인성 공망 — 서류·등기에서 한 번 더 확인':'걸린 자리 없음'))+'</td></tr></table>'+
     '<p>'+(c.grp['재성']>=3?'이 사주는 현실적인 계산이 빠릅니다. 다만 사람이 앞서면 계산이 흐려지니, 큰 결정은 혼자 숫자로 확인하는 시간을 두세요.':(c.grp['식상']>=3?'아이디어가 돈이 되는 구조입니다. 검증 없이 뛰어들지 말고 작은 금액으로 먼저 확인하세요.':(c.grp['인성']>=3?'공부하고 확신이 생겨야 움직입니다. 확신이 늦어 기회를 놓치지 않도록 기한을 정하세요.':(c.grp['관성']>=3?'안정형입니다. 원금과 절차를 중요하게 보고, 급한 제안에 흔들리지 않습니다.':'내 판단을 믿는 편입니다. 손실 한도를 먼저 정하는 것이 가장 중요합니다.'))))+'</p>',{spread:true}));
   push(page('10 / WEALTH',secLabel('10','(2) 돈이 새는 세 구멍')+'<h1>돈이 새는<br><span class="accent">세 개의 구멍</span></h1>'+
@@ -924,6 +927,10 @@ function careerPages(){
     '<h3>일하는 방식</h3><p>'+(S.WORK_MODE[c.topGrp]||'역할이 분명할 때 가장 오래 갑니다.')+'</p>'+
     '<h3>이 사주가 일에서 지치는 순간</h3><p>'+DM_ALT[R.dStem].drain+'. 이 감각이 2주 이상 이어지면 그것은 게으름이 아니라 <b>자리의 문제</b>입니다.</p>'+
     '<h3>인정받는 시기</h3><p>'+careerWindow(R)+'</p>',{spread:true}));
+  /* v97 · 숨은 천직 — 품은 기운과 흐름이 여는 직무, 합격운 */
+  push(page('11 / CAREER',secLabel('11','CAREER · 직업 (1-b) · 숨은 기운')+'<h1>숨은 천직과<br><span class="accent">합격운</span></h1>'+
+    '<p class="lead">겉으로 보이는 직군만 전부가 아닙니다. 땅속에 품은 기운과 지금 흐르는 10년이 무엇을 열어 주는지 봅니다.</p>'+
+    S.careerHidden(R),{spread:true}));
   var gy=[];
   for(var i=0;i<R.seun.length;i++){ var g=S.tenGod(R.dStem,R.seun[i].idx%10); if(S.GOD_GROUP[g]==='관성') gy.push(R.seun[i].year+'년('+g+')'); }
   push(page('11 / CAREER',secLabel('11','CAREER · 직업 (2)')+'<h1>옮길까,<br><span class="accent">남을까</span></h1>'+

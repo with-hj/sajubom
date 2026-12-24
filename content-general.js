@@ -70,6 +70,7 @@ function monthTip(r){
 function nyElem(R,c,input,name){
   var dd=D(R);
   var h='';
+  h+=S.punchBox(R,'newyear',input);
   h+=H('다섯 기운의 무게');
   h+='<p>많이 가진 쪽은 잘 쓰면 무기가 되고, 모자란 쪽은 몸이 먼저 알려줍니다. '+esc(name)+' 님의 여덟 글자는 '+elB(c.mostI)+S.josaP(EL_KO[c.mostI],'이가')+' 가장 두텁고('+R.pct[c.mostI].toFixed(1)+'%), '+elB(c.leastI)+S.josaP(EL_KO[c.leastI],'이가')+' 가장 얇습니다('+R.pct[c.leastI].toFixed(1)+'%).</p>';
   h+=elMeter(R);
@@ -133,6 +134,7 @@ function nyFlow(R,c,input,name){
   var best=S.bestDaeun(R,c);
   var h='';
   h+='<p>인생은 노력의 총합이라기보다, 판이 바뀌는 때를 알아채는 일에 가깝습니다. 10년마다 문이 열리고 닫히는 자리를 한눈에 펼쳐 놓았습니다.</p>';
+  h+=S.layerBlock(R);
   h+=H('지금 서 있는 자리');
   h+='<p>지금은 <b>'+cur.from+'~'+cur.to+'세</b>의 10년, 그중 <b>'+(R.age-cur.from+1)+'년 차</b>입니다. 이 10년의 성격은 <b>'+curG+'</b> — '+window.CYV.dline('newyear',curG,cur)+'</p>';
   h+='<p>'+((R.age-cur.from+1)<=2?'아직 새 판에 자리를 잡는 초반입니다. 크게 벌이기보다 기반을 만드는 쪽이 남습니다.':((R.age-cur.from+1)>=7?'후반부입니다. 다음 판을 준비하면서 마무리를 정리할 때입니다.':'중반입니다. 이 10년의 재료를 가장 잘 쓸 수 있는 구간입니다.'))+'</p>';
@@ -233,6 +235,10 @@ function nyWork(R,c,input,name){
   h+=H('맞는 일의 방향');
   h+='<p>2027년에 힘이 실리는 일은 새로 찾는 직군이 아니라 <b>이미 하고 있는 일 가운데 설명할 수 있는 것</b>입니다. 아래 목록과 겹치는 것이 하나라도 있으면 그 일을 더 깊게 파는 해로 쓰세요.</p>';
   h+='<ul>'+cm.roles.slice(0,4).map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':x)+'</li>'; }).join('')+'</ul>';
+  if(cm.hiddenBlocks&&cm.hiddenBlocks.length){
+    var hb=cm.hiddenBlocks[0];
+    h+='<p>여기서 끝이 아닙니다. 겉에 없는 <b>'+hb.grp+'</b>이 품고 있는 기운에 '+hb.hidden+'개('+hb.where+') 숨어 있어, 이런 자리도 같이 열립니다 — '+hb.roles.slice(0,3).join(' · ')+'.</p>';
+  }
   h+='<p>이 중 하나가 지금 하는 일과 겹친다면, 2027년은 그 일을 <b>더 깊게</b> 파는 해입니다. 겹치지 않는다면 옮길 준비를 하는 해입니다.</p>';
   h+=H('2027년, 자리가 움직이는 때');
   var gw=months2027(R,function(r){ return S.GOD_GROUP[r.g]==='관성'; });
@@ -381,6 +387,8 @@ function life1(R,c,input,name){
   var dd=D(R);
   var h=facts(R);
   h='<p>태어난 날의 여덟 글자는 바뀌지 않습니다. 그래서 이 장은 “올해 어떻게 될까”가 아니라 <b>“나는 어떤 사람인가”</b>를 끝까지 파고듭니다.</p>'+h;
+  h+=S.punchBox(R,'general',input);
+  h+=S.layerBlock(R);
   h+='<p>'+esc(name)+' 님의 여덟 글자는 <b>'+C.gzP(R.dStem,R.dBranch)+'일주</b>입니다. '+S.lineup(R)+'. 이 사주를 한 문장으로 줄이면 “'+S.josaRo(S.GOD_KEY[c.topGodInGrp])+' 버티는 사람”입니다.</p>';
   h+=pillarDetail(R);
   h+=H('일간이 말하는 삶의 태도');
@@ -488,6 +496,7 @@ function life7(R,c,input,name){
   h+='<p>'+cm.why+'</p>';
   h+='<ul>'+cm.roles.map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':x)+'</li>'; }).join('')+'</ul>';
   h+='<p>부업·사업으로는 '+cm.biz[0]+' 같은 형태가 맞습니다.</p>';
+  h+=S.careerHidden(R);
   h+=H('일하는 방식')+'<p>'+(S.WORK_MODE[c.topGrp]||'역할이 분명할 때 가장 오래 갑니다.')+'</p>';
   h+=H('평생의 10년 지도')+'<p>아홉 번의 10년을 한눈에 놓았습니다. 지금 구간을 기준으로 앞뒤를 함께 보세요.</p>';
   h+=daeunTable(R,c);

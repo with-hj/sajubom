@@ -119,6 +119,24 @@ mark.hl-key{
 .callout.key p b{font-weight:800}
 .callout p{margin:0;font-size:calc(var(--fs) * .96);line-height:1.85}
 .callout p+p{margin-top:2mm}
+/* ---------- v97 · 세 겹 입장 요약 (겉 · 속 · 시기) ---------- */
+.pg .lyr{background:#FBF8F2;border:1px solid var(--b-line);border-radius:4mm;padding:3mm 4mm;margin:0 0 4mm}
+.pg .lyr-h{font-size:calc(var(--fs) * .82);font-weight:800;color:#B94D1E;letter-spacing:.06em;margin-bottom:1.6mm}
+.pg .lyr-r{display:flex;gap:3mm;align-items:flex-start;padding:1.6mm 0;border-top:1px dashed var(--b-line)}
+.pg .lyr-r:first-of-type{border-top:0;padding-top:0}
+.pg .lyr-r .k{flex:0 0 22mm;font-size:calc(var(--fs) * .8);font-weight:800;color:#A8743F;line-height:1.55}
+.pg .lyr-r .v{flex:1;min-width:0;font-size:calc(var(--fs) * .9);line-height:1.75;color:#2A2119}
+.pg .lyr-r .v em{font-style:normal;font-size:calc(var(--fs) * .8);color:#7d7364}
+.pg .lyr-r .v b{color:#B94D1E;font-weight:800}
+.pg .lyr-miss{margin-top:1.8mm;padding-top:1.8mm;border-top:1px dashed var(--b-line);font-size:calc(var(--fs) * .84);line-height:1.7;color:#6d6252}
+.pg .lyr-miss b{display:block;font-size:calc(var(--fs) * .78);color:#A8743F;margin-bottom:.8mm}
+/* v97 · 새 장(숨은 천직)의 소제목과 핵심 상자 — 본문 .ch-key와 같은 한지 톤 */
+.pg h4{font-size:calc(var(--fs) * .98);line-height:1.5;color:var(--b-navy);font-weight:800;margin:4mm 0 1.4mm;padding-left:8px;border-left:3px solid var(--b-orange)}
+.pg .ch-key{background:var(--b-cream2);border-left:3px solid var(--b-orange);border-radius:0 4px 4px 0;padding:2.8mm 4mm;margin:3mm 0 0}
+.pg .ch-key b{display:block;font-size:calc(var(--fs) * .8);letter-spacing:.08em;color:#B94D1E;margin-bottom:1mm}
+.pg .ch-key span{font-size:calc(var(--fs) * .92);line-height:1.8;font-weight:700;background:linear-gradient(180deg,transparent 14%,#F7E9A0 14%,#F7E9A0 92%,transparent 92%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 1mm;border-radius:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg .ch-key span b{display:inline;font-size:inherit;letter-spacing:0;margin:0;color:#141A26;font-weight:800}
 .note{font-size:calc(var(--fs) * .82);line-height:1.8;color:var(--b-mute);border-top:1px solid var(--b-line);padding-top:2.4mm;margin-top:3mm}
 .tag{
   display:inline-block;vertical-align:middle;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;

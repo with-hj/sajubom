@@ -112,7 +112,8 @@ function chDecade(R,c,input,name){
   var dn=R.daeun[R.curDaeun], st=dn.idx%10, god=S.tenGod(R.dStem,st);
   var nx=R.daeun[R.curDaeun+1]||null;
   var remain=Math.max(1,dn.to-R.age+1);
-  var h='<p>타고난 그릇은 바뀌지 않지만, 그 그릇을 언제 쓰는지는 10년마다 바뀌는 큰 흐름이 정합니다. 이 사주는 <b>'+R.daeunSu+'세</b>에 첫 흐름을 시작해 10년마다 판이 한 번씩 바뀌고, 지금은 <b>'+dn.from+'~'+dn.to+'세</b> 구간, 그중 <b>'+remain+'년</b>이 남았습니다.</p>';
+  var h=S.punchBox(R,'daeun',input,'흐름이 여는 문 — 이 10년의 한 줄')+S.layerBlock(R);
+  h+='<p>타고난 그릇은 바뀌지 않지만, 그 그릇을 언제 쓰는지는 10년마다 바뀌는 큰 흐름이 정합니다. 이 사주는 <b>'+R.daeunSu+'세</b>에 첫 흐름을 시작해 10년마다 판이 한 번씩 바뀌고, 지금은 <b>'+dn.from+'~'+dn.to+'세</b> 구간, 그중 <b>'+remain+'년</b>이 남았습니다.</p>';
   h+='<p>'+window.CYV.dline('estate',god,dn)+' 이 10년의 한 단어는 <b>'+S.DAEUN_KEY[god]+'</b>이니, 지금 하는 선택은 「무엇을 얻을까」보다 '+hl('「무엇을 쌓을까」로 물어야 답이 나옵니다.')+'</p>';
   h+=H('10년마다 바뀌는 큰 흐름');
   h+=window.CYV.daeuns(R,'estate');
