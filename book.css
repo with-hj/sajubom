@@ -83,6 +83,8 @@
 .pg p.lead{font-size:calc(var(--fs) * 1.05);line-height:calc(var(--lh) + .02);color:#2A3140}
 .pg p.small{font-size:calc(var(--fs) * .86);line-height:1.85;color:var(--b-mute)}
 .pg b{color:#141A26;font-weight:800}
+/* v98 · 12운성 이름은 Gowun Batang 700으로 — Nanum Myeongjo 800의 ‘왕’이 王처럼 뭉개 보이던 문제 해소 */
+.pg b.stg{font-family:'Gowun Batang','Nanum Myeongjo',serif;font-weight:700;letter-spacing:0}
 .pg em{font-style:normal;color:var(--b-orange);font-weight:700}
 .pg ul{margin:0 0 4mm;padding:0;list-style:none}
 /* v50 · 목록은 본문과 같은 크기(1em)로 — 폰에서 목록만 커지던 원인을 없앤다 */
@@ -103,19 +105,17 @@
   font-size:9.4px;letter-spacing:.16em;color:var(--b-orange);font-weight:700;margin-bottom:1.6mm;
 }
 /* ---------- v84 · 핵심 결론 문장 (굵은 글씨 + 연한 노랑 형광펜) ---------- */
+/* v98 · 형광펜은 문단 전체가 아니라 ‘한 핵심 구절’에만 — 인라인 mark라 줄이 바뀌어도
+   줄마다 같은 높이로 이어지고, iOS Safari에서 첫 줄만 빠지거나 노란 블록으로 찢기지 않는다 */
 mark.hl-key{
-  background:linear-gradient(180deg,transparent 6%,#F8ECA6 6%,#F8ECA6 94%,transparent 94%);
-  color:inherit;font-weight:700;padding:0 1mm;border-radius:1px;
+  background:#F8ECA6;
+  color:inherit;font-weight:800;padding:.02em .22em;margin:0 -.04em;border-radius:2px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  box-decoration-break:clone;
 }
-/* 장의 결론 상자 — 제목이 ‘한 줄·결론’인 상자는 문장 자체를 형광펜으로 긋는다 */
-.callout.key p{font-weight:700;
-  background:linear-gradient(180deg,transparent 16%,#F7E9A0 16%,#F7E9A0 92%,transparent 92%);
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;
-  padding:0 1mm;border-radius:1px;
-  -webkit-print-color-adjust:exact;print-color-adjust:exact;
-}
+/* 장의 결론 상자 — 노란 블록은 쓰지 않는다(굵은 글씨만) */
+.callout.key p{font-weight:700}
 .callout.key p b{font-weight:800}
 .callout p{margin:0;font-size:calc(var(--fs) * .96);line-height:1.85}
 .callout p+p{margin-top:2mm}
@@ -134,8 +134,7 @@ mark.hl-key{
 .pg h4{font-size:calc(var(--fs) * .98);line-height:1.5;color:var(--b-navy);font-weight:800;margin:4mm 0 1.4mm;padding-left:8px;border-left:3px solid var(--b-orange)}
 .pg .ch-key{background:var(--b-cream2);border-left:3px solid var(--b-orange);border-radius:0 4px 4px 0;padding:2.8mm 4mm;margin:3mm 0 0}
 .pg .ch-key b{display:block;font-size:calc(var(--fs) * .8);letter-spacing:.08em;color:#B94D1E;margin-bottom:1mm}
-.pg .ch-key span{font-size:calc(var(--fs) * .92);line-height:1.8;font-weight:700;background:linear-gradient(180deg,transparent 14%,#F7E9A0 14%,#F7E9A0 92%,transparent 92%);
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 1mm;border-radius:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg .ch-key span{font-size:calc(var(--fs) * .92);line-height:1.8;font-weight:700;background:none;padding:0;border-radius:0;-webkit-box-decoration-break:slice;box-decoration-break:slice}
 .pg .ch-key span b{display:inline;font-size:inherit;letter-spacing:0;margin:0;color:#141A26;font-weight:800}
 .note{font-size:calc(var(--fs) * .82);line-height:1.8;color:var(--b-mute);border-top:1px solid var(--b-line);padding-top:2.4mm;margin-top:3mm}
 .tag{
@@ -215,6 +214,8 @@ mark.hl-key{
 }
 .pg.cover .box .nm{font-family:'Nanum Myeongjo',serif;font-size:23px;color:#2D2218;font-weight:800;letter-spacing:.06em}
 .pg.cover .box .d{font-size:11.5px;color:#2C2621;letter-spacing:.12em;margin-top:2mm;line-height:1.8}
+.pg.cover .box .d .d-ln{display:block;white-space:nowrap;word-break:keep-all}
+.pg.cover .box .d .d-sub{display:block;white-space:nowrap;word-break:keep-all;font-size:clamp(9.4px,2.9vw,11.5px);letter-spacing:.07em}
 .pg.cover .cover-ft{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:9px;letter-spacing:.24em;color:#5A4E3C}
 
 /* 목차 */
@@ -297,7 +298,9 @@ mark.hl-key{
   #wl2-book:not(.pdf-shot)>.pg.cover .inner{padding-left:12mm;padding-right:12mm}
   #wl2-book:not(.pdf-shot)>.pg.cover .epi p{font-size:clamp(11px,3.15vw,13.5px);letter-spacing:.04em;white-space:nowrap}
   #wl2-book:not(.pdf-shot)>.pg.cover .box{margin:0 2mm;padding:5mm 4mm}
-  #wl2-book:not(.pdf-shot)>.pg.cover .box .d{font-size:clamp(10.5px,3vw,11.5px);letter-spacing:.06em;word-break:keep-all}
+  #wl2-book:not(.pdf-shot)>.pg.cover .box .d{font-size:clamp(10.5px,3vw,11.5px);letter-spacing:.06em;word-break:keep-all;line-height:1.75}
+  #wl2-book:not(.pdf-shot)>.pg.cover .box .d .d-ln{white-space:nowrap}
+  #wl2-book:not(.pdf-shot)>.pg.cover .box .d .d-sub{white-space:nowrap;font-size:clamp(9.4px,2.9vw,11px);letter-spacing:.05em}
   #wl2-book:not(.pdf-shot)>.pg.cover .cover-ft{font-size:clamp(7.5px,2.1vw,9px);letter-spacing:.16em;white-space:nowrap}
   .mgrid{grid-template-columns:1fr}
   .chart4{grid-template-columns:repeat(4,1fr)}

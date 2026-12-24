@@ -147,6 +147,29 @@ function gongmangBranches(ix){
   return [mod(10+xun*10,12),mod(11+xun*10,12)];
 }
 
+/* v98 · 공망(비어 있는 두 글자)을 생활의 말로 — 신(申)은 원숭이·가을(8월), 유(酉)는 닭·가을(9월) */
+var GM_ANIMAL=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+var GM_MONTH=[12,1,2,3,4,5,6,7,8,9,10,11];
+var GM_EL_MEAN=['성장과 시작(목)','표현과 열정(화)','중심과 안정(토)','마무리와 결단(금)','지혜와 휴식(수)'];
+var GM_SHORT=['봄 시작·성장 기운','여름 표현·열정 기운','늦여름 중심·안정 기운','가을 결실·마무리 기운','겨울 지혜·휴식 기운'];
+function gmPairWords(gm){ return gm.map(function(b){ return BR_KO[b]+'('+BR_HAN[b]+'·'+GM_ANIMAL[b]+')'; }).join('·'); }
+function gmPairExplain(gm){
+  var e0=BR_EL[gm[0]], e1=BR_EL[gm[1]], m1=GM_MONTH[gm[0]], m2=GM_MONTH[gm[1]];
+  var ms='양력 '+m1+'~'+m2+'월';
+  if(m1===2&&m2===3) ms='양력 2~3월(초봄)';
+  else if(m1===4&&m2===5) ms='양력 4~5월(늦봄)';
+  else if(m1===6&&m2===7) ms='양력 6~7월(한여름)';
+  else if(m1===8&&m2===9) ms='양력 8~9월(초가을)';
+  else if(m1===10&&m2===11) ms='양력 10~11월(늦가을)';
+  else if(m1===12&&m2===1) ms='양력 12~1월(한겨울)';
+  if(e0===e1) return ms+'의 '+GM_EL_MEAN[e0]+' 기운';
+  return ms+'의 '+GM_EL_MEAN[e0]+' 기운과 '+GM_EL_MEAN[e1]+' 기운';
+}
+function gmPairShort(gm){
+  var e0=BR_EL[gm[0]], e1=BR_EL[gm[1]];
+  return e0===e1?GM_SHORT[e0]:(GM_SHORT[e0]+'과 '+GM_SHORT[e1]);
+}
+
 /* ---------------------------------------------------------------- 기둥 목록 */
 function pillarsOf(R){
   var out=[];
@@ -344,38 +367,43 @@ function interHTML(R,brief){
 }
 function gongmangText(R,mode){
   var d=deepOf(R), gm=d.gmDay;
-  var pairs='<b>'+BR_KO[gm[0]]+'('+BR_HAN[gm[0]]+')·'+BR_KO[gm[1]]+'('+BR_HAN[gm[1]]+')</b>';
+  var pairTxt='<b>'+gmPairWords(gm)+'</b>';
+  var explain=gmPairExplain(gm);
+  var shortP=gmPairShort(gm);
+  var sinNote=(mode==='docu'&&gm.indexOf(8)>=0)?' 참고로 이 페이지의 신(辛)은 보석·쇠를 뜻하는 하늘 글자(천간)이고, 비어 있는 신(申)은 원숭이 자리를 뜻하는 땅 글자(지지)입니다 — 같은 ‘신’이지만 서로 다른 글자입니다.':'';
   /* 일주를 기준으로 본 ‘비어 있는 글자’만 문장에 쓴다(년주 기준과 섞이면 앞뒤가 어긋난다) */
-  var hits=d.gmHits.filter(function(x){ return x.from==='\uC77C\uC8FC'; });
-  /* v86 · 같은 문장이 관계·신살·문서 장에 그대로 되풀이되지 않게 시작 문장을 나눈다 */
+  var hits=d.gmHits.filter(function(x){ return x.from==='일주'; });
+  /* v98 · 처음 explanation과 이후 장 모두 ‘생활의 말’을 먼저 쓰고, 두 글자는 괄호처럼 뒤에 붙인다 */
   if(!hits.length){
-    if(mode==='docu') return '계약의 눈으로 보면 '+pairs+'에 해당하는 자리가 비어 있습니다. 이 자리는 늦게 채워지거나 흐려지기 쉬우니, 등기·특약·확인일자는 서류로 남겨 확인하세요.';
-    if(mode==='sals') return '이 사주의 빈 자리는 '+pairs+'입니다. 표식이 강하게 걸린 자리보다 이 빈 자리에서 일이 늦게 정리되는 편이라, 그 자리의 일은 한 박자 여유를 두면 흔들리지 않습니다.';
-    if(mode==='ny') return '2027년에 이 사주가 비어 있는 자리는 '+pairs+'입니다. 이 자리의 일은 그해에 서두를수록 늦게 정리되니, 순서를 하나씩 밟는 쪽이 빠릅니다.';
-    if(mode==='love') return '관계로 보면 '+pairs+'가 비어 있습니다. 이 자리의 약속은 말로만 두면 흐려지니, 만난 그 자리에서 다음 약속을 정해두세요.';
-    if(mode==='marry2') return '혼인 준비로 보면 '+pairs+'가 비어 있습니다. 두 사람이 정한 것은 그날 저녁에 서로 문자로 남겨 확인하세요.';
-    if(mode==='marry') return '혼인으로 보면 '+pairs+'가 비어 있습니다. 예식과 서류는 말이 아니라 종이로 남길 때 흔들리지 않습니다.';
-    if(mode==='divor') return '지금의 갈등도 '+pairs+' 자리의 공백에서 옵니다. 확인하지 않은 것을 확인하려 할수록 말만 길어집니다.';
-    if(mode==='sseom') return '썸으로 보면 '+pairs+'가 비어 있습니다. 상대의 마음을 짐작으로 채우지 말고, 한 번은 직접 물어보세요.';
-    if(mode==='money') return '돈으로 보면 '+pairs+'가 비어 있습니다. 이 자리로 들어온 돈은 장부에 적지 않으면 남지 않습니다.';
-    return '여덟 글자에 없는 글자는 '+pairs+'인데, 이 두 글자가 비어 있다고 해서 삶이 흔들리지는 않습니다. 비어 있는 자리는 다른 글자가 대신 채우는 자리이기 때문입니다.'; }
-  var t=hits.map(function(x){ return x.pos+' '+BR_KO[x.br]+'('+BR_HAN[x.br]+')'; }).join(', ');
+    if(mode==='docu') return '계약의 눈으로 보면, '+shortP+'이 비어 있는 자리('+pairTxt+')가 있습니다. 이 자리는 늦게 채워지거나 흐려지기 쉬우니, 등기·특약·확인일자는 서류로 남겨 확인하세요.'+sinNote;
+    if(mode==='sals') return '이 사주의 빈 자리는 '+shortP+'이 비어 있는 '+pairTxt+' 자리입니다. 표시가 강하게 걸린 자리보다 이 빈 자리에서 일이 늦게 정리되는 편이라, 그 자리의 일은 한 박자 여유를 두고 확인하세요.';
+    if(mode==='ny') return '2027년에 이 사주가 비어 있는 자리는 '+shortP+'이 비어 있는 '+pairTxt+' 자리입니다. 이 자리의 일은 그해에 서두를수록 늦게 정리되니, 순서를 하나씩 밟는 쪽이 빠릅니다.';
+    if(mode==='love') return '관계로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 이 자리의 약속은 말로만 두면 흐려지니, 만난 그 자리에서 다음 약속을 정해두세요.';
+    if(mode==='marry2') return '혼인 준비로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 두 사람이 정한 것은 그날 저녁에 서로 문자로 남겨 확인하세요.';
+    if(mode==='marry') return '혼인으로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 예식과 서류는 말이 아니라 종이로 남길 때 흔들리지 않습니다.';
+    if(mode==='divor') return '지금의 갈등도 '+shortP+'이 비어 있는 자리('+pairTxt+')에서 옵니다. 확인하지 않은 것을 확인하려 할수록 말만 길어집니다.';
+    if(mode==='sseom') return '썸으로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 상대의 마음을 짐작으로 채우지 말고, 한 번은 직접 물어보세요.';
+    if(mode==='money') return '돈으로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 이 자리로 들어온 돈은 장부에 적지 않으면 남지 않습니다.';
+    return '이 사주에서 비어 있는 글자는 '+pairTxt+' — '+explain+'이 비어 있는 자리입니다. 비어 있다고 해서 삶이 흔들리지는 않습니다. 비어 있는 자리는 다른 글자가 대신 채우는 자리라, 그 자리의 일은 늦게 채워지거나 마음처럼 남지 않기 쉬울 뿐입니다.'+sinNote;
+  }
+  var POSN={'년주':'태어난 해','월주':'태어난 달','일주':'나의 자리','시주':'태어난 시간'};
+  var t=hits.map(function(x){ return (POSN[x.pos]||x.pos)+' '+BR_KO[x.br]+'('+BR_HAN[x.br]+')'; }).join(', ');
   var gods=d.gmGods.map(function(g){ return g.god; });
   if(mode==='docu'){
-    var d2='계약의 눈으로 보면, 비어 있는 글자는 '+pairs+'이고 그 기운이 '+t+'에 걸려 있습니다 — 서류로 남기지 않은 약속은 그 자리에서 먼저 사라집니다.';
+    var d2='계약의 눈으로 보면, '+shortP+'이 비어 있는 자리('+pairTxt+')이고 그 기운이 '+t+'에 걸려 있습니다 — 서류로 남기지 않은 약속은 그 자리에서 먼저 사라집니다.';
     if(gods.indexOf('정인')>=0||gods.indexOf('편인')>=0) d2+=' 특히 배움·문서의 기운이 비어 있어 등기부·특약·확인일자를 직접 눈으로 확인해야 합니다.';
     if(gods.indexOf('정재')>=0||gods.indexOf('편재')>=0) d2+=' 돈의 기운도 함께 비어 있어 잔금·보증금은 그 자리에서 영수증으로 확정하세요.';
-    return d2;
+    return d2+sinNote;
   }
   if(mode==='sals'){
-    return '타고난 표식과 함께 보면, 이 사주의 빈 자리는 '+pairs+'이고 그 기운이 '+t+'에 걸려 있습니다. 표식이 강한 자리보다 이 빈 자리에서 일이 늦게 채워지는 편이라, '+t+'에 해당하는 일은 한 박자 여유를 두고 확인하세요.';
+    return '타고난 표시와 함께 보면, 이 사주의 빈 자리는 '+shortP+'이 비어 있는 '+pairTxt+' 자리이고 그 기운이 '+t+'에 걸려 있습니다. 표시가 강한 자리보다 이 빈 자리에서 일이 늦게 채워지는 편이라, '+t+'에 해당하는 일은 한 박자 여유를 두고 확인하세요.';
   }
   var mean='비어 있는 자리는 “없다”가 아니라 <b>그 자리의 일이 늦게 채워지거나, 마음처럼 남지 않는</b> 자리입니다.';
   if(gods.indexOf('정인')>=0||gods.indexOf('편인')>=0)
     mean+=' 특히 배움·문서의 기운이 빈 자리라 <b>서류·계약·등기</b>에서 한 번 더 확인해야 합니다. 구두 약속이 문서로 남지 않으면 나중에 증명하기 어렵습니다.';
   if(gods.indexOf('정재')>=0||gods.indexOf('편재')>=0)
     mean+=' 돈의 기운이 빈 자리라 <b>들어온 돈이 손에 오래 남지 않습니다</b>. 받을 것은 그 자리에서 확정하세요.';
-  return '이 사주에서 <b>비어 있는 글자</b>는 '+pairs+'이고, 그 기운이 <b>'+t+'</b> 자리에 걸려 있습니다. '+mean;
+  return '이 사주에서 <b>비어 있는 글자</b>는 '+pairTxt+' — '+explain+'이 비어 있는 자리이고, 그 기운이 <b>'+t+'</b>에 걸려 있습니다. '+mean;
 }
 function sinsalHTML(R){
   var d=deepOf(R);
@@ -397,7 +425,7 @@ function strengthText(R){
   var d=deepOf(R);
   var yn=(R.strength==='강'?'강한 편':(R.strength==='약'?'약한 편':'고른 편'));
   var parts=[];
-  parts.push('태어난 달이 '+brT(R.mIdx%12)+'('+elTxt(BR_EL[R.mIdx%12])+')의 계절이라, '+(d.deukRyeong?'중심 글자가 힘을 받는 때에 태어났습니다':'중심 글자를 도와주는 계절은 아닙니다'));
+  parts.push('태어난 달이 '+brT(R.mIdx%12)+' — '+elTxt(BR_EL[R.mIdx%12])+'의 계절이라, '+(d.deukRyeong?'중심 글자가 힘을 받는 때에 태어났습니다':'중심 글자를 도와주는 계절은 아닙니다'));
   parts.push('태어난 날의 자리는 '+(d.deukJi?'중심 글자를 받쳐주는 자리입니다':'중심 글자를 쓰게 하는 자리입니다'));
   parts.push(d.supportStems?'주위에서 나를 돕는 글자가 '+d.supportStems+'개 있습니다':'주위에서 나를 돕는 글자가 거의 없습니다');
   parts.push(d.roots.length?'뿌리도 '+d.roots.join('·')+'에 내려 있어 든든합니다':'뿌리가 얕아 흔들리기 쉽습니다');
@@ -658,7 +686,7 @@ var ELE_DOMAIN26=[
 var GRPS=['비겁','식상','재성','관성','인성'];
 var GRP_PLAIN={'비겁':'나·동료의 기운','식상':'표현의 기운','재성':'돈의 기운','관성':'자리의 기운','인성':'배움의 기운'};
 var GRP_SHORT={'비겁':'내 힘','식상':'표현','재성':'돈','관성':'자리','인성':'배움'};
-var GRP_PUNCH={'비겁':'내 힘','식상':'표현','재성':'돈','관성':'내 자리(관)','인성':'배움과 문서'};
+var GRP_PUNCH={'비겁':'내 힘','식상':'표현','재성':'돈','관성':'조직과 자리','인성':'배움과 문서'};
 var GRP_FLOW={'비겁':'내 힘의 흐름','식상':'표현의 흐름','재성':'돈의 흐름','관성':'자리의 흐름','인성':'배움의 흐름'};
 var GRP_PERSON={'비겁':'내 이름을 걸고 판을 여는 사람','식상':'자유롭게 내 일을 벌이는 사람','재성':'돈과 기회를 현실로 바꾸는 사람','관성':'규칙과 자리 안에서 신뢰를 쌓는 사람','인성':'배우고 정리해 남에게 건네는 사람'};
 var GRP_HIDDEN_WHY={
@@ -668,6 +696,7 @@ var GRP_HIDDEN_WHY={
  '식상':'겉으로 표현이 앞서지 않아도, 안에 만들고 알리는 재능이 숨어 있습니다. 결과물을 꺼내는 순간 사람들이 알아봅니다.',
  '비겁':'겉으로는 남에게 기대는 사람 같지만, 안에 내 힘으로 서려는 뿌리가 숨어 있습니다. 결정의 순간에 혼자 버티는 힘이 나옵니다.'
 };
+var GRP_OPEN_FIELD={'관성':'조직·자격·절차가 문서로 남는 자리','재성':'돈의 규모가 숫자로 보이는 자리','식상':'만든 결과물이 밖에서 평가받는 자리','인성':'자격·학위·교육처럼 배움이 문서로 남는 자리','비겁':'내 이름을 걸고 직접 책임지는 자리'};
 var GRP_OPEN_SENT={
  '관성':'자리가 실제로 열리는 구간입니다.',
  '재성':'돈의 크기가 바뀌는 구간입니다.',
@@ -793,27 +822,26 @@ function passLuck(R){
 }
 function passLuckBlock(R){
   var L=hiddenLayers(R), p=passLuck(R), gw=p.gw, inC=p.inC, cur=L.cur, next=L.next;
-  var runTxt='';
+  var runShort='';
   if(cur&&cur.grp==='관성'){
-    runTxt='지금 '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god;
-    if(next&&next.grp==='관성') runTxt+=' → 다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+' — '+p.runY+'년 연속으로 자리의 기운이 들어옵니다';
-    else runTxt+=' — 이 흐름이 자리의 문을 열어 둡니다';
+    runShort='지금 '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god;
+    if(next&&next.grp==='관성') runShort+=' → 다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+'까지 '+p.runY+'년 연속으로 자리의 기운이 들어옵니다';
+    else runShort+=' 구간이 자리의 문을 열어 둡니다';
   } else if(next&&next.grp==='관성'){
-    runTxt=next.from+'~'+next.to+'세 '+next.gz+' '+next.god+' 흐름이 다음 차례입니다';
+    runShort='다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+' 흐름이 자리를 열어 둡니다';
   } else if(next&&next.grp==='인성'){
-    runTxt='다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+' 흐름이 배움의 문을 열어 둡니다';
+    runShort='다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+' 흐름이 배움의 문을 열어 둡니다';
   }
+  var yearsTxt=(p.years.length?('한 해로 보면 '+p.years.map(function(r){return r.y+'년 '+r.gz+' — '+r.g;}).join(', ')+'이 문이 열리는 해입니다.'):'앞으로 다섯 해에는 자리·배움의 기운이 한 해로 뚜렷하게 서지 않으니, 지금의 흐름 안에서 서류를 먼저 준비하세요.');
   var h='<div class="ch-key lyr-pass"><b>합격운·자리운 — '+(p.open?'열려 있는 구간':'준비가 필요한 구간')+'</b><span>';
   if(p.open){
-    h+='겉의 자리의 기운은 '+gw.outer+'개'+(gw.hidden?'지만 품은 기운에 '+gw.hidden+'개('+gw.where+') 숨어 있습니다':'입니다')+'. ';
-    if(runTxt) h+='<b>'+runTxt+'</b>. ';
-    if(p.combo) h+='여기에 표현·돈의 기운이 함께 받쳐 주니 <b>자격·기술·경력으로 공적 자리에 들어가는 운</b>입니다 — 시험·자격증·공채·승진 서류를 이 구간에 몰아넣으세요. ';
-    else h+='자격·공채·승진처럼 <b>절차와 서류가 있는 자리</b>에 지원하기 좋은 구간입니다. ';
-    if(p.years.length) h+='한 해로 보면 '+p.years.map(function(r){return r.y+'년 '+r.gz+' — '+r.g;}).join(', ')+'이 문이 열리는 해입니다.';
-    else h+='앞으로 다섯 해에는 자리·배움의 기운이 한 해로 뚜렷하게 서지 않으니, 지금의 흐름 안에서 서류를 먼저 준비하세요.';
+    h+='자리의 기운은 겉에 없어도 품은 기운에 <b>'+gw.hidden+'개</b>가 숨어 있습니다. ';
+    if(runShort) h+=runShort+'. ';
+    if(p.combo) h+='여기에 표현·돈의 기운이 함께 받쳐 주니 <mark class="hl-key">시험·자격증·공채·승진 서류를 이 구간에 몰아넣으세요</mark> — 자격·기술·경력으로 공적 자리에 들어가는 운입니다. ';
+    else h+='<mark class="hl-key">자격·공채·승진처럼 절차와 서류가 있는 자리에 지원하기 좋은 구간입니다</mark>. ';
+    h+=yearsTxt;
   } else {
-    h+='겉의 자리의 기운은 '+gw.outer+'개'+(gw.hidden?'이고 품은 기운에 '+gw.hidden+'개가 숨어 있습니다':'')+(inC.outer+inC.hidden>0?' · 배움의 기운 '+inC.outer+'개(숨은 '+inC.hidden+'개)':'')+'. ';
-    h+='지금 흐름이 자리를 직접 열어 주지는 않으니, 합격운은 <b>자격·경력·기록</b>으로 만드는 사주입니다 — 자리의 기운이 들어오는 해에 서류가 준비돼 있게 쌓아 두세요.';
+    h+='자리의 기운은 겉 '+gw.outer+'개'+(gw.hidden?'·숨은 '+gw.hidden+'개':'')+(inC.outer+inC.hidden>0?' · 배움의 기운 '+inC.outer+'개(숨은 '+inC.hidden+'개)':'')+'입니다. 지금 흐름이 자리를 직접 열어 주지는 않으니, 합격운은 <mark class="hl-key">자격·경력·기록으로 만드는 사주</mark>입니다 — 자리의 기운이 들어오는 해에 서류가 준비돼 있게 쌓아 두세요.';
   }
   h+='</span></div>';
   return h;
@@ -838,17 +866,17 @@ function layerBlock(R, opt){
   var outer=GRPS.filter(function(g){return L.grp[g].outer>0;}).sort(function(a,b){return L.grp[b].outer-L.grp[a].outer;});
   var inner=GRPS.filter(function(g){return L.grp[g].hidden>0;}).sort(function(a,b){return L.grp[b].hidden-L.grp[a].hidden;});
   var none=GRPS.filter(function(g){return L.grp[g].state==='none';});
-  var outerTxt=outer.map(function(g){return GRP_SHORT[g]+' '+L.grp[g].outer;}).join(' · ');
+  var outerTxt=outer.map(function(g){return GRP_SHORT[g]+' '+L.grp[g].outer+'개';}).join(' · ');
   var innerTxt=inner.map(function(g){
     if(L.grp[g].outer>0) return '';
     var its=L.grp[g].items.map(function(it){return it.brHan+' 속 '+it.stHan+' '+it.god;}).join(' · ');
-    return GRP_SHORT[g]+' '+L.grp[g].hidden+'<em>('+its+')</em>';
+    return GRP_SHORT[g]+' '+L.grp[g].hidden+'개<em>('+its+')</em>';
   }).filter(function(x){return !!x;}).join(' · ');
   var restIn=inner.filter(function(g){return L.grp[g].outer>0;});
   var restTxt=restIn.length?('그 밖에 '+restIn.map(function(g){return GRP_SHORT[g]+' '+L.grp[g].hidden;}).join(' · ')+'도 겉을 받쳐 줍니다.'):'';
   var zeroOuter=inner.filter(function(g){return L.grp[g].outer===0;});
   var innerNote=zeroOuter.length
-    ? ('겉에 없던 '+zeroOuter.map(function(g){return GRP_SHORT[g]+' '+L.grp[g].hidden+'개';}).join(' · ')+'가 땅속에 숨어 있습니다.'+(restTxt?' '+restTxt:''))
+    ? ('겉에 없던 '+zeroOuter.map(function(g){return GRP_SHORT[g]+' '+L.grp[g].hidden+'개';}).join(' · ')+'가 안쪽에 숨어 있습니다.'+(restTxt?' '+restTxt:''))
     : (restTxt||'품은 기운이 겉을 받쳐 줍니다.');
   var cur=L.cur, next=L.next, runY=cur?L.grp[cur.grp].daeunRun*10:0;
   var tParts=[];
@@ -937,9 +965,9 @@ function punchline(R, theme, input){
       if(hf) return lead+'땅속에 숨은 '+qs(hp,'이가')+' 이 흐름과 만나는 구간에 인생의 판이 바뀝니다.';
       return lead+GRP_FLOW[cur?cur.grp:O]+'이 인생의 다음 장을 정합니다.';
     case 'book':
-      if(hf&&curSame) return '겉은 '+person+', 속은 '+hp+', 시기는 '+runY+'년 '+GRP_SHORT[cur.grp]+'의 흐름 — 세 겹이 같은 곳을 가리키는 사주입니다.';
-      if(hf) return '겉은 '+person+', 속은 '+hp+', 시기는 '+(cur?cur.gz+' '+GRP_FLOW[cur.grp]:'흐름의 문')+' — 세 겹을 함께 읽어야 이 사주가 보입니다.';
-      return '겉은 '+person+', 시기는 '+(cur?cur.gz+' '+GRP_FLOW[cur.grp]:'흐름')+' — 세 겹을 함께 읽어야 이 사주가 보입니다.';
+      if(hf&&curSame) return '겉으로 보이는 나는 '+person+'입니다. 그런데 안쪽에 숨은 '+qs(hp,'이가')+' 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'과 같은 곳을 가리킵니다 — 겉의 인상, 속의 힘, 시기가 한 방향으로 모이는 사주입니다.';
+      if(hf) return '겉으로 보이는 나는 '+person+'입니다. 그런데 결정적인 순간에 나를 움직이는 건 안쪽에 숨은 '+qs(hp,'이가')+' 아닙니다 — 그 기운이 '+(cur?GRP_FLOW[cur.grp]:'흐름의 문')+'으로 들어오는 때 인생의 방향이 달라집니다.';
+      return '겉으로 보이는 나는 '+person+'입니다. 안쪽에 숨은 기운이 드러나는 때와 '+(cur?GRP_FLOW[cur.grp]:'흐름')+'이 겹치는 지점에서 이 사주의 진짜 힘이 나옵니다.';
     default:
       if(hf&&curSame&&nextSame) return '겉으로 보이는 나는 '+person+'입니다. 그런데 땅속에 숨은 '+plain+'과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'이 같은 곳을 가리킵니다 — 당신은 겉의 인상보다 훨씬 단단한 <b>'+hp+'</b>의 사람입니다.';
       if(hf&&(curSame||nextSame)) return '겉으로 보이는 나는 '+person+'입니다. 그런데 '+(curSame?('지금 '+cur.gz+' '+GRP_FLOW[cur.grp]) : (next.from+'세부터 열리는 '+next.gz+' '+GRP_FLOW[next.grp]))+'과 땅속에 숨은 '+plain+'이 겹치며 <b>'+hp+'</b>'+jp(hp,'이가')+' 드러납니다.';
@@ -954,23 +982,28 @@ function punchBox(R, theme, input, label){
 }
 /* 직업 — 숨은 직무 · 흐름이 여는 직무 · 합격운 블록 */
 function careerHiddenHTML(R){
-  var L=hiddenLayers(R), parts=hiddenCareerParts(R), h='';
+  var L=hiddenLayers(R), parts=hiddenCareerParts(R), h='', shownRoles=[];
+  function addShown(rl){ rl.forEach(function(x){ if(shownRoles.indexOf(x)<0) shownRoles.push(x); }); }
   if(parts.length){
-    h+='<h4>숨은 직무 — 품고 있는 기운이 가리키는 자리</h4>';
+    h+='<h4>크게 보이는 자리 외에도 잘 맞는 직업군</h4>';
+    h+='<p>겉으로 크게 드러난 적성 외에도, 내 사주 안에는 아래와 같은 직업군에도 잘 맞는 결이 함께 들어 있습니다.</p>';
     parts.forEach(function(b,bi){
       var rl=b.roles.slice(0, bi===0?6:3);
-      h+='<p>겉으로 드러난 '+GRP_PLAIN[b.grp]+'은 <b>0개</b>지만, 품고 있는 기운에 '+b.hidden+'개('+b.where+')가 숨어 있습니다. '+GRP_HIDDEN_WHY[b.grp]+'</p>';
+      addShown(rl);
+      var whS=(b.items||[]).map(function(it){ return it.brHan+' 속 '+it.stHan; }).join(' · ')||b.where;
+      h+='<p>겉으로 드러난 '+GRP_PLAIN[b.grp]+'은 <b>0개</b>지만, 품고 있는 기운에 '+b.hidden+'개('+whS+')가 숨어 있습니다. '+GRP_HIDDEN_WHY[b.grp]+'</p>';
       h+='<ul>'+rl.map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':x)+'</li>'; }).join('')+'</ul>';
     });
   } else {
     var hf=hiddenFocus(R);
     if(hf){
-      h+='<h4>숨은 직무 — 겉 위에 얹히는 두 번째 결</h4>';
+      h+='<h4>크게 보이는 자리 위에 얹히는 또 다른 적성</h4>';
       h+='<p>품고 있는 기운에 '+GRP_PLAIN[hf.grp]+'이 '+hf.hidden+'개('+hf.where+') 더 있습니다. '+GRP_HIDDEN_WHY[hf.grp]+'</p>';
-      h+='<ul>'+mergeRoles(hf.grp, topHiddenGods(R,hf.grp), 4).map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>';
+      var hr=mergeRoles(hf.grp, topHiddenGods(R,hf.grp), 4); addShown(hr);
+      h+='<ul>'+hr.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>';
     } else {
       var nones=GRPS.filter(function(g){return L.grp[g].state==='none';});
-      h+='<h4>숨은 직무 — 흐름으로 채우는 자리</h4>';
+      h+='<h4>안쪽에 숨은 적성</h4>';
       h+='<p>겉에도 품고 있는 기운에도 뚜렷하게 숨은 기운은 없습니다. '+(nones.length?GRP_NONE_SOLVE[nones[0]]:'')+'</p>';
     }
   }
@@ -981,14 +1014,20 @@ function careerHiddenHTML(R){
     var runY=L.grp[cur.grp].daeunRun*10;
     var dRoles=mergeRoles(cur.grp, gods, 5);
     var hf2=hiddenFocus(R), sameH=!!(hf2&&(cur.grp===hf2.grp||(next&&next.grp===hf2.grp)));
-    h+='<h4>흐름이 열어 주는 직무 — '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god+(next?(' → '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god):'')+'</h4>';
+    h+='<h4>흐름이 열어 주는 시기 — '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god+(next?(' → '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god):'')+'</h4>';
     if(next&&next.grp===cur.grp)
-      h+='<p>지금 '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god+', 다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+'도 같은 '+GRP_PLAIN[cur.grp]+' — <b>'+runY+'년 동안 이 흐름이 이어집니다</b>.';
+      h+='<p>지금 '+cur.from+'~'+cur.to+'세 '+cur.gz+' '+cur.god+', 다음 '+next.from+'~'+next.to+'세 '+next.gz+' '+next.god+'까지 같은 '+GRP_PLAIN[cur.grp]+' — <b>'+runY+'년 동안 이 흐름이 이어집니다</b>. ';
     else
-      h+='<p>지금은 <b>'+GRP_FLOW[cur.grp]+'</b>'+(next?', 다음은 <b>'+GRP_FLOW[next.grp]+'</b>':'')+'.';
-    if(sameH) h+=' 땅속에 숨은 '+qs(GRP_PUNCH[hf2.grp],'이가')+' '+(cur.grp===hf2.grp?'바로 이 흐름으로 밖으로 나옵니다 — 지금이 그 기운을 직업으로 바꾸는 구간입니다.':'다음 흐름부터 밖으로 나옵니다 — 그때를 위해 지금의 자리에서 준비해 두면 됩니다.');
+      h+='<p>지금은 <b>'+GRP_FLOW[cur.grp]+'</b>'+(next?', 다음은 <b>'+GRP_FLOW[next.grp]+'</b>':'')+'. ';
+    if(sameH) h+='안쪽에 숨은 '+qs(GRP_PUNCH[hf2.grp],'이가')+' '+(cur.grp===hf2.grp?'바로 이 흐름으로 밖으로 나옵니다 — 지금이 그 기운을 직업으로 바꾸는 구간입니다.':'다음 흐름부터 밖으로 나옵니다 — 그때를 위해 지금의 자리에서 준비해 두면 됩니다.');
     h+='</p>';
-    h+='<ul>'+dRoles.map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':x)+'</li>'; }).join('')+'</ul>';
+    /* v98 · 위 목록과 같은 직업군을 다시 찍지 않는다. 겹치면 ‘시기와 서류’에 집중한다 */
+    var dup=dRoles.filter(function(x){ return shownRoles.indexOf(x)>=0; }).length>=2;
+    if(!dup){ h+='<ul>'+dRoles.map(function(x,i){ return '<li>'+(i===0?'<b>'+x+'</b>':x)+'</li>'; }).join('')+'</ul>'; }
+    else {
+      var field=GRP_OPEN_FIELD[cur.grp]||'이 흐름에 맞는 자리';
+      h+='<p>직업군은 위에 적은 그대로이고, 이 흐름에서는 그 가운데 <b>'+field+'</b>가 먼저 열립니다. 지금부터 관련 경험과 서류를 쌓아 두면, 자리가 비어 있을 때 바로 쓸 수 있습니다.</p>';
+    }
   }
   h+=passLuckBlock(R);
   return h;
@@ -1170,8 +1209,14 @@ var PLAIN_PHRASES=[
   ['충하는 해','부딪히는 해'],
   ['정면으로 부딪히는 해가 없','정면으로 부딪히는 해가 없']
 ];
+var PROT_PAREN=/^(신살|공망|년지|월지|일지|시지|일간|일주|배우자성|자녀성|십이운성|지장간|십성|천간|지지|오행|대운|세운|원국|용신|희신|기신|구신|삼합|육합|원진)$/;
 function plainPass(html){
-  var t=String(html);
+  var t=String(html), _prot=[];
+  /* v98 · 괄호 안의 사주 용어(예: 타고난 표시(신살), 나·배우자(일지))는 생활의 말로 바꾸지 않고 그대로 둔다 */
+  t=t.replace(/\(([^()<>]{1,24})\)/g,function(m,inn){
+    if(/[가-힣]/.test(inn)&&PROT_PAREN.test(inn.replace(/\s+/g,''))){ _prot.push(inn); return '(\ue000'+(_prot.length-1)+'\ue001)'; }
+    return m;
+  });
   for(var pi=0;pi<PLAIN_PHRASES.length;pi++){ t=t.split(PLAIN_PHRASES[pi][0]).join(PLAIN_PHRASES[pi][1]); }
   for(var i=0;i<PLAIN_WORDS.length;i++){
     var w0=PLAIN_WORDS[i][0];
@@ -1228,6 +1273,7 @@ function plainPass(html){
   t=t.replace(/결으로/g,'결로').replace(/별으로/g,'별로');
   /* 바꾼 말에 붙은 조사를 바로잡는다 (기운가 → 기운이, 편라 → 편이라) */
   t=fixJosa(t);
+  t=t.replace(/\(\ue000(\d+)\ue001\)/g,function(m,i){ return '('+_prot[+i]+')'; });
   return t;
 }
 /* 받침에 맞춰 조사를 고친다 — 글자(한자) 표기나 굵은 글씨 태그 뒤에서도
