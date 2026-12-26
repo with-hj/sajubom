@@ -527,7 +527,7 @@ function relationPage(){
     rows+='<tr><td class="k">'+(POS_SOFT[r.a]||r.a)+' · '+(POS_SOFT[r.b]||r.b)+'</td><td>'+r.type+'</td><td style="font-size:12px">'+r.mean+'</td></tr>';
   });
   var salHTML=d.sals.length?'<p>이 사주에 찍힌 표시는 '+d.sals.map(function(s){return '<b>'+s.name+'</b>('+(POS_POS[s.pos]||s.pos)+')';}).join(' · ')+(d.sals.filter(function(s){return s.strong;}).length?'입니다 — 그중 '+d.sals.filter(function(s){return s.strong;}).map(function(s){return POS_POS[s.pos]||s.pos;}).join('·')+'에 걸린 것이 삶에서 가장 크게 작동합니다.':'입니다 — 이 표시들은 대개 초년과 사회 초기의 성향으로 나타납니다.')+'</p>':'<p>대표적인 표시가 뚜렷하지 않습니다. 대신 치우친 글자가 적어 어느 자리에서든 평균 이상을 합니다.</p>';
-  var body=secLabel('02-1','INTERACTION · 어울림과 부딪힘')+
+  var body=secLabel('02-2','INTERACTION · 어울림과 부딪힘')+
    '<h1>여덟 글자가<br><span class="accent">서로 만나는 자리</span></h1>'+
    '<p class="lead">여덟 글자는 혼자 있지 않습니다. 서로 손을 잡기도 하고 어깨를 부딪히기도 합니다. 그래서 같은 글자라도 옆에 무엇이 있느냐가 결과를 바꿉니다.</p>'+
    (rows?'<table><tr><th>만나는 자리</th><th>관계</th><th>이 사주에서</th></tr>'+rows+'</table>'
