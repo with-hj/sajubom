@@ -234,7 +234,8 @@ function pg1(R,c,input,name){
     ? '앞으로 다섯 해 중 <b>'+info.map(function(o){return o.y+'년';}).join(', ')+'</b>이 그 문에 해당합니다.'
     : '앞으로 다섯 해에는 자녀의 문이 뚜렷하게 서지 않습니다. 이때는 해보다 <b>몸과 생활의 조건</b>이 중요합니다.')+'</p>';
   var rl1=rolesOf(input);
-  h+='<table class="tbl"><tr><th>해</th><th>띠 · 글자</th><th>'+rl1.me+'에게 열리는 운</th><th>'+rl1.other+'에게 열리는 운</th><th>문</th></tr>';
+  /* v99 · 5열 표는 좁은 화면에서 챕터 밖으로 넘치지 않게 압축 배치(.tbl-5c) */
+  h+='<table class="tbl tbl-5c"><tr><th>해</th><th>띠 · 글자</th><th>'+rl1.me+'에게 열리는 운</th><th>'+rl1.other+'에게 열리는 운</th><th>문</th></tr>';
   for(var i=0;i<R.seun.length;i++){
     var y=R.seun[i].year, x=childYearInfo(y), r=S.yearRead(R,y);
     var isStar=(r.grp===star);

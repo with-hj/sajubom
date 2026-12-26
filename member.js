@@ -84,10 +84,9 @@ function accountHTML(){
   }
   return '<div class="mp-acct">'+
     '<span class="av" aria-hidden="true">K</span>'+
-    '<span class="who"><b>로그인 준비 중</b><span>지금은 이 기기에 구매 내역이 저장됩니다</span></span>'+
+    '<span class="who"><b>로그인 준비 중</b><span>이 기기에 내역이 저장돼요</span></span>'+
     '<button type="button" class="auth-btn ghost" data-mp-login>로그인 안내</button>'+
-  '</div>'+
-  '<p class="mp-acct-note">카카오 로그인은 관리자 설정(kakao.jsKey · Supabase)을 연결하면 바로 켜집니다.</p>';
+  '</div>';
 }
 
 /* ---------------- 카카오 로그인 ---------------- */
@@ -142,15 +141,14 @@ function kakaoLogin(){
 var gateCb=null;
 function syncGateUI(){
   var m=$('#loginModal'); if(!m) return;
-  var note=$('#lgGateNote'), kbtn=$('#lgGateKakao');
+  var note=$('#lgGateNote'), kbtn=$('#lgGateKakao'), sub=$('#lgGateSub');
   if(!kakaoConfigured()){
     if(kbtn){ kbtn.disabled=true; kbtn.textContent='카카오 로그인 준비 중'; }
-    if(note){
-      note.hidden=false;
-      note.innerHTML='관리자가 config.js에 <b>카카오 JavaScript 키</b>와 <b>Supabase</b>를 연결하면 바로 켜집니다. 지금은 로그인 없이 결제와 열람을 그대로 이용하실 수 있습니다.';
-    }
+    if(sub) sub.hidden=true;
+    if(note){ note.hidden=false; note.textContent='지금은 로그인 없이 바로 결제·열람할 수 있어요.'; }
   } else {
     if(kbtn){ kbtn.disabled=false; kbtn.textContent='카카오로 1초 로그인'; }
+    if(sub) sub.hidden=false;
     if(note) note.hidden=true;
   }
 }

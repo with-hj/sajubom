@@ -943,7 +943,7 @@ function careerPages(){
     '<p class="lead">일은 두 번 고릅니다. 처음은 먹고살기 위해, 두 번째는 나답게 살기 위해. 이 장은 두 번째 선택을 위한 글입니다.</p>'+
     '<p>'+cm.why+'</p>'+
     '<table><tr><th>일간</th><th>결이 맞는 영역</th></tr><tr><td class="k">'+stemS(R.dStem)+'</td><td>'+cm.domain+'</td></tr></table>'+
-    '<h3>이 사주에 맞는 직업 — 열 가지</h3><ul class="ul2">'+cm.roles.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
+    '<h3>이 사주에 맞는 직업 — '+((['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'][cm.roles.length])||String(cm.roles.length))+' 가지</h3><ul class="ul2">'+cm.roles.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
     '<p>이 중 하나를 그대로 하라는 뜻은 아닙니다. <b>일의 방식</b>이 비슷한 것들을 모아둔 것이니, 지금 하는 일과 가장 닮은 것을 표시해 보세요.</p>'+
     '<h3>두 번째 수입의 줄</h3><p>두 번째 기운은 <b>'+plainGrp(cm.secondGrp)+'</b>입니다 — '+cm.sub.join(' · ')+'. 이 사주는 수입이 한 줄로만 들어오면 금방 지칩니다. 작게라도 두 번째 줄을 만드는 편이 오래 갑니다.</p>'+
     '<h3>일하는 방식</h3><p>'+(S.WORK_MODE[c.topGrp]||'역할이 분명할 때 가장 오래 갑니다.')+'</p>'+
@@ -989,7 +989,7 @@ function lovePages(){
     '<h3>사랑의 언어</h3><p>'+S.LOVE_LANG[R.dayEl]+'</p>'+
     '<h3>끌리는 사람</h3><p>'+S.LOVE_ATTRACT[R.dayEl]+'</p>'+
     '<h3>오래 가는 사람</h3><p>'+S.LOVE_FIT[R.dayEl]+'</p>'+
-    '<p>이 두 사람이 다를 수 있습니다. '+(married?'이 사주는 <b>끌림</b>과 <b>맞음</b>이 다를 수 있습니다. 이미 함께라면 오래 가는 쪽은 맞음입니다.':'이 사주는 <b>끌림</b>으로 시작해 <b>맞음</b>으로 결정해야 오래 갑니다.')+'</p>',{spread:true}));
+    '<p>'+(married?'이 사주는 <b>끌림</b>과 <b>맞음</b>이 다를 수 있습니다. 이미 함께라면 오래 가는 쪽은 맞음입니다.':'이 사주는 <b>끌림</b>으로 시작해 <b>맞음</b>으로 결정해야 오래 갑니다.')+'</p>',{spread:true}));
   push(page('12 / LOVE',secLabel('12','LOVE · 사랑 2')+'<h1>반복되는<br><span class="accent">장면</span></h1>'+
     '<p class="lead">'+(married?'마음이 반복해서 걸리는 자리는 취향이 아니라 구조입니다.':'연애 패턴은 취향이 아니라 구조입니다.')+' 이 사주는 나의 자리 '+brS(R.dBranch)+'에서 그 이유를 찾습니다.</p>'+
     '<p>'+brC(R.dBranch).love+'</p>'+

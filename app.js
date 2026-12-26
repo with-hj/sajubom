@@ -456,7 +456,7 @@ function setTrack(t){
 /* 생년월일 입력 전에도 보이는 가격: 테마 결제 이력이 있으면 차감가를 함께 안내 */
 function lifePriceHTML(credit){
   if(credit) return '<s>'+won(PRICE.lifeList)+'</s><b>'+won(PRICE.life)+'</b><span>테마 결제 '+won(PRICE.theme)+' 할인 적용</span>';
-  return '<s>'+won(PRICE.lifeList)+'</s><em>'+discountPct()+'%</em><b>'+won(PRICE.lifeSale)+'</b><span>1부 · 프리미엄 소장본 PDF</span>';
+  return '<s>'+won(PRICE.lifeList)+'</s><em>'+discountPct()+'%</em><b>'+won(PRICE.lifeSale)+'</b><span>인생사주 리포트 · A4 책자형 PDF</span>';
 }
 function markThemeCredit(){
   var old=document.getElementById('lrCreditNote');
@@ -971,6 +971,17 @@ function saveLastInput(inp){
     }));
   }catch(e){}
 }
+/* v99 · 넓은 표(5열 등)가 좁은 화면에서 챕터 밖으로 넘치지 않도록, 챕터 본문 표를 가로 스크롤 상자로 감싼다 */
+function wrapChTables(root){
+  if(!root||!root.querySelectorAll) return;
+  var tbls=root.querySelectorAll('.ch-bd table.tbl');
+  for(var i=0;i<tbls.length;i++){
+    var t=tbls[i], p=t.parentNode;
+    if(!p||(p.classList&&p.classList.contains('tbl-scroll'))) continue;
+    var w=document.createElement('div'); w.className='tbl-scroll';
+    p.insertBefore(w,t); w.appendChild(t);
+  }
+}
 function renderResult(R,input){
   saveLastInput(input);
   if(typeof rscrubHide==='function') rscrubHide();
@@ -1022,6 +1033,7 @@ function renderResult(R,input){
   h=h.replace(/(<b[^>]*>)?당신(<\/b>)?\s*님/g,function(m,a,b){ return (a||'')+'당신'+(b||''); });
   if(S.fixPost) h=S.fixPost(h);
   $('#resultView').innerHTML=h;
+  wrapChTables($('#resultView'));
   tidyText($('#resultView'));
   bindChapterUI(total);
   $$('[data-goto-pdf]').forEach(function(b){ b.addEventListener('click',function(){ setTrack('life'); }); });
@@ -1700,12 +1712,19 @@ var PW_HOOK={
 };
 /* ---------------- 테마 결제 → 인생사주 리포트 업셀 ---------------- */
 /* v78 · 결과 맨 아래 업셀 카드 : 지금 보고 있는 테마 이름을 그대로 부르고, 안내 금액은 실제 결제액과 맞춘다 */
+/* v99 · 테마를 결제하지 않은 잠금 상태에서는 실제 결제액(23,800원)으로 안내하고,
+   테마 결제를 마친 뒤에만 차액(16,900원) 업셀 문구를 보인다 */
 function rdMoreMarkup(T,locked){
   var tn=esc(T.name);
+  var credit=themeCredit();
   var h='<div class="panel" id="rdMore" style="margin-top:18px;text-align:center">';
   h+='<h3 style="font-size:17px">'+(locked?'한 장면이 아닌,<br>평생을 읽어보시겠어요':'여기까지가 '+tn+'의 결입니다')+'</h3>';
   /* v90 · 테마 안내(‘OO 풀이는 6,900원. 하지만’)와 하단 계산식 줄은 걷어내고, 더하는 금액과 정가를 크게 보인다 */
-  h+='<p class="ph up-copy">당신 인생의 봄날이 담긴<br>평생 이야기는 <b class="up-amt">'+won(PRICE.life)+'</b>만 더하면<br>인생사주 리포트로 받아보실 수 있습니다.</p>';
+  if(credit){
+    h+='<p class="ph up-copy">당신 인생의 봄날이 담긴<br>평생 이야기는 <b class="up-amt">'+won(PRICE.life)+'</b>만 더하면<br>인생사주 리포트로 받아보실 수 있습니다.</p>';
+  } else {
+    h+='<p class="ph up-copy">당신 인생의 봄날이 담긴<br>평생 이야기를 <b class="up-amt">'+won(PRICE.lifeSale)+'</b>에<br>인생사주 리포트로 받아보실 수 있습니다.</p>';
+  }
   h+='<p class="ph up-sum"><span class="up-label">정가</span> <s>'+won(PRICE.lifeList)+'</s> <span class="up-arrow">→</span> <b>'+won(PRICE.lifeSale)+'</b></p>';
   h+='<button type="button" class="btn btn-gold btn-block" data-goto-pdf>📜 인생사주 리포트 받아보기</button>';
   return h+'</div>';
@@ -1885,6 +1904,7 @@ function unlockReading(mode){
       var chs=window.__chapters||[]; var leadTxt=chs[idx]?chs[idx].lead:'';
       bd.className='ch-bd';
       bd.innerHTML=stripLeadDup(fulls[idx],leadTxt)||'<p class="hint">이 장은 준비 중입니다.</p>';
+      wrapChTables(bd);
       tidyText(bd);
       teaser.parentNode.replaceChild(bd,teaser);
     }

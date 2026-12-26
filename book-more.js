@@ -124,6 +124,7 @@ var SEUN_FIELD={
 /* ---------------- 9장 대운 ---------------- */
 function daeunIntro(){
   var R=B.R,c=B.c;
+  chapter('daeun','15','평생 대운','9구간 · 지나온 흐름은 한 장 요약');
   push(page('15 / DAEWOON',secLabel('15','DAEWOON · 평생 대운')+'<h1>10년마다 바뀌는<br><span class="accent">판의 방향</span></h1>'+
     '<p class="lead">인생에는 계절이 있습니다. 같은 사람도 어떤 10년에는 잘 자라고, 어떤 10년에는 뿌리를 내립니다. 이 장은 그 계절의 순서를 펼친 것입니다.</p>'+
     '<p>이 사주는 '+R.daeunSu+'세에 첫 10년 흐름을 시작으로 아홉 구간을 지납니다. 지금은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세</b> 구간, 그중 '+(R.age-R.daeun[R.curDaeun].from+1)+'년 차입니다. 지나온 구간은 다음 장에 한 페이지로 요약하고, 지금과 앞으로의 구간은 한 구간씩 세 쪽으로 자세히 펼칩니다.</p>'+
@@ -135,7 +136,6 @@ function daeunIntro(){
       h+='<tr><td class="k">'+d.from+'~'+d.to+'</td><td><span class="tw">'+gzP(d.idx%10,d.idx%12)+'</span></td><td><span class="tw">'+g+'</span></td><td>'+keep+'</td></tr>';});return h;})()+'</table>'+
     '<p>대운이 바뀌는 실제 변화는 <b>그 전후 2년</b>에 걸쳐 옵니다. 그래서 표의 나이는 “몇 살에 딱 바뀐다”기보다 “그 무렵부터 판이 달라진다”로 읽으세요.</p>'+
     callout('10년 흐름을 읽는 순서','<p>1. 지금 구간의 기운이 무엇을 뜻하는지 확인한다. 2. 그 기운이 내 사주에서 어떤 재료인지 본다. 3. 다음 구간의 재료를 미리 준비한다. 이 세 단계면 충분합니다.</p>'),{spread:true}));
-  chapter('daeun','15','평생 대운','9구간 · 지나온 흐름은 한 장 요약');
 }
 /* v98 · 지나온 10년 흐름은 한 페이지로 요약(Option B) — 과거 구간에 현재형 명령문이 남지 않게 */
 var PAST_LINE={
@@ -302,6 +302,7 @@ function riskYears(R,d){
 function seunIntro(){
   var R=B.R;
   var start=2027;
+  chapter('sewoon','16','향후 5년 세운','2027~2031');
   push(page('16 / SEWOON',secLabel('16','SEWOON · 향후 5년')+'<h1>2027~2031<br><span class="accent">다섯 해의 문</span></h1>'+
     '<p class="lead">한 해의 운(運)은 날씨입니다. 비가 오는 해에 씨를 뿌리면 씻겨 내려가고, 볕이 드는 해에 뿌리면 그해에 싹이 납니다. 같은 노력도 어느 날씨에 두느냐로 결과가 갈립니다.</p>'+
     '<table><tr><th>해</th><th>간지</th><th>십성</th><th>일지</th><th>한 줄</th></tr>'+
@@ -310,7 +311,6 @@ function seunIntro(){
       h+='<tr><td class="k">'+y+'</td><td>'+gzP(idx%10,idx%12)+'</td><td>'+g+'</td><td>'+tag+'</td><td style="font-size:12px">'+S.SEUN_KEY[g]+' — '+S.GOD_KEY[g]+'</td></tr>';}return h;})()+'</table>'+
     '<p>이 다섯 해는 지금 대운(<b>'+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b>)의 재료 위에서 읽어야 정확합니다. 다음 장부터 해마다 두 장씩 펼칩니다.</p>'+
     callout('5년을 쓰는 순서','<p>1년차는 <b>정리</b>, 2~3년차는 <b>실행</b>, 4~5년차는 <b>수확</b>입니다. 이 사주는 실행에 강하고 정리에 약하니, 첫 해를 정리에 쓰는 것이 전체 속도를 올립니다.</p>'),{spread:true}));
-  chapter('sewoon','16','향후 5년 세운','2027~2031');
 }
 /* 같은 오행이 두 해에 걸리면 같은 문장이 되풀이된다 — 두 번째부터는 다른 각도로 쓴다 */
 var SEUN_EL2=[

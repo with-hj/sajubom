@@ -426,6 +426,22 @@ mark.hl-key{
 @media (max-width:420px){ .lyr-r{display:block} .lyr-r .k{display:block;margin-bottom:2px} }
 .ch-bd .tbl{font-size:14px}
 .ch-bd .tbl th,.ch-bd .tbl td{padding:8px 5px}
+/* ---------- v99 · 넓은 표(5열 등)가 좁은 화면에서 챕터 밖으로 넘치지 않게 ---------- */
+.ch-bd .tbl-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 14px}
+.ch-bd .tbl-scroll > .tbl{margin:0}
+@media screen and (max-width:480px){
+  /* 임신운 1장 5열 표 — 360·375·390px에서 다섯 열이 한 화면에 들어오도록 압축 */
+  .ch-bd .tbl.tbl-5c{table-layout:fixed;width:100%;font-size:11.5px}
+  .ch-bd .tbl.tbl-5c th,.ch-bd .tbl.tbl-5c td{padding:6px 3px;vertical-align:top}
+  .ch-bd .tbl.tbl-5c th{font-size:10.5px;line-height:1.35;letter-spacing:0;white-space:normal}
+  .ch-bd .tbl.tbl-5c td{font-size:11.5px !important;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .ch-bd .tbl.tbl-5c th:nth-child(1),.ch-bd .tbl.tbl-5c td:nth-child(1){width:12%}
+  .ch-bd .tbl.tbl-5c th:nth-child(2),.ch-bd .tbl.tbl-5c td:nth-child(2){width:21%}
+  .ch-bd .tbl.tbl-5c th:nth-child(3),.ch-bd .tbl.tbl-5c td:nth-child(3){width:26%}
+  .ch-bd .tbl.tbl-5c th:nth-child(4),.ch-bd .tbl.tbl-5c td:nth-child(4){width:26%}
+  .ch-bd .tbl.tbl-5c th:nth-child(5),.ch-bd .tbl.tbl-5c td:nth-child(5){width:15%}
+  .ch-bd .tbl.tbl-5c td:first-child b{font-size:12px}
+}
 
 /* ---------- 12개월 흐름 : 달마다 한 장의 카드 ---------- */
 .rb-yr{
@@ -1280,19 +1296,20 @@ body.dr-open{overflow:hidden}
   background:#E7F1E2;color:#3E6B3A;border:1px solid rgba(110,150,105,.4)}
 /* 카카오 로그인 게이트 (결제 전) */
 .lg-gate .mpbox{width:min(92vw,390px);text-align:center}
+.lg-gate .mp-hd{align-items:center;padding-top:16px;padding-bottom:14px}
 .lg-gate .mp-bd{padding:22px 22px 18px}
 .lg-gate .g-k{width:46px;height:46px;margin:2px auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:#FEE500;border:1px solid #E5CF00;font-family:var(--serif);font-weight:800;font-size:14px;color:#3A2C1A}
-.lg-gate .g-t{margin:0 0 6px;font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.55;color:#2E2317;letter-spacing:-.01em}
+.lg-gate .g-t{margin:0 0 18px;font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.55;color:#2E2317;letter-spacing:-.01em}
 .lg-gate .g-t b{color:#A5482E}
-.lg-gate .g-s{margin:0 0 18px;font-size:14px;font-weight:700;line-height:1.6;color:#5C4630}
+.lg-gate .g-s{margin:-12px 0 18px;font-size:14px;font-weight:700;line-height:1.6;color:#5C4630}
+.lg-gate .g-s[hidden]{display:none}
 .lg-gate .g-s b{color:#A5482E}
 .lg-gate .g-kakao{display:block;width:100%;padding:13px 14px;border-radius:12px;border:1px solid #E5CF00;background:#FEE500;
   font-size:14px;font-weight:800;color:#3A2C1A}
 .lg-gate .g-kakao[disabled]{opacity:.55}
 .lg-gate .g-x{margin-top:9px;width:100%;padding:10px;border:0;background:transparent;font-size:12.5px;color:#8A7A63}
-.lg-gate .g-note{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:rgba(216,179,106,.14);
-  border:1px solid rgba(196,166,112,.4);font-size:11.5px;line-height:1.65;color:#7A5A1E;text-align:left}
+.lg-gate .g-note{margin:12px 0 0;padding:0;border:0;background:none;font-size:12px;line-height:1.6;color:#8A7A63;text-align:center}
 
 @media (prefers-reduced-motion:reduce){
   .drawer{transition:none}
