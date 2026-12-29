@@ -1234,6 +1234,8 @@ function plainPass(html){
     if(/[가-힣]/.test(inn)&&PROT_PAREN.test(inn.replace(/\s+/g,''))){ _prot.push(inn); return '(\ue000'+(_prot.length-1)+'\ue001)'; }
     return m;
   });
+  /* v105 · v105 목차의 단위 이름은 그대로 둔다 — ‘내 사주 원국’과 ‘네 기둥’ */
+  t=t.replace(/내 사주 원국/g,'\ue005').replace(/네 기둥/g,'\ue006');
   for(var pi=0;pi<PLAIN_PHRASES.length;pi++){ t=t.split(PLAIN_PHRASES[pi][0]).join(PLAIN_PHRASES[pi][1]); }
   for(var i=0;i<PLAIN_WORDS.length;i++){
     var w0=PLAIN_WORDS[i][0];
@@ -1294,6 +1296,7 @@ function plainPass(html){
   t=fixJosa(t);
   t=t.replace(/\(\ue000(\d+)\ue001\)/g,function(m,i){ return '('+_prot[+i]+')'; });
   t=t.replace(/\ue002(\d+)\ue003/g,function(m,i){ return _raw[+i]; });
+  t=t.replace(/\ue005/g,'내 사주 원국').replace(/\ue006/g,'네 기둥');
   return t;
 }
 /* 받침에 맞춰 조사를 고친다 — 글자(한자) 표기나 굵은 글씨 태그 뒤에서도
