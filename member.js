@@ -30,7 +30,7 @@ function toast(txt){
   try{
     var el=document.createElement('div');
     el.textContent=txt;
-    el.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:400;max-width:86vw;padding:10px 16px;border-radius:12px;background:#1F3A5F;color:#FFFFFF;font-size:12.5px;line-height:1.5;box-shadow:0 8px 22px rgba(0,0,0,.25);text-align:center';
+    el.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:400;max-width:86vw;padding:10px 16px;border-radius:12px;background:#3A2C1A;color:#FCF8EE;font-size:12.5px;line-height:1.5;box-shadow:0 8px 22px rgba(0,0,0,.25);text-align:center';
     document.body.appendChild(el);
     setTimeout(function(){ try{ el.parentNode.removeChild(el); }catch(e){} }, 2200);
   }catch(e){}
@@ -70,7 +70,7 @@ function accountHTML(){
     var ch=String(nm).slice(0,1);
     return '<div class="mp-acct">'+
       '<span class="av" aria-hidden="true">'+esc(ch)+'</span>'+
-      '<span class="who"><b>'+esc(nm)+' <span style="font-size:10px;color:#1F3A5F;font-weight:600">카카오</span></b>'+
+      '<span class="who"><b>'+esc(nm)+' <span style="font-size:10px;color:#9A7B3E;font-weight:600">카카오</span></b>'+
       '<span>'+esc(m.email||'이메일 없음')+'</span></span>'+
       '<button type="button" class="auth-btn ghost" data-mp-logout>로그아웃</button>'+
     '</div>';

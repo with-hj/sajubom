@@ -108,7 +108,7 @@
 /* v98 · 형광펜은 문단 전체가 아니라 ‘한 핵심 구절’에만 — 인라인 mark라 줄이 바뀌어도
    줄마다 같은 높이로 이어지고, iOS Safari에서 첫 줄만 빠지거나 노란 블록으로 찢기지 않는다 */
 mark.hl-key{
-  background:#E4EBF4;
+  background:#F8ECA6;
   color:inherit;font-weight:800;padding:.02em .22em;margin:0 -.04em;border-radius:2px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
@@ -601,7 +601,7 @@ mark.hl-key{
 .pg ol li:before{color:#1F3A5F}
 .callout{background:#FBF3E4;border:1px solid #E6DDD0;border-left:3px solid #1F3A5F;border-radius:0 8px 8px 0}
 .callout .ct{color:#1F3A5F}
-mark.hl-key{background:#E4EBF4}
+mark.hl-key{background:#F8ECA6}
 .pg .lyr{background:#fff;border:1px solid #E6DDD0}
 .pg .lyr-h{color:#1F3A5F}
 .pg .lyr-r{border-top-color:#E6DDD0}

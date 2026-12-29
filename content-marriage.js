@@ -284,8 +284,8 @@ function wd4(R,c,input,name){
     var t='';
     for(var i=0;i<R.daeun.length;i++){
       var d=R.daeun[i], g=S.tenGod(R.dStem,d.idx%10), grp=S.GOD_GROUP[g], cur=(i===R.curDaeun);
-      var mark=(grp===star)?'<b style="color:#1F3A5F">배우자성</b> ':'';
-      t+='<tr'+(cur?' style="background:#EEF2F7"':'')+'><td><b>'+d.from+'~'+d.to+'</b>'+(cur?' <span style="font-size:10.5px;color:#1F3A5F">지금</span>':'')+'</td><td>'+gzP(d.idx%10,d.idx%12)+'</td><td>'+mark+g+'</td><td style="font-size:12.5px;line-height:1.65;color:#5E5852">'+window.CYV.dline(mar?'couple':'wedding',g,d)+'</td></tr>';
+      var mark=(grp===star)?'<b style="color:#c94228">배우자성</b> ':'';
+      t+='<tr'+(cur?' style="background:#f3ecdd"':'')+'><td><b>'+d.from+'~'+d.to+'</b>'+(cur?' <span style="font-size:10.5px;color:#c94228">지금</span>':'')+'</td><td>'+gzP(d.idx%10,d.idx%12)+'</td><td>'+mark+g+'</td><td style="font-size:12.5px;line-height:1.65;color:#5a5145">'+window.CYV.dline(mar?'couple':'wedding',g,d)+'</td></tr>';
     }
     return t;
   })()+'</table>';
@@ -508,7 +508,7 @@ function cp9(R,c,input,name){
   }
   var c2=pc.c;
   var j1=c.grp['재성'], j2=c2.grp['재성'], g1=c.grp['관성'], g2=c2.grp['관성'], i1=c.grp['인성'], i2=c2.grp['인성'], s1=c.grp['식상'], s2=c2.grp['식상'];
-  function hd(R,k){ var n=S.hid(R,k); return n?' <span style="font-size:11px;color:#8F867A">(숨 '+n+')</span>':''; }
+  function hd(R,k){ var n=S.hid(R,k); return n?' <span style="font-size:11px;color:#7d7364">(숨 '+n+')</span>':''; }
   h+='<p>두 사람이 부딪히는 이유는 마음이 달라서가 아니라 <b>돈을 다루는 기준, 일을 대하는 태도, 가족을 보는 눈</b>이 다르기 때문입니다. 세 기준을 나란히 놓았습니다. 겉 개수 옆의 (숨 n)은 품고 있는 기운에 숨어 있는 수입니다.</p>';
   h+='<table class="tbl"><tr><th>기준</th><th>이 사주</th><th>상대</th><th>궁합의 결</th></tr>';
   h+='<tr><td><b>돈</b></td><td>'+j1+'개'+hd(R,'재성')+'</td><td>'+j2+'개'+hd(pc.R,'재성')+'</td><td style="font-size:13px">'+(j1>=2&&j2>=2?'둘 다 돈을 챙기는 힘이 있어 살림이 커집니다. 다만 둘 다 기준이 세서 큰 지출은 반드시 함께 정해야 합니다.':(j1>=2||j2>=2?'한쪽이 챙기고 한쪽이 쓰는 구조입니다. 챙기는 쪽이 참으면 결국 지칩니다. 쓰는 쪽이 고정 지출 하나를 맡으면 균형이 잡힙니다.':'둘 다 큰 돈을 벌이는 데는 약하니, 저축·적금을 자동으로 빠져나가게 만드는 쪽이 맞습니다.'))+'</td></tr>';

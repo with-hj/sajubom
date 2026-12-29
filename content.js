@@ -29,7 +29,7 @@ function n2(n){return n<10?'0'+n:''+n;}
 /* 60갑자 한 벌을 읽기 쉬운 한글(한자)로 — 정미(丁未) */
 function gz(ix){var s=ix%10,b=ix%12;return S.STEM_KO[s]+S.BR_KO[b]+'('+S.STEM_HAN[s]+S.BR_HAN[b]+')';}
 function gzP(st,br){var s=st%10,b=br%12;return S.STEM_KO[s]+S.BR_KO[b]+'('+S.STEM_HAN[s]+S.BR_HAN[b]+')';}
-function gzS(ix){var s=ix%10,b=ix%12;return '<b>'+S.STEM_KO[s]+S.BR_KO[b]+'</b> <span style="font-size:11.5px;color:#8F867A">'+S.STEM_HAN[s]+S.BR_HAN[b]+'</span>';}
+function gzS(ix){var s=ix%10,b=ix%12;return '<b>'+S.STEM_KO[s]+S.BR_KO[b]+'</b> <span style="font-size:11.5px;color:#7d7364">'+S.STEM_HAN[s]+S.BR_HAN[b]+'</span>';}
 function ctx(input){return (input&&input.ctx)||{};}
 function marryOf(input){return ctx(input).marry||'unknown';}
 function kidOf(input){return ctx(input).kid||'unknown';}
@@ -48,15 +48,15 @@ function pillars(R){
   for(var i=0;i<4;i++) h+='<th style="text-align:center">'+cols[i][0]+'</th>';
   h+='</tr><tr><th>천간</th>';
   for(var j=0;j<4;j++){ var ix=cols[j][1];
-    h+='<td style="text-align:center">'+(ix==null?'<span style="color:#B3AAA0">—</span>':'<b style="color:'+S.EL_COLOR[S.STEM_EL[ix%10]]+';font-size:17px">'+S.STEM_HAN[ix%10]+'</b> <span style="font-size:12px;color:#8F867A">'+S.STEM_KO[ix%10]+'</span>')+'</td>';
+    h+='<td style="text-align:center">'+(ix==null?'<span style="color:#a99">—</span>':'<b style="color:'+S.EL_COLOR[S.STEM_EL[ix%10]]+';font-size:17px">'+S.STEM_HAN[ix%10]+'</b> <span style="font-size:12px;color:#7d7364">'+S.STEM_KO[ix%10]+'</span>')+'</td>';
   }
   h+='</tr><tr><th>지지</th>';
   for(var k=0;k<4;k++){ var iy=cols[k][1];
-    h+='<td style="text-align:center">'+(iy==null?'<span style="color:#B3AAA0">—</span>':'<b style="color:'+S.EL_COLOR[S.BR_EL[iy%12]]+';font-size:17px">'+S.BR_HAN[iy%12]+'</b> <span style="font-size:12px;color:#8F867A">'+S.BR_KO[iy%12]+'</span>')+'</td>';
+    h+='<td style="text-align:center">'+(iy==null?'<span style="color:#a99">—</span>':'<b style="color:'+S.EL_COLOR[S.BR_EL[iy%12]]+';font-size:17px">'+S.BR_HAN[iy%12]+'</b> <span style="font-size:12px;color:#7d7364">'+S.BR_KO[iy%12]+'</span>')+'</td>';
   }
   h+='</tr><tr><th>십성</th>';
   for(var m=0;m<4;m++){ var iz=cols[m][1];
-    h+='<td style="text-align:center;font-size:12.5px;color:#5E5852">'+(iz==null?'—':(m===2?'<b>일간</b>':S.tenGod(R.dStem,iz%10)))+'</td>';
+    h+='<td style="text-align:center;font-size:12.5px;color:#4a4238">'+(iz==null?'—':(m===2?'<b>일간</b>':S.tenGod(R.dStem,iz%10)))+'</td>';
   }
   return h+'</tr></table>';
 }
@@ -73,7 +73,7 @@ function godTable(c){
   var hid=(c.hid&&c.hid.grp)||null;
   var h='<table class="tbl"><tr><th>묶음</th><th>겉</th><th>숨은</th><th>담당</th></tr>';
   for(var i=0;i<5;i++){ var k=order[i], hn=hid?(hid[k]||0):0;
-    h+='<tr><td><b>'+k+'</b></td><td>'+c.grp[k]+'</td><td>'+(hn?'<b>'+hn+'</b>':'0')+'</td><td style="font-size:13px;color:#5E5852">'+role[k]+'</td></tr>';
+    h+='<tr><td><b>'+k+'</b></td><td>'+c.grp[k]+'</td><td>'+(hn?'<b>'+hn+'</b>':'0')+'</td><td style="font-size:13px;color:#5a5145">'+role[k]+'</td></tr>';
   }
   return h+'</table>';
 }
@@ -83,7 +83,7 @@ function seunTable(R,c,n){
     var sn=R.seun[i], s=sn.idx%10,b=sn.idx%12,g=S.tenGod(R.dStem,s);
     var diff=S.mod(b-R.dBranch,12);
     var tag=(diff===6?'충':(diff===0?'동일':((diff===4||diff===8)?'합':'무난')));
-    h+='<tr><td><b>'+sn.year+'</b></td><td>'+gz(sn.idx)+'</td><td>'+g+' <span style="font-size:11px;color:#8F867A">'+tag+'</span></td><td style="font-size:13px;line-height:1.7">'+(S.SEUN_DEEP[g]||'')+'</td></tr>';
+    h+='<tr><td><b>'+sn.year+'</b></td><td>'+gz(sn.idx)+'</td><td>'+g+' <span style="font-size:11px;color:#8a7f6d">'+tag+'</span></td><td style="font-size:13px;line-height:1.7">'+(S.SEUN_DEEP[g]||'')+'</td></tr>';
   }
   return h+'</table>';
 }
@@ -92,7 +92,7 @@ function daeunTable(R,c){
   var h='<table class="tbl"><tr><th>나이</th><th>간지</th><th>십성</th><th>10년의 결</th></tr>';
   for(var i=0;i<R.daeun.length;i++){
     var d=R.daeun[i], g=S.tenGod(R.dStem,d.idx%10), cur=(i===R.curDaeun);
-    h+='<tr'+(cur?' style="background:#EEF2F7"':'')+'><td><b>'+d.from+'~'+d.to+'</b>'+(cur?' <span style="font-size:10.5px;color:#1F3A5F">지금</span>':'')+'</td><td>'+gz(d.idx)+'</td><td>'+g+'</td><td style="font-size:12.5px;line-height:1.65;color:#5E5852">'+(S.GOD_DAEUN[g]||'')+'</td></tr>';
+    h+='<tr'+(cur?' style="background:#f3ecdd"':'')+'><td><b>'+d.from+'~'+d.to+'</b>'+(cur?' <span style="font-size:10.5px;color:#c94228">지금</span>':'')+'</td><td>'+gz(d.idx)+'</td><td>'+g+'</td><td style="font-size:12.5px;line-height:1.65;color:#5a5145">'+(S.GOD_DAEUN[g]||'')+'</td></tr>';
   }
   return h+'</table>';
 }
@@ -153,10 +153,10 @@ function partnerChart(input){ return S.partnerChart(input); }
 function pillarDetail(R){
   var d=S.deep(R), h='<table class="tbl"><tr><th>기둥</th><th>천간</th><th>지지</th><th>십이운성</th><th>지장간</th></tr>';
   d.pillars.forEach(function(p){
-    if(p.ix==null){ h+='<tr><td><b>'+p.pos+'</b></td><td colspan="4" style="color:#8F867A">시간 미상</td></tr>'; return; }
-    h+='<tr><td><b>'+p.pos+'</b><br><span style="font-size:11px;color:#8F867A">'+p.range.split(' ·')[0]+'</span></td>'+
-      '<td style="text-align:center"><b>'+S.STEM_KO[p.stem]+'</b><span style="font-size:10.5px;color:#8F867A">('+S.STEM_HAN[p.stem]+')</span><br><span style="font-size:11.5px;color:#5E5852">'+(p.key==='day'?'일간':p.sGod)+'</span></td>'+
-      '<td style="text-align:center"><b>'+S.BR_KO[p.branch]+'</b><span style="font-size:10.5px;color:#8F867A">('+S.BR_HAN[p.branch]+')</span><br><span style="font-size:11.5px;color:#5E5852">'+p.bGod+'</span></td>'+
+    if(p.ix==null){ h+='<tr><td><b>'+p.pos+'</b></td><td colspan="4" style="color:#8a7f6d">시간 미상</td></tr>'; return; }
+    h+='<tr><td><b>'+p.pos+'</b><br><span style="font-size:11px;color:#8a7f6d">'+p.range.split(' ·')[0]+'</span></td>'+
+      '<td style="text-align:center"><b>'+S.STEM_KO[p.stem]+'</b><span style="font-size:10.5px;color:#8a7f6d">('+S.STEM_HAN[p.stem]+')</span><br><span style="font-size:11.5px;color:#5a5145">'+(p.key==='day'?'일간':p.sGod)+'</span></td>'+
+      '<td style="text-align:center"><b>'+S.BR_KO[p.branch]+'</b><span style="font-size:10.5px;color:#8a7f6d">('+S.BR_HAN[p.branch]+')</span><br><span style="font-size:11.5px;color:#5a5145">'+p.bGod+'</span></td>'+
       '<td style="text-align:center;font-size:12.5px">'+p.stage+'</td>'+
       '<td style="font-size:11.5px;line-height:1.6">'+p.hidden.map(function(x){return S.STEM_KO[x.stem]+'('+x.god+')';}).join(' · ')+'</td></tr>';
   });

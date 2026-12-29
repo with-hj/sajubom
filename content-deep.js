@@ -332,7 +332,7 @@ function chAct(R,c,input,name){
   var h='<p>'+(vt?vt.open:'읽은 것을 오래 기억하는 방법은 하나뿐입니다. <b>몸에 순서를 새기는 것</b>이에요. 아래는 이 사주가 실제로 해볼 만한 네 주의 순서입니다. 한 주에 하나면 충분하고, 건너뛰어도 괜찮습니다.')+'</p>';
   h+='<table class="tbl"><tr><th>주</th><th>할 일</th><th>왜</th></tr>';
   for(var i=0;i<plan.length;i++){
-    h+='<tr><td><b>'+plan[i][0]+'</b></td><td style="font-size:14px">'+plan[i][1]+'</td><td style="font-size:13px;color:#5E5852">'+plan[i][2]+'</td></tr>';
+    h+='<tr><td><b>'+plan[i][0]+'</b></td><td style="font-size:14px">'+plan[i][1]+'</td><td style="font-size:13px;color:#5a5145">'+plan[i][2]+'</td></tr>';
   }
   h+='</table>';
   h+='<p>'+focusOf(input).act+'</p>';

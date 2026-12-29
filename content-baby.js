@@ -243,7 +243,7 @@ function pg1(R,c,input,name){
   h+='<p>아이가 들어오는 문은 <b>'+starName(input)+'</b>이 한 해의 기운으로 서는 때입니다. '+(info.length
     ? '앞으로 6년 중 <b>'+info.map(function(o){return o.y+'년';}).join(', ')+'</b>이 그 문에 해당합니다.'
     : '앞으로 6년에는 자녀의 문이 뚜렷하게 서지 않습니다. 이때는 해보다 <b>몸과 생활의 조건</b>이 중요합니다.')+'</p>';
-  h+='<p style="font-size:13px;color:#8F867A">참고 — 전통 명리에서 자녀의 기운은 <b>남성은 관성, 여성은 식상</b>으로 봅니다. 그래서 부부가 각자 사주를 넣으면 “아이가 들어오는 해”가 서로 다르게 나올 수 있습니다. 두 사람 중 한쪽의 문만 열려도 아이는 옵니다.</p>';
+  h+='<p style="font-size:13px;color:#7a7263">참고 — 전통 명리에서 자녀의 기운은 <b>남성은 관성, 여성은 식상</b>으로 봅니다. 그래서 부부가 각자 사주를 넣으면 “아이가 들어오는 해”가 서로 다르게 나올 수 있습니다. 두 사람 중 한쪽의 문만 열려도 아이는 옵니다.</p>';
   var rl1=rolesOf(input);
   /* v99 · 5열 표는 좁은 화면에서 챕터 밖으로 넘치지 않게 압축 배치(.tbl-5c) */
   h+='<table class="tbl tbl-5c"><tr><th>해</th><th>띠 · 글자</th><th>'+rl1.me+'에게 열리는 운</th><th>'+rl1.other+'에게 열리는 운</th><th>문</th></tr>';
@@ -253,7 +253,7 @@ function pg1(R,c,input,name){
     var mL=FORTUNE_TITLE[r.grp];
     var dTxt='—';
     if(pc){ var dr=S.yearRead(pc.R,y); dTxt=FORTUNE_TITLE[dr.grp]; }
-    h+='<tr><td><b>'+y+'</b></td><td>'+x.animal+'띠 · '+x.gz+'</td><td style="font-size:12px">'+mL+'</td><td style="font-size:12px">'+dTxt+'</td><td style="font-size:12px">'+(isStar?'<b style="color:#1F3A5F">문이 열리는 해</b>':'준비의 해')+'</td></tr>';
+    h+='<tr><td><b>'+y+'</b></td><td>'+x.animal+'띠 · '+x.gz+'</td><td style="font-size:12px">'+mL+'</td><td style="font-size:12px">'+dTxt+'</td><td style="font-size:12px">'+(isStar?'<b style="color:#c94228">문이 열리는 해</b>':'준비의 해')+'</td></tr>';
   }
   h+='</table>';
   h+='<p>'+(info.length?info.map(function(o){var x=childYearInfo(o.y);return '<b>'+o.y+'년 '+x.gz+' '+x.animal+'띠</b>';}).join('과 ')+(info.length>1?' 중 어느 해에 아이가 들어오느냐에 따라 ':(info.length===1?'에 아이가 들어오면 ':''))+'<b>아이의 기질도, 부모와의 인연도, 부모에게 열리는 운도</b> 달라집니다. 그래서 아래에서 해마다 따로 풀어드립니다.':'이 사주는 해가 문을 열 때까지 몸과 생활의 기반을 먼저 세워두는 쪽이 맞습니다.')+'</p>';

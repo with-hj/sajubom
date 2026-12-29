@@ -89,7 +89,7 @@ function years(R,tab,n){
     var diff=S.mod(b-R.dBranch,12);
     var tag=(diff===6?'충':(diff===0?'동일':((diff===4||diff===8)?'합':'무난')));
     var line=String(T[grp]||'').replace(/\{y\}/g,sn.year);
-    h+='<tr><td><b>'+sn.year+'</b></td><td>'+gz(s,b)+'</td><td>'+g+' <span style="font-size:11px;color:#8F867A">'+tag+'</span></td>'+
+    h+='<tr><td><b>'+sn.year+'</b></td><td>'+gz(s,b)+'</td><td>'+g+' <span style="font-size:11px;color:#857a68">'+tag+'</span></td>'+
        '<td style="font-size:13px;line-height:1.7">'+line+'</td></tr>';
   }
   return h+'</table>';
@@ -108,10 +108,10 @@ function gods(c,tab){
   var h='<table class="tbl"><tr><th>묶음</th><th>겉</th><th>숨은</th><th>담당</th></tr>';
   for(var i=0;i<5;i++){
     var k=order[i], hn=hid?(hid[k]||0):0;
-    h+='<tr><td><b>'+k+'</b></td><td>'+c.grp[k]+'</td><td>'+(hn?'<b>'+hn+'</b>':'0')+'</td><td style="font-size:13px;color:#5E5852">'+T[k]+'</td></tr>';
+    h+='<tr><td><b>'+k+'</b></td><td>'+c.grp[k]+'</td><td>'+(hn?'<b>'+hn+'</b>':'0')+'</td><td style="font-size:13px;color:#5a5145">'+T[k]+'</td></tr>';
   }
   h+='</table>';
-  h+='<p style="font-size:12px;color:#8F867A;line-height:1.65">겉은 위 글자와 아래 글자 본기, 숨은은 아래 글자 속에 품고 있는 기운(중기·여기)에서 센 수입니다. 겉이 0이어도 숨은 수가 있으면 그 기운은 사주 안에 뿌리를 내리고 있습니다.</p>';
+  h+='<p style="font-size:12px;color:#7a6f5f;line-height:1.65">겉은 위 글자와 아래 글자 본기, 숨은은 아래 글자 속에 품고 있는 기운(중기·여기)에서 센 수입니다. 겉이 0이어도 숨은 수가 있으면 그 기운은 사주 안에 뿌리를 내리고 있습니다.</p>';
   return h;
 }
 /* 10년 흐름 — 표의 마지막 칸과 문단 속 한 줄을 탭의 말로 쓴다.
@@ -180,9 +180,9 @@ function daeuns(R,tab){
   var h='<table class="tbl"><tr><th>나이</th><th>글자</th><th>기운의 결</th><th>10년의 결</th></tr>';
   for(var i=0;i<R.daeun.length;i++){
     var d=R.daeun[i], g=S.tenGod(R.dStem,d.idx%10), cur=(i===R.curDaeun);
-    h+='<tr'+(cur?' style="background:#EEF2F7"':'')+'><td><b>'+d.from+'~'+d.to+'</b>'+(cur?' <span style="font-size:10.5px;color:#1F3A5F">지금</span>':'')+'</td>'+
+    h+='<tr'+(cur?' style="background:#f3ecdd"':'')+'><td><b>'+d.from+'~'+d.to+'</b>'+(cur?' <span style="font-size:10.5px;color:#c94228">지금</span>':'')+'</td>'+
        '<td>'+gz(d.idx%10,d.idx%12)+'</td><td>'+g+'</td>'+
-       '<td style="font-size:12.5px;line-height:1.65;color:#5E5852">'+dline(tab,g,d)+'</td></tr>';
+       '<td style="font-size:12.5px;line-height:1.65;color:#5a5145">'+dline(tab,g,d)+'</td></tr>';
   }
   return h+'</table>';
 }
