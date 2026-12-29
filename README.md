@@ -21,7 +21,6 @@
   - `functions/verify-and-save-order` — 포트원 V2로 결제 검증 → 주문 저장 → 다시 보기 링크 메일(Resend)
   - `functions/admin-orders` — 관리자 비밀번호로 주문 목록·매출 요약·상태 변경
   - `functions/get-order` — 주문번호 + 토큰으로 리포트 다시 보기
-- `SETUP_FOR_BUYER.md` — 구매자용 1~4단계 세팅 매뉴얼
 
 ## 화면 구조
 

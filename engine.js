@@ -127,9 +127,13 @@ function lYearDays(y){
 /* 음력 → 양력 */
 function lunarToSolar(ly,lm,ld,isLeap){
   if(ly<1900||ly>2099) return null;
+  if(lm<1||lm>12) return null;
   var offset=0,i;
   for(i=1900;i<ly;i++) offset+=lYearDays(i);
   var leap=lLeapMonth(ly), leapUsed=false;
+  /* v103 · 그 해에 윤달이 없는 달을 ‘윤달’로 골랐을 때 조용히 평달로 계산하던 버그 수정 —
+     이제 null을 돌려 화면의 안내 문구(‘그 달이 없거나 윤달이 아닐 수 있어요’)가 실제로 뜬다 */
+  if(isLeap&&leap!==lm) return null;
   for(i=1;i<lm;i++){
     offset+=lMonthDays(ly,i);
     if(leap===i) offset+=lLeapDays(ly);
@@ -177,22 +181,52 @@ function tenGod(dayStem,otherStem){
   return '비견';
 }
 
+/* ---------- 대한민국 표준시 · 서머타임 이력 (v103) ----------
+   · 1954-03-21 ~ 1961-08-09: 표준시가 UTC+8:30 이었다(그 전후는 UTC+9:00).
+     기준 경도도 135°E가 아니라 127.5°E라 경도 보정과 따로 +30분을 더해준다.
+   · 서머타임(시계를 1시간 앞당김) 시행 기간 — 이 기간 출생자는 시계 시각에서 60분을 뺀다.
+     공식 시행일(그해 첫날 00:00 ~ 마지막 날 24:00) 기준. */
+var KST_8530=[19540321,19610809];
+var DST_RANGES=[
+  [19480601,19480912],[19490403,19490910],[19500401,19500909],[19510506,19510908],
+  [19550505,19550908],[19560520,19560929],[19570505,19570921],[19580504,19580920],
+  [19590503,19590919],[19600501,19600917],[19870510,19871003],[19880508,19881008]
+];
+function kstHistory(y,m,d){
+  var key=y*10000+m*100+d, adj=0, tags=[];
+  if(key>=KST_8530[0]&&key<=KST_8530[1]){ adj+=30; tags.push('표준시 UTC+8:30'); }
+  for(var i=0;i<DST_RANGES.length;i++){
+    if(key>=DST_RANGES[i][0]&&key<=DST_RANGES[i][1]){ adj-=60; tags.push('서머타임'); break; }
+  }
+  return {adj:adj, dst:tags.indexOf('서머타임')>=0, std:key>=KST_8530[0]&&key<=KST_8530[1], label:tags.join(' · ')};
+}
+
 /* ---------- 사주 계산 ---------- */
 function computeSaju(input){
   var y=input.y, m=input.m, d=input.d;
-  /* 진태양시(지방 평균태양시) 보정 — 출생 지역 경도 차이를 분 단위로 반영 */
+  /* 진태양시(지방 평균태양시) 보정 — 출생 지역 경도 차이를 분 단위로 반영.
+     v103 · 표준시 이력(UTC+8:30)·서머타임 보정을 함께 더한다. */
   var tsoff=(input.tsoff||0);
   var bY=y, bM=m, bD=d, dayShift=0;
-  var hClock=input.hasTime?(input.hourIndex*2+0.5):12;
-  var hTrue=hClock;
-  if(input.hasTime&&tsoff){
-    var tMin=Math.round((hClock*60+tsoff)*10)/10;
-    if(tMin<0){ tMin+=1440; dayShift=-1; }
-    else if(tMin>=1440){ tMin-=1440; dayShift=1; }
-    hTrue=tMin/60;
-    if(dayShift){ var adjD=fromJdn(jdn(y,m,d)+dayShift); bY=adjD.y; bM=adjD.m; bD=adjD.d; }
+  /* v103 · 분 단위 시각(hourExact, 한국 표준시 기준 소수 시각)이 오면 그 값을, 없으면 2시간 구간의 중앙값을 쓴다 */
+  var hClock=input.hasTime?(input.hourExact!=null?(input.hourExact*1):(input.hourIndex*2+0.5)):12;
+  var hist=kstHistory(y,m,d);
+  var hTrue=hClock, crossed=false;
+  if(input.hasTime){
+    var effOff=tsoff+hist.adj;
+    if(effOff){
+      var tMin=Math.round((hClock*60+effOff)*10)/10;
+      if(tMin<0){ tMin+=1440; crossed=true; }
+      else if(tMin>=1440){ tMin-=1440; crossed=true; }
+      hTrue=tMin/60;
+    }
+    /* v103 · 일주는 ‘한국 표준시의 생일 날짜’로 정한다(자정 기준 · 조자시).
+       진태양시 보정으로 시각이 자정을 넘어가도 일주(날짜)를 전날·다음날로 밀지 않는다.
+       → 1990-01-10 00:40 서울: 을해(乙亥)일 병자(丙子)시 (전에는 갑술일 갑자시로 밀렸다)
+       → 1990-01-10 23:40 서울: 을해(乙亥)일 병자(丙子)시 (야자시도 당일 일주) */
   }
-  var birthJd=jdKST(bY,bM,bD, hTrue);
+  /* 절기 경계 판정은 실제 시각(표준시 이력 반영)으로 한다 */
+  var birthJd=jdKST(y,m,d,hClock)+(input.hasTime?hist.adj:0)/60/24;
   var evs=termEvents(y-1).concat(termEvents(y),termEvents(y+1));
   evs.sort(function(a,b){return a.jd-b.jd;});
 
@@ -262,7 +296,8 @@ function computeSaju(input){
 
   return {
     y:y,m:m,d:d, hasTime:input.hasTime,
-    bY:bY,bM:bM,bD:bD, solarAdj:(input.hasTime&&tsoff)?{off:tsoff,from:hClock,to:hTrue,dayShift:dayShift,region:input.regionName||''}:null,
+    bY:bY,bM:bM,bD:bD, hourExact:input.hourExact!=null?input.hourExact:null,
+    solarAdj:(input.hasTime&&(tsoff||hist.adj))?{off:tsoff,hist:hist.adj,label:hist.label,from:hClock,to:hTrue,dayShift:0,crossed:crossed,region:input.regionName||''}:null,
     sajuYear:sajuYear, yIdx:yIdx, mIdx:mIdx, dIdx:dIdx, hIdxP:hIdxP,
     dStem:dStem, dBranch:dBranch,
     count:count, pct:pct, total:total, strength:strength,
@@ -999,9 +1034,16 @@ function chartCtx(R){
   return ctx;
 }
 
-function hasJong(s){var c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&((c-0xAC00)%28)!==0;}
+/* v103 · ‘수(水)’처럼 한자 괄호로 끝나는 표기는 괄호 앞 한글 음절의 받침을 본다 */
+function josaBase(s){
+  s=String(s==null?'':s).replace(/\s+$/,'');
+  var m=/\(([^()]{1,8})\)$/.exec(s);
+  if(m) s=s.slice(0,m.index).replace(/\s+$/,'');
+  return s;
+}
+function hasJong(s){ s=josaBase(s); if(!s) return false; var c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&((c-0xAC00)%28)!==0;}
 function josaP(s,pair){return hasJong(s)?pair[0]:pair[1];}
-function josaRo(s){s=String(s==null?'':s);var c=s.charCodeAt(s.length-1);var h=c>=0xAC00&&c<=0xD7A3;var r=h&&((c-0xAC00)%28)===8;return s+((h&&!r&&((c-0xAC00)%28)!==0)?'으로':'로');}
+function josaRo(s){s=String(s==null?'':s);var base=josaBase(s);var c=base.length?base.charCodeAt(base.length-1):0;var h=c>=0xAC00&&c<=0xD7A3;var r=h&&((c-0xAC00)%28)===8;return s+((h&&!r&&((c-0xAC00)%28)!==0)?'으로':'로');}
 function eko(i){return EL_KO[i]+'('+EL_HAN[i]+')';}
 function tagEl(i){return '<b style="color:'+elColor(i)+'">'+eko(i)+'</b>';}
 

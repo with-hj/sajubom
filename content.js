@@ -35,6 +35,11 @@ function marryOf(input){return ctx(input).marry||'unknown';}
 function kidOf(input){return ctx(input).kid||'unknown';}
 function noKids(input){var k=kidOf(input);return k==='none'||k==='plan'||k==='unknown';}
 function singleOf(input){return marryOf(input)==='single';}
+/* v103 · 입력 상태 분기 — 기혼/쉬는 중/자녀 계획 중을 문구에 반영한다 */
+function marriedOf(input){return marryOf(input)==='married';}
+function datingOf(input){return marryOf(input)==='dating';}
+function restOf(input){return ctx(input).stage==='rest';}
+function planKidOf(input){return kidOf(input)==='plan';}
 
 /* ---------- 원국 표 ---------- */
 function pillars(R){
@@ -206,7 +211,7 @@ function luckMonths(R,n){
 
 /* helpers를 다른 파일에서도 쓰도록 노출 */
 window.CH={P:P,H:H,UL:UL,K:K,hl:hl,posW:posW,elB:elB,stemB:stemB,brB:brB,bj:bj,sj:sj,bp:bp,sp:sp,n2:n2,ctx:ctx,marryOf:marryOf,
-  kidOf:kidOf,noKids:noKids,singleOf:singleOf,pillars:pillars,elMeter:elMeter,godTable:godTable,
+  kidOf:kidOf,noKids:noKids,singleOf:singleOf,marriedOf:marriedOf,datingOf:datingOf,restOf:restOf,planKidOf:planKidOf,pillars:pillars,elMeter:elMeter,godTable:godTable,
   seunTable:seunTable,monthsBlock:monthsBlock,daeunTable:daeunTable,gaewunBlock:gaewunBlock,
   riskyMonths:riskyMonths,riskyMonthsText:riskyMonthsText,elCount:elCount,yearOfStar:yearOfStar,
   partnerChart:partnerChart,pillarDetail:pillarDetail,facts:facts,relBrief:relBrief,luckYears:luckYears,luckMonths:luckMonths,gz:gz,gzP:gzP,gzS:gzS,S:S};

@@ -26,7 +26,9 @@ function hid(R,grp){ return (S.hid&&R)?S.hid(R,grp):0; }
 function hidWhere(R,grp){ return (S.hidWhere&&R)?S.hidWhere(R,grp):''; }
 
 var STAGE12=['장생','목욕','관대','임관','제왕','쇠','병','사','묘','절','태','양'];
-var STAGE_START=[11,5,2,9,2,9,5,0,8,3];
+/* v103 · 을(乙) 일간의 장생 자리는 오(午) — 배열 인덱스 6. 전에는 5(사)로 잘못 잡혀 을 일간 12운성이 한 칸씩 밀렸다.
+   갑해 · 을오 · 병인 · 정유 · 무인 · 기유 · 경사 · 신자 · 임신 · 계묘 (음간은 역행) */
+var STAGE_START=[11,6,2,9,2,9,5,0,8,3];
 var STAGE_MEAN={
  '장생':'새로 시작하는 자리. 배우고 자라는 힘이 있어 처음엔 느리지만 오래 갑니다.',
  '목욕':'물에 몸을 담근 자리. 감정의 기복이 크고 인연이 잦습니다.',
@@ -431,8 +433,11 @@ function strengthText(R){
   var parts=[];
   parts.push('태어난 달이 '+brT(R.mIdx%12)+' — '+elTxt(BR_EL[R.mIdx%12])+'의 계절이라, '+(d.deukRyeong?'중심 글자가 힘을 받는 때에 태어났습니다':'중심 글자를 도와주는 계절은 아닙니다'));
   parts.push('태어난 날의 자리는 '+(d.deukJi?'중심 글자를 받쳐주는 자리입니다':'중심 글자를 쓰게 하는 자리입니다'));
-  parts.push(d.supportStems?'주위에서 나를 돕는 글자가 '+d.supportStems+'개 있습니다':'주위에서 나를 돕는 글자가 거의 없습니다');
-  parts.push(d.roots.length?'뿌리도 '+d.roots.join('·')+'에 내려 있어 든든합니다':'뿌리가 얕아 흔들리기 쉽습니다');
+  /* v103 · ‘도와주는 글자가 없다’와 ‘뿌리가 든든하다’가 바로 뒤에 붙어 모순처럼 읽히던 자리 — 두 문장을 이어서 말한다 */
+  if(d.supportStems&&d.roots.length){ parts.push('주위에서 나를 돕는 글자가 '+d.supportStems+'개 있고, 뿌리도 '+d.roots.join('·')+'에 내려 있어 든든합니다'); }
+  else if(d.supportStems){ parts.push('주위에서 나를 돕는 글자가 '+d.supportStems+'개 있습니다'); parts.push('다만 뿌리가 얕아 기운이 흔들리기 쉬우니, 받쳐주는 환경을 오래 두는 편이 좋습니다'); }
+  else if(d.roots.length){ parts.push('겉에서 나를 직접 돕는 글자는 거의 없지만, 품고 있는 기운의 뿌리가 '+d.roots.join('·')+'에 내려 있어 혼자 서는 힘은 있습니다'); }
+  else { parts.push('주위에서 나를 돕는 글자가 거의 없고 뿌리도 얕아, 환경을 받쳐주는 쪽이 중요합니다'); }
   return '이 사주의 중심 글자는 <b>'+yn+'</b>입니다. '+parts.join('. ')+'. 그래서 '+S.STRENGTH_TXT[R.strength].adv;
 }
 function yongText(R){
@@ -889,13 +894,16 @@ function layerBlock(R, opt){
   var badges=[];
   if(cur&&runY>=20) badges.push(runY+'년 연속 '+GRP_PLAIN[cur.grp]);
   else if(cur) badges.push(GRP_FLOW[cur.grp]);
-  badges.push(L.year.y+'년 '+L.year.gz+' '+L.year.g);
   var timeNote=(cur&&GRP_OPEN_SENT[cur.grp])?GRP_OPEN_SENT[cur.grp]:'';
+  /* v103 · ‘2026년 병오 상관 — 배우고 자격을 쌓는 구간’처럼 해의 십성과 대운 설명이 붙어 있던 자리 —
+     “배우고 자격을 쌓는 구간”은 10년 흐름(대운)의 설명임을 앞에 두어 분명히 한다 */
+  var flowBadge=cur?(badges.join(' · ')+(timeNote?' — <b>'+timeNote+'</b>':'')):'';
+  var yearBadge=L.year.y+'년 '+L.year.gz+' '+L.year.g;
   var h='<div class="lyr">';
   h+='<div class="lyr-h">세 겹으로 읽는 이 사주</div>';
   h+='<div class="lyr-r"><span class="k">겉 · 보이는 나</span><span class="v">'+outerTxt+' — <b>'+(GRP_PERSON[c.topGrp]||'')+'</b></span></div>';
   h+='<div class="lyr-r"><span class="k">속 · 품은 기운</span><span class="v">'+(innerTxt||'—')+'<br>'+innerNote+'</span></div>';
-  h+='<div class="lyr-r"><span class="k">시기 · 지금 흐름</span><span class="v">'+(tParts.join(' → ')||'—')+'<br>'+badges.join(' · ')+(timeNote?' — <b>'+timeNote+'</b>':'')+'</span></div>';
+  h+='<div class="lyr-r"><span class="k">시기 · 지금 흐름</span><span class="v">'+(tParts.join(' → ')||'—')+'<br>'+(flowBadge?flowBadge+' · ':'')+yearBadge+'</span></div>';
   if(none.length) h+='<div class="lyr-miss"><b>겉에도 속에도 없어 흐름으로 채워 쓰는 기운</b> — '+none.map(function(g){return GRP_SHORT[g];}).join(' · ')+'. '+GRP_NONE_SOLVE[none[0]]+'</div>';
   return h+'</div>';
 }
@@ -913,7 +921,7 @@ function punchline(R, theme, input){
   var kidStar=(input&&input.gender==='m')?'관성':'식상';
   switch(theme){
     case 'career':
-      if(hf&&curSame&&nextSame) return '겉으론 '+person+' 같지만, 땅속과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'은 단단한 '+qro(hp)+' 당신을 부릅니다.';
+      if(hf&&curSame&&nextSame) return '겉으로는 '+person+' 같지만, 품고 있는 기운과 지금부터 '+runY+'년 이어지는 '+GRP_FLOW[cur.grp]+'이 겹쳐, 단단한 '+qro(hp)+' 당신을 이끕니다.';
       if(hf&&curSame) return '겉으론 '+person+' 같지만, 땅속에 숨은 '+plain+'이 '+curFlow+'으로 열려 있습니다 — '+qs(hp,'이가')+' 당신의 두 번째 명함입니다.';
       if(hf&&nextSame) return '겉으론 '+person+' 같지만, '+nextFlow+'과 땅속에 숨은 '+plain+'이 함께 '+qs(hp,'을를')+' 엽니다.';
       if(hf) return '겉으론 '+person+' 같지만, 땅속에 숨은 '+qs(hp,'이가')+' 당신의 두 번째 명함입니다 — 그 기운이 들어오는 해에 자리가 바뀝니다.';
@@ -1258,7 +1266,9 @@ function plainPass(html){
   t=t.replace(/(^|[^가-힣])지지/g,'$1아래 글자');
   t=t.replace(/(^|[^가-힣])기둥/g,'$1자리');
   /* v97 · ‘기둥→자리’로 바뀐 말의 조사 보정 (네 기둥과는 → 네 자리와는) */
-  t=t.replace(/자리이(?![가-힣])/g,'자리가').replace(/자리은(?![가-힣])/g,'자리는').replace(/자리을(?![가-힣])/g,'자리를').replace(/자리과(?![가-힣])/g,'자리와').replace(/자리으로(?![가-힣])/g,'자리로');
+  t=t.replace(/자리이(?![가-힣])/g,'자리가').replace(/자리은(?![가-힣])/g,'자리는').replace(/자리을(?![가-힣])/g,'자리를').replace(/자리과(?![가-힣])/g,'자리와').replace(/자리으로(?![가-힣])/g,'자리로')
+    /* v103 · ‘네 기둥과는 → 네 자리과는’ 조사 어긋남 (과는·과도·과의·과만·과 함께) */
+    .replace(/자리과(?=는|도|의|만|함께|같이|더불어|함께|,)/g,'자리와');
   /* 부딪힘·어울림 — ‘충’, ‘합’ 한 글자만 던지지 않는다 (충분·합의 같은 낱말은 건드리지 않게 앞뒤를 확인) */
   t=t.replace(/충\(/g,'부딪힘(').replace(/합\(/g,'어울림(');
   t=t.replace(/(^|[^가-힣])충(?=이|을|은|과|의|으로|이라|입니다|[\s,.·])/g,'$1부딪힘');

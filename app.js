@@ -162,7 +162,7 @@ function hourLabel(i){
 }
 
 var state={
-  theme:null, tab:null, gender:'f', cal:'solar', leap:false,
+  theme:null, tab:null, gender:'f', cal:'solar', leap:false, pleap:false,
   ctx:false, pg:'m', pcal:'solar', stage:'', marry:'single', kid:'none',
   R:null, input:null, email:'',
   introDone:{},           /* 영상 인트로를 이미 연 탭 (탭별로 기억) */
@@ -244,6 +244,9 @@ function init(){
   bindChips('#calChips',function(b){return {cal:b.getAttribute('data-cal')};},function(v){
     state.cal=v.cal; $('#leapRow').style.display=(v.cal==='lunar')?'flex':'none';
   });
+  /* v103 · 음력 평달/윤달 선택 (기본값 평달) */
+  if($('#leapChips')) bindChips('#leapChips',function(b){return {lp:b.getAttribute('data-lp')};},function(v){ state.leap=(v.lp==='1'); });
+  if($('#lzLeapChips')) bindChips('#lzLeapChips',function(b){return {lp:b.getAttribute('data-lp')};},function(v){ state.pleap=(v.lp==='1'); });
   bindChips('#genderChips',function(b){return {g:b.getAttribute('data-g')};},function(v){ state.gender=v.g; if(state.tab==='parent') syncParentLabels(); });
   bindChips('#stageChips',function(b){return {s:b.getAttribute('data-s')};},function(v){ state.stage=v.s; },{deselect:true,empty:{s:''}});
   bindChips('#marryChips',function(b){return {m:b.getAttribute('data-m')};},function(v){ state.marry=v.m; });
@@ -416,6 +419,7 @@ function bindChips(sel,get,on,opt){
       }
       btns.forEach(function(x){x.classList.remove('on');});
       b.classList.add('on');
+      if(box.getAttribute('role')==='radiogroup') btns.forEach(function(x){ x.setAttribute('aria-checked', x===b?'true':'false'); });
       on(get(b));
     });
   });
@@ -423,6 +427,13 @@ function bindChips(sel,get,on,opt){
   var cur=btns.filter(function(b){ return b.classList.contains('on'); })[0];
   if(cur) on(get(cur));
   else if(deselect) on(empty);
+}
+/* v103 · 음력 ‘평달 / 윤달’ 선택 — 체크박스 하나를 두 버튼으로 나눴다(기본값 평달) */
+function leapOf(sel){ var b=$(sel+' .chip.on'); return !!(b&&b.getAttribute('data-lp')==='1'); }
+function setLeap(sel,v){
+  var box=$(sel); if(!box) return;
+  $$('.chip',box).forEach(function(c){ var on=c.getAttribute('data-lp')===(v?'1':'0'); c.classList.toggle('on',on); c.setAttribute('aria-checked',on?'true':'false'); });
+  if(sel==='#leapChips') state.leap=!!v; else state.pleap=!!v;
 }
 
 /* ---------------- 트랙 ---------------- */
@@ -879,7 +890,7 @@ function readForm(){
   if(!y||!m||!d) return {err:'생년월일을 골라주세요',focus:'by'};
   var solar={y:y,m:m,d:d};
   if(state.cal==='lunar'){
-    var ls=S.lunarToSolar(y,m,d,$('#leap').checked);
+    var ls=S.lunarToSolar(y,m,d,leapOf('#leapChips'));
     if(!ls) return {err:'음력 날짜를 다시 확인해 주세요. 그 달이 없거나 윤달이 아닐 수 있어요.',focus:'bm'};
     solar=ls;
   }
@@ -918,7 +929,7 @@ function readForm(){
   return {y:solar.y,m:solar.m,d:solar.d,hasTime:!noTime,hourIndex:noTime?0:parseInt(hv,10),
     gender:gender,tsoff:noTime?0:reg.off,regionName:reg.name,regionKey:reg.k,
     name:($('#nm').value||'').trim()||'당신',theme:state.theme,tab:state.tab,ctx:c,
-    cal:state.cal, lunar:(state.cal==='lunar')?{y:y,m:m,d:d,leap:$('#leap').checked}:null};
+    cal:state.cal, lunar:(state.cal==='lunar')?{y:y,m:m,d:d,leap:leapOf('#leapChips')}:null};
 }
 
 /* ---------------- 결과 ---------------- */
@@ -988,12 +999,21 @@ function wrapChTables(root){
     p.insertBefore(w,t); w.appendChild(t);
   }
 }
+/* v103 · 장 정의의 title/sub/lead 가 함수면 입력값으로 풀어 문자열로 바꿔준다 */
+function resolveChapters(chapters, input){
+  return (chapters||[]).map(function(ch){
+    var o={}; for(var k in ch) o[k]=ch[k];
+    ['title','sub','lead'].forEach(function(f){ if(typeof o[f]==='function'){ try{ o[f]=o[f](input); }catch(e){ o[f]=''; } } });
+    return o;
+  });
+}
 function renderResult(R,input){
   saveLastInput(input);
   if(typeof rscrubHide==='function') rscrubHide();
   var c=S.chartCtx(R);
   var T=CT.TABS[input.tab], th=CT.THEMES[input.theme];
-  var chapters=CT.chaptersOf(input.tab);
+  /* v103 · 장 제목·부제·리드가 입력(성별·결혼 여부 등)에 따라 달라지는 자리(예: 엄마/아빠)를 여기서 풀어준다 */
+  var chapters=resolveChapters(CT.chaptersOf(input.tab), input);
   var name=input.name;
   var h='<div class="res-head fade-in">';
   h+='<div class="rh-t">'+esc(T.name)+'</div>';
@@ -1800,6 +1820,7 @@ function themeUpgradeToLife(){
     var cal=(inp.cal==='lunar')?'lunar':'solar';
     var cc=$('#lzCal .chip[data-cal="'+cal+'"]');
     if(cc){ $$('#lzCal .chip').forEach(function(c){ c.classList.remove('on'); }); cc.classList.add('on'); state.pcal=cal; }
+    if(inp.cal==='lunar'){ setLeap('#lzLeapChips', !!(inp.lunar&&inp.lunar.leap)); if($('#lzLeapRow')) $('#lzLeapRow').style.display='flex'; }
     if(inp.ctx){
       [['#lzMarry','data-m',inp.ctx.marry],['#lzChild','data-c',inp.ctx.kid],['#lzStage','data-s',inp.ctx.stage]].forEach(function(x){
         if(!x[2]) return;
@@ -1942,9 +1963,13 @@ function solarNote(R,input){
   var nm=(input&&input.regionName)||'';
   if(nm==='출생지 모름') return '출생지 미상 — 보정 없이 계산했습니다';
   var a=R.solarAdj;
-  if(!a) return nm?(nm+' 출생 — 보정 없이 계산했습니다'):'보정 없이 계산했습니다';
-  if(a.off===0) return (a.region||nm||'현지')+' 출생 — 보정 없이 계산했습니다';
-  return (a.region||nm)+' 출생 기준으로 시주를 보정했습니다';
+  /* v103 · 자시(23:30~01:29) 출생은 자정 기준(조자시) 일주로 계산한다는 안내 한 줄 */
+  var zNote=(input&&input.hasTime&&parseInt(input.hourIndex,10)===0)?' · 자시(23:30~01:29) 출생은 자정에 일주가 바뀌는 기준(조자시)으로 계산했습니다':'';
+  if(!a) return (nm?(nm+' 출생 — 보정 없이 계산했습니다'):'보정 없이 계산했습니다')+zNote;
+  var hist=a.label?(' · '+a.label+' 적용'):'';
+  if(a.off===0&&!a.hist) return (a.region||nm||'현지')+' 출생 — 보정 없이 계산했습니다'+zNote;
+  var adj=(a.crossed?' · 보정 시각이 자정을 넘어가지만 나의 자리(일주)는 생일 날짜 그대로 계산했습니다':'');
+  return (a.region||nm)+' 출생 기준으로 시주를 보정했습니다'+hist+adj+zNote;
 }
 
 /* ---------------- PDF 신청 ---------------- */
@@ -1974,8 +1999,8 @@ function readPdfBase(){
   if(!y||!m||!d) return {err:'생년월일을 모두 골라주세요'};
   var solar={y:y,m:m,d:d};
   if(state.pcal==='lunar'){
-    var ls=S.lunarToSolar(y,m,d,$('#lz-leap').checked);
-    if(!ls) return {err:'음력 날짜를 다시 확인해 주세요'};
+    var ls=S.lunarToSolar(y,m,d,leapOf('#lzLeapChips'));
+    if(!ls) return {err:'음력 날짜를 다시 확인해 주세요. 그 달이 없거나 윤달이 아닐 수 있어요'};
     solar=ls;
   }
   var noTime=$('#lz-notime').checked, hv=$('#lz-hour').value;
@@ -2059,9 +2084,9 @@ function showPayStep(o){
   p.innerHTML='<div class="pay-box fade-in">'+
     '<div class="pay-tag">주문 확인</div>'+
     '<h3>'+CFG.brandName+' 인생사주 리포트</h3>'+
-    '<p class="pay-sub">결제 후 <b>사주명리 전문 검수·조판</b>을 거쳐 <b>1시간 내</b> 입력하신 메일로 발송해 드립니다. 발송 시점부터 웹에서도 전체를 열람하실 수 있습니다.</p>'+
+    '<p class="pay-sub">결제 후 <b>자동 분석·조판</b>을 거쳐 <b>1시간 내</b> 입력하신 메일로 발송해 드립니다. 발송 시점부터 웹에서도 전체를 열람하실 수 있습니다.</p>'+
     '<div class="pay-rows">'+payRowsHTML(o)+'</div>'+
-    (ADMIN_OK?'':'<p class="pay-test">안전결제 · 검수·조판 후 1시간 내 메일 발송 · 발송 시점부터 웹 열람</p>')+
+    (ADMIN_OK?'':'<p class="pay-test">안전결제 · 자동 분석·조판 후 1시간 내 메일 발송 · 발송 시점부터 웹 열람</p>')+
     (ADMIN_OK?'<p class="pc-admin">관리자 모드 · 결제 없이 접수합니다</p>':((needContact?'<p class="pc-cap">결제 확인서를 받으실 이메일과 휴대폰</p>':'')+(needContact?payContactHTML(o.email,o.phone):'')+paySpecHTML('life')+payConsentHTML()))+
     payErrHTML()+
     '<button type="button" class="btn btn-verm btn-block" data-pay-go>'+won(o.price||PRICE.lifeSale)+' 결제하기</button>'+
@@ -2168,7 +2193,7 @@ function showDone(order){
     var atTxt=(M&&M.unlockTimeText(order))||'';
     d.innerHTML='<div class="done-box fade-in"><div class="ok">✓</div><h3>결제 및 접수가 완료되었습니다</h3>'+
       '<div class="num">접수번호 '+esc(order.id)+' · 결제 완료 '+won(order.amount||0)+'</div>'+
-      '<p>'+esc(b.name)+' 님의 인생사주 리포트를 <b>사주명리 전문 검수·조판</b> 중입니다.<br>'+
+      '<p>'+esc(b.name)+' 님의 인생사주 리포트를 <b>자동 분석·조판</b> 중입니다.<br>'+
       '<b>1시간 내</b>(평균 30분) <b>'+esc(order.buyer_email||'입력하신 이메일')+'</b>로 발송해 드리며, 발송되는 시점부터 이 화면에서도 열람하실 수 있습니다.</p>'+
       '<div class="mp-ord" style="text-align:left;margin-top:12px"><div class="prod"><b>인생사주 리포트</b><span class="st wait">발송 대기중</span></div>'+
       '<span class="who">'+esc(b.name||'')+' · 열람 예정 '+(atTxt?('약 <b>'+atTxt+'</b>'):'약 30분 후')+'</span>'+
@@ -3124,7 +3149,7 @@ function showReportWaiting(o){
   var left=M?M.remainText(o):'곧 열립니다';
   var rv=$('#resultView'); if(!rv) return;
   rv.innerHTML='<div class="panel rv-err"><h3>인생사주 리포트를 준비하고 있습니다</h3>'+
-    '<p class="ph">사주명리 전문 검수·조판 후 <b>1시간 내</b> 입력하신 메일로 발송해 드립니다.<br>발송되는 시점부터 이 화면에서도 열람하실 수 있습니다.</p>'+
+    '<p class="ph">자동 분석·조판 후 <b>1시간 내</b> 입력하신 메일로 발송해 드립니다.<br>발송되는 시점부터 이 화면에서도 열람하실 수 있습니다.</p>'+
     '<div class="mp-ord" style="text-align:left;margin:12px auto 14px;max-width:340px"><div class="prod"><b>인생사주 리포트</b><span class="st wait">발송 대기중</span></div>'+
     '<span class="who">'+esc(o.buyer_name||(o.saju_input&&o.saju_input.name)||'')+' · 열람 예정 '+(at?('약 <b>'+at+'</b>'):'약 30분 후')+'</span>'+
     '<span class="m" data-wait-left>'+esc(left)+'</span></div>'+

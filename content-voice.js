@@ -164,7 +164,15 @@ function dline(tab,g,d){
   if(!T) return (S.GOD_DAEUN[g]||'');
   var a=d.from+'~'+d.to, key=(S.DAEUN_KEY||{})[g]||'전환';
   var i=(Math.floor(d.from/10))%T.length;
-  return T[i].replace(/\{a\}/g,a).replace(/\{key\}/g,key);
+  var out=T[i].replace(/\{a\}/g,a).replace(/\{key\}/g,key);
+  /* v103 · 나이대에 맞지 않는 문장 정리 — 60세 넘은 구간에 ‘결혼의 문·예식·이직’ 같은 청춘 전제 문장이 나오던 자리 */
+  if(tab==='wedding' && d.from>=58) out=a+'세는 '+key+'의 10년이니, 두 사람이 함께 지키는 자리와 남길 것을 정리하는 때입니다.';
+  if(tab==='wedding' && d.to<=20) out=a+'세는 '+key+'의 10년이니, 이 시기 집안의 환경이 관계를 보는 눈을 만듭니다.';
+  if(tab==='job' && d.from>=58) out=a+'세는 '+key+'의 10년이니, 경험을 나누고 후배를 키우는 쪽으로 일의 모양을 바꾸는 때입니다.';
+  if(tab==='startup' && d.from>=62) out=a+'세는 '+key+'의 10년이니, 새로 판을 벌이기보다 해오던 것을 정리해 넘기는 쪽이 남습니다.';
+  if(tab==='birth' && d.from>=58) out=a+'세는 '+key+'의 10년이니, 몸의 리듬을 살피며 무리한 일정을 줄이는 때입니다.';
+  if(tab==='divorce' && d.from>=70) out=a+'세는 '+key+'의 10년이니, 관계의 오래된 습관을 돌아보는 때입니다.';
+  return out;
 }
 function daeuns(R,tab){
   var T=D[tab];

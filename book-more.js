@@ -1,6 +1,6 @@
 /* =====================================================================
    사주봄 인생사주 리포트 — 시간의 지도 (평생 대운 · 5년 세운 · 12개월 월력)
-   + 개운 처방 · 검수 서명 · 부록
+   + 개운 처방 · 자동 분석 확인 · 부록
    ===================================================================== */
 (function(){
 'use strict';
@@ -736,12 +736,12 @@ function finalePage(){
   push(page('20 / FINALE',body,{spread:true}));
 }
 
-/* ---------------- 20장 검수 ---------------- */
+/* ---------------- 20장 자동 분석 확인 ---------------- */
 function signPages(){
-  chapter('review','21','검수 확인서 · 맺음말','원국 확인과 발행');
+  chapter('review','21','자동 분석 확인서 · 맺음말','원국 확인과 발행');
   var R=B.R,c=B.c;
   var today=new Date();
-  push(page('21 / REVIEW',secLabel('21','MASTER REVIEW · 검수')+'<h1>원국 검수<br><span class="accent">확인서</span></h1>'+
+  push(page('21 / REVIEW',secLabel('21','MANSEORYEOK · 만세력 자동 계산')+'<h1>원국 확인<br><span class="accent">확인서</span></h1>'+
     '<table><tr><th>항목</th><th>확인</th></tr>'+
     '<tr><td class="k">이름</td><td>'+esc(B.name)+'</td></tr>'+
     '<tr><td class="k">생년월일</td><td>'+R.y+'.'+n2(R.m)+'.'+n2(R.d)+' ('+(B.input.cal==='lunar'?'음력':'양력')+')</td></tr>'+
@@ -752,8 +752,8 @@ function signPages(){
     '<tr><td class="k">용신</td><td>'+elK(c.yongEl)+'</td></tr>'+
     '<tr><td class="k">현재 대운</td><td>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</td></tr>'+
     '<tr><td class="k">발행일</td><td>'+today.getFullYear()+'.'+n2(today.getMonth()+1)+'.'+n2(today.getDate())+'</td></tr></table>'+
-    '<p>위 여덟 글자와 10년 흐름은 입력된 생년월일·시간·지역을 기준으로 계산되었습니다.</p>'+
-    '<div class="sign"><div class="row"><span>검수</span><span class="sig">사주봄</span></div><div class="row"><span>판독</span><span>사주명리 기반 참고 해석</span></div><div class="row"><span>문의</span><span>sajutome@gmail.com</span></div></div>',{spread:true}));
+    '<p>위 여덟 글자와 10년 흐름은 입력된 생년월일·시간·지역을 기준으로 만세력 공식으로 <b>자동 계산</b>된 결과입니다. 사람이 다시 읽고 고친 것이 아니라 계산 결과를 그대로 옮긴 <b>자동 분석 리포트</b>입니다.</p>'+
+    '<div class="sign"><div class="row"><span>계산</span><span class="sig">만세력 자동 계산</span></div><div class="row"><span>해석</span><span>사주 기반 참고 해석 (자동 분석)</span></div><div class="row"><span>문의</span><span>sajutome@gmail.com</span></div></div>',{spread:true}));
   push(page('21 / REVIEW',secLabel('21','CLOSING · 맺음말')+'<h1>이 책을 덮으며</h1>'+
     '<p class="lead">사주는 바꿀 수 없습니다. 하지만 오늘 저녁 무엇을 하는지는 바꿀 수 있습니다. 이 책은 그 한 칸을 위해 쓴 글입니다.</p>'+
     '<p>'+esc(B.name)+' 님의 여덟 글자는 '+gzP(R.dStem,R.dBranch)+'일주입니다. 이 책에서 가장 중요한 문장은 아마 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>에 대한 설명일 것입니다. 그 힘이 쓰이는 자리에서 이 사주는 오래 갑니다.</p>'+

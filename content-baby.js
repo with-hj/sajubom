@@ -17,17 +17,26 @@ function brTxt(b){ return '<b>'+S.BR_KO[b]+'('+S.BR_HAN[b]+')</b>'; }
 
 function starOf(input){ return (input.gender==='f')?'식상':'관성'; }
 function starName(input){ return (input.gender==='f')?'자녀성(식상)':'자녀성(관성)'; }
+/* v103 · 자녀의 기운 오행 — 전통 명리에서 여성은 식상, 남성은 관성 */
+function starElOf(R,input){ return (input&&input.gender==='f')?S.mod(R.dayEl+1,5):S.mod(R.dayEl+3,5); }
+/* v103 · 지나간 해를 ‘아이가 태어나는 해’로 보여주지 않는다 — 10월 이후면 내년부터 센다 */
+function minChildYear(R){
+  var n=new Date(), y0=(R&&R.seun&&R.seun[0])?R.seun[0].year:n.getFullYear();
+  if(n.getMonth()>=9) y0=Math.max(y0,n.getFullYear()+1);
+  return y0;
+}
 function childStarYears(R,input){
-  var grp=starOf(input), out=[];
-  for(var i=0;i<R.seun.length;i++){
-    var g=S.tenGod(R.dStem,R.seun[i].idx%10);
-    if(S.GOD_GROUP[g]===grp) out.push({y:R.seun[i].year,g:g});
+  var grp=starOf(input), out=[], y0=minChildYear(R), yEnd=y0+6;
+  for(var y=y0;y<yEnd;y++){
+    var r=S.yearRead(R,y);
+    if(r.grp===grp) out.push({y:y,g:r.g});
   }
   return out;
 }
-/* 자녀성이 걸린 달 (앞으로 n개월) */
+/* 자녀성이 걸린 달 (다음 달부터 앞으로 n개월) */
 function starMonths(R,input,n){
-  var grp=starOf(input), out=[], now=new Date(), y=now.getFullYear(), m=now.getMonth()+1;
+  var grp=starOf(input), out=[], now=new Date(), y=now.getFullYear(), m=now.getMonth()+2;
+  if(m>12){ m=1; y++; }
   for(var i=0;i<(n||12);i++){
     var mp=S.monthPillarOf(y,m), g=S.tenGod(R.dStem,mp.stem);
     if(S.GOD_GROUP[g]===grp) out.push({y:y,m:m,g:g});
@@ -144,9 +153,9 @@ function childYearInfo(y){
   return {y:y, ix:ix, gz:gzP(s,b), stem:s, branch:b, sEl:S.STEM_EL[s], bEl:S.BR_EL[b],
     animal:S.BR_ANIMAL[b], anHan:S.BR_HAN[b], stemKo:S.STEM_KO[s], stemHan:S.STEM_HAN[s], brKo:S.BR_KO[b], brHan:S.BR_HAN[b]};
 }
-/* 자녀성(아이가 들어오는 문)이 서는 해 — 리포트 13장과 같은 기준(앞으로 6년) */
+/* 자녀성(아이가 들어오는 문)이 서는 해 — 리포트 13장과 같은 기준(지나간 해 제외, 앞으로 6년) */
 function childYearList(R,input){
-  var grp=starOf(input), out=[], y0=(R.seun&&R.seun[0])?R.seun[0].year:new Date().getFullYear();
+  var grp=starOf(input), out=[], y0=minChildYear(R);
   for(var i=0;i<6;i++){
     var y=y0+i, r=S.yearRead(R,y);
     if(r.grp===grp) out.push({y:y, info:childYearInfo(y), read:r});
@@ -229,15 +238,17 @@ function luckHTML(PR,y,who,label){
 /* ---------------- 임신운 ---------------- */
 function pg1(R,c,input,name){
   var star=starOf(input), info=childStarYears(R,input), pc=partnerChart(input);
+  var y0=minChildYear(R);
   var h=S.punchBox(R,'baby',input)+S.layerBlock(R)+C.facts(R);
   h+='<p>아이가 들어오는 문은 <b>'+starName(input)+'</b>이 한 해의 기운으로 서는 때입니다. '+(info.length
-    ? '앞으로 다섯 해 중 <b>'+info.map(function(o){return o.y+'년';}).join(', ')+'</b>이 그 문에 해당합니다.'
-    : '앞으로 다섯 해에는 자녀의 문이 뚜렷하게 서지 않습니다. 이때는 해보다 <b>몸과 생활의 조건</b>이 중요합니다.')+'</p>';
+    ? '앞으로 6년 중 <b>'+info.map(function(o){return o.y+'년';}).join(', ')+'</b>이 그 문에 해당합니다.'
+    : '앞으로 6년에는 자녀의 문이 뚜렷하게 서지 않습니다. 이때는 해보다 <b>몸과 생활의 조건</b>이 중요합니다.')+'</p>';
+  h+='<p style="font-size:13px;color:#7a7263">참고 — 전통 명리에서 자녀의 기운은 <b>남성은 관성, 여성은 식상</b>으로 봅니다. 그래서 부부가 각자 사주를 넣으면 “아이가 들어오는 해”가 서로 다르게 나올 수 있습니다. 두 사람 중 한쪽의 문만 열려도 아이는 옵니다.</p>';
   var rl1=rolesOf(input);
   /* v99 · 5열 표는 좁은 화면에서 챕터 밖으로 넘치지 않게 압축 배치(.tbl-5c) */
   h+='<table class="tbl tbl-5c"><tr><th>해</th><th>띠 · 글자</th><th>'+rl1.me+'에게 열리는 운</th><th>'+rl1.other+'에게 열리는 운</th><th>문</th></tr>';
-  for(var i=0;i<R.seun.length;i++){
-    var y=R.seun[i].year, x=childYearInfo(y), r=S.yearRead(R,y);
+  for(var i=0;i<6;i++){
+    var y=y0+i, x=childYearInfo(y), r=S.yearRead(R,y);
     var isStar=(r.grp===star);
     var mL=FORTUNE_TITLE[r.grp];
     var dTxt='—';
@@ -245,7 +256,7 @@ function pg1(R,c,input,name){
     h+='<tr><td><b>'+y+'</b></td><td>'+x.animal+'띠 · '+x.gz+'</td><td style="font-size:12px">'+mL+'</td><td style="font-size:12px">'+dTxt+'</td><td style="font-size:12px">'+(isStar?'<b style="color:#c94228">문이 열리는 해</b>':'준비의 해')+'</td></tr>';
   }
   h+='</table>';
-  h+='<p>'+(info.length?info.map(function(o){var x=childYearInfo(o.y);return '<b>'+o.y+'년 '+x.gz+' '+x.animal+'띠</b>';}).join('과 ')+' 중 어느 해에 아이가 들어오느냐에 따라 <b>아이의 기질도, 부모와의 인연도, 부모에게 열리는 운도</b> 달라집니다. 그래서 아래에서 해마다 따로 풀어드립니다.':'이 사주는 해가 문을 열 때까지 몸과 생활의 기반을 먼저 세워두는 쪽이 맞습니다.')+'</p>';
+  h+='<p>'+(info.length?info.map(function(o){var x=childYearInfo(o.y);return '<b>'+o.y+'년 '+x.gz+' '+x.animal+'띠</b>';}).join('과 ')+(info.length>1?' 중 어느 해에 아이가 들어오느냐에 따라 ':(info.length===1?'에 아이가 들어오면 ':''))+'<b>아이의 기질도, 부모와의 인연도, 부모에게 열리는 운도</b> 달라집니다. 그래서 아래에서 해마다 따로 풀어드립니다.':'이 사주는 해가 문을 열 때까지 몸과 생활의 기반을 먼저 세워두는 쪽이 맞습니다.')+'</p>';
   var ms12=starMonths(R,input,12);
   h+='<p>'+(ms12.length?('달까지 좁히면 앞으로 12개월 중 <b>'+ms12.map(function(o){return o.y+'.'+n2(o.m);}).join(', ')+'</b>이 '+starName(input)+'이 도는 달입니다. 이 달들은 몸의 컨디션을 가장 잘 만들어두면 좋습니다.'):'앞으로 12개월에는 자녀의 문이 도는 달이 뚜렷하지 않습니다. 이때는 달보다 몸의 주기를 먼저 안정시키세요.')+'</p>';
   h+='<p>아이를 맞는 시계로 보면 지금은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b> 구간입니다. '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]===star?'대운이 자녀성을 데리고 있는 10년이라 세운이 두드리는 해가 더 또렷합니다.':'대운에는 자녀성이 없어, 세운이 오는 해에 몸을 미리 세워두는 쪽이 효율적입니다.')+'</p>';
@@ -284,7 +295,7 @@ function pg4(R,c,input,name){
 }
 function pg5(R,c,input,name){
   var dd=S.deep(R), y=c.yongEl;
-  var h=H('아이에게 물려주는 것')+'<p>아이는 부모의 오행을 반씩 닮습니다. 이 사주는 <b>'+elK(dd.yong)+'</b>이 필요하고 <b>'+elK(c.mostI)+'</b>이 넘치는 부모라, 아이에게는 '+GRP_WORD[(function(){var d=dd.yong; return d===R.dayEl?'비겁':(d===S.mod(R.dayEl+1,5)?'식상':(d===S.mod(R.dayEl+2,5)?'재성':(d===S.mod(R.dayEl+3,5)?'관성':'인성')));})()]+'이 아이 기질의 바탕으로 특히 또렷하게 나타날 수 있습니다.</p>';
+  var h=H('아이에게 물려주는 것')+'<p>아이는 부모의 오행을 반씩 닮습니다. 이 사주는 <b>'+elK(dd.yong)+'</b>이 필요하고 <b>'+elK(c.mostI)+'</b>이 넘치는 부모라, 아이에게는 '+GRP_WORD[(function(){var d=dd.yong; return d===R.dayEl?'비겁':(d===starElOf(R,input)?'식상':(d===S.mod(R.dayEl+2,5)?'재성':(d===S.mod(R.dayEl+3,5)?'관성':'인성')));})()]+'이 아이 기질의 바탕으로 특히 또렷하게 나타날 수 있습니다.</p>';
   h+='<p>넘치는 쪽은 '+elK(c.mostI)+' — 이 기운이 아이에게 그대로 가면 아이가 부모처럼 같은 자리에서 먼저 지칩니다. 그래서 이 사주가 아이에게 가르칠 가장 좋은 것은 <b>스스로 멈추는 법</b>입니다. 부모인 이 사주가 먼저 멈추는 모습을 보여줄 때 아이가 그걸 배웁니다.</p>';
   h+=H('준비의 순서')+'<p>첫째, 아이가 들어오는 해(아래의 띠 풀이)를 가족이 같이 읽어둡니다. 둘째, 아이가 들어올 해의 <b>조심할 달</b>은 큰 일정을 비워둡니다. 셋째, 배우자와 <b>역할을 하나씩</b> 나눠 둡니다. 이 세 가지가 몸보다 먼저입니다.</p>';
   h+='<table class="tbl"><tr><th>단계</th><th>무엇을</th><th>왜</th></tr>'+
@@ -332,7 +343,7 @@ function rolesOf(input){ var me=(input&&input.gender==='m')?'아빠':'엄마'; r
 function zc2(R,c,input,name){
   var rl=rolesOf(input), me=rl.me, list=childYearList(R,input);
   var h='<p>'+me+'의 중심 글자 '+stTxt(R.dStem)+'와 나의 자리 '+brTxt(R.dBranch)+'를 기준으로, 아이가 들어오는 해의 띠가 <b>'+me+'와 어떤 인연</b>을 맺는지 봅니다. 같은 아이도 해의 글자에 따라 '+me+'에게 받는 느낌이 달라집니다.</p>';
-  if(!list.length){ h+='<p>자녀의 문이 서는 해가 뚜렷하지 않아 이 장은 대운이 문을 여는 때에 다시 읽으세요. 지금은 '+me+'의 중심 글자 '+stTxt(R.dStem)+'와 자녀성 '+elB(S.mod(R.dayEl+1,5))+'의 관계부터 기억해 두면 됩니다.</p>'; return h+K('한 줄',me+'와 아이의 인연은 <b>해의 글자</b>가 들어올 때마다 다른 얼굴로 옵니다.'); }
+  if(!list.length){ h+='<p>자녀의 문이 서는 해가 뚜렷하지 않아 이 장은 대운이 문을 여는 때에 다시 읽으세요. 지금은 '+me+'의 중심 글자 '+stTxt(R.dStem)+'와 자녀성 '+elB(starElOf(R,input))+'의 관계부터 기억해 두면 됩니다.</p>'; return h+K('한 줄',me+'와 아이의 인연은 <b>해의 글자</b>가 들어올 때마다 다른 얼굴로 옵니다.'); }
   list.forEach(function(o){
     h+=H(o.y+'년 '+o.info.animal+'띠 — '+me+'와의 인연');
     h+=parentKidCompat(R,o.y);
@@ -409,11 +420,15 @@ function zc6(R,c,input,name){
 
 /* ---------------- 태교 · 출산 ---------------- */
 function tg1(R,c,input,name){
-  var sik=S.mod(R.dayEl+1,5);
+  var sik=starElOf(R,input);
   var list=childYearList(R,input);
   var h=H('배 속 아이의 결')+'<p>이 사주에서 아이의 자리는 '+elB(sik)+'입니다. 배 속에서 먼저 받는 기운이 <b>'+S.elTxt(sik)+'</b>이라, 태어난 뒤 그 결이 아이의 첫 성격이 됩니다.</p>';
   h+=H('태교의 방향')+'<p>이 사주는 <b>'+S.elTxt(sik)+'</b>의 결을 배 속에서 먼저 받습니다. 그래서 태교도 그 결에 맞는 <b>말과 분위기</b>가 재료가 됩니다 — '+EL_TEACH[sik]+'</p>';
   if(list.length) h+='<p>아이가 들어오는 해의 띠를 미리 알고 태교에 넣어보세요. '+list.map(function(o){return '<b>'+o.y+'년 '+o.info.animal+'띠</b>';}).join('과 ')+' — 해의 글자가 달라 아이가 받는 기운도 달라집니다.</p>';
+  if(input&&input.gender==='m'){
+    h+=H('아빠의 마음')+'<p>준비하는 동안 가장 얇은 기운인 '+elB(c.leastI)+'이 먼저 지칩니다. 그 기운이 조이면 일정을 줄이라는 신호로 읽으세요. 아빠 사주는 배우자가 몸을 먼저 데울 수 있도록 <b>집안 일정을 하나 비워주는 쪽</b>이 맞습니다.</p>';
+    return h+K('한 줄','태교는 <b>부부의 리듬</b>입니다. 함께 같은 시간에 같은 것을 반복하세요.');
+  }
   h+=H('엄마의 마음')+'<p>준비하는 동안 가장 얇은 기운인 '+elB(c.leastI)+'이 먼저 지칩니다. 그 기운이 조이면 일정을 줄이라는 신호로 읽으세요. 이 사주는 결정을 미루고 몸을 먼저 데우세요.</p>';
   return h+K('한 줄','태교는 <b>엄마의 리듬</b>입니다. 완벽한 것보다 같은 시간에 같은 것을 반복하세요.');
 }
@@ -425,12 +440,21 @@ var EL_TEACH=[
  '물(水)의 결은 스며듦입니다. 조용한 음악과 느린 호흡, 엄마가 혼자 쉬는 시간을 지키는 것이 태교가 됩니다.'
 ];
 function tg2(R,c,input,name){
-  var h=H('몸이 문을 여는 달')+'<p>출산 시기는 아이의 사주가 정합니다. 엄마 사주에서는 <b>몸이 문을 여는 달</b>을 봅니다. '+(starMonths(R,input,12).length?('앞으로 12개월 중 <b>'+starMonths(R,input,12).map(function(o){return o.y+'.'+n2(o.m);}).join(', ')+'</b>이 그 문에 가깝습니다.'):'앞으로 12개월에는 그 문이 뚜렷하지 않아, 아이의 사주와 병원 일정을 먼저 보세요.')+'</p>';
-  h+=H('이 사주가 출산에서 조심할 것')+'<p>이 사주는 <b>'+S.elTxt(c.leastI)+'</b>이 얇아 회복이 느린 쪽입니다. 그 기운이 먼저 피로를 알립니다. 출산 전에 <b>회복 계획</b>을 먼저 세우세요.</p>';
+  var isDad=(input&&input.gender==='m');
+  var sm=starMonths(R,input,12);
+  var h=H(isDad?'함께 비워둘 달':'몸이 문을 여는 달')+'<p>출산 시기는 아이의 사주가 정합니다. '+(isDad?'아빠 사주에서는 자녀의 기운(관성)이 도는 달을 <b>함께 비워둘 달</b>로 봅니다. 배우자(엄마) 사주의 출산 달은 배우자 리포트에서 정확히 나옵니다. ':'엄마 사주에서는 <b>몸이 문을 여는 달</b>을 봅니다. ')+(sm.length?('앞으로 12개월 중 <b>'+sm.map(function(o){return o.y+'.'+n2(o.m);}).join(', ')+'</b>이 그 문에 가깝습니다.'):'앞으로 12개월에는 그 문이 뚜렷하지 않아, 아이의 사주와 병원 일정을 먼저 보세요.')+'</p>';
+  h+=H(isDad?'출산 때 아빠가 챙길 것':'이 사주가 출산에서 조심할 것')+'<p>이 사주는 <b>'+S.elTxt(c.leastI)+'</b>이 얇아 회복이 느린 쪽입니다. 그 기운이 먼저 피로를 알립니다. '+(isDad?'출산 전에 산후 한 달의 <b>회복 계획</b>을 배우자와 함께 세우고, 아빠가 맡을 일을 미리 적어두세요.':'출산 전에 <b>회복 계획</b>을 먼저 세우세요.')+'</p>';
   h+=H('준비물보다 중요한 것')+UL(['조리된 식사 한 끼를 도와줄 사람','산후 2주 동안의 수면 확보','아이와 엄마의 일정을 대신 기억해줄 사람']);
   return h+K('한 줄','출산은 <b>한나절</b>이지만 회복은 <b>한 달</b>입니다.');
 }
 function tg3(R,c,input,name){
+  var isDad=(input&&input.gender==='m');
+  if(isDad){
+    var h=H('산후 회복 — 아빠가 도울 것')+'<p>산후에는 배우자 몸에서 '+elB(c.leastI)+'이 더 얇아집니다. 이 기운은 타고난 것이 아니라 <b>재료가 적게 들어온 것</b>이라, 곁에서 일부러 채워주면 회복이 빨라집니다. 아빠 사주는 <b>쉬게 하는 쪽</b>을 맡을 때 가장 큰 도움이 됩니다.</p>';
+    h+=H('곁에서 돕는 순서')+UL(['<b>1~2주</b> — 밤 수유와 집안 일을 먼저 가져가고, 배우자는 몸을 데우고 움직임을 최소로 하게 합니다.','<b>3~4주</b> — 짧은 산책을 같이 하도록 시간을 내주세요.','<b>2개월</b> — 배우자의 잠의 리듬을 되찾을 수 있게 주말 한나절을 통으로 비워두세요.']);
+    h+=H('마음의 회복')+'<p>이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 혼자 다 챙기려 합니다. “내가 할게”를 먼저 말하는 연습이 배우자의 회복을 돕습니다.</p>';
+    return h+K('한 줄','산후 회복은 <b>잠</b>과 <b>온기</b>에서 옵니다. 아빠의 몫은 배우자가 쉬게 만드는 것입니다.');
+  }
   var h=H('산후 회복의 결')+'<p>산후에는 '+elB(c.leastI)+'이 더 얇아집니다. 이 기운은 타고난 것이 아니라 <b>재료가 적게 들어온 것</b>이라, 일부러 채워주면 회복이 빨라집니다.</p>';
   h+=H('회복의 순서')+UL(['<b>1~2주</b> — 몸을 데우고 움직임을 최소로. 도움을 받는 것부터 시작하세요.','<b>3~4주</b> — 짧은 산책부터. 이 사주는 리듬이 생기면 빨리 회복됩니다.','<b>2개월</b> — 잠의 리듬을 되찾기. 이 사주는 수면이 회복의 핵심입니다.']);
   h+=H('마음의 회복')+'<p>이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 혼자 감당하려 합니다. “도와주세요”를 말하는 연습이 회복의 절반입니다.</p>';
@@ -443,7 +467,7 @@ function tg4(R,c,input,name){
   return h+K('한 줄','역할은 <b>반</b>으로, 마음은 <b>두 배</b>로.');
 }
 function tg5(R,c,input,name){
-  var h=H('이름과 기운')+'<p>이름은 사주를 보완하는 오래된 방법 중 하나입니다. 이 사주에게 필요한 기운은 '+elB(c.yongEl)+'이고, 아이에게는 '+elB(S.mod(R.dayEl+1,5))+'이 자리입니다.</p>';
+  var h=H('이름과 기운')+'<p>이름은 사주를 보완하는 오래된 방법 중 하나입니다. 이 사주에게 필요한 기운은 '+elB(c.yongEl)+'이고, 아이에게는 '+elB(starElOf(R,input))+'이 자리입니다.</p>';
   h+=H('참고할 것')+UL(['발음보다 <b>뜻</b>이 오래 남습니다','부모 두 사람이 부를 때 어색하지 않은 이름','한자보다 아이가 스스로 쓸 때의 모양']);
   h+=H('이 사주에게')+'<p>이름을 정할 때 조언이 많아집니다. 이 사주는 <b>기준을 정해두면</b> 흔들리지 않습니다. “우리는 이 세 가지만 본다”를 먼저 정하세요.</p>';
   return h+K('한 줄','좋은 이름은 <b>부모가 부를 때 편한 이름</b>입니다.');
@@ -472,7 +496,7 @@ function ch1(R,c,input,name){
     h+=H('아이의 중심 별')+'<p><b>'+cc.c.topGodInGrp+'</b> — '+S.GOD_DEEP[cc.c.topGodInGrp]+'</p>';
     h+=H('아이의 속도')+'<p>'+S.STRENGTH_TXT[cc.R.strength].out+' '+S.STRENGTH_TXT[cc.R.strength].adv+'</p>';
   } else {
-    var el=S.mod(R.dayEl+1,5);
+    var el=starElOf(R,input);
     h+='<p>아이의 생년월일이 비어 있어, 이 사주의 자녀성 '+elB(el)+'으로 아이의 결을 읽습니다. 생년월일을 넣으면 그 아이의 원국으로 정확히 풀어드립니다.</p>';
     h+='<p>'+S.CHILD_NATURE_EL[el]+'</p>';
     h+=H('부모가 먼저 알 것')+'<p>이 사주는 아이에게 <b>'+S.EL_PERSON[el]+'</b> 같은 인상을 줍니다. 그래서 아이가 먼저 말을 걸어올 때, 하던 일을 멈추고 눈을 맞추는 것이 이 아이에게 가장 큰 신호가 됩니다.</p>';
@@ -481,7 +505,7 @@ function ch1(R,c,input,name){
 }
 function ch2(R,c,input,name){
   var cc=chChart(input),h='';
-  var el=cc?cc.R.dayEl:S.mod(R.dayEl+1,5);
+  var el=cc?cc.R.dayEl:starElOf(R,input);
   h+=H('재능의 방향')+'<p>'+S.CHILD_TALENT_EL[el]+'</p>';
   h+=H('힘이 나는 상황')+'<p>'+S.ENV_BY_EL[el]+' — 이 아이는 이 환경에서 가장 오래 집중합니다.</p>';
   h+=H('재능을 키우는 법')+UL(['잘하는 것을 먼저 알아봐 주기','결과보다 <b>과정</b>을 말로 인정하기','한 가지를 오래 하도록 기다리기']);
@@ -519,8 +543,8 @@ function ch5(R,c,input,name){
     h+='<p>일지끼리는 <b>'+rel.k+'</b> — '+rel.t+'</p>';
     h+='<p>아이에게 가장 얇은 기운은 '+elB(cc.c.leastI)+'입니다. 이 결은 '+needsHelp(cc.c.leastI)+'</p>';
   } else {
-    h+='<p>아이의 생년월일을 넣으면 엄마·아빠와의 궁합을 실제 글자로 계산합니다. 지금은 이 사주가 아이와 만나는 자리부터 봅니다.</p>';
-    h+='<p>자녀성은 '+elB(S.mod(R.dayEl+1,5))+'이고, 이 사주는 아이에게 <b>'+S.EL_PERSON[S.mod(R.dayEl+1,5)]+'</b> 같은 인상을 줍니다. 부모의 기운이 아이를 살리는 구조라, 아이는 이 사람의 표정에서 안정을 읽습니다.</p>';
+    h+='<p>아이의 생년월일을 넣으면 부모와 아이의 궁합을 실제 글자로 계산합니다. 지금은 이 사주가 아이와 만나는 자리부터 봅니다.</p>';
+    h+='<p>자녀성은 '+elB(starElOf(R,input))+'이고, 이 사주는 아이에게 <b>'+S.EL_PERSON[starElOf(R,input)]+'</b> 같은 인상을 줍니다. 부모의 기운이 아이를 살리는 구조라, 아이는 이 사람의 표정에서 안정을 읽습니다.</p>';
   }
   h+=H('부모-아이 사이의 규칙')+UL(['아이의 말을 <b>끝까지</b> 듣고 조언은 한 번만','하루 15분은 아이가 정하는 시간','아이의 기질을 고치려는 말 대신 그 기질이 살아날 자리 만들기']);
   return h+K('한 줄','아이에게 가장 좋은 것은 <b>부모의 일관된 태도</b>입니다.');
@@ -537,7 +561,7 @@ function ch7(R,c,input,name){
     K('한 줄','아이의 일정은 합의 달에, 큰 결정은 충의 달을 피해서.');
 }
 function ch8(R,c,input,name){
-  var sik=c.grp['식상'], kidEl=S.mod(R.dayEl+1,5);
+  var sik=c.grp['식상'], kidEl=starElOf(R,input);
   var years=[]; for(var i=0;i<R.seun.length;i++){ var r=S.yearRead(R,R.seun[i].year); if(r.grp==='식상') years.push(r); }
   var h='<p>아이의 자리는 <b>표현의 기운</b>과 태어난 시간 자리에서 함께 읽습니다. 이 사주는 그 기운이 <b>'+sik+'개</b>라, 아이와의 인연이 '+(sik>=3?'여러 갈래로 넓게 이어지는 구조':(sik>=1?'한 갈래로 깊게 이어지는 구조':(S.hid(R,'식상')>0?'겉으로 드러난 것은 0개지만 품고 있는 기운에 '+S.hid(R,'식상')+'개('+S.hidWhere(R,'식상')+')이 숨어 있어, 늦게가 아니라 조용히 안쪽에서 먼저 이어지는 구조':'겉에도 품고 있는 기운에도 없어, 늦게 그러나 오래 이어지는 구조')))+'입니다.</p>';
   h+=H('형제를 두면 달라지는 것')+'<p>이 사주는 '+(sik>=2?'아이를 둘 두면 서로를 돌보는 힘이 생겨, 부모의 손이 오히려 가벼워집니다. 다만 첫째에게 “잘 참는 역할”을 맡기지 마세요.':'한 아이에게 집중하는 쪽이 이 사주에 맞습니다. 둘째를 생각한다면 <b>몸과 일정</b>이 먼저 안정된 뒤가 좋습니다.')+'</p>';
@@ -560,81 +584,82 @@ function pairKey(A,B){
   if(S.controls(A.dayEl,B.dayEl)) return 'push';
   return 'pull';
 }
-function paChartTable(R,c,pc,cc){
+function paChartTable(R,c,pc,cc,rl){
+  var me=(rl&&rl.me)||'엄마', other=(rl&&rl.other)||'아빠';
   var h='<table class="tbl"><tr><th>자리</th><th>일주</th><th>중심 기운</th><th>이 사람의 결</th></tr>';
-  h+='<tr><td><b>엄마</b></td><td>'+C.gzP(R.dStem,R.dBranch)+'</td><td>'+c.topGrp+'</td><td style="font-size:13px">'+S.ILJU[R.dIdx][0]+'</td></tr>';
-  if(pc) h+='<tr><td><b>아빠</b></td><td>'+C.gzP(pc.R.dStem,pc.R.dBranch)+'</td><td>'+pc.c.topGrp+'</td><td style="font-size:13px">'+S.ILJU[pc.R.dIdx][0]+'</td></tr>';
+  h+='<tr><td><b>'+me+'</b></td><td>'+C.gzP(R.dStem,R.dBranch)+'</td><td>'+c.topGrp+'</td><td style="font-size:13px">'+S.ILJU[R.dIdx][0]+'</td></tr>';
+  if(pc) h+='<tr><td><b>'+other+'</b></td><td>'+C.gzP(pc.R.dStem,pc.R.dBranch)+'</td><td>'+pc.c.topGrp+'</td><td style="font-size:13px">'+S.ILJU[pc.R.dIdx][0]+'</td></tr>';
   if(cc) h+='<tr><td><b>아이</b></td><td>'+C.gzP(cc.R.dStem,cc.R.dBranch)+'</td><td>'+cc.c.topGrp+'</td><td style="font-size:13px">'+S.ILJU[cc.R.dIdx][0]+'</td></tr>';
   h+='</table>';
   return h;
 }
 function pa1(R,c,input,name){
-  var pc=partnerChart(input), cc=chChart(input);
+  var pc=partnerChart(input), cc=chChart(input), rl=rolesOf(input), me=rl.me, other=rl.other;
   var h='<p>부모·자녀 궁합은 부부 궁합과 다릅니다. 부부는 <b>같이 사는 관계</b>지만, 부모와 아이는 <b>한쪽이 기르고 한쪽이 자라는 관계</b>입니다. 그래서 세 사람의 사주를 나란히 놓고 <b>누가 무엇을 채워주고, 어디서 부딪히는지</b>를 봅니다.</p>';
-  h+=paChartTable(R,c,pc,cc);
-  h+='<p>이 사주(엄마)는 <b>'+c.topGrp+'</b>이 중심이라 '+window.CQ.gn(c.topGrp)+' 역할을 맡기 쉽습니다.</p>';
-  if(pc) h+='<p>아빠는 <b>'+pc.c.topGrp+'</b>이 중심입니다. '+(pc.c.topGrp===c.topGrp?'두 사람이 같은 결이라 양육의 방향을 정하기는 쉬운 대신, <b>같은 약점이 같이 드러납니다.</b>':'두 사람의 중심이 달라서, 같은 아이를 보면서도 <b>중요하게 여기는 것</b>이 다릅니다. 이 차이가 양육 갈등의 대부분입니다.')+'</p>';
-  else h+='<p>아빠의 생년월일을 넣으면 두 사람의 결과 아이의 자리까지 함께 놓고 볼 수 있습니다. 지금은 엄마와 아이의 자리부터 읽습니다.</p>';
+  h+=paChartTable(R,c,pc,cc,rl);
+  h+='<p>이 사주('+me+')는 <b>'+c.topGrp+'</b>이 중심이라 '+window.CQ.gn(c.topGrp)+' 역할을 맡기 쉽습니다.</p>';
+  if(pc) h+='<p>'+other+'는 <b>'+pc.c.topGrp+'</b>이 중심입니다. '+(pc.c.topGrp===c.topGrp?'두 사람이 같은 결이라 양육의 방향을 정하기는 쉬운 대신, <b>같은 약점이 같이 드러납니다.</b>':'두 사람의 중심이 달라서, 같은 아이를 보면서도 <b>중요하게 여기는 것</b>이 다릅니다. 이 차이가 양육 갈등의 대부분입니다.')+'</p>';
+  else h+='<p>'+other+'의 생년월일을 넣으면 두 사람의 결과 아이의 자리까지 함께 놓고 볼 수 있습니다. 지금은 '+me+'와 아이의 자리부터 읽습니다.</p>';
   if(cc) h+='<p>아이는 <b>'+cc.c.topGrp+'</b>이 중심입니다. 부모의 결과 다른 이 별이, 아이가 <b>혼자서도 서는 힘</b>입니다.</p>';
   else h+='<p>아이의 생년월일을 넣으면 아이의 원국을 세 번째로 놓고 함께 읽습니다. 지금은 부모 두 사람의 결이 아이에게 닿는 방식부터 봅니다.</p>';
   h+=H('세 사람을 읽는 순서');
-  h+='<p>먼저 <b>부모 두 사람의 결</b>을 봅니다. 그다음 <b>엄마와 아이</b>, <b>아빠와 아이</b>를 따로 봅니다. 마지막으로 세 사람이 함께 있을 때 <b>누가 무엇을 맡아야 하는지</b>를 정합니다. 순서를 바꾸면 결론이 흔들립니다.</p>';
+  h+='<p>먼저 <b>부모 두 사람의 결</b>을 봅니다. 그다음 <b>'+me+'와 아이</b>, <b>'+other+'와 아이</b>를 따로 봅니다. 마지막으로 세 사람이 함께 있을 때 <b>누가 무엇을 맡아야 하는지</b>를 정합니다. 순서를 바꾸면 결론이 흔들립니다.</p>';
   return h+K('한 줄','세 사람이 모두 같은 방향을 볼 필요는 없습니다. <b>역할이 다르면 같은 편</b>이 됩니다.');
 }
 function pa2(R,c,input,name){
-  var cc=chChart(input);
-  var h=H('엄마와 아이 — 여덟 글자로 보는 사이');
+  var cc=chChart(input), rl=rolesOf(input), me=rl.me;
+  var h=H(me+'와 아이 — 여덟 글자로 보는 사이');
   if(cc){
     var Rc=cc.R, key=pairKey(R,Rc);
-    h+='<p>엄마는 '+stemB(R.dStem)+', 아이는 '+stemB(Rc.dStem)+'로 만납니다. 두 사람 사이는 <b>'+key+'</b>의 결이라, 아이가 어릴 때 엄마의 말투가 아이의 기준이 됩니다.</p>';
+    h+='<p>'+me+'는 '+stemB(R.dStem)+', 아이는 '+stemB(Rc.dStem)+'로 만납니다. 두 사람 사이는 <b>'+key+'</b>의 결이라, 아이가 어릴 때 '+me+'의 말투가 아이의 기준이 됩니다.</p>';
     var rel=S.branchRel(R.dBranch,Rc.dBranch);
     h+='<p>생활의 자리(일지)끼리는 <b>'+rel.k+'</b> — '+rel.t+' 이 관계는 말보다 <b>하루의 리듬</b>에서 드러납니다. 같이 밥을 먹고, 같이 잠드는 시간에서 갈리거나 붙습니다.</p>';
     h+='<p>아이에게 가장 얇은 기운은 '+elB(cc.c.leastI)+'입니다. 이 결은 '+needsHelp(cc.c.leastI)+'</p>';
-    h+=H('이 아이에게 엄마가 하는 말');
+    h+=H('이 아이에게 '+me+'가 하는 말');
     h+='<p>'+S.elTxt(cc.R.dayEl)+'의 결을 가진 아이에게는 <b>'+S.EL_PERSON[cc.R.dayEl]+'</b> 같은 인상이 남습니다. 그래서 같은 말도 <b>어떤 톤으로</b> 하느냐가 오래 남습니다. 이 아이는 '+S.CHILD_NATURE_EL[cc.R.dayEl].split('.')[0]+' 쪽이라, 지적보다 <b>인정하는 한 문장</b>이 오래 갑니다.</p>';
   } else {
-    var el=S.mod(R.dayEl+1,5);
-    h+='<p>아이의 생년월일을 넣으면 엄마와 아이의 일간·일지까지 실제 글자로 계산합니다. 지금은 이 사주의 자녀성 '+elB(el)+'으로 아이의 결을 읽습니다.</p>';
+    var el=starElOf(R,input);
+    h+='<p>아이의 생년월일을 넣으면 '+me+'와 아이의 일간·일지까지 실제 글자로 계산합니다. 지금은 이 사주의 자녀성 '+elB(el)+'으로 아이의 결을 읽습니다.</p>';
     h+='<p>자녀성이 가리키는 결은 <b>'+S.elTxt(el)+'</b>입니다. 이 사주는 아이에게 <b>'+S.EL_PERSON[el]+'</b> 같은 인상을 줍니다.</p>';
   }
-  h+=H('엄마가 놓치기 쉬운 것');
+  h+=H(me+'가 놓치기 쉬운 것');
   h+='<p>이 사주는 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>이 강해 '+window.CQ.gn(c.topGrp)+' 쪽으로 먼저 나섭니다. 그래서 아이가 <b>조용히 다른 방향</b>을 택할 때 알아채기 늦습니다. 하루에 한 번, 아이가 정한 것을 그대로 따라가 보세요.</p>';
-  return h+K('한 줄','엄마와 아이의 궁합은 <b>설명보다 반복</b>으로 만들어집니다.');
+  return h+K('한 줄',me+'와 아이의 궁합은 <b>설명보다 반복</b>으로 만들어집니다.');
 }
 function pa3(R,c,input,name){
-  var pc=partnerChart(input), cc=chChart(input);
-  var h=H('아빠와 아이 — 여덟 글자로 보는 사이');
+  var pc=partnerChart(input), cc=chChart(input), rl=rolesOf(input), other=rl.other, me=rl.me;
+  var h=H(other+'와 아이 — 여덟 글자로 보는 사이');
   if(pc&&cc){
     var key=pairKey(pc.R,cc.R), rel=S.branchRel(pc.R.dBranch,cc.R.dBranch);
-    h+='<p>아빠는 '+stemB(pc.R.dStem)+', 아이는 '+stemB(cc.R.dStem)+'로 만납니다. 두 사람 사이는 <b>'+key+'</b>의 결이라, 아빠의 반응 속도가 아이에게 오래 남습니다.</p>';
+    h+='<p>'+other+'는 '+stemB(pc.R.dStem)+', 아이는 '+stemB(cc.R.dStem)+'로 만납니다. 두 사람 사이는 <b>'+key+'</b>의 결이라, '+other+'의 반응 속도가 아이에게 오래 남습니다.</p>';
     h+='<p>일지끼리는 <b>'+rel.k+'</b> — '+rel.t+'</p>';
-    h+='<p>아빠의 중심 기운은 <b>'+pc.c.topGrp+'</b>, 아이의 중심은 <b>'+cc.c.topGrp+'</b>입니다. '+(pc.c.topGrp===cc.c.topGrp?'같은 결이라 통하는 대화가 빠르고, 대신 <b>둘만 있으면 같은 방식으로 막히기도</b> 합니다.':'다른 결이라 아빠가 당연하게 여기는 것을 아이는 낯설어할 수 있습니다. 아빠가 <b>설명을 한 번 더</b> 붙이면 아이가 훨씬 편해집니다.')+'</p>';
-    h+=H('아빠가 힘을 실어주는 자리');
-    h+='<p>아이에게 가장 얇은 기운은 '+elB(cc.c.leastI)+'입니다. 아빠의 강한 기운이 '+elB(pc.c.mostI)+'이라면, 아이는 그 기운을 <b>가끔은 버겁게</b> 느낍니다. 같이 있는 시간에 아빠가 아이 쪽 결의 행동을 먼저 해보세요 — '+needsHelp(cc.c.leastI)+'</p>';
+    h+='<p>'+other+'의 중심 기운은 <b>'+pc.c.topGrp+'</b>, 아이의 중심은 <b>'+cc.c.topGrp+'</b>입니다. '+(pc.c.topGrp===cc.c.topGrp?'같은 결이라 통하는 대화가 빠르고, 대신 <b>둘만 있으면 같은 방식으로 막히기도</b> 합니다.':'다른 결이라 '+other+'가 당연하게 여기는 것을 아이는 낯설어할 수 있습니다. '+other+'가 <b>설명을 한 번 더</b> 붙이면 아이가 훨씬 편해집니다.')+'</p>';
+    h+=H(other+'가 힘을 실어주는 자리');
+    h+='<p>아이에게 가장 얇은 기운은 '+elB(cc.c.leastI)+'입니다. '+other+'의 강한 기운이 '+elB(pc.c.mostI)+'이라면, 아이는 그 기운을 <b>가끔은 버겁게</b> 느낍니다. 같이 있는 시간에 '+other+'가 아이 쪽 결의 행동을 먼저 해보세요 — '+needsHelp(cc.c.leastI)+'</p>';
   } else if(pc){
-    h+='<p>아이의 생년월일을 넣으면 아빠와 아이의 일간·일지까지 실제 글자로 계산합니다. 지금은 아빠의 결이 아이에게 닿을 자리부터 봅니다. 아빠의 중심은 <b>'+pc.c.topGrp+'</b>입니다.</p>';
+    h+='<p>아이의 생년월일을 넣으면 '+other+'와 아이의 일간·일지까지 실제 글자로 계산합니다. 지금은 '+other+'의 결이 아이에게 닿을 자리부터 봅니다. '+other+'의 중심은 <b>'+pc.c.topGrp+'</b>입니다.</p>';
   } else {
-    h+='<p>아빠의 생년월일을 넣으면 아빠와 아이의 궁합을 계산합니다. 지금은 엄마의 사주로 보는 아빠의 자리입니다. 이 사주에게 아빠는 <b>'+(c.grp['관성']>=3?'기준을 세우는 사람':(c.grp['재성']>=3?'생활을 책임지는 사람':'같이 놀아주는 사람'))+'</b>으로 기억되기 쉽습니다.</p>';
+    h+='<p>'+other+'의 생년월일을 넣으면 '+other+'와 아이의 궁합을 계산합니다. 지금은 '+me+'의 사주로 보는 '+other+'의 자리입니다. 이 사주에게 '+other+'는 <b>'+(c.grp['관성']>=3?'기준을 세우는 사람':(c.grp['재성']>=3?'생활을 책임지는 사람':'같이 놀아주는 사람'))+'</b>으로 기억되기 쉽습니다.</p>';
   }
-  h+=H('아빠와 아이 사이의 규칙')+UL([
-    '아이 앞에서 엄마의 방식을 평가하지 않기 — 아이는 두 사람을 다르게 보지 않습니다',
+  h+=H(other+'와 아이 사이의 규칙')+UL([
+    '아이 앞에서 '+me+'의 방식을 평가하지 않기 — 아이는 두 사람을 다르게 보지 않습니다',
     '하루 15분은 아이가 정하는 시간으로 — 무엇을 할지 아이가 고르게',
-    '아빠가 정한 규칙은 셋을 넘기지 않기 — 넘으면 아이는 규칙이 아니라 표정을 기억합니다'
+    other+'가 정한 규칙은 셋을 넘기지 않기 — 넘으면 아이는 규칙이 아니라 표정을 기억합니다'
   ]);
-  return h+K('한 줄','아빠의 궁합은 <b>같이 있는 시간의 밀도</b>로 결정됩니다.');
+  return h+K('한 줄',other+'와 아이의 궁합은 <b>같이 있는 시간의 밀도</b>로 결정됩니다.');
 }
 function pa4(R,c,input,name){
-  var pc=partnerChart(input);
+  var pc=partnerChart(input), rl=rolesOf(input), me=rl.me, other=rl.other;
   var h=H('부모 두 사람 사이의 결');
   if(pc){
     var key=pairKey(R,pc.R), rel=S.branchRel(R.dBranch,pc.R.dBranch);
-    h+='<p>엄마 '+stemB(R.dStem)+', 아빠 '+stemB(pc.R.dStem)+' — '+ (key==='me'?'같은 오행이라 설명하지 않아도 통합니다. 대신 <b>같은 약점</b>이 같이 올라옵니다.':(key==='give'?'엄마의 기운이 아빠를 살리는 구조입니다. 엄마가 챙기는 만큼 아빠가 안정됩니다.':(key==='take'?'아빠의 기운이 엄마를 살리는 구조입니다. 아빠 곁에서 엄마가 회복됩니다.':(key==='push'?'엄마의 기운이 아빠를 누르는 구조입니다. 엄마가 방향을 정하기 쉽고, 아빠는 말수가 줄어듭니다.':'아빠의 기운이 엄마를 누르는 구조입니다. 엄마가 맞추는 쪽이 되기 쉽습니다.'))))+'</p>';
+    h+='<p>'+me+' '+stemB(R.dStem)+', '+other+' '+stemB(pc.R.dStem)+' — '+ (key==='me'?'같은 오행이라 설명하지 않아도 통합니다. 대신 <b>같은 약점</b>이 같이 올라옵니다.':(key==='give'?me+'의 기운이 '+other+'를 살리는 구조입니다. '+me+'가 챙기는 만큼 '+other+'가 안정됩니다.':(key==='take'?other+'의 기운이 '+me+'를 살리는 구조입니다. '+other+' 곁에서 '+me+'가 회복됩니다.':(key==='push'?me+'의 기운이 '+other+'를 누르는 구조입니다. '+me+'가 방향을 정하기 쉽고, '+other+'는 말수가 줄어듭니다.':other+'의 기운이 '+me+'를 누르는 구조입니다. '+me+'가 맞추는 쪽이 되기 쉽습니다.'))))+'</p>';
     h+='<p>일지끼리는 <b>'+rel.k+'</b> — '+rel.t+' 부부의 일지 관계는 아이 앞에서 드러나는 <b>분위기</b>를 만듭니다. 아이는 내용을 이해하지 못해도 이 분위기를 먼저 기억합니다.</p>';
   } else {
-    h+='<p>아빠의 생년월일을 넣으면 두 사람의 궁합을 실제 글자로 계산합니다. 지금은 이 사주가 배우자에게 기대는 방식부터 봅니다.</p>';
+    h+='<p>'+other+'의 생년월일을 넣으면 두 사람의 궁합을 실제 글자로 계산합니다. 지금은 이 사주가 배우자에게 기대는 방식부터 봅니다.</p>';
   }
   h+=H('아이 앞에서의 다툼');
-  h+='<p>이 사주는 화가 나면 말이 날카로워집니다('+S.CONFLICT_BY_EL[R.dayEl].split('.')[0]+'). 아이 앞에서의 다툼은 <b>내용보다 분위기</b>가 오래 남습니다. 싸움이 길어질 것 같으면 자리를 옮기세요. 아이는 “엄마 아빠가 싸웠다”가 아니라 <b>“우리 집이 불안하다”</b>로 기억합니다.</p>';
+  h+='<p>이 사주는 화가 나면 말이 날카로워집니다('+S.CONFLICT_BY_EL[R.dayEl].split('.')[0]+'). 아이 앞에서의 다툼은 <b>내용보다 분위기</b>가 오래 남습니다. 싸움이 길어질 것 같으면 자리를 옮기세요. 아이는 “'+me+' '+other+'가 싸웠다”가 아니라 <b>“우리 집이 불안하다”</b>로 기억합니다.</p>';
   h+=H('같은 편이 되는 법')+UL([
     '<b>결론 전에 말하기</b> — 이 사주는 혼자 정리한 뒤에 말하는 편이라, 배우자는 늘 뒤늦게 압니다',
     '아이 앞에서 “다시 이야기해볼게”라고 말하기 — 이 한 문장이 아이를 안심시킵니다',
@@ -650,12 +675,12 @@ var EL_FAMILY=[
  '물(水)의 결은 스며듦입니다. 서두르지 않는 침묵의 시간, 각자 조용히 쉬는 방을 만들어 주면 채워집니다.'
 ];
 function pa5(R,c,input,name){
-  var pc=partnerChart(input), cc=chChart(input);
+  var pc=partnerChart(input), cc=chChart(input), rl=rolesOf(input);
   var h=H('아이에게 필요한 기운 — 세 사람을 겹쳐서');
   var need=[];
   if(cc) need.push({who:'아이', el:cc.c.leastI, cnt:cc.R.count[cc.c.leastI]});
-  if(pc) need.push({who:'아빠', el:pc.c.leastI, cnt:pc.R.count[pc.c.leastI]});
-  need.push({who:'엄마', el:c.leastI, cnt:R.count[c.leastI]});
+  if(pc) need.push({who:rl.other, el:pc.c.leastI, cnt:pc.R.count[pc.c.leastI]});
+  need.push({who:rl.me, el:c.leastI, cnt:R.count[c.leastI]});
   h+='<p>부모·자녀 궁합에서 가장 쓸모 있는 계산은 <b>세 사람의 얇은 기운</b>을 겹쳐 보는 것입니다. 가족 안에서 한 기운이 비면, 그 자리는 대개 <b>누군가의 소모</b>로 채워집니다.</p>';
   h+='<table class="tbl"><tr><th>자리</th><th>얇은 기운</th><th>가족 안에서</th></tr>';
   need.forEach(function(n){
@@ -673,14 +698,14 @@ function pa5(R,c,input,name){
   return h+K('한 줄','가족의 빈 기운은 <b>한 사람의 희생</b>이 아니라 <b>집의 환경</b>으로 채우세요.');
 }
 function pa6(R,c,input,name){
-  var pc=partnerChart(input), cc=chChart(input);
+  var pc=partnerChart(input), cc=chChart(input), rl=rolesOf(input), me=rl.me, other=rl.other;
   var h=H('역할을 나누는 법 — 누가 무엇을 맡으면 좋은가');
   var rows=[];
   function pick(label, fn){ rows.push({label:label, who:fn()}); }
   var momStrong=(c.grp['관성']+c.grp['인성']+S.hid(R,'관성')+S.hid(R,'인성'))>=2;
-  pick('생활·규칙', function(){ return momStrong?'엄마':'아빠'; });
-  pick('공부·대화', function(){ return (c.grp['식상']>=c.grp['인성'])?'엄마':'아빠'; });
-  pick('놀이·감정', function(){ if(cc) return (S.generates(cc.R.dayEl,R.dayEl)?'엄마':(S.generates(cc.R.dayEl,pc?pc.R.dayEl:R.dayEl)?'아빠':'아이의 속도를 기다릴 수 있는 쪽')); return '아이의 속도를 기다릴 수 있는 쪽'; });
+  pick('생활·규칙', function(){ return momStrong?me:other; });
+  pick('공부·대화', function(){ return (c.grp['식상']>=c.grp['인성'])?me:other; });
+  pick('놀이·감정', function(){ if(cc) return (S.generates(cc.R.dayEl,R.dayEl)?me:(S.generates(cc.R.dayEl,pc?pc.R.dayEl:R.dayEl)?other:'아이의 속도를 기다릴 수 있는 쪽')); return '아이의 속도를 기다릴 수 있는 쪽'; });
   pick('큰 결정', function(){ return '두 사람이 함께, 하루 쉬고'; });
   h+='<table class="tbl"><tr><th>역할</th><th>맡기면 좋은 쪽</th></tr>';
   rows.forEach(function(r){ h+='<tr><td><b>'+r.label+'</b></td><td>'+r.who+'</td></tr>'; });
@@ -710,16 +735,16 @@ window.CTP.baby={
   birth:[
     {title:'임신이 열리는 해',sub:'자녀성이 들어오는 때',lead:'아이는 계획대로 오지 않습니다. 다만 몸과 생활이 준비된 해에 더 자연스럽게 옵니다.',body:pg1},
     {title:'아이가 들어오는 해의 띠 — 타고난 기질',sub:'해마다 다른 아이의 결',lead:'같은 부모 밑에서도 해의 글자가 아이의 타고난 기질을 정합니다. 들어오는 해의 띠를 하나씩 풀어봅니다.',body:zc1},
-    {title:'엄마와 그 아이 — 띠 궁합',sub:'엄마의 중심 글자와 나의 자리로',lead:'아이가 들어오는 해의 띠가 엄마와 어떤 인연을 맺는지 봅니다.',body:zc2},
-    {title:'아빠와 그 아이 — 띠 궁합',sub:'아빠의 사주로 보는 인연',lead:'같은 아이도 아빠에게는 다른 결로 다가옵니다. 아빠의 글자로 인연을 봅니다.',body:zc3},
-    {title:'그 아이가 오면 — 엄마에게 열리는 운',sub:'재물·사업·직장·문서·귀인·회복',lead:'아이가 태어나는 해의 글자가 엄마의 사주에 들어와 어떤 운을 먼저 여는지 계산합니다.',body:zc4},
-    {title:'그 아이가 오면 — 아빠에게 열리는 운',sub:'아빠의 사주에 열리는 문',lead:'같은 해라도 아빠의 사주에는 다른 운이 열립니다.',body:zc5},
+    {title:function(inp){return rolesOf(inp).me+'와 그 아이 — 띠 궁합';},sub:function(inp){return rolesOf(inp).me+'의 중심 글자와 나의 자리로';},lead:function(inp){var m=rolesOf(inp).me;return '아이가 들어오는 해의 띠가 '+m+'와 어떤 인연을 맺는지 봅니다.';},body:zc2},
+    {title:function(inp){return rolesOf(inp).other+'와 그 아이 — 띠 궁합';},sub:function(inp){return rolesOf(inp).other+'의 사주로 보는 인연';},lead:function(inp){var o=rolesOf(inp).other;return '같은 아이도 '+o+'에게는 다른 결로 다가옵니다. '+o+'의 글자로 인연을 봅니다.';},body:zc3},
+    {title:function(inp){return '그 아이가 오면 — '+rolesOf(inp).me+'에게 열리는 운';},sub:'재물·사업·직장·문서·귀인·회복',lead:function(inp){var m=rolesOf(inp).me;return '아이가 태어나는 해의 글자가 '+m+'의 사주에 들어와 어떤 운을 먼저 여는지 계산합니다.';},body:zc4},
+    {title:function(inp){return '그 아이가 오면 — '+rolesOf(inp).other+'에게 열리는 운';},sub:function(inp){return rolesOf(inp).other+'의 사주에 열리는 문';},lead:function(inp){var o=rolesOf(inp).other;return '같은 해라도 '+o+'의 사주에는 다른 운이 열립니다.';},body:zc5},
     {title:'두 해를 견주면 — 어느 띠가 우리에게',sub:'해마다 다른 기질과 운',lead:'아이가 들어오는 해가 둘 이상이면 어느 해가 가족에게 어떤 결인지 나란히 놓고 봅니다.',body:zc6},
     {title:'물과 불의 균형',sub:'몸이 먼저 알리는 신호',lead:'몸은 온도로 말합니다. 이 사주가 차가운 쪽인지 뜨거운 쪽인지 먼저 알아야 합니다.',body:pg2},
     {title:'부부의 합',sub:'준비는 두 사람의 생활',lead:'임신은 한 사람의 일이 아닙니다. 두 사람의 생활이 먼저 맞아야 몸도 따라옵니다.',body:pg3},
     {title:'조심할 달',sub:'비워두어야 하는 시기',lead:'비워두어야 하는 달이 있습니다. 그 달에 무리하면 몸이 먼저 신호를 보냅니다.',body:pg4},
     {title:'아이에게 물려주는 것',sub:'준비의 순서',lead:'아이는 부모의 오행을 반씩 닮습니다. 무엇을 물려주고 무엇을 멈춰야 하는지 봅니다.',body:pg5},
-    {title:'태교의 결',sub:'배 속 아이의 기운',lead:'태교는 음악을 듣는 일이 아니라, 엄마의 하루를 정돈하는 일입니다.',body:tg1},
+    {title:'태교의 결',sub:'배 속 아이의 기운',lead:function(inp){return '태교는 음악을 듣는 일이 아니라, '+(inp&&inp.gender==='m'?'부부':'엄마')+'의 하루를 정돈하는 일입니다.';},body:tg1},
     {title:'출산의 흐름',sub:'문이 열리는 달',lead:'출산의 달은 아이가 정한다고들 합니다. 그래도 흐름을 알면 마음이 덜 급해집니다.',body:tg2},
     {title:'산후 회복',sub:'잠과 온기',lead:'산후 100일은 회복이 아니라 재건입니다. 이 사주가 먼저 지치는 부위가 정해져 있습니다.',body:tg3},
     {title:'가족의 역할',sub:'다시 짜이는 분담',lead:'아이가 오면 가족의 역할이 다시 짜입니다. 미리 말해두지 않으면 서운함으로 쌓입니다.',body:tg4},
@@ -736,9 +761,9 @@ window.CTP.baby={
     {title:'둘째와 형제의 자리',sub:'형제를 두면 달라지는 것',lead:'한 아이와 두 아이는 사랑의 방식이 다릅니다. 이 사주가 감당할 수 있는 몫부터 봅니다.',body:ch8}
   ],
   parent:[
-    {title:'세 사람의 여덟 글자',sub:'엄마·아빠·아이가 만나는 자리',lead:'엄마·아빠·아이는 세 개의 사주가 한 지붕에서 만나는 일입니다.',body:pa1},
-    {title:'엄마와 아이',sub:'일간·일지로 보는 사이',lead:'엄마와 아이의 사주가 만나는 자리가 관계의 온도를 정합니다.',body:pa2},
-    {title:'아빠와 아이',sub:'힘을 실어주는 자리',lead:'아빠가 힘을 실어주는 자리와, 아빠가 조심해야 할 자리가 따로 있습니다.',body:pa3},
+    {title:'세 사람의 여덟 글자',sub:'부모·아이가 만나는 자리',lead:'부모와 아이는 세 개의 사주가 한 지붕에서 만나는 일입니다.',body:pa1},
+    {title:function(inp){return rolesOf(inp).me+'와 아이';},sub:'일간·일지로 보는 사이',lead:function(inp){var m=rolesOf(inp).me;return m+'와 아이의 사주가 만나는 자리가 관계의 온도를 정합니다.';},body:pa2},
+    {title:function(inp){return rolesOf(inp).other+'와 아이';},sub:'힘을 실어주는 자리',lead:function(inp){var o=rolesOf(inp).other;return o+'가 힘을 실어주는 자리와, '+o+'가 조심해야 할 자리가 따로 있습니다.';},body:pa3},
     {title:'부모 두 사람 사이',sub:'아이 앞에서의 분위기',lead:'아이는 두 사람 사이의 공기를 그대로 마십니다.',body:pa4},
     {title:'아이에게 필요한 기운',sub:'세 사람을 겹쳐서',lead:'세 사람의 사주를 겹쳐보면 아이에게 모자란 기운이 보입니다.',body:pa5},
     {title:'역할을 나누는 법',sub:'고정하지 말고 돌아가며',lead:'역할은 고정하지 말고 돌아가며 맡는 편이 오래 갑니다.',body:pa6},

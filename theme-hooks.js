@@ -88,8 +88,8 @@ H.love=function(R,c,d,inp,name){
   var ms=monthsAhead(R,12,function(r){ return r.grp===star||(r.rels||[]).some(function(x){ return x.type==='합'||x.type==='육합'; }); });
   var L=[];
   try{ L.push(esc(nm(name))+' 님은 '+S.loveSignal(R,c)); }catch(e){ L.push('좋아해도 표현이 한 박자 늦는 쪽이에요.'); }
-  L.push(ys.length?('사람이 들어오는 해는 <b>'+yLbl(ys.slice(0,2))+'</b>입니다.'):'앞으로 4년은 '+star+'의 해가 뚜렷하지 않아, 해보다 만나는 자리의 밀도가 중요해요.');
-  if(ms.length) L.push('마음이 오가는 달은 <b>'+ms.slice(0,3).map(function(x){ return x.y+'.'+(x.m<10?'0':'')+x.m; }).join(' · ')+'</b> — 이 달에 제안· 고백을 잡으세요.');
+  L.push(ys.length?((inp&&inp.ctx&&inp.ctx.marry==='married'?'관계가 다시 움직이는 해는 <b>':'사람이 들어오는 해는 <b>')+yLbl(ys.slice(0,2))+'</b>입니다.'):'앞으로 4년은 '+star+'의 해가 뚜렷하지 않아, 해보다 곁의 사람과 보내는 시간의 밀도가 중요해요.');
+  if(ms.length) L.push('마음이 오가는 달은 <b>'+ms.slice(0,3).map(function(x){ return x.y+'.'+(x.m<10?'0':'')+x.m; }).join(' · ')+'</b> — 이 달에 '+((inp&&inp.ctx&&inp.ctx.marry==='married')?'배우자와의 대화·계획':'제안·고백')+'을 잡으세요.');
   return L;
 };
 

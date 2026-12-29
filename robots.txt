@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://with-hj.github.io/sajubom/sitemap.xml

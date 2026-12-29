@@ -59,9 +59,20 @@ function plainYearWhy(R,r){
   return bits.join(' ');
 }
 function monthTip(r){
-  if(r.tone==='open') return '밀어도 되는 달 — 계약·제안·면접·고백';
+  if(r.tone==='open') return '밀어도 되는 달 — 계약·제안·면접·지원';
   if(r.tone==='hold') return '미루는 달 — 큰 결제와 큰 결정은 다음 달로';
   return '오르내리는 달 — 하나만 잡고 나머지는 흘려보내기';
+}
+/* v103 · 한 해의 판정은 monthRead의 tone 하나만 쓴다 — 장마다 다른 기준으로 달을 고르면
+   같은 달이 4장에서는 ‘밀어도 되는 달’, 5·9장에서는 ‘새는 달’로 뒤집히던 모순이 생긴다. */
+function toneMonths(R,pred,opt){
+  var open=[], mixed=[], hold=[];
+  for(var m=1;m<=12;m++){ var r=S.monthRead(R,NY,m); if(pred(r)&&(!opt||opt(r))){ if(r.tone==='hold') hold.push(m); else if(r.tone==='open') open.push(m); else mixed.push(m); } }
+  return {open:open, mixed:mixed, hold:hold, ok:open.concat(mixed), skip:hold};
+}
+function restTip(r){   /* 신년 전 남은 달(12월 등)은 ‘비우는 시간’으로 쓴다 */
+  if(r.tone==='hold') return '비워두는 달 — 새로 벌이지 않기';
+  return '정리하는 달 — 미뤄둔 결정 하나를 끝내기';
 }
 
 /* ================================================================
@@ -83,13 +94,18 @@ function nyElem(R,c,input,name){
   h+='<p>2027년에는 이 균형이 달마다 흔들립니다. '+elK(c.mostI)+'이 들어오는 달에는 성격의 같은 면이 크게 나오니, 그 달의 말과 결정을 한 번 더 살피세요.</p>';
   h+='<p>이 사주는 해마다 기운이 한 쪽으로 쏠릴 때 성격의 같은 면이 튀어나옵니다. 2027년에는 '+elK(c.mostI)+S.josaP(EL_KO[c.mostI],'이가')+' 들어오는 달에 그 면이 가장 크게 드러납니다.</p>';
   h+=H('2027년에 그 기운이 들어오는 달');
-  var mL=[], mM=[];
+  var mL=[], mM=[], mOpen=[];
   for(var mi=1; mi<=12; mi++){
     var mp0=S.monthPillarOf(NY,mi);
+    var mr0=S.monthRead(R,NY,mi);
     if(S.STEM_EL[mp0.stem]===c.leastI||S.BR_EL[mp0.branch]===c.leastI) mL.push(mi);
     if(S.STEM_EL[mp0.stem]===c.mostI||S.BR_EL[mp0.branch]===c.mostI) mM.push(mi);
+    if(mr0.tone==='open') mOpen.push(mi);
   }
-  h+='<p>2027년에 얇은 기운 '+elK(c.leastI)+'이 들어오는 달은 <b>'+(mL.length?mL.join('·')+'월':'뚜렷한 달 없음')+'</b>이고, 두터운 '+elK(c.mostI)+' 기운이 들어오는 달은 <b>'+(mM.length?mM.join('·')+'월':'뚜렷한 달 없음')+'</b>입니다. '+(mL.length?'얇은 기운이 들어오는 달에는 그 달의 일이 먼저 몸에 닿으니, 결정을 밀지 말고 정리하세요.':'얇은 기운이 뚜렷하게 드는 달은 없지만, 그 자리는 계속 비어 있으니 달마다 조금씩 채워주면 됩니다.')+'</p>';
+  /* v103 · 문이 열리는 달(tone open)은 8장에서 ‘회복이 빨리 오는 달’로 안내한다 —
+     같은 달을 1장에서 ‘몸이 먼저 반응하는 달’이라고 부르면 두 장이 서로 부딪힌다. 그래서 뺀다. */
+  var mTire=mL.filter(function(m){ return mOpen.indexOf(m)<0; });
+  h+='<p>2027년에 얇은 기운 '+elK(c.leastI)+'이 들어오는 달 가운데 <b>몸이 먼저 반응하는 달</b>은 <b>'+(mTire.length?mTire.join('·')+'월':'뚜렷한 달 없음')+'</b>이고, 두터운 '+elK(c.mostI)+' 기운이 들어오는 달은 <b>'+(mM.length?mM.join('·')+'월':'뚜렷한 달 없음')+'</b>입니다. '+(mTire.length?'이 달에는 그 달의 일이 먼저 몸에 닿으니, 결정을 밀지 말고 정리하세요.':'얇은 기운이 드는 달은 대부분 일이 열리는 달과 겹쳐, 몸보다 일정이 먼저 바빠집니다. 잠드는 시간만 고정해 두세요.')+(mL.length&&mOpen.length&&mTire.length<mL.length?' (굵은 기운이 드는 달 가운데 '+mL.filter(function(m){return mOpen.indexOf(m)>=0;}).join('·')+'월은 문이 열리는 달이라 몸보다 일이 먼저 바빠지는 달입니다.)':'')+'</p>';
   h+='<p>이 사주에게 필요한 기운은 '+elK(c.yongEl)+'입니다. 2027년에 이 기운의 결이 도는 달은 아래 <b>열두 달 표</b>에서 고르세요 — 이름을 붙여 세는 것보다, 그 달의 아래 글자가 내 나의 자리와 어울리는지가 먼저입니다.</p>';
   h+=K('한 줄','많이 가진 기운은 <b>밖으로 쓰고</b>, 모자란 기운은 <b>매일 조금씩 채웁니다.</b> 이 두 문장이 2027년의 기본입니다.');
   return h;
@@ -173,7 +189,7 @@ function nyDoor(R,c,input,name){
   if(nowY<NY){
     for(var m=nowM;m<=12;m++){
       var mr=S.monthRead(R,nowY,m);
-      rest+='<tr><td><b>'+nowY+'.'+n2(m)+'</b></td><td>'+mr.gz+'</td><td style="font-size:13px">'+monthTip(mr)+'</td></tr>';
+      rest+='<tr><td><b>'+nowY+'.'+n2(m)+'</b></td><td>'+mr.gz+'</td><td style="font-size:13px">'+restTip(mr)+'</td></tr>';
     }
   }
   if(rest){
@@ -185,11 +201,16 @@ function nyDoor(R,c,input,name){
   var AREA=[['돈','재성','수입과 계약'],['일·자리','관성','직장과 책임'],['표현·재능','식상','만들고 알리는 일'],['문서·집','인성','계약·등기·공부']];
   h+='<table class="tbl"><tr><th>영역</th><th>2027년의 결</th></tr>';
   AREA.forEach(function(a){
-    var months=months2027(R,function(x){ return S.GOD_GROUP[x.g]===a[1]; });
-    var mk=months.map(function(x){ return x.m+'월'; }).join('·');
+    var tm=toneMonths(R,function(x){ return S.GOD_GROUP[x.g]===a[1]; });
+    var mk=tm.open.map(function(m){ return m+'월'; }).join('·');
+    var mx=tm.mixed.map(function(m){ return m+'월'; }).join('·');
+    var sk=tm.hold.map(function(m){ return m+'월'; }).join('·');
     var cell;
     if(nyGrp===a[1]) cell='<b>이 해의 중심</b>입니다. '+a[2]+'에서 실제 일이 생깁니다.';
-    else if(mk) cell='중심은 아니지만 <b>'+mk+'</b>에 이 기운이 들어와 문이 열립니다.';
+    else if(mk&&mx) cell='중심은 아니지만 <b>'+mk+'</b>에 이 기운이 들어와 문이 열립니다. '+mx+'은 오르내리는 달이라 준비 위주로 쓰세요.'+(sk?' ('+sk+'은 흔들리는 달이라 제외)':'');
+    else if(mk) cell='중심은 아니지만 <b>'+mk+'</b>에 이 기운이 들어와 문이 열립니다.'+(sk?' ('+sk+'은 흔들리는 달이라 제외)':'');
+    else if(mx) cell='<b>'+mx+'</b>에 이 기운이 들어오지만 오르내리는 달이라, 문이 활짝 열리지는 않습니다. 준비하고 한 번 더 확인하세요.'+(sk?' ('+sk+'은 흔들리는 달이라 제외)':'');
+    else if(sk) cell='<b>'+sk+'</b>에 이 기운은 들어오지만 흔들리는 달이라, 준비만 하고 결정은 다음으로 미루세요.';
     else cell='올해는 뚜렷한 달이 없습니다. 내년으로 미루고 준비하세요.';
     h+='<tr><td><b>'+a[0]+'</b></td><td style="font-size:13px">'+cell+'</td></tr>';
   });
@@ -212,15 +233,21 @@ function nyMoney(R,c,input,name){
   h+='<p>돈의 기운은 <b>'+jaeCnt+'개</b>입니다. '+(jaeCnt>=3?'돈이 눈에 잘 들어오고 실제로 손에 쥐는 편입니다. 반대로 씀씀이도 큽니다.':(jaeCnt>=1?'버는 힘과 지키는 힘이 반반입니다. 구조를 만들면 남습니다.':'현금이 크게 도는 편은 아닙니다. 대신 사람과 실력이 재산이 되는 구조입니다.'))+'</p>';
   h+='<p>2027년에 돈이 들어오는 방식은 <b>이미 만들고 있는 것</b>에서 나옵니다. 새로 벌이를 찾기보다 지금 가진 재주 하나를 값으로 바꿔보세요.</p>';
   h+=H('2027년에 돈이 들어오는 달');
-  var inc=months2027(R,function(r){ return S.GOD_GROUP[r.g]==='재성'; });
-  h+=monthChips(inc);
-  h+='<p>이 달에는 계약·정산·영업처럼 <b>숫자가 오가는 일</b>을 몰아넣으세요. 같은 노력이 두 배로 남는 때입니다.</p>';
+  var incAll=months2027(R,function(r){ return S.GOD_GROUP[r.g]==='재성'; });
+  var inc=incAll.filter(function(x){ return x.r.tone!=='hold'; });
+  var incHold=incAll.filter(function(x){ return x.r.tone==='hold'; });
+  h+=(inc.length?monthChips(inc):'<p>2027년에는 돈의 기운이 들어와도 흔들리는 달뿐입니다.</p>');
+  h+='<p>이 달에는 계약·정산·영업처럼 <b>숫자가 오가는 일</b>을 몰아넣으세요. 같은 노력이 두 배로 남는 때입니다.'+(incHold.length?' ('+incHold.map(function(x){return x.m+'월';}).join('·')+'은 돈의 기운은 들어오지만 흔들리는 달이라 큰 결제는 미루세요.)':'')+'</p>';
   h+=H('돈이 새는 달');
   var leak=months2027(R,function(r){ return r.tone==='hold'; });
   h+=monthChips(leak);
   h+='<p>2027년에 돈이 새는 달은 정해져 있습니다. 새는 곳의 성질은 습관에 있고, 그 습관이 커지는 달은 아래 표에 표시했습니다. 큰 결제는 2주만 미뤄도 절반은 사지 않습니다.</p>';
   h+=H('2027년 돈 달력');
-  h+=monthRows(months2027(R,function(r){ return S.GOD_GROUP[r.g]==='재성'||r.tone!=='hold'; }).slice(0,8));
+  h+=monthRows(months2027(R),function(x){
+    if(x.r.tone==='open') return '들어오는 달 — 계약·정산·수입 정리';
+    if(x.r.tone==='hold') return '새는 달 — 큰 결제·보증·대출은 다음 달로';
+    return '오르내리는 달 — 장부와 고정비만 정리';
+  });
   h+=K('한 줄','수입이 들어온 날 <b>절반</b>을 먼저 떼어두는 규칙 하나면 2027년은 남습니다.');
   return h;
 }
@@ -241,11 +268,21 @@ function nyWork(R,c,input,name){
   }
   h+='<p>이 중 하나가 지금 하는 일과 겹친다면, 2027년은 그 일을 <b>더 깊게</b> 파는 해입니다. 겹치지 않는다면 옮길 준비를 하는 해입니다.</p>';
   h+=H('2027년, 자리가 움직이는 때');
-  var gw=months2027(R,function(r){ return S.GOD_GROUP[r.g]==='관성'; });
+  var tgw=toneMonths(R,function(r){ return S.GOD_GROUP[r.g]==='관성'; });
+  var gw=tgw.open.map(function(m){ return {m:m}; });
+  var gwm=tgw.mixed, gwh=tgw.hold;
   var years=yearOfStar(R,'관성');
-  h+='<p>'+(years.length?'자리와 책임의 기운이 해로 들어오는 때는 <b>'+years.slice(0,3).map(function(x){return x.y+'년';}).join(', ')+'</b>입니다. ':'앞으로 몇 해는 자리보다 실력으로 평가받는 시기입니다. ')+'그중 2027년은 아래 달에 힘이 실립니다.</p>';
-  h+=monthChips(gw);
-  h+='<p>이 달에 면접·발표·승진 요청·계약을 잡으세요. 반대로 부딪히는 달에는 퇴사나 이직을 결의하지 않는 편이 낫습니다. 결정은 감정이 아니라 숫자로 — 생활비 6개월, 다음 자리에서 내가 쓰일 자리, 옮기는 이유 세 줄.</p>';
+  var rest=C.restOf(input);
+  h+='<p>'+(years.length?'자리와 책임의 기운이 해로 들어오는 때는 <b>'+years.slice(0,3).map(function(x){return x.y+'년';}).join(', ')+'</b>입니다. ':'앞으로 몇 해는 자리보다 실력으로 평가받는 시기입니다. ')+'그중 2027년은 아래 달에 자리의 기운이 듭니다.</p>';
+  h+=monthChips(gw.length?gw:gwm.map(function(m){ return {m:m}; }));
+  if(gw.length){
+    h+='<p>'+(rest
+      ? '지금은 쉬는 중이라고 하셨습니다. 이 달에 <b>지원·면접·자격 시험</b>을 잡으세요. 복귀를 서두르지 말고, 조건이 맞는 자리 하나에 힘을 모으는 해로 쓰면 좋습니다.'
+      : '이 달에 면접·발표·승진 요청·계약을 잡으세요.')+(gwm.length?' ('+gwm.map(function(m){return m+'월';}).join('·')+'은 오르내리는 달이라 면접은 잡되 결정은 한 번 더 확인하세요.)':'')+(gwh.length?' ('+gwh.map(function(m){return m+'월';}).join('·')+'은 흔들리는 달이라 퇴사·이직 결의는 피하세요.)':'')+'</p>';
+  } else {
+    h+='<p>'+gwm.map(function(m){return m+'월';}).join('·')+'은 자리의 기운은 들어오지만 <b>오르내리는 달</b>입니다. '+(rest?'지원·면접을 아예 쉬라는 뜻은 아니니, 이 달에는 <b>지원과 서류 준비</b>에 쓰고 복귀 결정은 조건이 확실할 때 내리세요.':'면접 자체는 잡을 수 있지만 승진 요청·큰 계약은 확실한 달로 미루고, 한 번 더 확인하는 쪽이 좋습니다.')+(gwh.length?' ('+gwh.map(function(m){return m+'월';}).join('·')+'은 흔들리는 달이라 퇴사·이직 결의는 피하세요.)':'')+'</p>';
+  }
+  h+='<p>결정은 감정이 아니라 숫자로 — '+(rest?'생활비 3개월, 다시 일할 자리에서 내가 쓰일 자리, 복귀하는 이유 세 줄.':'생활비 6개월, 다음 자리에서 내가 쓰일 자리, 옮기는 이유 세 줄.')+'</p>';
   h+=H('2027년에 남길 것');
   h+='<p>이 사주는 <b>기록</b>이 남을 때 다음 자리로 이어집니다. 올해 만든 결과 하나를 문서·숫자·후기 중 하나로 남기세요. 그것이 내년의 연봉이 됩니다.</p>';
   h+=K('한 줄','2027년의 일은 <b>옮기는 해</b>가 아니라 <b>값을 매기는 해</b>로 쓰면 좋습니다.');
@@ -272,10 +309,11 @@ function nyLove(R,c,input,name){
   h+='<p>이 달에는 같은 말도 세게 들립니다. 중요한 대화는 하루 뒤로 미루고, 그 대신 짧은 안부를 먼저 보내세요.</p>';
   if(kid==='plan'||kid==='none'){
     var y27k=S.yearRead(R,NY), kGrp=(input.gender==='f')?'식상':'관성';
-    h+=H('아이를 생각하고 있다면');
+    h+=H(kid==='plan'?'아이를 계획 중이시라면':'아이를 생각하고 있다면');
     h+='<p>2027년은 이 사주에게 '+S.GOD_KEY[y27k.g]+'이 서는 해입니다. '+(y27k.grp===kGrp?'<b>자녀의 문이 서는 해</b>라, 임신·자녀 탭의 띠 풀이에서 2027 양띠 아이의 기질과 부모에게 열리는 운을 미리 읽어두면 좋습니다.':'이 해에는 자녀의 문이 크게 서지 않아, 아이의 해는 임신·자녀 탭의 띠 풀이에서 들어오는 해를 기준으로 잡는 쪽이 정확합니다.')+' (사주는 임신·출산을 진단하지 않습니다. 계획은 산부인과 상담이 먼저입니다.)</p>';
   }
-  h+=K('한 줄','2027년의 인연은 <b>먼저 말을 거는 쪽</b>이 가져갑니다. 이 사주는 표현이 반 박자 늦습니다.');
+  var ny27=S.yearRead(R,NY), nyG27=S.GOD_GROUP[ny27.g];
+  h+=K('한 줄',nyG27==='식상'?'2027년은 <b>표현이 힘을 받는 해</b>입니다. 미뤄둔 말을 꺼내는 쪽이 인연을 가져갑니다.':'2027년의 인연은 <b>먼저 말을 거는 쪽</b>이 가져갑니다. 이 사주는 표현이 반 박자 늦으니, 그만큼 먼저 꺼내세요.');
   return h;
 }
 
@@ -287,14 +325,22 @@ function nyHealth(R,c,input,name){
   var h='';
   h+='<p>몸은 가장 먼저, 가장 조용히 신호를 보냅니다. 2027년에 유난히 피곤해지는 달과, 회복이 빨리 오는 달입니다.</p>';
   h+=H('먼저 지치는 자리');
-  h+='<p>가장 얇은 기운은 '+elB(c.leastI)+'입니다. 그래서 2027년에도 이 기운이 들어오는 달에 <b>몸이 먼저 반응</b>합니다.</p>';
+  h+='<p>가장 얇은 기운은 '+elB(c.leastI)+'입니다. 그래서 2027년에도 이 기운이 들어오는 달 가운데 문이 열리는 달을 뺀 나머지에 <b>몸이 먼저 반응</b>합니다.</p>';
   h+='<p>넘치는 기운은 '+elB(c.mostI)+'입니다. 이 기운이 겹치는 달에는 반대로 <b>과열되기 쉽습니다</b>.</p>';
   h+=H('2027년 몸이 흔들리는 달');
-  var bad=months2027(R,function(r){ return r.tone==='hold'; });
+  /* v103 · 4·5·7장과 같은 기준: 흔들리는 달(tone hold) + 가장 얇은 기운이 드는 달(문이 열리는 달과 겹치지 않는 달).
+     전에는 8장이 흔들리는 달만, 1장이 얇은 기운의 달만 보여 9월이 ‘피곤한 달’과 ‘회복 달’에 동시에 나왔다. */
+  var goodM=months2027(R,function(r){ return r.tone==='open'; }).map(function(x){ return x.m; });
+  var bad=months2027(R,function(r){
+    if(r.tone==='hold') return true;
+    if(goodM.indexOf(r.m)>=0) return false;
+    var mp=S.monthPillarOf(NY,r.m);
+    return S.STEM_EL[mp.stem]===c.leastI||S.BR_EL[mp.branch]===c.leastI;
+  });
   h+=monthChips(bad);
   h+='<p>이 달에는 일정을 20% 비워두세요. 잠과 식사를 먼저 고정하면 절반은 지나갑니다.</p>';
   h+=H('회복이 빨리 오는 달');
-  var good=months2027(R,function(r){ return r.tone==='open'; });
+  var good=goodM.map(function(m){ return {m:m}; });
   h+=monthChips(good);
   h+='<p>검진·치료·운동을 시작하기 좋은 달입니다. 미뤄둔 병원 예약을 이 달에 잡으세요.</p>';
   h+=H('2027년의 몸 습관');

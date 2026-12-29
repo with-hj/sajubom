@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>{{BRAND}} · 내 인생의 봄날을 사주로 풀어드립니다</title>
-<meta name="description" content="{{BRAND}} — 내 인생의 봄날을 사주로 풀어드립니다. 사주 오행과 2027 정미년 신년운세, 테마별 심층 풀이부터 타고난 기질·재물·직업·사랑·가족·노후까지 담은 평생사주 리포트.">
+<title>사주봄 · 내 인생의 봄날을 사주로 풀어드립니다</title>
+<meta name="description" content="사주봄 — 내 인생의 봄날을 사주로 풀어드립니다. 사주 오행과 2027 정미년 신년운세, 테마별 심층 풀이부터 타고난 기질·재물·직업·사랑·가족·노후까지 담은 평생사주 리포트.">
 <meta name="theme-color" content="#FAF7F2">
-<meta name="author" content="{{BRAND}}">
-<link rel="canonical" href="{{SITE_URL}}">
+<meta name="author" content="사주봄">
+<link rel="canonical" href="https://with-hj.github.io/sajubom/">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{{BRAND}}">
-<meta property="og:url" content="{{SITE_URL}}">
-<meta property="og:title" content="{{BRAND}} · 내 인생의 봄날을 사주로 풀어드립니다">
+<meta property="og:site_name" content="사주봄">
+<meta property="og:url" content="https://with-hj.github.io/sajubom/">
+<meta property="og:title" content="사주봄 · 내 인생의 봄날을 사주로 풀어드립니다">
 <meta property="og:description" content="내 인생의 봄날을 사주로 풀어드립니다. 나의 오행과 2027 정미년 신년운세, 평생사주 리포트까지.">
-<meta property="og:image" content="{{SITE_URL}}assets/og-card.jpg?v=102">
+<meta property="og:image" content="https://with-hj.github.io/sajubom/assets/og-card.jpg?v=103">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{BRAND}} — 내 인생의 봄날을 사주로 풀어드립니다">
+<meta property="og:image:alt" content="사주봄 — 내 인생의 봄날을 사주로 풀어드립니다">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{BRAND}} · 내 인생의 봄날을 사주로 풀어드립니다">
+<meta name="twitter:title" content="사주봄 · 내 인생의 봄날을 사주로 풀어드립니다">
 <meta name="twitter:description" content="내 인생의 봄날을 사주로 풀어드립니다. 나의 오행과 2027 정미년 신년운세, 평생사주 리포트까지.">
-<meta name="twitter:image" content="{{SITE_URL}}assets/og-card.jpg?v=102">
+<meta name="twitter:image" content="https://with-hj.github.io/sajubom/assets/og-card.jpg?v=103">
 
 <link rel="icon" type="image/png" sizes="180x180" href="./assets/icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon.png">
@@ -34,10 +34,10 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Yeon+Sung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="./styles.css?v=102">
-<link rel="stylesheet" href="./book.css?v=102">
+<link rel="stylesheet" href="./styles.css?v=103">
+<link rel="stylesheet" href="./book.css?v=103">
 <!-- v88 · 구매자 설정 — 이 한 파일만 고치면 상호·사업자·가격·결제·DB가 바뀐다 (config.js) -->
-<script src="./config.js?v=102"></script>
+<script src="./config.js?v=103"></script>
 <script>
 /* config.js 값으로 제목·검색·공유 카드 문구를 화면 그리기 전에 채운다 */
 (function(){try{
@@ -154,7 +154,13 @@
               <select id="bm" aria-label="태어난 달"></select>
               <select id="bd" aria-label="태어난 일"></select>
             </div>
-            <label class="chk" id="leapRow" style="margin-top:6px;display:none"><input type="checkbox" id="leap"> 윤달입니다</label>
+            <div id="leapRow" class="leap-row" style="margin-top:6px;display:none">
+              <div class="chips" id="leapChips" role="radiogroup" aria-label="음력 평달·윤달">
+                <button type="button" class="chip on" data-lp="0" role="radio" aria-checked="true">평달</button>
+                <button type="button" class="chip" data-lp="1" role="radio" aria-checked="false">윤달</button>
+              </div>
+              <p class="hint leap-hint">윤달·평달이 헷갈리시면 신분증·등본에 적힌 양력 생일로 입력해 주세요.</p>
+            </div>
 
             <div class="field">
               <span class="lb">태어난 시간</span>
@@ -310,7 +316,7 @@
       <div class="lr-buy">
         <div class="lr-price"><s>{{PRICE_LIFE_LIST}}</s><em>{{DISCOUNT}}</em><b>{{PRICE_LIFE_SALE}}</b><span>인생사주 리포트 · A4 책자형 PDF</span></div>
         <button type="button" class="btn btn-gold btn-block" data-life-cta>인생사주 리포트 신청하기</button>
-        <p class="lr-micro">사주명리 검수·조판 후 1시간 내 메일 발송 · 웹 열람</p>
+        <p class="lr-micro">자동 분석·조판 후 1시간 내 메일 발송 · 웹 열람</p>
       </div>
 
       <!-- 02 상품 소개 -->
@@ -372,7 +378,7 @@
         <div class="lr-toc">
           <div><b>19</b><div><strong>개운 처방</strong><span>색·방위·생활·사람 — 매일 조금씩 기울이는 법</span></div></div>
           <div><b>20</b><div><strong>당신 인생의 진짜 봄날</strong><span>타고난 본바탕과 가장 힘이 실리는 10년, 다가오는 좋은 해</span></div></div>
-          <div><b>21</b><div><strong>검수 확인서 · 맺음말</strong><span>원국·대운을 다시 확인한 발행 기록과 맺음말</span></div></div>
+          <div><b>21</b><div><strong>자동 분석 확인서 · 맺음말</strong><span>만세력 자동 계산 결과를 확인한 발행 기록과 맺음말</span></div></div>
           <div><b>22</b><div><strong>30일 실천 가이드</strong><span>서른 날 동안 무엇을, 어떤 순서로 해볼지</span></div></div>
         </div>
         <p class="lr-note">모든 장은 사주 용어를 모르셔도 읽히도록 생활의 말로 적었습니다.<br>필요한 장부터 펼쳐 보셔도 됩니다 — 1장 총평, 9장 평생의 10년 지도, 11장 2027년 월별 달력은 바로 읽히는 장입니다.</p>
@@ -394,7 +400,7 @@
         <div class="lr-head"><span class="no">04</span><div><h3>구매 안내</h3><p>가격 · 제공 방식 · 환불</p></div></div>
         <table class="tbl lr-tbl">
           <tr><th>가격</th><td><s style="color:#A99A86">{{PRICE_LIFE_LIST}}</s> → <b>{{PRICE_LIFE_SALE}}</b> · 인생사주 리포트 <span style="display:inline-block;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px;margin-left:4px">{{DISCOUNT}} 할인</span><br><span style="font-size:12px;color:#8A7A63">테마별 풀이({{PRICE_THEME}})를 결제하셨다면<br>그 금액을 뺀 <b style="white-space:nowrap">{{PRICE_LIFE_UPSELL}}</b>에 받으실 수 있습니다.</span></td></tr>
-          <tr><th>제공 방식</th><td>사주명리 전문 검수·조판 후 입력하신 메일로 발송 · 웹에서 열람 · 인쇄/PDF 소장</td></tr>
+          <tr><th>제공 방식</th><td>자동 분석·조판 후 입력하신 메일로 발송 · 웹에서 열람 · 인쇄/PDF 소장</td></tr>
           <tr><th>제공 시점</th><td>결제 후 <b>1시간 내</b> 입력하신 메일로 발송(평균 30분) · 발송 시점부터 웹 열람<br><span style="font-size:12px;color:#8A7A63">결제 후 <b style="white-space:nowrap">{{ACCESS_DAYS}}간</b> 열람 및 인쇄/PDF 소장 가능</span></td></tr>
           <tr><th>결제</th><td>신청 화면에서 바로 결제합니다. 결제가 끝나면 기다림 없이 열립니다.</td></tr>
           <tr><th>개인정보</th><td>이름·생년월일·출생지는 리포트 생성에만 사용합니다. 신청 내역은 이 기기에만 저장되고 외부로 전송되지 않습니다.</td></tr>
@@ -406,7 +412,7 @@
         <div class="lr-buy lr-apply" id="lifeApplyCta">
           <div class="lr-price"><s>{{PRICE_LIFE_LIST}}</s><em>{{DISCOUNT}}</em><b>{{PRICE_LIFE_SALE}}</b><span>인생사주 리포트 · A4 책자형 PDF</span></div>
           <button type="button" class="btn btn-gold btn-block" data-life-cta>인생사주 리포트 신청하기</button>
-          <p class="lr-micro">사주명리 검수·조판 후 1시간 내 메일 발송 · 웹 열람</p>
+          <p class="lr-micro">자동 분석·조판 후 1시간 내 메일 발송 · 웹 열람</p>
         </div>
 
         <div class="panel lr-form" id="lifeFormPanel">
@@ -430,11 +436,11 @@
             <label for="lz-fast-email">이메일 <span class="hint" style="display:inline">결제 확인서 수신</span></label>
             <input type="email" id="lz-fast-email" placeholder="you@example.com" inputmode="email" autocomplete="email">
           </div>
-          <label class="chk" style="align-items:flex-start;margin:6px 0 2px"><input type="checkbox" id="lz-fast-agree"><span>입력한 정보가 리포트 검수·제작과 메일 발송에 사용되는 것에 동의합니다.</span></label>
+          <label class="chk" style="align-items:flex-start;margin:6px 0 2px"><input type="checkbox" id="lz-fast-agree"><span>입력한 정보가 리포트 자동 분석·제작과 메일 발송에 사용되는 것에 동의합니다.</span></label>
           <p class="err" id="lz-fast-err" hidden></p>
           <button type="button" class="btn btn-verm btn-block" id="lzFastGo" style="margin-top:12px">{{PRICE_LIFE_UPSELL}} 결제하고 시작하기</button>
           <button type="button" class="btn btn-line btn-block" id="lzFastEdit" style="margin-top:8px">입력 정보 고치기</button>
-          <p class="hint" style="text-align:center;margin-top:10px">결제 후 사주명리 전문 검수·조판을 거쳐 1시간 내 입력하신 메일로 발송해 드립니다.</p>
+          <p class="hint" style="text-align:center;margin-top:10px">결제 후 자동 분석·조판을 거쳐 1시간 내 입력하신 메일로 발송해 드립니다.</p>
         </div>
 
         <form id="pdfForm" autocomplete="on">
@@ -455,7 +461,13 @@
                 <select id="lz-m" aria-label="태어난 달"></select>
                 <select id="lz-d" aria-label="태어난 일"></select>
               </div>
-              <label class="chk" id="lzLeapRow" style="margin-top:8px;display:none"><input type="checkbox" id="lz-leap"> 윤달입니다</label>
+              <div id="lzLeapRow" class="leap-row" style="margin-top:8px;display:none">
+                <div class="chips" id="lzLeapChips" role="radiogroup" aria-label="음력 평달·윤달">
+                  <button type="button" class="chip on" data-lp="0" role="radio" aria-checked="true">평달</button>
+                  <button type="button" class="chip" data-lp="1" role="radio" aria-checked="false">윤달</button>
+                </div>
+                <p class="hint leap-hint">윤달·평달이 헷갈리시면 신분증·등본에 적힌 양력 생일로 입력해 주세요.</p>
+              </div>
             </div>
             <div class="field">
               <span class="lb">태어난 시간 <span>모르면 비워두세요</span></span>
@@ -537,8 +549,8 @@
           <!-- step4 -->
           <div class="step-body" data-step="4">
             <div id="lz-summary" class="note-box"></div>
-            <label class="chk" style="margin:12px 0 4px;align-items:flex-start"><input type="checkbox" id="lz-agree"><span>입력한 정보가 리포트 검수·제작과 메일 발송에 사용되는 것에 동의합니다.</span></label>
-            <p class="hint">다음 화면에서 결제를 진행합니다. 결제 후 사주명리 전문 검수·조판을 거쳐 1시간 내 입력하신 메일로 발송해 드립니다.</p>
+            <label class="chk" style="margin:12px 0 4px;align-items:flex-start"><input type="checkbox" id="lz-agree"><span>입력한 정보가 리포트 자동 분석·제작과 메일 발송에 사용되는 것에 동의합니다.</span></label>
+            <p class="hint">다음 화면에서 결제를 진행합니다. 결제 후 자동 분석·조판을 거쳐 1시간 내 입력하신 메일로 발송해 드립니다.</p>
             <p class="err" id="lz-err4" hidden></p>
             <div class="step-nav">
               <button type="button" class="btn btn-line" data-prev="3">이전</button>
@@ -719,8 +731,8 @@
 
   <h4>제5조 (서비스의 내용과 제공 절차)</h4>
   <p>① 테마별 풀이 — 이용자가 생년월일·출생시간·성별 등을 입력하면 해당 테마(총운, 애정, 결혼, 임신·자녀, 재물 등)의 풀이를 화면에서 열람할 수 있습니다. 결제 후 ‘전체 풀이 보기’를 누르면 전체 내용이 열립니다.</p>
-  <p>② 인생사주 리포트 — 결제를 마치면 사주명리 전문 검수·조판을 거쳐 1시간 내(평균 30분) 입력하신 이메일로 발송해 드립니다. 메일이 발송되는 시점부터 웹에서도 전체 리포트를 열람하실 수 있고, 인쇄하거나 PDF로 소장하실 수 있습니다.</p>
-  <p>③ 테마별 풀이는 <b>결제 즉시</b> 화면에서 열람하실 수 있습니다. 인생사주 리포트는 결제 후 검수·조판을 거쳐 1시간 내 발송되며, 제공기간은 <b>발송일로부터 {{ACCESS_DAYS}}</b>입니다. 그동안 화면 열람과 인쇄/PDF 소장을 하실 수 있습니다.</p>
+  <p>② 인생사주 리포트 — 결제를 마치면 자동 분석·조판을 거쳐 1시간 내(평균 30분) 입력하신 이메일로 발송해 드립니다. 메일이 발송되는 시점부터 웹에서도 전체 리포트를 열람하실 수 있고, 인쇄하거나 PDF로 소장하실 수 있습니다.</p>
+  <p>③ 테마별 풀이는 <b>결제 즉시</b> 화면에서 열람하실 수 있습니다. 인생사주 리포트는 결제 후 자동 분석·조판을 거쳐 1시간 내 발송되며, 제공기간은 <b>발송일로부터 {{ACCESS_DAYS}}</b>입니다. 그동안 화면 열람과 인쇄/PDF 소장을 하실 수 있습니다.</p>
   <p>④ 신청 내용이 사실과 다르거나 원국 확인이 어려운 경우 이메일로 추가 확인을 요청할 수 있습니다.</p>
   <p>⑤ 서비스는 사주명리 이론에 근거한 참고 해석이며, 제6조에서 정한 범위를 넘어 특정한 결과를 보장하지 않습니다.</p>
   <p>⑥ 회사는 서비스 제공과 환불·민원 처리의 책임을 지며, 모든 거래에 대한 책임과 환불, 민원 등의 처리는 ‘{{COMPANY}}’에서 진행합니다. 민원담당자 : {{CEO}} (이메일 {{EMAIL}})</p>
@@ -879,7 +891,7 @@
   <h4>1. 서비스 제공기간</h4>
   <ul class="lg-ul">
     <li><b>테마별 풀이({{PRICE_THEME}})</b> — 결제 완료 <b>즉시</b> 화면에서 열람하실 수 있으며, 결제일로부터 <b>{{ACCESS_DAYS}}간</b> 다시 열람하실 수 있습니다. 별도의 배송은 없습니다.</li>
-    <li><b>인생사주 리포트({{PRICE_LIFE_SALE}} / 테마별 풀이 결제 시 {{PRICE_LIFE_UPSELL}})</b> — 결제 후 사주명리 전문 검수·조판을 거쳐 <b>1시간 내(평균 30분)</b> 입력하신 이메일로 발송해 드리며, 발송 시점부터 <b>{{ACCESS_DAYS}}간</b> 웹에서 리포트 전체를 열람하고 인쇄/PDF로 소장하실 수 있습니다. 별도의 실물 배송은 없습니다.</li>
+    <li><b>인생사주 리포트({{PRICE_LIFE_SALE}} / 테마별 풀이 결제 시 {{PRICE_LIFE_UPSELL}})</b> — 결제 후 자동 분석·조판을 거쳐 <b>1시간 내(평균 30분)</b> 입력하신 이메일로 발송해 드리며, 발송 시점부터 <b>{{ACCESS_DAYS}}간</b> 웹에서 리포트 전체를 열람하고 인쇄/PDF로 소장하실 수 있습니다. 별도의 실물 배송은 없습니다.</li>
   </ul>
 
   <h4>2. 청약철회 가능 기간</h4>
@@ -1038,22 +1050,22 @@
   </div>
 </div>
 
-<script src="./engine.js?v=102"></script>
-<script src="./deep-core.js?v=102"></script>
-<script src="./content.js?v=102"></script>
-<script src="./content-months.js?v=102"></script>
-<script src="./content-voice.js?v=102"></script>
-<script src="./content-deep.js?v=102"></script>
-<script src="./content-general.js?v=102"></script>
-<script src="./content-love.js?v=102"></script>
-<script src="./content-marriage.js?v=102"></script>
-<script src="./content-baby.js?v=102"></script>
-<script src="./content-wealth.js?v=102"></script>
-<script src="./content-daeun10.js?v=102"></script>
-<script src="./book.js?v=102"></script>
-<script src="./book-more.js?v=102"></script>
-<script src="./member.js?v=102"></script>
-<script src="./theme-hooks.js?v=102"></script>
-<script src="./app.js?v=102"></script>
+<script src="./engine.js?v=103"></script>
+<script src="./deep-core.js?v=103"></script>
+<script src="./content.js?v=103"></script>
+<script src="./content-months.js?v=103"></script>
+<script src="./content-voice.js?v=103"></script>
+<script src="./content-deep.js?v=103"></script>
+<script src="./content-general.js?v=103"></script>
+<script src="./content-love.js?v=103"></script>
+<script src="./content-marriage.js?v=103"></script>
+<script src="./content-baby.js?v=103"></script>
+<script src="./content-wealth.js?v=103"></script>
+<script src="./content-daeun10.js?v=103"></script>
+<script src="./book.js?v=103"></script>
+<script src="./book-more.js?v=103"></script>
+<script src="./member.js?v=103"></script>
+<script src="./theme-hooks.js?v=103"></script>
+<script src="./app.js?v=103"></script>
 </body>
 </html>
