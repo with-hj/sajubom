@@ -51,7 +51,7 @@ function mo1(R,c,input,name){
   h+=H('재료의 분포')+window.CYV.gods(c,'money');
   h+='<p>중심은 <b>'+c.topGrp+'</b>이고, 그 안의 별은 <b>'+c.topGodInGrp+'</b>입니다.</p>';
   h+='<p>'+(d.docu.gmJae.length?'다만 재성 중 '+d.docu.gmJae.map(function(p){return p.pos;}).join('·')+'가 <b>공망</b>입니다. 벌이는 되지만 <b>들어온 돈이 손에 오래 머물지 않는</b> 자리라, 받을 것은 그 자리에서 확정해야 합니다.':'재성에 공망이 걸리지 않아, 들어온 돈이 <b>장부에 남는</b> 구조입니다.')+'</p>';
-  return h+K('한 줄','이 사주의 돈은 <b>'+S.careerMap(R).roles[0]+'</b> 같은 자리에서 만들어지고, <b>'+(tot>=3?'여러 줄':'한 줄')+'</b>로 들어올 때 가장 안정됩니다.');
+  return h+K('한 줄','이 사주의 돈은 <b>'+S.careerMap(R).wideRole+'</b>에서 만들어지고, <b>'+(tot>=3?'여러 줄':'한 줄')+'</b>로 들어올 때 가장 안정됩니다.');
 }
 function mo2(R,c,input,name){
   var d=D(R), g=d.gisin, gu=d.gusin;
@@ -83,9 +83,9 @@ function mo3(R,c,input,name){
   h+='<table class="tbl"><tr><th>해</th><th>간지 · 십성</th><th>이 사주에 오는 것</th></tr>';
   reads.forEach(function(r){
     var whyShort=[];
-    if(r.grp==='재성') whyShort.push('재성(돈)');
+    if(r.grp==='재성') whyShort.push('재성(현금·수입)');
     if(r.grp==='인성') whyShort.push('인성(문서·자금줄)');
-    if(r.grp==='관성') whyShort.push('관성(자리·계약)');
+    if(r.grp==='관성') whyShort.push('관성(직책·계약)');
     if(r.grp==='식상') whyShort.push('식상(만들 것)');
     if(r.grp==='비겁') whyShort.push('비겁(내 힘)');
     if(r.yong) whyShort.push('용신 '+elK(d.yong));
@@ -167,10 +167,10 @@ function md5(R,c,input,name){
   h+=H('유리한 해와 달 — 이유');
   /* v94 · 점수 상위 3개만 자르면 연도가 빠진다 — 다음 다섯 해를 연도순 그대로 보여 준다 */
   h+='<ul>'+(w.next5||[]).map(function(y){
-    var b=(y.win===1?' → <b>이 해가 첫 번째 창</b>입니다.':(y.win===2?' → <b>이 해가 두 번째 창</b>입니다.':''));
+    var b=(y.win===1?' → <b>이 해가 첫 계약 타이밍</b>입니다.':(y.win===2?' → <b>이 해가 두 번째 계약 타이밍</b>입니다.':''));
     return '<li><b>'+y.y+'년 '+y.gz+' · '+y.g+'</b> — '+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+(y.clean?'':' — <span style="color:#B5533F">조건이 겹쳐 부담이 큽니다.</span>')+b+'</li>';
   }).join('')+'</ul>';
-  h+='<p>'+((w.winFirst||w.bestClean)?'실제로 계약을 잡을 첫 번째 창은 <b>'+(w.winFirst||w.bestClean).y+'년 '+(w.winFirst||w.bestClean).gz+'</b>입니다. 조심할 기운과 빈 자리가 겹치지 않는 해라 잔금과 등기가 뒤에서 흔들리지 않습니다.':'앞으로 여섯 해 중 조심할 기운과 빈 자리가 겹치지 않는 해가 없습니다. 이때는 <b>가장 점수가 높은 해</b>에 계약하되 잔금·등기·대출 조건을 세 번 확인하세요.')+'</p>';
+  h+='<p>'+((w.winFirst||w.bestClean)?'실제로 계약을 잡을 첫 계약 타이밍은 <b>'+(w.winFirst||w.bestClean).y+'년 '+(w.winFirst||w.bestClean).gz+'</b>입니다. 조심할 기운과 공망이 겹치지 않는 해라 잔금과 등기가 뒤에서 흔들리지 않습니다.':'앞으로 여섯 해 중 조심할 기운과 빈 자리가 겹치지 않는 해가 없습니다. 이때는 <b>가장 점수가 높은 해</b>에 계약하되 잔금·등기·대출 조건을 세 번 확인하세요.')+'</p>';
   h+='<p>서명할 달은 3장 <b>계약운</b>의 목록을 그대로 쓰세요. 그 달 중 하루를 골라 가계약·잔금·등기 접수 가운데 하나만 잡으면 됩니다.</p>';
   h+=H('계약·대출에서 조심할 것');
   h+=UL(['잔금일과 등기 접수일을 <b>서로 다른 사람</b>에게 맡기지 마세요.', '대출 한도는 은행 두 곳에서 받아 비교하세요.', '특약은 말로 정한 뒤 반드시 계약서에 적어 넣으세요.']);
@@ -242,11 +242,11 @@ function jb2(R,c,input,name){
   var reads=[]; for(var i=0;i<R.seun.length;i++) reads.push(S.yearRead(R,R.seun[i].year));
   var gwan=reads.filter(function(r){return r.grp==='관성';});
   var h=H('이직의 문 — 관성이 오는 해');
-  h+='<p>이직의 문은 <b>관성(자리)</b>이 세운으로 들어오는 해에 열립니다. '+(gwan.length
+  h+='<p>이직의 문은 <b>관성(직장·명예)</b>이 세운으로 들어오는 해에 열립니다. '+(gwan.length
     ? '앞으로 다섯 해 중 <b>'+gwan.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>이 그 해입니다. '+window.CYV.whyYear('job2',gwan[0])
     : '앞으로 다섯 해에는 관성이 세운으로 뚜렷하게 들어오지 않습니다. 이때는 <b>준비의 시기</b>로 보는 편이 맞습니다.')+'</p>';
   h+='<p>이직의 시계로 보면 지금은 <b>'+R.daeun[R.curDaeun].from+'~'+R.daeun[R.curDaeun].to+'세 · '+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b> 구간입니다. '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]==='관성'?'대운까지 관성이라 <b>자리가 실제로 바뀌는 10년</b>입니다. 세운이 관성인 해는 그중에서도 문이 크게 열립니다.':'대운은 관성이 아니라, 세운이 관성인 해에 <b>한 번의 창</b>이 열리는 구조입니다. 그 해를 놓치면 다음 대운까지 기다려야 합니다.')+'</p>';
-  h+=H('달로 보는 창');
+  h+=H('달로 보는 타이밍');
   var now=new Date(), tops=[];
   for(var k=0;k<8;k++){
     var yy=now.getFullYear(), mm=now.getMonth()+1+k;
@@ -283,7 +283,7 @@ function jb4(R,c,input,name){
   if(cheon.length) h+='<p><b>천을귀인</b>이 '+cheon.map(function(s){return s.pos;}).join('·')+'에 있습니다. '+cheon[0].txt+' 이 자리는 <b>내가 설명해야 하는 자리</b>에서 작동합니다. 말로 정리해 누군가에게 보여줄 때, 그 사람이 “그거면 되겠네”라고 말해줍니다.</p>';
   if(mun.length) h+='<p><b>문창</b>이 '+mun.map(function(s){return s.pos;}).join('·')+'에 있습니다. '+mun[0].txt+'</p>';
   h+='<p>귀인의 결은 '+elK(d.yong)+'입니다. '+elK(d.yong)+'의 결을 가진 사람 — '+S.EL_PERSON[d.yong]+' — 이 귀인이고, 내가 일을 설명해야 하는 자리, 같은 목표를 가진 모임에서 만나기 쉽습니다.</p>';
-  h+='<p>반대로 조심할 기운 '+elK(d.gisin)+'의 사람('+S.EL_PERSON[d.gisin]+')과 오래 경쟁하면 잘해도 지칩니다.</p>';
+  h+='<p>반대로 조심할 기운 '+elK(d.gisin)+'의 사람('+((S.EL_PERSON_AVOID&&S.EL_PERSON_AVOID[d.gisin])||S.EL_PERSON[d.gisin])+')과 오래 경쟁하면 잘해도 지칩니다.</p>';
   h+=H('귀인을 만나는 자리')+UL([
     '내가 <b>설명해야 하는</b> 자리 — 말로 정리할 때 사람이 알아봅니다',
     '한 사람이 소개하는 자리 — 이 사주는 소개로 이어지는 인연이 오래 갑니다',
@@ -323,7 +323,7 @@ function st1(R,c,input,name){
   var d=D(R), cm=S.careerMap(R);
   var bi=c.grp['비겁'], sik=c.grp['식상'], jae=c.grp['재성'];
   var h=S.punchBox(R,'startup',input);
-  h+='<p>창업 적성은 <b>비겁(내 힘) · 식상(만들 것) · 재성(돈의 흐름)</b>의 조합으로 봅니다. 이 사주는 비겁 <b>'+bi+'</b>'+hn(R,'비겁')+' · 식상 <b>'+sik+'</b>'+hn(R,'식상')+' · 재성 <b>'+jae+'</b>'+hn(R,'재성')+'입니다.</p>';
+  h+='<p>창업 적성은 <b>비겁(내 힘) · 식상(만들 것) · 재성(수입의 흐름)</b>의 조합으로 봅니다. 이 사주는 비겁 <b>'+bi+'</b>'+hn(R,'비겁')+' · 식상 <b>'+sik+'</b>'+hn(R,'식상')+' · 재성 <b>'+jae+'</b>'+hn(R,'재성')+'입니다.</p>';
   h+='<p>'+(bi>=3&&sik>=2?'내 이름을 걸고 시작하는 힘이 있습니다. 다만 크게 시작하면 초반에 무너지기 쉬우니 6개월 안에 검증할 크기로 여세요.'
       :(sik>=3?'만들어서 파는 구조가 잘 맞습니다. 부업으로 반응을 확인한 뒤 키우는 방식이 안전합니다.'
       :(jae>=3?'돈의 흐름을 보는 눈이 사업 감각으로 이어집니다. 다만 사람을 쓰는 일에서 계산이 흐려지니 장부를 먼저 만드세요.'
@@ -355,7 +355,7 @@ function st3(R,c,input,name){
     : '앞으로 다섯 해에는 그 문이 뚜렷하지 않습니다. 이때는 준비와 검증에 쓰세요.')+'</p>';
   h+='<p>지금 대운 <b>'+S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)+'</b>은 '+(S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]==='비겁'||S.GOD_GROUP[S.tenGod(R.dStem,R.daeun[R.curDaeun].idx%10)]==='식상'?'시작의 문이 <b>대운에도 열려 있는</b> 10년입니다. 세운이 받쳐주는 해에 여세요.':'대운에는 시작의 문이 크게 열려 있지 않습니다. <b>세운이 비겁·식상인 해</b>가 실질적인 창입니다.')+'</p>';
   h+=window.CYV.years(R,'startup',5);
-  h+=H('달로 보는 창')+window.CM.block(R,'sell',3,'첫 손님을 만나기 좋은 세 달입니다.');
+  h+=H('달로 보는 타이밍')+window.CM.block(R,'sell',3,'첫 손님을 만나기 좋은 세 달입니다.');
   return h+K('한 줄','시작은 <b>작게, 빨리</b>. 이 사주는 준비가 길어지면 시작하지 못합니다.');
 }
 function st4(R,c,input,name){
@@ -452,7 +452,7 @@ function jb8(R,c,input,name){
   var gwan=reads.filter(function(r){ return r.grp==='관성'; });
   var in_=reads.filter(function(r){ return r.grp==='인성'; });
   var h=H('취업·합격운 — 서류와 자리가 같이 오는 해');
-  h+='<p>취업과 합격은 <b>관성(자리)</b>과 <b>인성(서류·자격)</b>이 함께 들어올 때 가장 잘 풀립니다. 하나만 오면 면접까지 가고도 아쉽게 멈춥니다.</p>';
+  h+='<p>취업과 합격은 <b>관성(직장·명예)</b>과 <b>인성(서류·자격)</b>이 함께 들어올 때 가장 잘 풀립니다. 하나만 오면 면접까지 가고도 아쉽게 멈춥니다.</p>';
   h+='<p>'+(gwan.length?'관성이 오는 해는 <b>'+gwan.map(function(r){return r.y+'년 '+r.gz;}).join(', ')+'</b>입니다. 이 해에는 채용의 문이 실제로 열립니다. '+window.CYV.whyYear('job',gwan[0]):'앞으로 다섯 해에는 관성이 세운으로 뚜렷하게 들어오지 않습니다. 이때는 <b>자격·경력</b>을 먼저 쌓는 쪽이 맞습니다.')+'</p>';
   h+='<p>'+(in_.length?'서류·자격을 뜻하는 인성은 <b>'+in_.map(function(r){return r.y+'년';}).join(', ')+'</b>에 들어옵니다. 시험·자격증·포트폴리오는 이 해에 마무리하세요.':'인성이 세운에 뚜렷하지 않아, 서류보다 <b>경험과 소개</b>로 들어가는 자리가 맞습니다.')+'</p>';
   h+=S.passLuckLine(R);
@@ -497,7 +497,7 @@ function st7(R,c,input,name){
   h+='<p>부업은 <b>식상(만들 것)</b>과 <b>재성(팔릴 것)</b>이 같이 있어야 돈이 됩니다. 이 사주는 식상 <b>'+sik+'개</b>, 재성 <b>'+jae+'개</b>입니다. '+(sik>=2&&jae>=2?'둘 다 있어 <b>부업이 실제 수입이 되는 구조</b>입니다. 만들 수 있고, 팔 수 있습니다.':(sik>=2&&jae<2?'만드는 힘은 있는데 <b>파는 힘이 얇습니다</b>. 혼자 팔기보다 이미 팔리는 곳(플랫폼·거래처)에 얹으세요.':(sik<2&&jae>=2?'파는 감각은 있는데 <b>만들 것이 먼저</b> 필요합니다. 남이 만든 것을 유통하는 쪽이 빠릅니다.':'둘 다 얇아 <b>본업의 연장</b>으로만 부업이 됩니다. 완전히 다른 일은 오래 가지 못합니다.')))+'</p>';
   h+='<p>중심 별이 <b>'+c.topGodInGrp+'</b>이라 '+S.GOD_KEY[c.topGodInGrp]+' 이 방식의 부업이 맞습니다.</p>';
   var cos=S.careerMap?S.careerMap(R):null;
-  if(cos) h+='<p>이 사주에 맞는 실제 형태는 <b>'+cos.roles[0]+'</b> 쪽이고, 부업으로 줄이면 <b>'+cos.roles[2]+'</b> 같은 작은 형태가 맞습니다. 처음 6개월은 <b>수입보다 반복</b>을 보세요. 세 번 반복해서 팔리는지가 확장의 기준입니다.</p>';
+  if(cos) h+='<p>이 사주에 맞는 실제 형태는 <b>'+cos.wideRole+'</b> 쪽이고, 부업으로 줄이면 그 가운데 <b>작은 것 하나</b>만 골라 반복하는 게 맞습니다. 처음 6개월은 <b>수입보다 반복</b>을 보세요. 세 번 반복해서 팔리는지가 확장의 기준입니다.</p>';
   h+=H('부업이 무너지는 방식')+UL([
     (bi>=3?'<b>사람과 같이</b> 시작하는 것 — 이 사주는 몫을 정하지 않으면 3개월에 갈립니다':'<b>혼자 다 하려는 것</b> — 이 사주는 마감이 밀리면 부업 전체가 밀립니다'),
     '<b>본업이 바쁜 달에 시작</b>하는 것 — 시작은 반드시 한가한 달에',
@@ -530,7 +530,7 @@ function st8(R,c,input,name){
   h+='<table class="tbl"><tr><th>해</th><th>할 일</th><th>하지 말 것</th></tr>';
   var y0=new Date().getFullYear();
   h+='<tr><td><b>'+(y0)+'</b></td><td>이익률 확인·고정비 정리</td><td>지점·인력 확대</td></tr>';
-  h+='<tr><td><b>'+(y0+1)+'</b></td><td>'+(grow.length?grow[0].y+'년 창에 맞춰 한 단계 확장':'상품·채널 하나 추가')+'</td><td>동시에 두 가지 확장</td></tr>';
+  h+='<tr><td><b>'+(y0+1)+'</b></td><td>'+(grow.length?grow[0].y+'년 타이밍에 맞춰 한 단계 확장':'상품·채널 하나 추가')+'</td><td>동시에 두 가지 확장</td></tr>';
   h+='<tr><td><b>'+(y0+2)+'</b></td><td>사람으로 넘기기 — 대표가 손을 떼는 구조</td><td>새 판 동시 오픈</td></tr>';
   h+='</table>';
   return h+K('한 줄','확장은 <b>현금</b>이 아니라 <b>기한</b>으로 결정하세요.');
@@ -550,7 +550,7 @@ function es1(R,c,input,name){
   w.types.forEach(function(t){ h+='<tr><td><b>'+t.label+'</b></td><td style="white-space:nowrap">'+t.s+'점</td><td style="font-size:13px">'+t.why+'</td></tr>'; });
   h+='</table>';
   h+=H('첫 집은 언제');
-  h+='<p>'+(w.bestClean?'계약을 잡을 첫 번째 창은 <b>'+w.bestClean.y+'년 '+w.bestClean.gz+'</b>입니다. 조심할 기운과 빈 자리가 겹치지 않아 잔금과 등기가 뒤에서 흔들리지 않습니다.':'앞으로 여섯 해 중 조건이 깨끗한 해가 없습니다. 이때는 <b>가장 점수가 높은 해</b>에 계약하되 잔금·등기·대출을 세 번 확인하세요.')+'</p>';
+  h+='<p>'+(w.bestClean?'계약을 잡을 첫 계약 타이밍은 <b>'+w.bestClean.y+'년 '+w.bestClean.gz+'</b>입니다. 조심할 기운과 공망이 겹치지 않아 잔금과 등기가 뒤에서 흔들리지 않습니다.':'앞으로 여섯 해 중 조건이 깨끗한 해가 없습니다. 이때는 <b>가장 점수가 높은 해</b>에 계약하되 잔금·등기·대출을 세 번 확인하세요.')+'</p>';
   return h+K('한 줄','첫 집은 <b>싸게 사는 것</b>보다 <b>명의가 깨끗한 것</b>이 오래 남습니다.');
 }
 function es2(R,c,input,name){
@@ -561,7 +561,7 @@ function es2(R,c,input,name){
   h+='<table class="tbl"><tr><th>해</th><th>간지 · 십성</th><th>이 해에 맞는 행동</th></tr>';
   var ys=w.years.slice().sort(function(a,b){ return a.y-b.y; });
   ys.forEach(function(y){
-    var act=(w.bestClean&&y.y===w.bestClean.y?'<b>첫 계약 창</b> — 조건이 맞으면 계약':(y.score>=2.5?'<b>매수 검토</b> — 조건이 맞으면 계약':(y.score>=0.5?'관망 — 조건 확인':'<b>매도·정리</b> 검토')))+'<br><span style="font-size:11.5px;color:#7a6f5f">'+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+'</span>';
+    var act=(w.bestClean&&y.y===w.bestClean.y?'<b>첫 계약 타이밍</b> — 조건이 맞으면 계약':(y.score>=2.5?'<b>매수 검토</b> — 조건이 맞으면 계약':(y.score>=0.5?'관망 — 조건 확인':'<b>매도·정리</b> 검토')))+'<br><span style="font-size:11.5px;color:#7a6f5f">'+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+'</span>';
     h+='<tr><td><b>'+y.y+'</b></td><td>'+y.gz+' · '+y.g+'</td><td style="font-size:13px">'+act+'</td></tr>';
   });
   h+='</table>';

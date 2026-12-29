@@ -29,7 +29,7 @@
 window.SAJUBOM_CONFIG = {
 
   /* ---- 사이트 ---- */
-  version: '101',
+  version: '102',
   brandName: '사주봄',
   siteUrl: 'https://with-hj.github.io/sajubom/',
 
@@ -59,8 +59,8 @@ window.SAJUBOM_CONFIG = {
   /* ---- 가격 (원) ---- */
   prices: {
     theme: 6900,
-    life: 16900,
-    lifeSale: 23800,
+    life: 19900,
+    lifeSale: 26800,
     lifeList: 99000
   },
 

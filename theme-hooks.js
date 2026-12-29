@@ -220,7 +220,7 @@ H.job=function(R,c,d,inp,name){
   var ys=yearsOf(R,NY,NY+4,function(r){ return r.grp==='관성'; });
   var L=[];
   if(cm){
-    L.push('이 사주에서 가장 센 일의 결은 <em>'+cm.roles[0]+'</em>'+(cm.roles[1]?', '+cm.roles[1]:'')+' 쪽이에요.');
+    L.push('이 사주에서 가장 센 일의 결은 <em>'+cm.wideRole+'</em> 쪽이에요.'+(cm.roles[0]?' 실제 직업으로 보면 '+cm.roles[0]+(cm.roles[1]?', '+cm.roles[1]:'')+' 같은 자리입니다.':''));
     L.push('두 번째 수입의 줄은 '+cm.secondGrp+' — '+(cm.sub[0]||'작은 시도')+'부터 만들어 보세요.');
   }
   L.push(ys.length?('자리를 옮기기 좋은 해는 <b>'+yLbl(ys.slice(0,2))+'</b>입니다.'):'앞으로 4년은 자리의 해가 뚜렷하지 않아요 — 실력과 기록을 쌓기 좋은 때입니다.');
@@ -247,7 +247,7 @@ H.estate=function(R,c,d,inp,name){
     L.push('취득 지수는 <b>'+w.score+'/100</b> — '+w.grade+'입니다.');
     var win=[w.winFirst,w.winSecond].filter(Boolean);
     var bad=monthsAhead(R,12,function(r){ return r.tone==='hold'; });
-    L.push(win.length?('계약을 잡을 창은 <b>'+win.map(function(x){return x.y+'년 '+x.gz;}).join(', ')+'</b>입니다.'):(w.top5?('가장 점수가 높은 해는 <b>'+w.top5.y+'년 '+w.top5.gz+'</b>입니다.'):'해보다 서류와 명의 순서가 중요합니다.'));
+    L.push(win.length?('계약하기 좋은 타이밍은 <b>'+win.map(function(x){return x.y+'년 '+x.gz;}).join(', ')+'</b>입니다.'):(w.top5?('가장 점수가 높은 해는 <b>'+w.top5.y+'년 '+w.top5.gz+'</b>입니다.'):'해보다 서류와 명의 순서가 중요합니다.'));
     L.push(bad.length?('서명을 피할 달은 <b>'+bad.slice(0,2).map(function(x){ return x.y+'.'+(x.m<10?'0':'')+x.m; }).join(' · ')+'</b>입니다.'):'앞으로 12개월은 서명을 피할 달이 없어요.');
   } else {
     L.push('집과 계약은 문서·명의·자금 세 가지가 받쳐 줄 때 움직입니다.');

@@ -372,40 +372,42 @@ function gongmangText(R,mode){
   var pairTxt='<b>'+gmPairWords(gm)+'</b>';
   var explain=gmPairExplain(gm);
   var shortP=gmPairShort(gm);
-  var sinNote=(mode==='docu'&&gm.indexOf(8)>=0)?' 참고로 이 페이지의 신(辛)은 보석·쇠를 뜻하는 하늘 글자(천간)이고, 비어 있는 신(申)은 원숭이 자리를 뜻하는 땅 글자(지지)입니다 — 같은 ‘신’이지만 서로 다른 글자입니다.':'';
-  /* 일주를 기준으로 본 ‘비어 있는 글자’만 문장에 쓴다(년주 기준과 섞이면 앞뒤가 어긋난다) */
+  var sinNote=(mode==='docu'&&gm.indexOf(8)>=0)?' 참고로 이 페이지의 신(辛)은 보석·쇠를 뜻하는 하늘 글자(천간)이고, 공망에 걸린 신(申)은 원숭이 자리를 뜻하는 땅 글자(지지)입니다 — 같은 ‘신’이지만 서로 다른 글자입니다.':'';
+  /* 일주를 기준으로 본 공망만 문장에 쓴다(년주 기준과 섞이면 앞뒤가 어긋난다) */
   var hits=d.gmHits.filter(function(x){ return x.from==='일주'; });
-  /* v98 · 처음 explanation과 이후 장 모두 ‘생활의 말’을 먼저 쓰고, 두 글자는 괄호처럼 뒤에 붙인다 */
+  /* v102 · 공망(기대보다 비기 쉬운 자리) — 모호한 ‘비어 있는 자리’를 쓰지 않고, 처음 나올 때 괄호로 바로 풀어 준다 */
+  var G='공망(기대보다 비기 쉬운 자리)';
+  function GP(){ return '공망(기대보다 비기 쉬운 자리 — '+pairTxt+')'; }
   if(!hits.length){
-    if(mode==='docu') return '계약의 눈으로 보면, '+shortP+'이 비어 있는 자리('+pairTxt+')가 있습니다. 이 자리는 늦게 채워지거나 흐려지기 쉬우니, 등기·특약·확인일자는 서류로 남겨 확인하세요.'+sinNote;
-    if(mode==='sals') return '이 사주의 빈 자리는 '+shortP+'이 비어 있는 '+pairTxt+' 자리입니다. 표시가 강하게 걸린 자리보다 이 빈 자리에서 일이 늦게 정리되는 편이라, 그 자리의 일은 한 박자 여유를 두고 확인하세요.';
-    if(mode==='ny') return '2027년에 이 사주가 비어 있는 자리는 '+shortP+'이 비어 있는 '+pairTxt+' 자리입니다. 이 자리의 일은 그해에 서두를수록 늦게 정리되니, 순서를 하나씩 밟는 쪽이 빠릅니다.';
-    if(mode==='love') return '관계로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 이 자리의 약속은 말로만 두면 흐려지니, 만난 그 자리에서 다음 약속을 정해두세요.';
-    if(mode==='marry2') return '혼인 준비로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 두 사람이 정한 것은 그날 저녁에 서로 문자로 남겨 확인하세요.';
-    if(mode==='marry') return '혼인으로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 예식과 서류는 말이 아니라 종이로 남길 때 흔들리지 않습니다.';
-    if(mode==='divor') return '지금의 갈등도 '+shortP+'이 비어 있는 자리('+pairTxt+')에서 옵니다. 확인하지 않은 것을 확인하려 할수록 말만 길어집니다.';
-    if(mode==='sseom') return '썸으로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 상대의 마음을 짐작으로 채우지 말고, 한 번은 직접 물어보세요.';
-    if(mode==='money') return '돈으로 보면 '+shortP+'이 비어 있는 자리('+pairTxt+')입니다. 이 자리로 들어온 돈은 장부에 적지 않으면 남지 않습니다.';
-    return '이 사주에서 비어 있는 글자는 '+pairTxt+' — '+explain+'이 비어 있는 자리입니다. 비어 있다고 해서 삶이 흔들리지는 않습니다. 비어 있는 자리는 다른 글자가 대신 채우는 자리라, 그 자리의 일은 늦게 채워지거나 마음처럼 남지 않기 쉬울 뿐입니다.'+sinNote;
+    if(mode==='docu') return '계약의 눈으로 보면, 이 사주는 '+GP()+'에 해당합니다. 이 자리는 기대한 만큼 채워지기보다 늦게 채워지거나 흐려지기 쉬우니, 등기·특약·확인일자는 서류로 남겨 확인하세요.'+sinNote;
+    if(mode==='sals') return '이 사주의 공망은 '+shortP+' — '+pairTxt+' 자리입니다. 표시가 강하게 걸린 자리보다 이 공망 자리에서 일이 늦게 정리되는 편이라, 그 자리의 일은 한 박자 여유를 두고 확인하세요.';
+    if(mode==='ny') return '2027년에 이 사주가 공망을 맞는 자리는 '+shortP+' — '+pairTxt+' 자리입니다. 이 자리의 일은 그해에 서두를수록 늦게 정리되니, 순서를 하나씩 밟는 쪽이 빠릅니다.';
+    if(mode==='love') return '관계로 보면 이 사주는 '+GP()+'입니다. 이 자리의 약속은 말로만 두면 흐려지니, 만난 그 자리에서 다음 약속을 정해두세요.';
+    if(mode==='marry2') return '혼인 준비로 보면 이 사주는 '+GP()+'입니다. 두 사람이 정한 것은 그날 저녁에 서로 문자로 남겨 확인하세요.';
+    if(mode==='marry') return '혼인으로 보면 이 사주는 '+GP()+'입니다. 예식과 서류는 말이 아니라 종이로 남길 때 흔들리지 않습니다.';
+    if(mode==='divor') return '지금의 갈등도 '+GP()+'에서 옵니다. 확인하지 않은 것을 확인하려 할수록 말만 길어집니다.';
+    if(mode==='sseom') return '썸으로 보면 이 사주는 '+GP()+'입니다. 상대의 마음을 짐작으로 채우지 말고, 한 번은 직접 물어보세요.';
+    if(mode==='money') return '돈으로 보면 이 사주는 '+GP()+'입니다. 이 자리로 들어온 돈은 장부에 적지 않으면 남지 않습니다.';
+    return '이 사주에서 '+G+'은 '+pairTxt+' — '+explain+'이 공망에 해당합니다. 공망은 “없다”가 아니라 기대보다 비기 쉬운 자리입니다. 다른 글자가 대신 채우는 자리라, 그 자리의 일은 늦게 채워지거나 마음처럼 남지 않기 쉬울 뿐입니다.'+sinNote;
   }
   var POSN={'년주':'태어난 해','월주':'태어난 달','일주':'나의 자리','시주':'태어난 시간'};
   var t=hits.map(function(x){ return (POSN[x.pos]||x.pos)+' '+BR_KO[x.br]+'('+BR_HAN[x.br]+')'; }).join(', ');
   var gods=d.gmGods.map(function(g){ return g.god; });
   if(mode==='docu'){
-    var d2='계약의 눈으로 보면, '+shortP+'이 비어 있는 자리('+pairTxt+')이고 그 기운이 '+t+'에 걸려 있습니다 — 서류로 남기지 않은 약속은 그 자리에서 먼저 사라집니다.';
-    if(gods.indexOf('정인')>=0||gods.indexOf('편인')>=0) d2+=' 특히 배움·문서의 기운이 비어 있어 등기부·특약·확인일자를 직접 눈으로 확인해야 합니다.';
-    if(gods.indexOf('정재')>=0||gods.indexOf('편재')>=0) d2+=' 돈의 기운도 함께 비어 있어 잔금·보증금은 그 자리에서 영수증으로 확정하세요.';
+    var d2='계약의 눈으로 보면, '+shortP+'이 '+GP()+'이고 그 기운이 '+t+'에 걸려 있습니다 — 서류로 남기지 않은 약속은 그 자리에서 먼저 사라집니다.';
+    if(gods.indexOf('정인')>=0||gods.indexOf('편인')>=0) d2+=' 특히 배움·문서의 기운이 공망에 걸려 있어 등기부·특약·확인일자를 직접 눈으로 확인해야 합니다.';
+    if(gods.indexOf('정재')>=0||gods.indexOf('편재')>=0) d2+=' 돈의 기운도 함께 공망이라 잔금·보증금은 그 자리에서 영수증으로 확정하세요.';
     return d2+sinNote;
   }
   if(mode==='sals'){
-    return '타고난 표시와 함께 보면, 이 사주의 빈 자리는 '+shortP+'이 비어 있는 '+pairTxt+' 자리이고 그 기운이 '+t+'에 걸려 있습니다. 표시가 강한 자리보다 이 빈 자리에서 일이 늦게 채워지는 편이라, '+t+'에 해당하는 일은 한 박자 여유를 두고 확인하세요.';
+    return '타고난 표시와 함께 보면, 이 사주의 공망은 '+shortP+' — '+pairTxt+' 자리이고 그 기운이 '+t+'에 걸려 있습니다. 표시가 강한 자리보다 이 공망 자리에서 일이 늦게 채워지는 편이라, '+t+'에 해당하는 일은 한 박자 여유를 두고 확인하세요.';
   }
-  var mean='비어 있는 자리는 “없다”가 아니라 <b>그 자리의 일이 늦게 채워지거나, 마음처럼 남지 않는</b> 자리입니다.';
+  var mean='공망은 “없다”가 아니라 <b>기대보다 비기 쉬운 자리</b> — 그 자리의 일이 늦게 채워지거나 마음처럼 남지 않는 자리입니다.';
   if(gods.indexOf('정인')>=0||gods.indexOf('편인')>=0)
-    mean+=' 특히 배움·문서의 기운이 빈 자리라 <b>서류·계약·등기</b>에서 한 번 더 확인해야 합니다. 구두 약속이 문서로 남지 않으면 나중에 증명하기 어렵습니다.';
+    mean+=' 특히 배움·문서의 기운이 공망이라 <b>서류·계약·등기</b>에서 한 번 더 확인해야 합니다. 구두 약속이 문서로 남지 않으면 나중에 증명하기 어렵습니다.';
   if(gods.indexOf('정재')>=0||gods.indexOf('편재')>=0)
-    mean+=' 돈의 기운이 빈 자리라 <b>들어온 돈이 손에 오래 남지 않습니다</b>. 받을 것은 그 자리에서 확정하세요.';
-  return '이 사주에서 <b>비어 있는 글자</b>는 '+pairTxt+' — '+explain+'이 비어 있는 자리이고, 그 기운이 <b>'+t+'</b>에 걸려 있습니다. '+mean;
+    mean+=' 돈의 기운이 공망이라 <b>들어온 돈이 손에 오래 남지 않습니다</b>. 받을 것은 그 자리에서 확정하세요.';
+  return '이 사주에서 '+G+'은 '+pairTxt+' — '+explain+'이 공망이고, 그 기운이 <b>'+t+'</b>에 걸려 있습니다. '+mean;
 }
 function sinsalHTML(R){
   var d=deepOf(R);
@@ -473,7 +475,7 @@ function yearRead(R,y){
     bits.push('내 사주에서는 '+S.josaRo(relTxt)+' 만납니다.'); }
   else bits.push('내 사주 안에서 크게 부딪히는 자리는 없습니다.');
   bits.push(yong?'용신 '+EL_KO[d.yong]+j(EL_KO[d.yong],'이가')+' 직접 들어와 막힌 것이 풀리는 해입니다.':(hee?'희신 '+EL_KO[d.heesin]+j(EL_KO[d.heesin],'이가')+' 들어와 용신을 받쳐줍니다.':(gi?'기신 '+EL_KO[d.gisin]+j(EL_KO[d.gisin],'이가')+' 들어오는 해라 벌인 일이 늦게 정리됩니다.':(gu?'구신 '+EL_KO[d.gusin]+j(EL_KO[d.gusin],'이가')+' 들어와 애쓴 만큼 남지 않기 쉬운 해입니다.':'용신도 기신도 직접 들어오지 않아 평소의 구조가 그대로 이어집니다.'))));
-  if(isGong) bits.push('이 해의 '+brT(b)+j(BR_KO[b],'은는')+' 비어 있는 자리라 약속이 미뤄지거나 문서가 늦어질 수 있습니다.');
+  if(isGong) bits.push('이 해의 '+brT(b)+j(BR_KO[b],'은는')+' 공망이라 약속이 미뤄지거나 문서가 늦어질 수 있습니다.');
   return {y:y,ix:ix,gz:ganzhiOf(ix),stem:s,branch:b,g:g,grp:grp,sEl:sel,bEl:bel,
     rels:rels,isGong:isGong,yong:yong,hee:hee,gi:gi,gu:gu,score:score,tone:tone,
     why:bits.join(' '),
@@ -651,7 +653,7 @@ var CAREER26={
  },
  '식상':{
   '식신':['지식콘텐츠 크리에이터(블로그·뉴스레터·유튜브)','온라인 클래스 제작·퍼블리싱','리빙·푸드 콘텐츠 커머스','핸드메이드·굿즈 브랜드','교육 콘텐츠 커리큘럼 설계','요리·베이킹·반찬 사업','원예·반려동물 콘텐츠','독립서점·북큐레이션','푸드 스타일리스트·푸드디렉터','여행·숙박 콘텐츠 기획'],
-  '상관':['숏폼·릴스 PD','브랜드 스토리텔링·크리에이티브 디렉팅','퍼포먼스 마케팅 AE','강의·웨비나·팟캐스트 진행','브랜드 커머스·라이브커머스 기획','카피라이터·콘텐츠 에디터','영상 크리에이터·모션그래픽','웹툰·일러스트 작가','공연·뮤지컬 기획','스피치·보이스 코치'],
+  '상관':['콘텐츠·영상 기획·연출','브랜드 스토리텔링·크리에이티브 디렉팅','퍼포먼스 마케팅 AE','강의·웨비나·팟캐스트 진행','브랜드 커머스·라이브커머스 기획','카피라이터·콘텐츠 에디터','영상 크리에이터·모션그래픽','웹툰·일러스트 작가','공연·뮤지컬 기획','스피치·보이스 코치'],
   'default':['콘텐츠 제작·퍼블리싱','크리에이터·강연','브랜드 커머스 기획','교육·기획','디자인·영상']
  },
  '재성':{
@@ -660,8 +662,8 @@ var CAREER26={
   'default':['커머스·유통·영업','자산 운용·중개','B2B 거래 기획','재무·회계','구매·물류']
  },
  '관성':{
-  '정관':['공무원·공공기관 사무(행정·주무관)','대기업·공공기관 PM/전략기획','인사조직·노무 관리','법률·컴플라이언스·감사','품질·인증·규제 대응','공공사업·정책 용역 PM','학교·교육행정','병원 행정·보험심사','회계법인·감정평가','비영리단체·협회 운영'],
-  '편관':['경찰·소방·교정 공무원','보안·안전·리스크 관리','드론·모빌리티 안전관리','재난·안전 컨설팅','프로젝트 총괄(PMO)·위기관리','생산·물류 운영 관리','건설·현장 관리','품질보증(QA) 총괄','프랜차이즈 본사 운영·슈퍼바이저','스타트업 COO·운영총괄'],
+  '정관':['공무원·공공기관','대기업 전략기획·PM','인사조직·노무 관리','법률·컴플라이언스·감사','품질·인증·규제 대응','공공사업·정책 용역 PM','학교·교육행정','병원 행정·보험심사','회계법인·감정평가','비영리단체·협회 운영'],
+  '편관':['제복직·보안·치안(경찰·소방·교정)','안전·리스크 관리(산업안전·재난)','시설·현장 안전관리','재난·안전 컨설팅','프로젝트 총괄(PMO)·위기관리','생산·물류 운영 관리','건설·현장 관리','품질보증(QA) 총괄','프랜차이즈 본사 운영·슈퍼바이저','스타트업 COO·운영총괄'],
   'default':['조직 관리·기획','자격·인증 기반 전문직','운영 시스템 총괄','공공·행정','품질·안전']
  },
  '인성':{
@@ -797,7 +799,7 @@ function hiddenCareerParts(R){
   out.sort(function(a,b){ return b.hidden-a.hidden || GRPS.indexOf(a.grp)-GRPS.indexOf(b.grp); });
   return out;
 }
-/* 합격운·시험운·승진운 판별 — 관성(자리)·인성(배움)이 속·대운·세운에 걸리는지 */
+/* 합격운·시험운·승진운 판별 — 관성(직장·명예)·인성(배움)이 속·대운·세운에 걸리는지 */
 function passLuck(R){
   if(R.__passluck) return R.__passluck;
   var L=hiddenLayers(R);
@@ -1049,6 +1051,8 @@ function grpCntTxt(c,g){
   /* v93 · 겉이 0개인데 품은 기운에 숨어 있을 때만 같이 적어 지면 길이를 늘리지 않는다 */
   return n+'개'+(n===0&&h>0?' · 숨은 '+h+'개':'');
 }
+/* v102 · 한 줄 문장에는 좁은 직업명(roles[0]) 대신 넓은 영역 이름을 쓴다 */
+var GRP_WIDE={'비겁':'독립·1인 사업 분야','식상':'콘텐츠·기획·표현 분야','재성':'재무·유통·영업 분야','관성':'조직·행정·관리 분야','인성':'교육·연구·상담 분야'};
 function careerMap(R){
   var d=deepOf(R), c=d.c;
   var rank=groupRank(c);
@@ -1084,7 +1088,7 @@ function careerMap(R){
   }
   var hidWhy='';
   if(hParts.length) hidWhy='또 다른 한 줄이 있습니다. 겉에 없는 '+hParts.map(function(b){return b.grp+' '+b.hidden+'개('+GRP_SHORT[b.grp]+')';}).join(' · ')+'가 품고 있는 기운에 숨어 있습니다.';
-  return {mainGrp:mainGrp,mainGod:mainGod,roles:main.slice(0,8),secondGrp:secondGrp,secondGod:secondGod,sub:sub.slice(0,3),
+  return {mainGrp:mainGrp,mainGod:mainGod,roles:main.slice(0,8),wideRole:GRP_WIDE[mainGrp]||'내 적성과 맞는 분야',wideSecond:GRP_WIDE[secondGrp]||'',secondGrp:secondGrp,secondGod:secondGod,sub:sub.slice(0,3),
     biz:biz,avoid:avoid,domain:ELE_DOMAIN26[R.dayEl],bizKey:key,
     hiddenBlocks:hParts, hiddenFocus:hiddenFocus(R), daeunRun:daeunRun, pass:passLuck(R), hiddenWhy:hidWhy,
     why:'중심 기운은 <b>'+mainGrp+'</b>('+grpCntTxt(c,mainGrp)+')이고 그 안의 별은 <b>'+mainGod+'</b>입니다. '+
@@ -1106,6 +1110,7 @@ S.punchBox=punchBox;
 S.careerHidden=careerHiddenHTML;
 S.GRP_PLAIN=GRP_PLAIN; S.GRP_SHORT=GRP_SHORT; S.GRP_FLOW=GRP_FLOW; S.GRP_PUNCH=GRP_PUNCH;
 S.CAREER26=CAREER26;
+S.GRP_WIDE=GRP_WIDE;
 
 /* ---------------------------------------------------------------- 표기 교정
    오행 글자 뒤의 조사는 한글 음(목·금은 받침 있음, 화·토·수는 없음)을 따라야 한다.
@@ -1183,7 +1188,7 @@ function fixJosa(t){
 
 /* 조사까지 함께 바꿔야 하는 말 — 받침이 없는 말로 끝나기 때문 */
 var PLAIN_JOSA=[
-  ['\uACF5\uB9DD','비어 있는 자리',{'이':'가','가':'가','은':'는','는':'는','을':'를','를':'를','과':'와','와':'와','으로':'로','이라':'라'}],
+  /* v102 · 공망은 생활의 말로 바꾸지 않고 그대로 ‘공망’으로 쓴다 — 처음 나올 때 ‘공망(기대보다 비기 쉬운 자리)’로 풀어 쓴다 */
   ['\uC2E0\uC0B4','타고난 표시',{'이':'가','가':'가','은':'는','는':'는','을':'를','를':'를','과':'와','와':'와','이라':'라'}],
   ['\uC77C\uAC04','중심 글자',{'이':'가','가':'가','은':'는','는':'는','을':'를','를':'를','과':'와','와':'와','으로':'로','이라':'라'}],  /* 일간 */
   ['\uC77C\uC9C0','나의 자리',{'이':'가','가':'가','은':'는','는':'는','을':'를','를':'를','과':'와','와':'와','으로':'로','이라':'라'}],  /* 일지 */
@@ -1213,7 +1218,9 @@ var PLAIN_PHRASES=[
 ];
 var PROT_PAREN=/^(신살|공망|년지|월지|일지|시지|일간|일주|배우자성|자녀성|십이운성|지장간|십성|천간|지지|오행|대운|세운|원국|용신|희신|기신|구신|삼합|육합|원진)$/;
 function plainPass(html){
-  var t=String(html), _prot=[];
+  var t=String(html), _prot=[], _raw=[];
+  /* v102 · 12운성 뱃지(년주·월주·일주·시주)는 생활의 말로 바꾸지 않고 그대로 둔다 */
+  t=t.replace(/<span[^>]*class="[^"]*\bstg-b\b[^"]*"[^>]*>[^<]*<\/span>/g,function(m){ _raw.push(m); return '\ue002'+(_raw.length-1)+'\ue003'; });
   /* v98 · 괄호 안의 사주 용어(예: 타고난 표시(신살), 나·배우자(일지))는 생활의 말로 바꾸지 않고 그대로 둔다 */
   t=t.replace(/\(([^()<>]{1,24})\)/g,function(m,inn){
     if(/[가-힣]/.test(inn)&&PROT_PAREN.test(inn.replace(/\s+/g,''))){ _prot.push(inn); return '(\ue000'+(_prot.length-1)+'\ue001)'; }
@@ -1276,6 +1283,7 @@ function plainPass(html){
   /* 바꾼 말에 붙은 조사를 바로잡는다 (기운가 → 기운이, 편라 → 편이라) */
   t=fixJosa(t);
   t=t.replace(/\(\ue000(\d+)\ue001\)/g,function(m,i){ return '('+_prot[+i]+')'; });
+  t=t.replace(/\ue002(\d+)\ue003/g,function(m,i){ return _raw[+i]; });
   return t;
 }
 /* 받침에 맞춰 조사를 고친다 — 글자(한자) 표기나 굵은 글씨 태그 뒤에서도

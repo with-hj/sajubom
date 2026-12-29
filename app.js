@@ -21,7 +21,7 @@ var CFG=(function(){
   c.address=c.address||''; c.phone=c.phone||''; c.email=c.email||'';
   c.kakaoChatUrl=c.kakaoChatUrl||'';
   var p=c.prices||{};
-  c.prices={ theme:num(p.theme,6900), life:num(p.life,16900), lifeSale:num(p.lifeSale,23800), lifeList:num(p.lifeList,99000) };
+  c.prices={ theme:num(p.theme,6900), life:num(p.life,19900), lifeSale:num(p.lifeSale,26800), lifeList:num(p.lifeList,99000) };
   if(c.prices.lifeSale<=c.prices.life) c.prices.lifeSale=c.prices.life+c.prices.theme;   /* 업셀가가 판매가보다 크면 바로잡는다 */
   c.portone=c.portone||{}; c.supabase=c.supabase||{};
   c.reportAccessDays=num(c.reportAccessDays,30);
@@ -337,7 +337,13 @@ function init(){
       else loadAdmin();
     });
   });
-  if($('#pdfPrint')) $('#pdfPrint').addEventListener('click',function(){ window.print(); });
+  /* v102 · 인쇄 저장 이름 — 「{이름}님 인생의 봄날 리포트」 (iOS처럼 beforeprint가 없는 브라우저용으로 직접 설정) */
+  if($('#pdfPrint')) $('#pdfPrint').addEventListener('click',function(){
+    var t0=document.title;
+    try{ document.title=reportTitleOf(typeof curBookName!=='undefined'?curBookName:''); }catch(e){}
+    window.print();
+    setTimeout(function(){ try{ document.title=t0; }catch(e){} },1500);
+  });
   /* v90 · 리포트 우측 퀵 이동 스크러버 */
   initBookScrub();
   initResScrub();
@@ -1027,7 +1033,7 @@ function renderResult(R,input){
   for(i=0;i<Math.min(FREE,total);i++) h+=chapterSection(chapters,i,bodies[i],false,total);
   if(lockedTotal>0){
     window.__pwInfo={total:total,tab:T.name};
-    h+='<div class="lock-note" id="lockNote">'+ICON_LOCK+'<span>흐릿하게 번지는 문장이 바로 당신의 시기와 결론입니다 · <b>남은 '+lockedTotal+'장</b>은 결제 후에 열립니다</span></div>';
+    h+='<div class="lock-note" id="lockNote">'+ICON_LOCK+'<span>핵심 시기와 결론은 결제 후 바로 열립니다 · <b>남은 '+lockedTotal+'장</b> 전체 보기</span></div>';
     for(i=FREE;i<total;i++) h+=chapterSection(chapters,i,bodies[i],true,total);
   }
   h+=rdMoreMarkup(T,lockedTotal);
@@ -1043,8 +1049,8 @@ function renderResult(R,input){
   setTimeout(function(){ if(typeof rscrubShow==='function') rscrubShow(); }, 120);
 }
 /* ---------- v45 : 장 탭 · 첫 문장 미리보기 · 핵심 가림 결제 게이트 ---------- */
-var FREE_CH=2;
-/* v76 · 모든 6,900원 테마(신년운세 포함)는 1~2장만 무료 — 3장부터 잠근다 */
+var FREE_CH=1;
+/* v102 · 모든 6,900원 테마(신년운세 포함)는 1번 장만 무료 — 2번 장부터 잠근다 (잠금 장 수·남은 N장 숫자는 자동으로 따라간다) */
 var FREE_BY_TAB={};
 var FREE_CUR=FREE_CH;   /* 이번 결과에서 무료로 여는 장 수 (chapterSection이 참조) */
 var ICON_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6.5A2.5 2.5 0 0 0 4 12.5v7A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 17.5 10H17V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>';
@@ -1749,16 +1755,16 @@ function upsellLine(theme,tab){
   if(theme==='love') return '인연의 온도도 결국, 내 마음이 지금 어떤 계절에 서 있는지에 따라 달라집니다.';
   if(theme==='marriage') return '두 사람이 함께 걸어갈 길의 답도, 각자의 인생 계절을 나란히 펼쳐 볼 때 비로소 보입니다.';
   if(theme==='baby') return '새로운 생명을 기다리는 시간은, 내 인생에서 가장 따뜻한 봄이 찾아오는 순서와 닮아 있습니다.';
-  return '한 해의 운세는 작은 예고편일 뿐, 진짜 이야기는 인생 전체의 흐름 속에 담겨 있습니다.';
+  return '한 해의 운세는 작은 예고편일 뿐,<br>진짜 이야기는 인생 전체의 흐름 속에 담겨 있습니다.';
 }
 function upsellMarkup(theme,tab){
   theme=theme||(state.input&&state.input.theme)||state.theme||'general';
   tab=tab||(state.input&&state.input.tab)||state.tab||'';
   return '<p class="tt">방금 본 것은,<br>봄날의 첫 장이었습니다</p>'+
-    '<p class="pp">'+esc(upsellLine(theme,tab))+'<br>당신 인생의 봄날이 담긴 평생 이야기를 지금 <b class="up-amt">'+won(PRICE.life)+'</b>만 더해서 한 권의 리포트로 만나보세요.</p>'+
-    '<div class="up-price"><em>지금 더하시면</em><b>'+won(PRICE.life)+'</b></div>'+
+    '<p class="pp">'+upsellLine(theme,tab)+'<br>당신 인생의 봄날이 담긴 이야기를<br>한 권의 리포트로 만나보세요.</p>'+
+    '<div class="up-price"><em>인생을 담은 책</em><b>'+won(PRICE.life)+'</b></div>'+
     '<p class="up-aux"><span class="ua-main">정가 <s>'+won(PRICE.lifeList)+'</s> → <b>'+won(PRICE.lifeSale)+'</b></span><span class="ua-sub">방금 보신 테마 금액 자동 할인</span></p>'+
-    '<div class="up-list"><span>평생 대운 9구간</span><span>앞으로 10년</span><span>문서·부동산</span><span>30일 실천 가이드</span></div>'+
+    '<div class="up-list"><span>약 90쪽 PDF</span><span>평생 대운·5년 흐름</span><span>성격·재물·연애·직업</span><span>2027 월별 캘린더</span></div>'+
     '<button type="button" class="btn btn-gold btn-block" data-theme-upgrade><span class="btn-lbl">📜 '+won(PRICE.life)+'으로 인생사주 리포트 받기</span></button>'+
     '<p class="small">방금 입력한 사주 정보 그대로 이어집니다</p>';
 }
@@ -3296,6 +3302,16 @@ function progOff(){
 function safeName(n){
   return String(n||'고객').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'').slice(0,24)||'고객';
 }
+function reportTitleOf(n){
+  var k=safeName(n).replace(/[\r\n\t]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!k||k==='고객'||k==='당신') return '인생의 봄날 리포트';
+  return k+'님 인생의 봄날 리포트';
+}
+var _baseDocTitle=(typeof document!=='undefined'&&document.title)?document.title:'';
+if(typeof window!=='undefined'&&window.addEventListener){
+  window.addEventListener('beforeprint',function(){ try{ document.title=reportTitleOf(typeof curBookName!=='undefined'?curBookName:''); }catch(e){} });
+  window.addEventListener('afterprint',function(){ try{ if(_baseDocTitle) document.title=_baseDocTitle; }catch(e){} });
+}
 function downloadBookPdf(){
   var host=$('#wl2-book');
   if(!host||!host.querySelector('.pg')){ alert('리포트를 먼저 열어주세요.'); return; }
@@ -3403,6 +3419,9 @@ function makePdf(host,name){
     var scale=(window.innerWidth<560)?1.15:1.5;
     var i=0, restored=false, k;
     host.classList.add('pdf-shot');
+    /* v102 · PDF 저장 중에는 문서 제목도 리포트 이름으로 — 인쇄/저장 기본 파일명이 된다 */
+    var _pdfTitle0=document.title;
+    try{ document.title=reportTitleOf(name); }catch(e){}
     /* 지금 그리는 한 장만 문서에 남긴다. 나머지는 떼어 두었다가 끝나면 제자리로 되돌린다. */
     var parked=document.createDocumentFragment();
     var parkedNow=false;
@@ -3414,12 +3433,13 @@ function makePdf(host,name){
       if(restored) return; restored=true;
       for(var j=0;j<pages.length;j++){ try{ host.appendChild(pages[j]); }catch(e){} }
       try{ host.classList.remove('pdf-shot'); }catch(e){}
+      try{ if(_pdfTitle0) document.title=_pdfTitle0; }catch(e){}
     }
     function finish(){
       restoreDom();
       prog('파일을 저장하고 있어요…',0.99,'');
       setTimeout(function(){
-        var filename=CFG.brandName+'-인생사주-'+safeName(name)+'.pdf';
+        var filename=reportTitleOf(name)+'.pdf';
         try{ savePdfFile(doc,filename); }
         catch(e){ reject(e); return; }
         prog('PDF가 저장되었습니다',1,'다운로드 폴더에서 확인해 주세요. 인앱 브라우저에서는 아래 링크로도 열 수 있습니다.');
