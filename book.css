@@ -2,14 +2,14 @@
    사주봄 인생사주 리포트 — A4 책자 (크림 배경 · 네이비 제목 · 오렌지 라벨)
    ===================================================================== */
 #wl2-book{
-  --b-cream:#F6F1E7; --b-cream2:#FBF8F2; --b-navy:#2D2218; --b-ink:#2A2119;
-  --b-orange:#E0642A; --b-line:#DDD0B8; --b-mute:#6E6353; --b-soft:#EFE7D6;
+  --b-cream:#FDFBF7; --b-cream2:#FFFFFF; --b-navy:#1C1B1A; --b-ink:#1C1B1A;
+  --b-orange:#1F3A5F; --b-line:#E6DDD0; --b-mute:#5E5852; --b-soft:#F8F4EC;
   color:var(--b-ink);
 }
 #wl2-book *{box-sizing:border-box}
 #wl2-book>.pg{
   position:relative;width:210mm;height:295mm;min-height:295mm;max-height:295mm;margin:0 auto 10mm;
-  background:linear-gradient(180deg,#FBF8F2 0%,#F6F1E7 34%,#F6F1E7 100%);
+  background:linear-gradient(180deg,#FFFFFF 0%,#FDFBF7 34%,#FDFBF7 100%);
   padding:14mm 14.5mm 11mm;color:var(--b-ink);
   font-family:'Nanum Myeongjo','Noto Serif KR','Apple SD Gothic Neo',serif;
   --fs:15.5px; --lh:1.9;
@@ -24,9 +24,9 @@
   display:flex;align-items:center;justify-content:space-between;
   border-top:1.2px solid var(--b-orange);padding-top:7px;margin-bottom:8mm;
   font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  font-size:8.6px;letter-spacing:.24em;color:#8A7C68;text-transform:uppercase;
+  font-size:8.6px;letter-spacing:.24em;color:#8F867A;text-transform:uppercase;
 }
-.pg-hd .l{color:#9A8B74}
+.pg-hd .l{color:#8F867A}
 .pg-hd .r{color:var(--b-orange);letter-spacing:.14em}
 /* 푸터는 절대배치하지 않고 흐름 안에서 맨 아래에 앉힌다 → 본문과 절대 겹치지 않음 */
 .pg-ft{
@@ -34,7 +34,7 @@
   display:flex;justify-content:space-between;align-items:center;
   border-top:1px solid var(--b-line);
   font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  font-size:8px;letter-spacing:.14em;color:#9C8E7A;
+  font-size:8px;letter-spacing:.14em;color:#8F867A;
 }
 .pg-bd{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 /* 제목·소제목·본문은 언제나 위에서부터 차곡차곡 쌓는다.
@@ -67,7 +67,7 @@
   font-size:9.4px;letter-spacing:.2em;color:var(--b-orange);font-weight:700;margin-bottom:3mm;
   display:flex;align-items:center;gap:8px;
 }
-.sec-label:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(224,100,42,.45),rgba(224,100,42,0))}
+.sec-label:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(31,58,95,.45),rgba(31,58,95,0))}
 .pg h1{
   font-size:calc(var(--fs) * 1.84);line-height:1.4;color:var(--b-navy);font-weight:800;margin:0 0 6mm;letter-spacing:-.02em;
 }
@@ -79,10 +79,10 @@
   font-size:calc(var(--fs) * 1.08);line-height:1.55;color:var(--b-navy);font-weight:800;margin:5.4mm 0 1.8mm;
   padding-left:9px;border-left:3px solid var(--b-orange);
 }
-.pg p{margin:0 0 3.4mm;font-size:var(--fs);line-height:var(--lh);color:#232A36}
-.pg p.lead{font-size:calc(var(--fs) * 1.05);line-height:calc(var(--lh) + .02);color:#2A3140}
+.pg p{margin:0 0 3.4mm;font-size:var(--fs);line-height:var(--lh);color:#1C1B1A}
+.pg p.lead{font-size:calc(var(--fs) * 1.05);line-height:calc(var(--lh) + .02);color:#1C1B1A}
 .pg p.small{font-size:calc(var(--fs) * .86);line-height:1.85;color:var(--b-mute)}
-.pg b{color:#141A26;font-weight:800}
+.pg b{color:#1C1B1A;font-weight:800}
 /* v98 · 12운성 이름은 Gowun Batang 700으로 — Nanum Myeongjo 800의 ‘왕’이 王처럼 뭉개 보이던 문제 해소 */
 .pg b.stg{font-family:'Gowun Batang','Nanum Myeongjo',serif;font-weight:700;letter-spacing:0}
 .pg em{font-style:normal;color:var(--b-orange);font-weight:700}
@@ -108,7 +108,7 @@
 /* v98 · 형광펜은 문단 전체가 아니라 ‘한 핵심 구절’에만 — 인라인 mark라 줄이 바뀌어도
    줄마다 같은 높이로 이어지고, iOS Safari에서 첫 줄만 빠지거나 노란 블록으로 찢기지 않는다 */
 mark.hl-key{
-  background:#F8ECA6;
+  background:#E4EBF4;
   color:inherit;font-weight:800;padding:.02em .22em;margin:0 -.04em;border-radius:2px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
@@ -120,40 +120,40 @@ mark.hl-key{
 .callout p{margin:0;font-size:calc(var(--fs) * .96);line-height:1.85}
 .callout p+p{margin-top:2mm}
 /* ---------- v97 · 세 겹 입장 요약 (겉 · 속 · 시기) ---------- */
-.pg .lyr{background:#FBF8F2;border:1px solid var(--b-line);border-radius:4mm;padding:3mm 4mm;margin:0 0 4mm}
-.pg .lyr-h{font-size:calc(var(--fs) * .82);font-weight:800;color:#B94D1E;letter-spacing:.06em;margin-bottom:1.6mm}
+.pg .lyr{background:#FFFFFF;border:1px solid var(--b-line);border-radius:4mm;padding:3mm 4mm;margin:0 0 4mm}
+.pg .lyr-h{font-size:calc(var(--fs) * .82);font-weight:800;color:#1F3A5F;letter-spacing:.06em;margin-bottom:1.6mm}
 .pg .lyr-r{display:flex;gap:3mm;align-items:flex-start;padding:1.6mm 0;border-top:1px dashed var(--b-line)}
 .pg .lyr-r:first-of-type{border-top:0;padding-top:0}
-.pg .lyr-r .k{flex:0 0 22mm;font-size:calc(var(--fs) * .8);font-weight:800;color:#A8743F;line-height:1.55}
-.pg .lyr-r .v{flex:1;min-width:0;font-size:calc(var(--fs) * .9);line-height:1.75;color:#2A2119}
-.pg .lyr-r .v em{font-style:normal;font-size:calc(var(--fs) * .8);color:#7d7364}
-.pg .lyr-r .v b{color:#B94D1E;font-weight:800}
-.pg .lyr-miss{margin-top:1.8mm;padding-top:1.8mm;border-top:1px dashed var(--b-line);font-size:calc(var(--fs) * .84);line-height:1.7;color:#6d6252}
-.pg .lyr-miss b{display:block;font-size:calc(var(--fs) * .78);color:#A8743F;margin-bottom:.8mm}
+.pg .lyr-r .k{flex:0 0 22mm;font-size:calc(var(--fs) * .8);font-weight:800;color:#1F3A5F;line-height:1.55}
+.pg .lyr-r .v{flex:1;min-width:0;font-size:calc(var(--fs) * .9);line-height:1.75;color:#1C1B1A}
+.pg .lyr-r .v em{font-style:normal;font-size:calc(var(--fs) * .8);color:#8F867A}
+.pg .lyr-r .v b{color:#1F3A5F;font-weight:800}
+.pg .lyr-miss{margin-top:1.8mm;padding-top:1.8mm;border-top:1px dashed var(--b-line);font-size:calc(var(--fs) * .84);line-height:1.7;color:#5E5852}
+.pg .lyr-miss b{display:block;font-size:calc(var(--fs) * .78);color:#1F3A5F;margin-bottom:.8mm}
 /* v97 · 새 장(숨은 천직)의 소제목과 핵심 상자 — 본문 .ch-key와 같은 한지 톤 */
 .pg h4{font-size:calc(var(--fs) * .98);line-height:1.5;color:var(--b-navy);font-weight:800;margin:4mm 0 1.4mm;padding-left:8px;border-left:3px solid var(--b-orange)}
 .pg .ch-key{background:var(--b-cream2);border-left:3px solid var(--b-orange);border-radius:0 4px 4px 0;padding:2.8mm 4mm;margin:3mm 0 0}
-.pg .ch-key b{display:block;font-size:calc(var(--fs) * .8);letter-spacing:.08em;color:#B94D1E;margin-bottom:1mm}
+.pg .ch-key b{display:block;font-size:calc(var(--fs) * .8);letter-spacing:.08em;color:#1F3A5F;margin-bottom:1mm}
 .pg .ch-key span{font-size:calc(var(--fs) * .92);line-height:1.8;font-weight:700;background:none;padding:0;border-radius:0;-webkit-box-decoration-break:slice;box-decoration-break:slice}
-.pg .ch-key span b{display:inline;font-size:inherit;letter-spacing:0;margin:0;color:#141A26;font-weight:800}
+.pg .ch-key span b{display:inline;font-size:inherit;letter-spacing:0;margin:0;color:#1C1B1A;font-weight:800}
 .note{font-size:calc(var(--fs) * .82);line-height:1.8;color:var(--b-mute);border-top:1px solid var(--b-line);padding-top:2.4mm;margin-top:3mm}
 .tag{
   display:inline-block;vertical-align:middle;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;
   font-size:10px;line-height:1.2;letter-spacing:.06em;text-align:center;
   padding:1.4mm 2.8mm;border-radius:999px;
-  background:rgba(224,100,42,.12);color:#B94D1E;font-weight:700;margin:0 1.2mm 1.4mm 0;
+  background:rgba(31,58,95,.12);color:#1F3A5F;font-weight:700;margin:0 1.2mm 1.4mm 0;
 }
-.tag.navy{background:rgba(92,70,48,.10);color:#5C4630}
-.tag.soft{background:rgba(92,70,48,.05);color:#6E5B44;font-weight:600}
+.tag.navy{background:rgba(92,70,48,.10);color:#5E5852}
+.tag.soft{background:rgba(92,70,48,.05);color:#5E5852;font-weight:600}
 
 /* 표 */
 .pg table{width:100%;border-collapse:collapse;margin:3mm 0 5mm;font-size:calc(var(--fs) * .9)}
 .pg table th{
   text-align:left;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  font-size:calc(var(--fs) * .74);line-height:1.5;letter-spacing:.1em;color:#7C6E5A;font-weight:700;
+  font-size:calc(var(--fs) * .74);line-height:1.5;letter-spacing:.1em;color:#5E5852;font-weight:700;
   border-bottom:1.2px solid var(--b-line);padding:2mm 2mm;vertical-align:middle;
 }
-.pg table td{border-bottom:1px solid rgba(221,208,184,.75);padding:1.9mm 2mm;vertical-align:top;line-height:1.65;color:#3B3226}
+.pg table td{border-bottom:1px solid rgba(221,208,184,.75);padding:1.9mm 2mm;vertical-align:top;line-height:1.65;color:#1C1B1A}
 .pg table td.k{font-weight:800;color:var(--b-navy);white-space:nowrap}
 .pg table tr.total td{border-top:1.2px solid var(--b-line);border-bottom:0;font-weight:800;color:var(--b-navy)}
 
@@ -163,27 +163,27 @@ mark.hl-key{
    잡아, 네 카드의 줄이 같은 위치에서 시작하고 어떤 글자도 겹치지 않게 한다. */
 .chart4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:4mm 0 6mm;align-items:stretch}
 .chart4 .c{border:1px solid var(--b-line);border-radius:6px;background:rgba(255,255,255,.55);padding:3mm 1.6mm;text-align:center;display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.chart4 .c .lab{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:9px;line-height:1.3;letter-spacing:.12em;color:#8C7D66;margin-bottom:1.6mm;min-height:23px;width:100%;word-break:keep-all}
-.chart4 .c .god{font-size:10px;line-height:1.32;color:#6E6353;min-height:26px;width:100%;word-break:keep-all;overflow-wrap:break-word}
+.chart4 .c .lab{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:9px;line-height:1.3;letter-spacing:.12em;color:#8F867A;margin-bottom:1.6mm;min-height:23px;width:100%;word-break:keep-all}
+.chart4 .c .god{font-size:10px;line-height:1.32;color:#5E5852;min-height:26px;width:100%;word-break:keep-all;overflow-wrap:break-word}
 .chart4 .c .st{font-family:'Nanum Myeongjo',serif;font-size:calc(var(--fs) * 1.6);line-height:1.15;color:var(--b-navy);font-weight:700;width:100%;word-break:keep-all;overflow-wrap:break-word}
-.chart4 .c .ko{font-size:calc(var(--fs) * .62);line-height:1.35;color:#8C7D66;margin-bottom:1.2mm;width:100%;word-break:keep-all;overflow-wrap:break-word}
-.chart4 .c.me{background:rgba(224,100,42,.07);border-color:rgba(224,100,42,.45)}
+.chart4 .c .ko{font-size:calc(var(--fs) * .62);line-height:1.35;color:#8F867A;margin-bottom:1.2mm;width:100%;word-break:keep-all;overflow-wrap:break-word}
+.chart4 .c.me{background:rgba(31,58,95,.07);border-color:rgba(31,58,95,.45)}
 .chart4 .c.me .lab{color:var(--b-orange)}
 
 /* 오행 바 */
 .elrow{display:grid;grid-template-columns:14mm 1fr 16mm;align-items:center;gap:3mm;margin-bottom:2.4mm;font-size:calc(var(--fs) * .88)}
 .elrow .n{font-weight:800;color:var(--b-navy)}
-.elrow .bar{height:7px;border-radius:999px;background:#E9DFCB;overflow:hidden}
+.elrow .bar{height:7px;border-radius:999px;background:#EDE7DC;overflow:hidden}
 .elrow .bar i{display:block;height:100%;border-radius:999px}
-.elrow .v{text-align:right;color:#6E6353;font-size:calc(var(--fs) * .8)}
+.elrow .v{text-align:right;color:#5E5852;font-size:calc(var(--fs) * .8)}
 
 /* 대운 카드 */
 .dn{border:1px solid var(--b-line);border-radius:6px;padding:3.4mm 4mm;margin-bottom:3mm;background:rgba(255,255,255,.5)}
-.dn.now{border-color:rgba(224,100,42,.5);background:rgba(224,100,42,.05)}
+.dn.now{border-color:rgba(31,58,95,.5);background:rgba(31,58,95,.05)}
 .dn .h{display:flex;align-items:baseline;justify-content:space-between;gap:4mm;margin-bottom:1.4mm}
 .dn .h .age{font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:.1em;color:var(--b-orange);font-weight:700}
 .dn .h .ttl{font-size:calc(var(--fs) * .92);font-weight:800;color:var(--b-navy)}
-.dn p{margin:0;font-size:calc(var(--fs) * .88);line-height:1.85;color:#2B3240}
+.dn p{margin:0;font-size:calc(var(--fs) * .88);line-height:1.85;color:#1C1B1A}
 
 /* 월 카드 */
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
@@ -191,32 +191,32 @@ mark.hl-key{
 .mcard .mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.4mm}
 .mcard .mh .m{font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:.1em;color:var(--b-orange);font-weight:800}
 .mcard .mh .s{font-size:calc(var(--fs) * .78);color:var(--b-navy);font-weight:800}
-.mcard p{margin:0;font-size:calc(var(--fs) * .78);line-height:1.8;color:#3B3226}
+.mcard p{margin:0;font-size:calc(var(--fs) * .78);line-height:1.8;color:#1C1B1A}
 
 /* 표지 — 크림 지면 위 짙은 잉크(인쇄 시 배경색이 빠져도 100% 읽히도록) */
-#wl2-book>.pg.cover{padding:0;background:#F6F1E7;color:#2D2218;display:block;overflow:hidden}
+#wl2-book>.pg.cover{padding:0;background:#FDFBF7;color:#1C1B1A;display:block;overflow:hidden}
 .pg.cover .art{position:absolute;inset:0;background-size:cover;background-position:50% 38%;opacity:.20}
 .pg.cover .veil{position:absolute;inset:0;background:radial-gradient(120% 92% at 50% 40%,rgba(248,244,235,.97) 0%,rgba(246,241,231,.93) 46%,rgba(246,241,231,.78) 100%)}
 .pg.cover .frame{position:absolute;inset:10mm;border:1px solid rgba(92,70,48,.30)}
 .pg.cover .frame i{position:absolute;inset:2.4mm;border:1px solid rgba(200,75,24,.45)}
 .pg.cover .inner{position:absolute;inset:0;padding:21mm 18mm 19mm;display:flex;flex-direction:column;justify-content:space-between;text-align:center;z-index:2}
-.pg.cover .seal{width:17mm;height:17mm;border:1.5px solid #C84B18;border-radius:4px;margin:0 auto 6mm;display:flex;align-items:center;justify-content:center;font-size:10mm;color:#C84B18;line-height:1}
-.pg.cover .cover-brand{font-family:'Nanum Myeongjo',serif;font-size:15px;letter-spacing:.5em;color:#2D2218;margin-bottom:3mm}
-.pg.cover .han{font-family:'Nanum Myeongjo',serif;font-size:41px;font-weight:800;color:#2D2218;line-height:1.35;letter-spacing:.04em}
-.pg.cover .rule{width:24mm;height:0;border-top:2px solid #C84B18;margin:6mm auto 0}
-.pg.cover .sub{font-size:12px;letter-spacing:.26em;color:#2C2621;font-weight:600;margin-top:4mm}
+.pg.cover .seal{width:17mm;height:17mm;border:1.5px solid #B53A2A;border-radius:4px;margin:0 auto 6mm;display:flex;align-items:center;justify-content:center;font-size:10mm;color:#B53A2A;line-height:1}
+.pg.cover .cover-brand{font-family:'Nanum Myeongjo',serif;font-size:15px;letter-spacing:.5em;color:#1C1B1A;margin-bottom:3mm}
+.pg.cover .han{font-family:'Nanum Myeongjo',serif;font-size:41px;font-weight:800;color:#1C1B1A;line-height:1.35;letter-spacing:.04em}
+.pg.cover .rule{width:24mm;height:0;border-top:2px solid #B53A2A;margin:6mm auto 0}
+.pg.cover .sub{font-size:12px;letter-spacing:.26em;color:#1C1B1A;font-weight:600;margin-top:4mm}
 .pg.cover .epi{margin:0 0 4mm}
-.pg.cover .epi .orn{display:block;width:5px;height:5px;margin:0 auto 5mm;background:#C84B18;transform:rotate(45deg)}
-.pg.cover .epi p{margin:0;font-family:'Nanum Myeongjo',serif;font-size:13.5px;line-height:2.1;letter-spacing:.06em;color:#3A332B}
+.pg.cover .epi .orn{display:block;width:5px;height:5px;margin:0 auto 5mm;background:#B53A2A;transform:rotate(45deg)}
+.pg.cover .epi p{margin:0;font-family:'Nanum Myeongjo',serif;font-size:13.5px;line-height:2.1;letter-spacing:.06em;color:#1C1B1A}
 .pg.cover .box{
   border:1px solid rgba(92,70,48,.38);border-radius:8px;padding:6mm 7mm;margin:0 6mm;
   background:rgba(255,255,255,.62);
 }
-.pg.cover .box .nm{font-family:'Nanum Myeongjo',serif;font-size:23px;color:#2D2218;font-weight:800;letter-spacing:.06em}
-.pg.cover .box .d{font-size:11.5px;color:#2C2621;letter-spacing:.12em;margin-top:2mm;line-height:1.8}
+.pg.cover .box .nm{font-family:'Nanum Myeongjo',serif;font-size:23px;color:#1C1B1A;font-weight:800;letter-spacing:.06em}
+.pg.cover .box .d{font-size:11.5px;color:#1C1B1A;letter-spacing:.12em;margin-top:2mm;line-height:1.8}
 .pg.cover .box .d .d-ln{display:block;white-space:nowrap;word-break:keep-all}
 .pg.cover .box .d .d-sub{display:block;white-space:nowrap;word-break:keep-all;font-size:clamp(9.4px,2.9vw,11.5px);letter-spacing:.07em}
-.pg.cover .cover-ft{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:9px;letter-spacing:.24em;color:#5A4E3C}
+.pg.cover .cover-ft{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:9px;letter-spacing:.24em;color:#8F867A}
 
 /* 목차 */
 .toc-list{column-count:1;margin-top:2mm}
@@ -224,7 +224,7 @@ mark.hl-key{
 .pg ul.ul2{column-count:2;column-gap:6mm}
 .pg ul.ul2 li{break-inside:avoid;font-size:calc(var(--fs) * .92);margin-bottom:1.6mm}
 /* v68 · 목차 위 한 줄 안내와 ‘이어서’ 표제 */
-.toc-lede{font-family:var(--b-serif,serif);font-size:calc(var(--fs) * .92);line-height:1.8;color:#6E6353;margin:0 0 4mm}
+.toc-lede{font-family:var(--b-serif,serif);font-size:calc(var(--fs) * .92);line-height:1.8;color:#5E5852;margin:0 0 4mm}
 .toc-more{font-family:var(--b-serif,serif);font-size:calc(var(--fs) * 1.15);color:var(--b-navy);margin:0 0 3mm}
 .toc-r{display:flex;align-items:baseline;gap:3mm;padding:2.3mm 0;border-bottom:1px dotted rgba(221,208,184,.9);font-size:calc(var(--fs) * .9);cursor:pointer;transition:.15s}
 @media screen{.toc-r:hover .t,.toc-r:active .t{color:var(--b-orange)}}
@@ -232,15 +232,15 @@ mark.hl-key{
 .toc-r .t{font-weight:700;color:var(--b-navy)}
 /* 점선 리더 — html2canvas가 border 점선을 대각선으로 그려서 배경 반복선으로 대신한다 */
 .toc-r .d{flex:1;height:1px;align-self:center;margin-top:2px;
-  background-image:linear-gradient(90deg,#D8CBB4 30%,transparent 0);
+  background-image:linear-gradient(90deg,#E6DDD0 30%,transparent 0);
   background-size:4px 1px;background-repeat:repeat-x;background-position:0 50%}
-.toc-r .p{font-size:11px;color:#8C7D66}
+.toc-r .p{font-size:11px;color:#8F867A}
 
 /* 장 도입 */
 .chap-open{display:flex;flex-direction:column;justify-content:center;flex:1;padding-bottom:6mm}
 .chap-open .num{font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:.3em;color:var(--b-orange);font-weight:800;margin-bottom:4mm}
 .chap-open h1{font-size:34px;margin-bottom:6mm}
-.chap-open .q{font-size:calc(var(--fs) * 1.02);line-height:1.95;color:#2F3644;max-width:150mm}
+.chap-open .q{font-size:calc(var(--fs) * 1.02);line-height:1.95;color:#1C1B1A;max-width:150mm}
 
 /* 서명 */
 .sign{border:1px solid var(--b-line);border-radius:6px;padding:5mm;background:rgba(255,255,255,.55);margin-top:4mm}
@@ -257,9 +257,9 @@ mark.hl-key{
     -webkit-print-color-adjust:exact !important;
     print-color-adjust:exact !important;
   }
-  html,body{background:#fff !important;margin:0 !important;padding:0 !important;height:auto !important;max-height:none !important;overflow:visible !important}
+  html,body{background:#FFF !important;margin:0 !important;padding:0 !important;height:auto !important;max-height:none !important;overflow:visible !important}
   body>*{display:none !important}
-  #adminSheet{display:block !important;position:static !important;background:#fff !important;overflow:visible !important;inset:auto !important;width:auto !important;height:auto !important;max-height:none !important;padding:0 !important;margin:0 !important}
+  #adminSheet{display:block !important;position:static !important;background:#FFF !important;overflow:visible !important;inset:auto !important;width:auto !important;height:auto !important;max-height:none !important;padding:0 !important;margin:0 !important}
   #adminSheet .sheet-hd,.pdf-toolbar,.adm-note,.pdf-note,#admListView,.sheet-bd>.wrap>#admBookMeta{display:none !important}
   #adminSheet .sheet-bd{padding:0 !important;margin:0 !important}
   #adminSheet .wrap{padding:0 !important;margin:0 !important;max-width:none !important;width:auto !important}
@@ -277,12 +277,12 @@ mark.hl-key{
   .pg table,.callout,.dn,.mcard,.chart4{break-inside:avoid;page-break-inside:avoid}
   .pg h2,.pg h3,.sec-label{break-after:avoid;page-break-after:avoid}
   /* 흰 종이에 인쇄해도 흐려지지 않도록 옅은 회갈색 글자를 한 단계 진하게 */
-  #wl2-book{--b-mute:#4E453A;--b-line:#CFC0A6}
-  .pg-hd{color:#5C5140}
-  .pg-hd .l{color:#5C5140}
-  .pg-ft{color:#5C5140}
-  .chart4 .c .lab,.chart4 .c .ko,.chart4 .c .god,.toc-r .p,.pg table th{color:#635643}
-  .elrow .v{color:#4E453A}
+  #wl2-book{--b-mute:#5E5852;--b-line:#E6DDD0}
+  .pg-hd{color:#5E5852}
+  .pg-hd .l{color:#5E5852}
+  .pg-ft{color:#5E5852}
+  .chart4 .c .lab,.chart4 .c .ko,.chart4 .c .god,.toc-r .p,.pg table th{color:#5E5852}
+  .elrow .v{color:#5E5852}
 }
 @media screen and (max-width:820px){
   /* v50 · 폰에서 목록 글자만 두 배로 커지던 문제
@@ -314,7 +314,7 @@ mark.hl-key{
 }
 
 /* PDF 파일로 뽑을 때 — 폰 화면에서도 A4 지면 그대로 조판한다 */
-#wl2-book.pdf-shot{width:210mm !important;max-width:none !important;background:#F6F1E7 !important}
+#wl2-book.pdf-shot{width:210mm !important;max-width:none !important;background:#FDFBF7 !important}
 #wl2-book.pdf-shot>.pg{
   width:210mm !important;height:295mm !important;min-height:295mm !important;max-height:295mm !important;
   padding:14mm 14.5mm 11mm !important;margin:0 !important;border-radius:0 !important;
@@ -363,28 +363,28 @@ mark.hl-key{
   background:linear-gradient(180deg,rgba(216,179,106,.13),rgba(216,179,106,.27));
   box-shadow:0 0 0 1px rgba(216,179,106,.17)}
 #bookScrub .scrub-thumb{position:absolute;top:0;right:3px;width:17px;height:46px;border-radius:999px;
-  background:linear-gradient(180deg,#f7e7c2 0%,#e0bd80 55%,#c89e5c 100%);
+  background:linear-gradient(180deg,#EEF2F7 0%,#CFD9E6 55%,#A9BBD1 100%);
   border:1px solid rgba(251,238,205,.76);
   box-shadow:0 2px 10px rgba(0,0,0,.38),0 0 0 3px rgba(216,179,106,.10);
   will-change:transform}
 #bookScrub .scrub-thumb::after{content:'';position:absolute;left:50%;top:50%;width:3px;height:14px;
   transform:translate(-50%,-50%);border-radius:2px;
   background:repeating-linear-gradient(180deg,rgba(96,68,30,.55) 0 2px,rgba(255,255,255,0) 2px 5px)}
-#bookScrub.active .scrub-thumb{background:linear-gradient(180deg,#fff1cf 0%,#e7c78d 55%,#cfa461 100%);
+#bookScrub.active .scrub-thumb{background:linear-gradient(180deg,#F6F9FC 0%,#DCE5F0 55%,#B7C8DC 100%);
   box-shadow:0 0 0 4px rgba(216,179,106,.2),0 3px 14px rgba(0,0,0,.5)}
 #bookScrub .scrub-tip{position:fixed;right:44px;top:40%;max-width:min(260px,62vw);
   padding:9px 12px 8px;border-radius:11px;
-  background:linear-gradient(180deg,#FCF8EE 0%,#F4EAD6 100%);color:#3A2C1A;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8F4EC 100%);color:#1C1B1A;
   border:1px solid rgba(196,166,112,.62);
   box-shadow:0 6px 20px rgba(10,7,3,.42),inset 0 1px 0 rgba(255,255,255,.7);
   pointer-events:none;opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease;z-index:131}
 #bookScrub .scrub-tip.on{opacity:1;visibility:visible}
 #bookScrub .scrub-tip::after{content:'';position:absolute;right:-6px;top:50%;margin-top:-5px;width:0;height:0;
-  border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:6px solid #F4EAD6}
+  border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:6px solid #F8F4EC}
 #bookScrub .scrub-tip b{display:block;font-family:'Nanum Myeongjo','Noto Serif KR','Apple SD Gothic Neo',serif;
   font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
 #bookScrub .scrub-tip span{display:block;margin-top:2px;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  font-size:10.5px;color:#8B6E3C;font-weight:600;letter-spacing:.04em}
+  font-size:10.5px;color:#1F3A5F;font-weight:600;letter-spacing:.04em}
 /* PDF 캡처·인쇄에는 찍히지 않는다 */
 #wl2-book.pdf-shot + #bookScrub{display:none !important}
 @media print{#bookScrub{display:none !important}}
@@ -403,50 +403,50 @@ mark.hl-key{
 #wl2-book .l5-i{display:flex;gap:3.4mm;padding:1.8mm 0;border-bottom:1px dashed rgba(221,208,184,.95)}
 #wl2-book .l5-i:first-child{padding-top:0}
 #wl2-book .l5-i:last-child{border-bottom:0}
-#wl2-book .l5-n{flex:0 0 auto;width:9.4mm;height:9.4mm;border-radius:50%;background:#F5E9D2;color:#B0672E;
+#wl2-book .l5-n{flex:0 0 auto;width:9.4mm;height:9.4mm;border-radius:50%;background:#EEF2F7;color:#1F3A5F;
   font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;margin-top:.4mm;box-shadow:inset 0 0 0 1px rgba(224,100,42,.28)}
+  display:flex;align-items:center;justify-content:center;margin-top:.4mm;box-shadow:inset 0 0 0 1px rgba(31,58,95,.28)}
 #wl2-book .l5-c{flex:1 1 auto;min-width:0}
 #wl2-book .l5-k{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10.2px;
-  letter-spacing:.14em;color:#B0672E;font-weight:800;margin-bottom:.5mm}
-#wl2-book .l5-t{margin:0 0 1.1mm !important;font-size:var(--fs) !important;line-height:1.8 !important;color:#232A36}
+  letter-spacing:.14em;color:#1F3A5F;font-weight:800;margin-bottom:.5mm}
+#wl2-book .l5-t{margin:0 0 1.1mm !important;font-size:var(--fs) !important;line-height:1.8 !important;color:#1C1B1A}
 #wl2-book .l5-e{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.8px;
-  line-height:1.55;color:#8B7B63;letter-spacing:0;word-break:keep-all}
+  line-height:1.55;color:#8F867A;letter-spacing:0;word-break:keep-all}
 #wl2-book.pg.tight .l5-i,#wl2-book .pg.tight .l5-i{padding:1.6mm 0}
 #wl2-book .pg.tight .l5-t{line-height:1.72 !important}
 
 #wl2-book .pat{display:flex;flex-direction:column;gap:3mm;margin:0 0 1.6mm}
-#wl2-book .pat-c{border:1px solid #E3D5BC;border-radius:11px;background:#FFFDF8;padding:3.8mm 4.6mm 3.4mm;
+#wl2-book .pat-c{border:1px solid #E6DDD0;border-radius:11px;background:#FFFFFF;padding:3.8mm 4.6mm 3.4mm;
   box-shadow:0 2px 8px rgba(90,68,36,.05)}
 #wl2-book .pat-h{display:flex;align-items:baseline;gap:2.4mm;margin-bottom:1.4mm}
-#wl2-book .pat-no{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:10px;font-weight:800;letter-spacing:.16em;color:#C08A4E}
-#wl2-book .pat-k{font-family:'Nanum Myeongjo','Noto Serif KR',serif;font-size:calc(var(--fs) * 1.26);font-weight:800;color:#2D2218;letter-spacing:-.01em}
-#wl2-book .pat-en{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:8.6px;letter-spacing:.2em;color:#A6967C;font-weight:700}
-#wl2-book .pat-t{margin:0 0 1.8mm !important;font-size:var(--fs) !important;line-height:1.8 !important;color:#232A36}
+#wl2-book .pat-no{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:10px;font-weight:800;letter-spacing:.16em;color:#1F3A5F}
+#wl2-book .pat-k{font-family:'Nanum Myeongjo','Noto Serif KR',serif;font-size:calc(var(--fs) * 1.26);font-weight:800;color:#1C1B1A;letter-spacing:-.01em}
+#wl2-book .pat-en{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:8.6px;letter-spacing:.2em;color:#8F867A;font-weight:700}
+#wl2-book .pat-t{margin:0 0 1.8mm !important;font-size:var(--fs) !important;line-height:1.8 !important;color:#1C1B1A}
 #wl2-book .pat-e{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10px;line-height:1.6;
-  color:#6E6353;background:#F7F1E4;border-radius:8px;padding:1.7mm 2.6mm;word-break:keep-all}
-#wl2-book .pat-e b{color:#B0672E;font-weight:800;letter-spacing:.08em;margin-right:1.4mm}
+  color:#5E5852;background:#FBF3E4;border-radius:8px;padding:1.7mm 2.6mm;word-break:keep-all}
+#wl2-book .pat-e b{color:#1F3A5F;font-weight:800;letter-spacing:.08em;margin-right:1.4mm}
 
 /* 장 도입 쪽 — v102 · 그림·말풍선·제목을 한 덩어리로 세로 가운데 정렬 */
 #wl2-book .ch-open-bd{justify-content:center;gap:7mm;padding-bottom:16px}
 #wl2-book .pg.ch-open .pg-ft{margin-top:0}
-#wl2-book .co-art{margin:0;border-radius:12px;overflow:hidden;border:1px solid #E3D5BC;background:#F4EDDD;
+#wl2-book .co-art{margin:0;border-radius:12px;overflow:hidden;border:1px solid #E6DDD0;background:#F8F4EC;
   box-shadow:0 6px 20px rgba(90,68,36,.13)}
 #wl2-book .co-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 #wl2-book .co-bubble{position:relative;align-self:center;max-width:136mm;margin:0;padding:3.2mm 6mm 3.4mm;
-  background:#FFFDF7;border:1px solid #E0D2B8;border-radius:16px;box-shadow:0 3px 10px rgba(90,68,36,.07);text-align:center}
+  background:#FFFFFF;border:1px solid #E6DDD0;border-radius:16px;box-shadow:0 3px 10px rgba(90,68,36,.07);text-align:center}
 #wl2-book .co-bubble::before{content:'';position:absolute;left:50%;top:-6.5px;width:11px;height:11px;margin-left:-5.5px;
-  background:#FFFDF7;border-left:1px solid #E0D2B8;border-top:1px solid #E0D2B8;transform:rotate(45deg)}
+  background:#FFFFFF;border-left:1px solid #E6DDD0;border-top:1px solid #E6DDD0;transform:rotate(45deg)}
 #wl2-book .co-who{display:block;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:9.2px;
-  letter-spacing:.22em;color:#B98B4E;font-weight:800;margin-bottom:.6mm}
+  letter-spacing:.22em;color:#1F3A5F;font-weight:800;margin-bottom:.6mm}
 #wl2-book .co-bubble p{margin:0 !important;font-family:'Nanum Myeongjo','Noto Serif KR',serif;
-  font-size:calc(var(--fs) * 1.06);line-height:1.6;color:#2D2218;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
+  font-size:calc(var(--fs) * 1.06);line-height:1.6;color:#1C1B1A;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
 #wl2-book .co-tt{margin-top:0;padding-top:0;text-align:center}
 #wl2-book .co-no{display:block;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:11px;
-  letter-spacing:.32em;color:#E0642A;font-weight:800;margin-bottom:2.2mm}
-#wl2-book .co-tt h1{margin:0 0 2.4mm;font-size:calc(var(--fs) * 2.05);line-height:1.32;color:#2D2218;font-weight:800;letter-spacing:-.02em}
+  letter-spacing:.32em;color:#1F3A5F;font-weight:800;margin-bottom:2.2mm}
+#wl2-book .co-tt h1{margin:0 0 2.4mm;font-size:calc(var(--fs) * 2.05);line-height:1.32;color:#1C1B1A;font-weight:800;letter-spacing:-.02em}
 #wl2-book .co-sub{margin:0;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;
-  font-size:calc(var(--fs) * .92);color:#6E6353;letter-spacing:0;line-height:1.6}
+  font-size:calc(var(--fs) * .92);color:#5E5852;letter-spacing:0;line-height:1.6}
 @media screen and (max-width:820px){
   #wl2-book:not(.pdf-shot) .co-tt h1{font-size:27px}
   #wl2-book:not(.pdf-shot) .co-tt{padding-top:0}
@@ -456,7 +456,7 @@ mark.hl-key{
 }
 
 #wl2-book .pg p.l5-note,#wl2-book .pg p.pat-note{margin:0 !important;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  font-size:calc(var(--fs) * .82) !important;line-height:1.6 !important;color:#8B7B63;letter-spacing:0}
+  font-size:calc(var(--fs) * .82) !important;line-height:1.6 !important;color:#8F867A;letter-spacing:0}
 
 /* =====================================================================
    v102 · 5단 목차 라벨 · 3단계 줌인(대운 지도 · 5년 로드맵 · 12달 캘린더)
@@ -464,76 +464,76 @@ mark.hl-key{
    ===================================================================== */
 /* 목차 5단 소그룹 라벨 */
 #wl2-book .toc-grp{display:flex;align-items:baseline;gap:2.6mm;margin:4.2mm 0 1mm;padding-top:1.2mm;
-  border-top:1px solid rgba(224,100,42,.22);font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+  border-top:1px solid rgba(31,58,95,.22);font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
 #wl2-book .toc-list>.toc-grp:first-child{margin-top:0;border-top:0;padding-top:0}
 #wl2-book .toc-grp b{font-size:10.4px;letter-spacing:.1em;color:var(--b-orange);font-weight:800;white-space:nowrap}
-#wl2-book .toc-grp span{font-size:9.2px;letter-spacing:.01em;color:#8C7D66;font-weight:600;line-height:1.4}
+#wl2-book .toc-grp span{font-size:9.2px;letter-spacing:.01em;color:#8F867A;font-weight:600;line-height:1.4}
 
 /* 대운 10년 지도 */
 #wl2-book .dmap-tags{display:flex;flex-wrap:wrap;gap:1.6mm;margin:0 0 2mm}
 #wl2-book .dgraph-w{display:block;width:100%;margin:0 0 1mm}
 #wl2-book .dgraph{display:block;width:100%;height:auto}
 #wl2-book .dgraph-lg{display:flex;flex-wrap:wrap;align-items:center;gap:1.2mm 3.4mm;margin:0 0 1.6mm;
-  font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.6px;color:#6E6353}
+  font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.6px;color:#5E5852}
 #wl2-book .dgraph-lg span{display:inline-flex;align-items:center;gap:1.2mm}
 #wl2-book .dgraph-lg i{display:inline-block;width:9px;height:9px;border-radius:2.5px}
 #wl2-book .dgraph-lg .dgl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b-orange);margin-left:1mm}
 #wl2-book .kpt{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6mm;margin:0 0 1.4mm}
-#wl2-book .kpt-c{border:1px solid #E3D5BC;border-radius:9px;background:#FFFDF8;padding:2.8mm 3mm}
+#wl2-book .kpt-c{border:1px solid #E6DDD0;border-radius:9px;background:#FFFFFF;padding:2.8mm 3mm}
 #wl2-book .kpt-h{display:flex;align-items:baseline;justify-content:space-between;gap:2mm}
 #wl2-book .kpt-y{font-family:'Nanum Myeongjo',serif;font-size:calc(var(--fs) * 1.34);font-weight:800;color:var(--b-navy);line-height:1.1}
-#wl2-book .kpt-age{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.4px;color:#8C7D66;font-weight:700}
-#wl2-book .kpt-g{font-size:calc(var(--fs) * .8);color:#5C4630;font-weight:700;margin:0.8mm 0 1.2mm}
+#wl2-book .kpt-age{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.4px;color:#8F867A;font-weight:700}
+#wl2-book .kpt-g{font-size:calc(var(--fs) * .8);color:#5E5852;font-weight:700;margin:0.8mm 0 1.2mm}
 #wl2-book .kpt-tags{display:flex;flex-wrap:wrap;gap:1mm;margin:0 0 1.4mm}
 #wl2-book .kpt-tag{display:inline-block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9px;font-weight:800;
-  border-radius:999px;padding:.5mm 2mm;border:1px solid #E3D5BC;color:#7A6A52;background:#FBF6EC}
-#wl2-book .kpt-tag.t-합{color:#8A5F1C;background:#F7ECD5;border-color:#E4CD9D}
-#wl2-book .kpt-tag.t-충{color:#A4422A;background:#FAE7DF;border-color:#EAC3B5}
-#wl2-book .kpt-tag.t-동일{color:#5C4630;background:#EFE7D6;border-color:#DCCBB0}
+  border-radius:999px;padding:.5mm 2mm;border:1px solid #E6DDD0;color:#5E5852;background:#F8F4EC}
+#wl2-book .kpt-tag.t-합{color:#1F3A5F;background:#FBF2DF;border-color:#CFD9E6}
+#wl2-book .kpt-tag.t-충{color:#B53A2A;background:#F9EAE7;border-color:#E9C6BF}
+#wl2-book .kpt-tag.t-동일{color:#5E5852;background:#F8F4EC;border-color:#E6DDD0}
 #wl2-book .kpt-kw{display:inline-block;font-size:9.4px;font-weight:800;color:var(--b-orange);padding:.5mm .4mm}
-#wl2-book .kpt-c p{margin:0 !important;font-size:calc(var(--fs) * .8) !important;line-height:1.72 !important;color:#3B3226}
+#wl2-book .kpt-c p{margin:0 !important;font-size:calc(var(--fs) * .8) !important;line-height:1.72 !important;color:#1C1B1A}
 
 /* 이 10년의 다섯 영역 — 5칸 미니 카드 */
 #wl2-book .dfive{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin:0 0 1.4mm}
-#wl2-book .df-c{border:1px solid #E6DAC4;border-radius:8px;background:rgba(255,255,255,.55);padding:2.2mm 2.4mm}
+#wl2-book .df-c{border:1px solid #E6DDD0;border-radius:8px;background:rgba(255,255,255,.55);padding:2.2mm 2.4mm}
 #wl2-book .df-c b{display:block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.4px;letter-spacing:.06em;color:var(--b-orange);margin-bottom:.8mm}
-#wl2-book .df-c p{margin:0 !important;font-size:calc(var(--fs) * .74) !important;line-height:1.66 !important;color:#3B3226}
+#wl2-book .df-c p{margin:0 !important;font-size:calc(var(--fs) * .74) !important;line-height:1.66 !important;color:#1C1B1A}
 
 /* 이 10년의 전략 3가지 */
 #wl2-book .pg ol.plan{margin:0 0 1.8mm;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
-#wl2-book .pg ol.plan li{display:flex;gap:2mm;align-items:flex-start;margin:0;padding:2.4mm 2.6mm;border:1px solid #E3D5BC;border-radius:9px;background:#FFFDF8;
+#wl2-book .pg ol.plan li{display:flex;gap:2mm;align-items:flex-start;margin:0;padding:2.4mm 2.6mm;border:1px solid #E6DDD0;border-radius:9px;background:#FFFFFF;
   font-size:calc(var(--fs) * .84);line-height:1.66;counter-increment:none}
 #wl2-book .pg ol.plan li:before{display:none}
 #wl2-book .pl-no{flex:0 0 auto;font-family:-apple-system,sans-serif;font-size:9.4px;font-weight:800;color:var(--b-orange);letter-spacing:.08em;padding-top:.5mm}
-#wl2-book .plan-el{margin:0 0 2mm !important;font-size:calc(var(--fs) * .82) !important;line-height:1.7 !important;color:#4A4033;
-  background:#FBF6EC;border:1px dashed #E0D2B8;border-radius:8px;padding:2mm 2.8mm}
-#wl2-book .plan-el b{color:#8A5F1C}
+#wl2-book .plan-el{margin:0 0 2mm !important;font-size:calc(var(--fs) * .82) !important;line-height:1.7 !important;color:#5E5852;
+  background:#F8F4EC;border:1px dashed #E6DDD0;border-radius:8px;padding:2mm 2.8mm}
+#wl2-book .plan-el b{color:#1F3A5F}
 
 /* 향후 5년 — 세로 점-선 로드맵 */
 #wl2-book .road{position:relative;margin:2mm 0 3mm;padding-left:3mm}
-#wl2-book .road:before{content:'';position:absolute;left:7.6mm;top:6mm;bottom:8mm;width:2px;background:linear-gradient(180deg,rgba(224,100,42,.45),rgba(224,100,42,.12))}
+#wl2-book .road:before{content:'';position:absolute;left:7.6mm;top:6mm;bottom:8mm;width:2px;background:linear-gradient(180deg,rgba(31,58,95,.45),rgba(31,58,95,.12))}
 #wl2-book .road-i{position:relative;display:flex;align-items:center;gap:3mm;padding:2.2mm 0}
-#wl2-book .road-dot{position:absolute;left:3.4mm;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#FFFDF8;border:2.5px solid #C9A46A;z-index:1}
-#wl2-book .road-dot.good{border-color:#C79A55}
-#wl2-book .road-dot.warn{border-color:#D07A4A}
-#wl2-book .road-dot.mid{border-color:#B7A079}
-#wl2-book .road-dot.calm{border-color:#D9C7A6}
-#wl2-book .road-arrow{position:absolute;left:5.1mm;top:50%;transform:translateY(-50%);font-size:10px;color:#C9A46A;z-index:2;line-height:1}
+#wl2-book .road-dot{position:absolute;left:3.4mm;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#FFFFFF;border:2.5px solid #D9CFC0;z-index:1}
+#wl2-book .road-dot.good{border-color:#1F3A5F}
+#wl2-book .road-dot.warn{border-color:#B53A2A}
+#wl2-book .road-dot.mid{border-color:#B87D14}
+#wl2-book .road-dot.calm{border-color:#C9C2B6}
+#wl2-book .road-arrow{position:absolute;left:5.1mm;top:50%;transform:translateY(-50%);font-size:10px;color:#D9CFC0;z-index:2;line-height:1}
 #wl2-book .road-yr{flex:0 0 30mm;margin-left:11mm;font-family:'Nanum Myeongjo',serif;font-size:calc(var(--fs) * 1.72);font-weight:800;color:var(--b-navy);line-height:1;letter-spacing:-.01em}
-#wl2-book .road-bd{flex:1;min-width:0;border:1px solid #E3D5BC;border-radius:10px;background:#FFFDF8;padding:2.4mm 3.4mm}
+#wl2-book .road-bd{flex:1;min-width:0;border:1px solid #E6DDD0;border-radius:10px;background:#FFFFFF;padding:2.4mm 3.4mm}
 #wl2-book .road-top{display:flex;flex-wrap:wrap;align-items:center;gap:1.4mm;margin-bottom:.8mm}
 #wl2-book .road-top b{font-family:'Nanum Myeongjo',serif;font-size:calc(var(--fs) * .98);color:var(--b-navy)}
-#wl2-book .road-b{display:inline-block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.2px;font-weight:800;border-radius:999px;padding:.6mm 2.2mm;border:1px solid #E3D5BC;color:#7A6A52;background:#FBF6EC}
-#wl2-book .road-b.good{color:#8A5F1C;background:#F7ECD5;border-color:#E4CD9D}
-#wl2-book .road-b.warn{color:#A4422A;background:#FAE7DF;border-color:#EAC3B5}
-#wl2-book .road-b.mid{color:#5C4630;background:#EFE7D6}
-#wl2-book .road-now{display:inline-block;font-size:9.2px;font-weight:800;color:#fff;background:var(--b-orange);border-radius:999px;padding:.6mm 2.2mm}
-#wl2-book .road-bd p{margin:0 !important;font-size:calc(var(--fs) * .86) !important;line-height:1.7 !important;color:#3B3226}
+#wl2-book .road-b{display:inline-block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.2px;font-weight:800;border-radius:999px;padding:.6mm 2.2mm;border:1px solid #E6DDD0;color:#5E5852;background:#F8F4EC}
+#wl2-book .road-b.good{color:#1F3A5F;background:#FBF2DF;border-color:#CFD9E6}
+#wl2-book .road-b.warn{color:#B53A2A;background:#F9EAE7;border-color:#E9C6BF}
+#wl2-book .road-b.mid{color:#5E5852;background:#F8F4EC}
+#wl2-book .road-now{display:inline-block;font-size:9.2px;font-weight:800;color:#FFF;background:var(--b-orange);border-radius:999px;padding:.6mm 2.2mm}
+#wl2-book .road-bd p{margin:0 !important;font-size:calc(var(--fs) * .86) !important;line-height:1.7 !important;color:#1C1B1A}
 #wl2-book .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;margin:0 0 2.4mm}
-#wl2-book .stp{border:1px solid #E3D5BC;border-radius:10px;background:#FFFDF8;padding:2.8mm 3.2mm}
+#wl2-book .stp{border:1px solid #E6DDD0;border-radius:10px;background:#FFFFFF;padding:2.8mm 3.2mm}
 #wl2-book .stp b{display:block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.4px;letter-spacing:.08em;color:var(--b-orange);font-weight:800;margin-bottom:.8mm}
 #wl2-book .stp-k{display:block;font-family:'Nanum Myeongjo',serif;font-size:calc(var(--fs) * 1.2);font-weight:800;color:var(--b-navy);margin-bottom:.8mm}
-#wl2-book .stp p{margin:0 !important;font-size:calc(var(--fs) * .82) !important;line-height:1.68 !important;color:#3B3226}
+#wl2-book .stp p{margin:0 !important;font-size:calc(var(--fs) * .82) !important;line-height:1.68 !important;color:#1C1B1A}
 
 /* 연도별 1쪽 — 큰 연도 히어로 + 2열 미니 카드 */
 #wl2-book .sy-hero{display:flex;align-items:flex-end;gap:4mm;margin:0 0 3mm}
@@ -543,37 +543,37 @@ mark.hl-key{
 #wl2-book .sy-chips{display:flex;flex-wrap:wrap;gap:1.4mm}
 #wl2-book .sy-p{margin:0 0 2.2mm !important;font-size:calc(var(--fs) * .88) !important;line-height:1.76 !important}
 #wl2-book .sy-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm;margin:0 0 2.4mm}
-#wl2-book .sy-c{border:1px solid #E3D5BC;border-radius:9px;background:#FFFDF8;padding:2.6mm 3.2mm}
+#wl2-book .sy-c{border:1px solid #E6DDD0;border-radius:9px;background:#FFFFFF;padding:2.6mm 3.2mm}
 #wl2-book .sy-c b{display:block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.4px;letter-spacing:.08em;color:var(--b-orange);font-weight:800;margin-bottom:.8mm}
-#wl2-book .sy-c p{margin:0 !important;font-size:calc(var(--fs) * .86) !important;line-height:1.72 !important;color:#3B3226}
+#wl2-book .sy-c p{margin:0 !important;font-size:calc(var(--fs) * .86) !important;line-height:1.72 !important;color:#1C1B1A}
 
 /* 2027년 12달 — 3×4 캘린더 그리드 */
 #wl2-book .cal-lg{display:flex;flex-wrap:wrap;align-items:center;gap:1.2mm 1.8mm;margin:0 0 3mm;
-  font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.6px;color:#6E6353}
+  font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.6px;color:#5E5852}
 #wl2-book .cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6mm;margin:0 0 3mm}
-#wl2-book .cal-c{border:1px solid #E3D5BC;border-radius:10px;background:#FFFDF8;padding:2.6mm 3mm;display:flex;flex-direction:column;gap:1.1mm;min-height:36mm}
-#wl2-book .cal-c.cal-open{border-color:#E4C08A;background:#FFFBF2}
-#wl2-book .cal-c.cal-care{border-color:#E5BFB0;background:#FFF9F6}
+#wl2-book .cal-c{border:1px solid #E6DDD0;border-radius:10px;background:#FFFFFF;padding:2.6mm 3mm;display:flex;flex-direction:column;gap:1.1mm;min-height:36mm}
+#wl2-book .cal-c.cal-open{border-color:#CFD9E6;background:#EBF0F6}
+#wl2-book .cal-c.cal-care{border-color:#E9C6BF;background:#F9EAE7}
 #wl2-book .cal-h{display:flex;align-items:center;justify-content:space-between;gap:2mm}
 #wl2-book .cal-h b{font-family:'Nanum Myeongjo',serif;font-size:calc(var(--fs) * 1.16);font-weight:800;color:var(--b-navy);line-height:1.1}
-#wl2-book .cal-b{display:inline-block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9px;font-weight:800;border-radius:999px;padding:.5mm 2mm;border:1px solid #E3D5BC;color:#7A6A52;background:#FBF6EC;white-space:nowrap}
-#wl2-book .cal-b-open{color:#fff;background:var(--b-orange);border-color:var(--b-orange)}
-#wl2-book .cal-b-care{color:#A4422A;background:#FAE7DF;border-color:#EAC3B5}
-#wl2-book .cal-b-mid{color:#6E6353;background:#F3ECDD;border-color:#E3D5BC}
+#wl2-book .cal-b{display:inline-block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9px;font-weight:800;border-radius:999px;padding:.5mm 2mm;border:1px solid #E6DDD0;color:#5E5852;background:#F8F4EC;white-space:nowrap}
+#wl2-book .cal-b-open{color:#FFF;background:var(--b-orange);border-color:var(--b-orange)}
+#wl2-book .cal-b-care{color:#B53A2A;background:#F9EAE7;border-color:#E9C6BF}
+#wl2-book .cal-b-mid{color:#5E5852;background:#FBF2DF;border-color:#E6DDD0}
 #wl2-book .cal-b.lg{font-size:9.2px;padding:.7mm 2.2mm}
-#wl2-book .cal-gz{font-size:calc(var(--fs) * .74);color:#5C4630;font-weight:700;line-height:1.5}
-#wl2-book .cal-say{margin:0 !important;font-size:calc(var(--fs) * .76) !important;line-height:1.6 !important;color:#3B3226}
+#wl2-book .cal-gz{font-size:calc(var(--fs) * .74);color:#5E5852;font-weight:700;line-height:1.5}
+#wl2-book .cal-say{margin:0 !important;font-size:calc(var(--fs) * .76) !important;line-height:1.6 !important;color:#1C1B1A}
 #wl2-book .cal-do{margin:0 !important;font-size:calc(var(--fs) * .72) !important;line-height:1.55 !important;color:var(--b-orange);font-weight:700}
 
 /* 12운성 뱃지 표 */
 #wl2-book table.stg-tbl td.stg-c{white-space:nowrap}
 #wl2-book .stg-b{display:inline-block;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.4px;font-weight:800;border-radius:999px;
-  padding:.6mm 2mm;margin:.3mm 0;border:1px solid #E4C08A;color:#fff;background:var(--b-orange);letter-spacing:.02em}
-#wl2-book .stg-b.stg-year{background:#E0642A;border-color:#E0642A}
-#wl2-book .stg-b.stg-month{background:#C79A55;border-color:#C79A55}
-#wl2-book .stg-b.stg-day{background:#8A5F1C;border-color:#8A5F1C}
-#wl2-book .stg-b.stg-hour{background:#6E6353;border-color:#6E6353}
-#wl2-book .stg-none{color:#B3A48C}
+  padding:.6mm 2mm;margin:.3mm 0;border:1px solid #CFD9E6;color:#FFF;background:var(--b-orange);letter-spacing:.02em}
+#wl2-book .stg-b.stg-year{background:#1F3A5F;border-color:#1F3A5F}
+#wl2-book .stg-b.stg-month{background:#1F3A5F;border-color:#1F3A5F}
+#wl2-book .stg-b.stg-day{background:#1F3A5F;border-color:#1F3A5F}
+#wl2-book .stg-b.stg-hour{background:#5E5852;border-color:#5E5852}
+#wl2-book .stg-none{color:#8F867A}
 #wl2-book table.stg-tbl tr.on td{background:#FBF3E4}
 #wl2-book table.stg-tbl td.stg-name{font-family:'Nanum Myeongjo',serif;font-size:calc(var(--fs) * .98)}
 
@@ -597,3 +597,182 @@ mark.hl-key{
   #wl2-book:not(.pdf-shot) .road-yr{margin-left:9mm}
   #wl2-book:not(.pdf-shot) .toc-grp span{display:none}
 }
+
+/* =====================================================================
+   v104 · 검정(본문·제목) + 진한 남색(라벨·강조) · 연크림 박스 · 연베이지 1px
+   — 표지·여는 쪽·대운 지도·5년 로드맵·12달 캘린더·12운성 부록 공통
+   — 좋음(남색)/보통(머스타드)/주의(벽돌 빨강)는 상태 구분이 필요한 곳에만
+   ===================================================================== */
+#wl2-book>.pg{background:#FDFBF7;box-shadow:0 6px 20px rgba(28,27,26,.10)}
+.pg-hd{border-top:1.2px solid #1F3A5F;color:#8F867A}
+.pg-hd .l{color:#8F867A}
+.pg-hd .r{color:#1F3A5F}
+.pg-ft{color:#8F867A;border-top:1px solid #E6DDD0}
+.sec-label{color:#1F3A5F}
+.sec-label:after{background:linear-gradient(90deg,rgba(31,58,95,.35),rgba(31,58,95,0))}
+.pg h1{color:#1C1B1A}
+.pg h1 .accent{color:#1F3A5F}
+.pg h2{color:#1C1B1A}
+.pg h3{color:#1C1B1A;border-left:3px solid #1F3A5F}
+.pg p,.pg p.lead,.pg p.small{color:#1C1B1A}
+.pg p.small{color:#5E5852}
+.pg b{color:#1C1B1A}
+.pg em{color:#1F3A5F}
+.pg ul li:before{background:#1F3A5F;opacity:.85}
+.pg ol li:before{color:#1F3A5F}
+.callout{background:#FBF3E4;border:1px solid #E6DDD0;border-left:3px solid #1F3A5F;border-radius:0 8px 8px 0}
+.callout .ct{color:#1F3A5F}
+mark.hl-key{background:#E4EBF4}
+.pg .lyr{background:#fff;border:1px solid #E6DDD0}
+.pg .lyr-h{color:#1F3A5F}
+.pg .lyr-r{border-top-color:#E6DDD0}
+.pg .lyr-r .k{color:#1F3A5F}
+.pg .lyr-r .v{color:#1C1B1A}
+.pg .lyr-r .v b{color:#1F3A5F}
+.pg .lyr-miss{border-top-color:#E6DDD0;color:#5E5852}
+.pg .lyr-miss b{color:#1F3A5F}
+.pg h4{color:#1C1B1A;border-left:3px solid #1F3A5F}
+.pg .ch-key{background:#FBF3E4;border:1px solid #E6DDD0;border-left:3px solid #1F3A5F}
+.pg .ch-key b{color:#1F3A5F}
+.note{border-top-color:#E6DDD0;color:#5E5852}
+.tag{background:#EEF2F7;color:#1F3A5F;border:1px solid #CFD9E6}
+.tag.navy{background:#fff;color:#5E5852;border:1px solid #E6DDD0}
+.tag.soft{background:#F8F4EC;color:#8F867A;border:1px solid #E6DDD0}
+.pg table th{color:#5E5852;border-bottom:1.2px solid #E6DDD0}
+.pg table td{border-bottom:1px solid #EDE7DC;color:#1C1B1A}
+.pg table td.k{color:#1C1B1A}
+.pg table tr.total td{border-top:1.2px solid #E6DDD0;color:#1C1B1A}
+.chart4 .c{border:1px solid #E6DDD0;background:#fff}
+.chart4 .c.me{background:#EEF2F7;border-color:#CFD9E6}
+.chart4 .c.me .lab{color:#1F3A5F}
+.chart4 .c .st{color:#1C1B1A}
+.chart4 .c .lab,.chart4 .c .ko{color:#8F867A}
+.chart4 .c .god{color:#5E5852}
+.dn{border:1px solid #E6DDD0;background:#fff}
+.dn.now{border-color:#CFD9E6;background:#EEF2F7}
+.dn .h .age{color:#1F3A5F}
+.dn .h .ttl{color:#1C1B1A}
+.dn p{color:#1C1B1A}
+.mcard{border:1px solid #E6DDD0;background:#fff}
+.mcard .mh .m{color:#1F3A5F}
+.mcard .mh .s{color:#1C1B1A}
+.mcard p{color:#1C1B1A}
+.sign{border:1px solid #E6DDD0;background:#fff}
+.sign .sig{color:#1C1B1A}
+.sign .row{border-bottom-color:#E6DDD0}
+
+/* 표지 — 오프화이트 지면 + 벽돌 빨강 인주 도장(차분하게) */
+#wl2-book>.pg.cover{background:#FDFBF7;color:#1C1B1A}
+.pg.cover .art{opacity:.12}
+.pg.cover .veil{background:radial-gradient(120% 92% at 50% 40%,rgba(253,251,247,.97) 0%,rgba(253,251,247,.93) 46%,rgba(253,251,247,.80) 100%)}
+.pg.cover .frame{border:1px solid #E6DDD0}
+.pg.cover .frame i{border:1px solid rgba(181,58,42,.40)}
+.pg.cover .seal{border-color:#B53A2A;color:#B53A2A}
+.pg.cover .rule{border-top-color:#B53A2A}
+.pg.cover .orn{background:#B53A2A}
+.pg.cover .box{border:1px solid #E6DDD0;background:rgba(255,255,255,.78)}
+.pg.cover .cover-brand{color:#1C1B1A}
+.pg.cover .han{color:#1C1B1A}
+.pg.cover .sub{color:#5E5852}
+.pg.cover .epi p{color:#5E5852}
+.pg.cover .cover-ft{color:#8F867A}
+
+/* 목차 */
+.toc-r{border-bottom:1px dotted #E6DDD0}
+.toc-r .n{color:#1F3A5F}
+.toc-r .t{color:#1C1B1A}
+.toc-r .d{background-image:linear-gradient(90deg,#D9CFC0 30%,transparent 0)}
+.toc-r .p{color:#8F867A}
+.toc-grp{border-top:1px solid #E6DDD0}
+.toc-grp b{color:#1F3A5F}
+.toc-grp span{color:#8F867A}
+.toc-lede{color:#5E5852}
+.chap-open .num{color:#1F3A5F}
+.chap-open .q{color:#1C1B1A}
+
+/* 대운 10년 지도 */
+#wl2-book .kpt-c{border:1px solid #E6DDD0;background:#fff}
+#wl2-book .kpt-g{color:#5E5852}
+#wl2-book .kpt-tag{color:#5E5852;background:#F8F4EC;border-color:#E6DDD0}
+#wl2-book .kpt-tag.t-합{color:#1F3A5F;background:#EBF0F6;border-color:#CFD9E6}
+#wl2-book .kpt-tag.t-충{color:#B53A2A;background:#F9EAE7;border-color:#E9C6BF}
+#wl2-book .kpt-tag.t-동일{color:#B87D14;background:#FBF2DF;border-color:#E9D6AC}
+#wl2-book .kpt-kw{color:#1F3A5F}
+#wl2-book .df-c{border:1px solid #E6DDD0;background:#fff}
+#wl2-book .df-c b{color:#1F3A5F}
+#wl2-book .pg ol.plan li{border:1px solid #E6DDD0;background:#fff}
+#wl2-book .pl-no{color:#1F3A5F}
+#wl2-book .plan-el{background:#FBF3E4;border:1px solid #E6DDD0}
+#wl2-book .plan-el b{color:#1F3A5F}
+#wl2-book .dgraph-lg .dgl-dot{background:#1F3A5F}
+
+/* 향후 5년 세로 로드맵 */
+#wl2-book .road:before{background:linear-gradient(180deg,rgba(31,58,95,.40),rgba(31,58,95,.10))}
+#wl2-book .road-dot{border-color:#D9CFC0;background:#fff}
+#wl2-book .road-dot.good{border-color:#1F3A5F}
+#wl2-book .road-dot.warn{border-color:#B53A2A}
+#wl2-book .road-dot.mid{border-color:#B87D14}
+#wl2-book .road-dot.calm{border-color:#C9C2B6}
+#wl2-book .road-arrow{color:#B5AC9E}
+#wl2-book .road-bd{border:1px solid #E6DDD0;background:#fff}
+#wl2-book .road-b{color:#5E5852;background:#F8F4EC;border-color:#E6DDD0}
+#wl2-book .road-b.good{color:#1F3A5F;background:#EBF0F6;border-color:#CFD9E6}
+#wl2-book .road-b.warn{color:#B53A2A;background:#F9EAE7;border-color:#E9C6BF}
+#wl2-book .road-b.mid{color:#B87D14;background:#FBF2DF;border-color:#E9D6AC}
+#wl2-book .road-now{background:#1F3A5F;color:#fff}
+#wl2-book .stp{border:1px solid #E6DDD0;background:#fff}
+#wl2-book .stp b{color:#1F3A5F}
+#wl2-book .sy-yr{color:#1F3A5F}
+#wl2-book .sy-c{border:1px solid #E6DDD0;background:#fff}
+#wl2-book .sy-c b{color:#1F3A5F}
+
+/* 2027년 3×4 월별 캘린더 */
+#wl2-book .cal-c{border:1px solid #E6DDD0;background:#fff}
+#wl2-book .cal-c.cal-open{border-color:#CFD9E6;background:#F5F8FC}
+#wl2-book .cal-c.cal-care{border-color:#E9C6BF;background:#FDF6F5}
+#wl2-book .cal-b{color:#5E5852;background:#F8F4EC;border-color:#E6DDD0}
+#wl2-book .cal-b-open{color:#fff;background:#1F3A5F;border-color:#1F3A5F}
+#wl2-book .cal-b-care{color:#B53A2A;background:#F9EAE7;border-color:#E9C6BF}
+#wl2-book .cal-b-mid{color:#B87D14;background:#FBF2DF;border-color:#E9D6AC}
+#wl2-book .cal-do{color:#1F3A5F}
+
+/* 12운성 부록 뱃지 — 남색 계열 절제 + 시간 자리 회색 */
+#wl2-book .stg-b{border-color:transparent;color:#fff;background:#1F3A5F}
+#wl2-book .stg-b.stg-year{background:#1F3A5F;border-color:#1F3A5F}
+#wl2-book .stg-b.stg-month{background:#35577F;border-color:#35577F}
+#wl2-book .stg-b.stg-day{background:#162B47;border-color:#162B47}
+#wl2-book .stg-b.stg-hour{background:#8F867A;border-color:#8F867A}
+#wl2-book .stg-none{color:#A39A8E}
+#wl2-book table.stg-tbl tr.on td{background:#FBF3E4}
+
+/* 여는 쪽 · 장 도입 쪽 */
+#wl2-book .l5-i{border-bottom-color:#E6DDD0}
+#wl2-book .l5-n{background:#EEF2F7;color:#1F3A5F;box-shadow:inset 0 0 0 1px #CFD9E6}
+#wl2-book .l5-k{color:#1F3A5F}
+#wl2-book .l5-e{color:#8F867A}
+#wl2-book .pat-c{border:1px solid #E6DDD0;background:#fff;box-shadow:none}
+#wl2-book .pat-no{color:#1F3A5F}
+#wl2-book .pat-k{color:#1C1B1A}
+#wl2-book .pat-en{color:#8F867A}
+#wl2-book .pat-e{background:#FBF3E4;color:#5E5852}
+#wl2-book .pat-e b{color:#1F3A5F}
+#wl2-book .co-art{border:1px solid #E6DDD0;background:#F8F4EC;box-shadow:0 4px 16px rgba(28,27,26,.08)}
+#wl2-book .co-bubble{background:#fff;border:1px solid #E6DDD0;box-shadow:0 2px 8px rgba(28,27,26,.05)}
+#wl2-book .co-bubble::before{background:#fff;border-left-color:#E6DDD0;border-top-color:#E6DDD0}
+#wl2-book .co-who{color:#1F3A5F}
+#wl2-book .co-no{color:#1F3A5F}
+#wl2-book .co-tt h1{color:#1C1B1A}
+#wl2-book .co-sub{color:#5E5852}
+#wl2-book .l5-e,#wl2-book .pat-e{font-size:10px}
+
+/* 우측 스크롤러(리포트) — 진한 남색 손잡이 */
+#bookScrub .scrub-rail{background:linear-gradient(180deg,rgba(31,58,95,.10),rgba(31,58,95,.22));box-shadow:0 0 0 1px rgba(31,58,95,.14)}
+#bookScrub .scrub-thumb{background:linear-gradient(180deg,#EEF2F7 0%,#CFD9E6 55%,#A9BBD1 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(31,58,95,.20),0 0 0 3px rgba(31,58,95,.08)}
+#bookScrub .scrub-thumb::after{background:repeating-linear-gradient(180deg,rgba(31,58,95,.5) 0 2px,rgba(255,255,255,0) 2px 5px)}
+#bookScrub.active .scrub-thumb{background:linear-gradient(180deg,#F6F9FC 0%,#DCE5F0 55%,#B7C8DC 100%);box-shadow:0 0 0 4px rgba(31,58,95,.14),0 3px 12px rgba(31,58,95,.26)}
+#bookScrub .scrub-tip{background:#fff;color:#1C1B1A;border:1px solid #E6DDD0;box-shadow:0 6px 20px rgba(28,27,26,.16)}
+#bookScrub .scrub-tip::after{border-left-color:#fff}
+#bookScrub .scrub-tip span{color:#1F3A5F}
+
+/* PDF 저장(pdf-shot) 배경 */
+#wl2-book.pdf-shot{background:#FDFBF7 !important}

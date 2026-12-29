@@ -428,7 +428,7 @@ function chartPage(){
   var h='<div class="chart4">';
   cells.forEach(function(x,i){
     var ix=x[2];
-    if(ix==null){ h+='<div class="c"><div class="lab">'+x[1]+'</div><div class="god">시간 미상</div><div class="st" style="color:#7C6E58">—</div><div class="ko">시간 모름</div><div class="st" style="color:#7C6E58">—</div><div class="ko">&nbsp;</div></div>'; return; }
+    if(ix==null){ h+='<div class="c"><div class="lab">'+x[1]+'</div><div class="god">시간 미상</div><div class="st" style="color:#8F867A">—</div><div class="ko">시간 모름</div><div class="st" style="color:#8F867A">—</div><div class="ko">&nbsp;</div></div>'; return; }
     var s=ix%10,b=ix%12;
     h+='<div class="c'+(i===2?' me':'')+'"><div class="lab">'+x[1]+'</div>'+
       '<div class="god">'+(i===2?'일간':S.tenGod(R.dStem,s))+'</div>'+
@@ -500,7 +500,7 @@ function godPage(){
   var h2='<table><tr><th>별</th><th>개수</th><th>의미</th></tr>';
   S.GODS.forEach(function(g){ if(c.gc[g]>0) h2+='<tr><td class="k">'+g+'</td><td>'+c.gc[g]+'</td><td>'+S.GOD_DEEP[g]+'</td></tr>'; });
   h2+='</table>';
-  if(hidTxt.length) h2+='<p style="font-size:11.5px;line-height:1.65;margin-top:1mm;color:#5a5145">품고 있는 기운에 숨어 있는 별 — '+hidTxt.join(' · ')+'.'+(hidOnly.length?' 그중 <b>'+hidOnly.join('·')+'</b>'+S.josaP(hidOnly[hidOnly.length-1],'은는')+' 겉 표에는 없지만 품고 있는 기운에 살아 있는 별입니다.':'')+'</p>';
+  if(hidTxt.length) h2+='<p style="font-size:11.5px;line-height:1.65;margin-top:1mm;color:#5E5852">품고 있는 기운에 숨어 있는 별 — '+hidTxt.join(' · ')+'.'+(hidOnly.length?' 그중 <b>'+hidOnly.join('·')+'</b>'+S.josaP(hidOnly[hidOnly.length-1],'은는')+' 겉 표에는 없지만 품고 있는 기운에 살아 있는 별입니다.':'')+'</p>';
   var body=secLabel('14','TEN GODS · 기운의 열 가지 이름')+
    '<h1>무엇으로 이루어진 <span class="accent">사람인가</span></h1>'+
    '<p class="lead">같은 재료로 만든 사람이라도, 무엇을 많이 넣었는지에 따라 전혀 다른 사람이 됩니다. 이 장은 이 사람의 재료 비율표입니다.</p>'+

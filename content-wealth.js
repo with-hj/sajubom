@@ -168,7 +168,7 @@ function md5(R,c,input,name){
   /* v94 · 점수 상위 3개만 자르면 연도가 빠진다 — 다음 다섯 해를 연도순 그대로 보여 준다 */
   h+='<ul>'+(w.next5||[]).map(function(y){
     var b=(y.win===1?' → <b>이 해가 첫 계약 타이밍</b>입니다.':(y.win===2?' → <b>이 해가 두 번째 계약 타이밍</b>입니다.':''));
-    return '<li><b>'+y.y+'년 '+y.gz+' · '+y.g+'</b> — '+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+(y.clean?'':' — <span style="color:#B5533F">조건이 겹쳐 부담이 큽니다.</span>')+b+'</li>';
+    return '<li><b>'+y.y+'년 '+y.gz+' · '+y.g+'</b> — '+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+(y.clean?'':' — <span style="color:#B53A2A">조건이 겹쳐 부담이 큽니다.</span>')+b+'</li>';
   }).join('')+'</ul>';
   h+='<p>'+((w.winFirst||w.bestClean)?'실제로 계약을 잡을 첫 계약 타이밍은 <b>'+(w.winFirst||w.bestClean).y+'년 '+(w.winFirst||w.bestClean).gz+'</b>입니다. 조심할 기운과 공망이 겹치지 않는 해라 잔금과 등기가 뒤에서 흔들리지 않습니다.':'앞으로 여섯 해 중 조심할 기운과 빈 자리가 겹치지 않는 해가 없습니다. 이때는 <b>가장 점수가 높은 해</b>에 계약하되 잔금·등기·대출 조건을 세 번 확인하세요.')+'</p>';
   h+='<p>서명할 달은 3장 <b>계약운</b>의 목록을 그대로 쓰세요. 그 달 중 하루를 골라 가계약·잔금·등기 접수 가운데 하나만 잡으면 됩니다.</p>';
@@ -434,7 +434,7 @@ function mo8(R,c,input,name){
   h+='<p>'+dphase(now.g).b+'</p>';
   h+='<table class="tbl"><tr><th>나이</th><th>10년의 글자</th><th>기운</th><th>이 10년의 결</th></tr>';
   rows.forEach(function(r){
-    h+='<tr'+(r.cur?' style="background:#f3ecdd"':'')+'><td><b>'+r.from+'~'+r.to+'</b>'+(r.cur?' <span style="font-size:10.5px;color:#c94228">지금</span>':'')+'</td><td>'+r.gz+'</td><td>'+r.g+'</td><td style="font-size:12.5px;line-height:1.65;color:#5a5145">'+dphase(r.g).t+'</td></tr>';
+    h+='<tr'+(r.cur?' style="background:#EEF2F7"':'')+'><td><b>'+r.from+'~'+r.to+'</b>'+(r.cur?' <span style="font-size:10.5px;color:#1F3A5F">지금</span>':'')+'</td><td>'+r.gz+'</td><td>'+r.g+'</td><td style="font-size:12.5px;line-height:1.65;color:#5E5852">'+dphase(r.g).t+'</td></tr>';
   });
   h+='</table>';
   h+=H('이 사주의 재물이 가장 커지는 10년');
@@ -578,7 +578,7 @@ function es2(R,c,input,name){
   h+='<table class="tbl"><tr><th>해</th><th>간지 · 십성</th><th>이 해에 맞는 행동</th></tr>';
   var ys=w.years.slice().sort(function(a,b){ return a.y-b.y; });
   ys.forEach(function(y){
-    var act=(w.bestClean&&y.y===w.bestClean.y?'<b>첫 계약 타이밍</b> — 조건이 맞으면 계약':(y.score>=2.5?'<b>매수 검토</b> — 조건이 맞으면 계약':(y.score>=0.5?'관망 — 조건 확인':'<b>매도·정리</b> 검토')))+'<br><span style="font-size:11.5px;color:#7a6f5f">'+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+'</span>';
+    var act=(w.bestClean&&y.y===w.bestClean.y?'<b>첫 계약 타이밍</b> — 조건이 맞으면 계약':(y.score>=2.5?'<b>매수 검토</b> — 조건이 맞으면 계약':(y.score>=0.5?'관망 — 조건 확인':'<b>매도·정리</b> 검토')))+'<br><span style="font-size:11.5px;color:#8F867A">'+(y.why.length?y.why.join(' · '):'특별한 자극 없음')+'</span>';
     h+='<tr><td><b>'+y.y+'</b></td><td>'+y.gz+' · '+y.g+'</td><td style="font-size:13px">'+act+'</td></tr>';
   });
   h+='</table>';
@@ -672,7 +672,7 @@ function mo10(R,c,input,name){
       'biz':'내가 만든 것을 직접 값으로 바꿀 때 수입의 폭이 커집니다. 초기 검증 기간을 길게 잡으세요.',
       'asset':'큰 한 방보다 오래 들고 갈 자산을 쌓는 쪽이 남습니다. 레버리지는 낮게 유지하세요.',
       'docu':'명의·등기·자격처럼 문서로 남기는 돈이 오래 갑니다. 계약서를 직접 읽는 습관이 힘입니다.'}[a[0]];
-    h+='<tr><td><b>'+a[1]+'</b><br><span style="font-size:11px;color:#7a6f5f">'+a[2]+'</span></td><td style="white-space:nowrap;font-size:12px">'+starBar(sc[a[0]])+'</td><td style="font-size:12.5px">'+txt+'</td></tr>';
+    h+='<tr><td><b>'+a[1]+'</b><br><span style="font-size:11px;color:#8F867A">'+a[2]+'</span></td><td style="white-space:nowrap;font-size:12px">'+starBar(sc[a[0]])+'</td><td style="font-size:12.5px">'+txt+'</td></tr>';
   });
   h+='</table>';
   h+='<p>이 사주에게 가장 잘 맞는 문은 <b>'+sorted[0][1]+'</b>이고, 그다음이 <b>'+sorted[1][1]+'</b>입니다. 가장 약한 문은 <b>'+sorted[3][1]+'</b>이니, 이 문으로 크게 기대하지 말고 '+sorted[0][1]+'에서 번 돈을 옮겨 담는 용도로만 쓰세요.</p>';

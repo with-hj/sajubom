@@ -239,24 +239,24 @@ var EL_STRAT=[
 /* v102 · 10년 미니 막대·스파크라인 SVG — 막대 높이 = 그 해 기운, 색 = 어울림/부딪힘/겹침, 점 = 핵심 변곡점 */
 function daeunGraph(yrs,picked){
   var R=B.R, W=340,H=116,base=90,maxH=64,x0=7,step=33.2,bw=21;
-  var COL={'합':'#C79A55','충':'#D07A4A','동일':'#B7A079','무난':'#E4D5B9'};
+  var COL={'합':'#1F3A5F','충':'#B53A2A','동일':'#B87D14','무난':'#D5CEC2'};
   var pk={}; picked.forEach(function(x){ pk[x.y]=1; });
   var s='<svg class="dgraph" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="이 10년의 기운 변화">';
-  s+='<line x1="2" y1="'+base+'" x2="'+(W-2)+'" y2="'+base+'" stroke="#DDD0B8" stroke-width="1"/>';
+  s+='<line x1="2" y1="'+base+'" x2="'+(W-2)+'" y2="'+base+'" stroke="#E6DDD0" stroke-width="1"/>';
   var pts=[];
   yrs.forEach(function(x,k){
     var bx=x0+k*step, h=Math.max(6,x.v*maxH/100), y=base-h;
     s+='<rect x="'+bx.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="3.5" fill="'+COL[x.tag]+'"/>';
-    s+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(base+13)+'" text-anchor="middle" font-size="8.8" fill="#6E6353">'+x.y+'</text>';
-    s+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(base+23)+'" text-anchor="middle" font-size="7.6" fill="#9A8B74">'+(x.y-R.y)+'세'+(x.cy?'':' · 예정')+'</text>';
+    s+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(base+13)+'" text-anchor="middle" font-size="8.8" fill="#5E5852">'+x.y+'</text>';
+    s+='<text x="'+(bx+bw/2).toFixed(1)+'" y="'+(base+23)+'" text-anchor="middle" font-size="7.6" fill="#8F867A">'+(x.y-R.y)+'세'+(x.cy?'':' · 예정')+'</text>';
     pts.push((bx+bw/2).toFixed(1)+','+y.toFixed(1));
   });
-  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#E0642A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>';
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#1F3A5F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>';
   yrs.forEach(function(x,k){
     if(!pk[x.y]) return;
     var cx=x0+k*step+bw/2, h=Math.max(6,x.v*maxH/100), cy=base-h-6;
-    s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.4" fill="#E0642A"/>';
-    s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="6.4" fill="none" stroke="#E0642A" stroke-width="1" opacity=".45"/>';
+    s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.4" fill="#1F3A5F"/>';
+    s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="6.4" fill="none" stroke="#1F3A5F" stroke-width="1" opacity=".45"/>';
   });
   s+='</svg>';
   return s;
@@ -315,7 +315,7 @@ function daeunMapPage(i,d,g,grp,el,brEl,D10,rl){
     '<h1><span class="accent">'+d.from+'~'+d.to+'세</span> 10년의 지도</h1>'+
     '<div class="dmap-tags"><span class="tag">'+g+'</span><span class="tag navy">'+elK(el)+' 기운</span><span class="tag navy">'+elK(brEl)+' 기운</span><span class="tag soft">'+rl.chip+'</span>'+(i===R.curDaeun?'<span class="tag">지금</span>':'')+'</div>'+
     '<h3>10년의 기운 변화</h3>'+
-    '<div class="dgraph-lg"><span><i style="background:#E4D5B9"></i>잔잔</span><span><i style="background:#C79A55"></i>어울림</span><span><i style="background:#D07A4A"></i>부딪힘</span><span><i style="background:#B7A079"></i>겹침</span><span class="dgl-dot"></span>핵심 변곡점</div>'+
+    '<div class="dgraph-lg"><span><i style="background:#D5CEC2"></i>잔잔</span><span><i style="background:#1F3A5F"></i>어울림</span><span><i style="background:#B53A2A"></i>부딪힘</span><span><i style="background:#B87D14"></i>겹침</span><span class="dgl-dot"></span>핵심 변곡점</div>'+
     '<div class="dgraph-w">'+daeunGraph(yrs,picked)+'</div>'+
     '<h3>핵심 변곡점</h3><div class="kpt">'+kpt+'</div>'+
     '<h3>이 10년의 다섯 영역</h3><div class="dfive">'+five+'</div>'+
@@ -760,7 +760,7 @@ function signPages(){
     '<p>두 번째로 중요한 것은 '+elK(c.yongEl)+'입니다. 이 기운이 도는 달에 중요한 결정을 잡고, 그 결을 가진 사람 곁에 오래 앉아 보세요. 사주는 큰 사건으로 바뀌지 않고, 매일의 작은 기울기로 바뀝니다.</p>'+
     '<p>세 번째는 시간입니다. 가장 힘이 실리는 10년은 <b>'+R.daeun[S.bestDaeun(R,c).i].from+'~'+R.daeun[S.bestDaeun(R,c).i].to+'세</b>입니다. 그때까지 무엇을 심어두는지가 결과를 바꿉니다.</p>'+
     callout('마지막 한 줄','<p>좋은 삶은 좋은 운에서 오지 않습니다. 좋은 <b>순서</b>에서 옵니다. 이 책이 그 순서를 정하는 데 쓰이길 바랍니다.</p>')+
-    '<p style="text-align:right;margin-top:8mm;color:#6E6353">사주봄 드림</p>',{spread:true}));
+    '<p style="text-align:right;margin-top:8mm;color:#5E5852">사주봄 드림</p>',{spread:true}));
 }
 
 /* ---------------- 부록 ---------------- */

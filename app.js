@@ -961,7 +961,7 @@ function pillarCells(R){
   var h='';
   for(var i=0;i<4;i++){
     var ix=cols[i][1];
-    if(ix==null){ h+='<div class="pillar"><div class="pl">시주</div><div class="pg">시간 미상</div><div class="pc" style="color:#6b6255">—</div><div class="pk">시간 모름</div><div class="pc" style="color:#6b6255">—</div><div class="pk">&nbsp;</div><div class="pe">미상</div></div>'; continue; }
+    if(ix==null){ h+='<div class="pillar"><div class="pl">시주</div><div class="pg">시간 미상</div><div class="pc" style="color:#8F867A">—</div><div class="pk">시간 모름</div><div class="pc" style="color:#8F867A">—</div><div class="pk">&nbsp;</div><div class="pe">미상</div></div>'; continue; }
     var s=ix%10,b=ix%12;
     h+='<div class="pillar'+(i===2?' me':'')+'">'+
       '<div class="pl">'+cols[i][0]+'</div>'+
@@ -1031,8 +1031,8 @@ function renderResult(R,input){
   h+='<div class="res-sum fade-in"><p><b>'+esc(name)+'</b> 님의 사주 여덟 글자는 <b>'+S.eightChars(R)+'</b>입니다. 그중 나를 대표하는 글자는 <b>'+S.STEM_KO[R.dStem]+'('+S.STEM_HAN[R.dStem]+')</b>, 곧 <b>'+S.STEM_KO[R.dStem]+S.BR_KO[R.dBranch]+'('+S.STEM_HAN[R.dStem]+S.BR_HAN[R.dBranch]+')일주</b>입니다.</p>';
   h+='<p>다섯 기운 가운데 <b>'+S.EL_KO[c.mostI]+'('+S.EL_HAN[c.mostI]+')</b>'+S.josaP(S.EL_KO[c.mostI],'이가')+' 가장 넉넉하고 <b>'+S.EL_KO[c.leastI]+'('+S.EL_HAN[c.leastI]+')</b>'+S.josaP(S.EL_KO[c.leastI],'이가')+' 가장 적습니다. 그래서 <b>'+S.EL_KO[c.yongEl]+'('+S.EL_HAN[c.yongEl]+')</b>의 기운을 생활에서 조금씩 채우면 마음이 편해집니다.</p>';
   h+='<p>타고난 성향은 <b>'+S.DAY_MASTER[R.dStem][0]+'</b>이고, 여덟 글자에서 가장 두터운 힘은 <b>'+plainGroup(c.topGrp)+'</b>입니다. 그 힘은 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>로 드러납니다.</p>';
-  if(input.ctx&&input.ctx.partnerErr) h+='<p style="color:#c94228">'+esc(input.ctx.partnerErr)+' — 내 사주만 읽었습니다.</p>';
-  if(input.ctx&&input.ctx.childErr) h+='<p style="color:#c94228">'+esc(input.ctx.childErr)+' — 아이의 사주는 비워 두었습니다.</p>';
+  if(input.ctx&&input.ctx.partnerErr) h+='<p style="color:#B53A2A">'+esc(input.ctx.partnerErr)+' — 내 사주만 읽었습니다.</p>';
+  if(input.ctx&&input.ctx.childErr) h+='<p style="color:#B53A2A">'+esc(input.ctx.childErr)+' — 아이의 사주는 비워 두었습니다.</p>';
   h+='</div>';
 
   /* ---------- v45 : 장 목차 탭 · 1~2장 무료 · 3장부터 첫 문장 + 핵심 가림 ---------- */
@@ -1043,6 +1043,9 @@ function renderResult(R,input){
     var body='';
     try{ body=chapters[i].body(R,c,input,name); }
     catch(ex){ body='<p class="hint">이 장은 준비 중입니다.</p>'; if(window.console) console.error(chapters[i].title,ex); }
+    /* v104 · 잠긴 장을 나중에 열 때(unlockReading) 그대로 넣는 본문에도 조사·용어 보정을 미리 적용해 둔다
+       (기존에는 unlockReading이 원문을 그대로 넣어 ‘을(乙)와’ 같은 조사가 드러났다) */
+    if(S.fixPost) body=S.fixPost(body);
     bodies.push(body);
   }
   window.__chBodies=bodies;
@@ -1932,7 +1935,9 @@ function unlockReading(mode){
       var bd=document.createElement('div');
       var chs=window.__chapters||[]; var leadTxt=chs[idx]?chs[idx].lead:'';
       bd.className='ch-bd';
-      bd.innerHTML=stripLeadDup(fulls[idx],leadTxt)||'<p class="hint">이 장은 준비 중입니다.</p>';
+      var _full=stripLeadDup(fulls[idx],leadTxt)||'<p class="hint">이 장은 준비 중입니다.</p>';
+      if(S.fixPost) _full=S.fixPost(_full);
+      bd.innerHTML=_full;
       wrapChTables(bd);
       tidyText(bd);
       teaser.parentNode.replaceChild(bd,teaser);
@@ -2062,12 +2067,12 @@ function payRowsHTML(o){
   h+=row('상품','인생사주 리포트 · A4 책자형 PDF');
   var reg=o.priceRegular||PRICE.lifeList, base=PRICE.lifeSale, price=o.price||base;
   if(o.themePaid){
-    h+='<div class="pay-row"><span>정가</span><b><s style="color:#A99A86">'+won(reg)+'</s></b></div>';
-    h+='<div class="pay-row"><span>특가</span><b>'+won(base)+' <em style="font-style:normal;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px">'+discountPct()+'% 할인</em></b></div>';
+    h+='<div class="pay-row"><span>정가</span><b><s style="color:#8F867A">'+won(reg)+'</s></b></div>';
+    h+='<div class="pay-row"><span>특가</span><b>'+won(base)+' <em style="font-style:normal;font-size:11px;font-weight:800;color:#1F3A5F;background:#EEF2F7;border:1px solid #CFD9E6;border-radius:5px;padding:2px 6px">'+discountPct()+'% 할인</em></b></div>';
     h+=row('테마 결제 할인','-'+won(PRICE.theme),'discount');
     h+='<div class="pay-row total"><span>결제 금액</span><b>'+won(price)+'<span class="sub">정가 '+won(reg)+' · 특가 '+won(base)+' - 테마 결제 할인 '+won(PRICE.theme)+'</span></b></div>';
   } else {
-    h+='<div class="pay-row"><span>정가</span><b><s style="color:#A99A86">'+won(reg)+'</s> <em style="font-style:normal;font-size:11px;font-weight:800;color:#0A1421;background:#E4B96A;border-radius:5px;padding:2px 6px">'+discountPct()+'% 할인</em></b></div>';
+    h+='<div class="pay-row"><span>정가</span><b><s style="color:#8F867A">'+won(reg)+'</s> <em style="font-style:normal;font-size:11px;font-weight:800;color:#1F3A5F;background:#EEF2F7;border:1px solid #CFD9E6;border-radius:5px;padding:2px 6px">'+discountPct()+'% 할인</em></b></div>';
     h+='<div class="pay-row total"><span>결제 금액</span><b>'+won(price)+'<span class="sub">정가 '+won(reg)+'에서 '+discountPct()+'% 할인</span></b></div>';
   }
   return h;
@@ -2994,7 +2999,7 @@ function rscrubUp(e){
   var p=rscrubParts();
   if(p.bar){ p.bar.classList.remove('active');
     try{ if(e&&e.pointerId!=null&&p.bar.releasePointerCapture) p.bar.releasePointerCapture(e.pointerId); }catch(err){} }
-  RSCRUB.tipT=setTimeout(rscrubTipHide,700);
+  rscrubTipHide();
 }
 function rscrubShow(){
   if(!rscrubActive()){ rscrubHide(); return; }
@@ -3015,11 +3020,13 @@ function rscrubHide(){
 function rscrubOnScroll(){
   if(!RSCRUB.on){ if(rscrubActive()) rscrubShow(); return; }
   if(!rscrubActive()){ rscrubHide(); return; }
+  /* v104 · 일반 스크롤(window scroll)에서는 말풍선을 띄우지 않는다 —
+     스크롤러 손잡이를 직접 누르거나 끌고 있을 때(rscrubDown/Seek)만 보이고,
+     손을 떼면 rscrubUp에서 즉시 사라진다. */
   if(!RSCRUB.drag){
     rscrubUpdate();
-    rscrubTipShow();
-    if(RSCRUB.tipT) clearTimeout(RSCRUB.tipT);
-    RSCRUB.tipT=setTimeout(function(){ if(!RSCRUB.drag) rscrubTipHide(); },900);
+    if(RSCRUB.tipT){ clearTimeout(RSCRUB.tipT); RSCRUB.tipT=null; }
+    rscrubTipHide();
   }
 }
 function initResScrub(){
@@ -3047,7 +3054,7 @@ function openBook(o,mode,after){
   $('#admListView').style.display=(mode==='admin')?'block':'none';
   $('#admBookView').style.display='block';
   var host=$('#wl2-book');
-  host.innerHTML='<p style="color:#c9bda6">책자를 조판하는 중입니다…</p>';
+  host.innerHTML='<p style="color:#5E5852">책자를 조판하는 중입니다…</p>';
   var sh=$('#adminSheet'); sh.scrollTop=0;
   scrubHide();
   setTimeout(function(){
@@ -3062,12 +3069,12 @@ function openBook(o,mode,after){
         setTimeout(function(){ window.BOOK.fit(host); scrubRefresh(); },900);
       }
       var dtx=inp.y?(inp.y+'.'+pad2(inp.m)+'.'+pad2(inp.d)):String(o.date||'');
-      $('#admBookMeta').innerHTML='<b style="color:#ecd6a6">'+esc(curBookName)+'</b> · '+dtx+' · '+(inp.hasTime?hourLabel(inp.hourIndex):'시간 모름')+' · '+
+      $('#admBookMeta').innerHTML='<b style="color:#1F3A5F">'+esc(curBookName)+'</b> · '+dtx+' · '+(inp.hasTime?hourLabel(inp.hourIndex):'시간 모름')+' · '+
         'A4 '+res.pages+'장 · 원국 '+S.STEM_KO[R.dStem]+S.BR_KO[R.dBranch]+'일주';
       scrubShow();
       if(typeof after==='function') setTimeout(after,60);
     }catch(ex){
-      host.innerHTML='<p style="color:#e79a72">책자를 만들지 못했습니다: '+esc(ex.message)+'</p>';
+      host.innerHTML='<p style="color:#B53A2A">책자를 만들지 못했습니다: '+esc(ex.message)+'</p>';
       if(window.console) console.error(ex);
     }
   },40);
@@ -3234,7 +3241,7 @@ function calibratePdfText(scale){
       }catch(e){ done(); return; }
       var call;
       try{
-        call=window.html2canvas(probe,{scale:scale,backgroundColor:'#F6F1E7',useCORS:true,allowTaint:false,
+        call=window.html2canvas(probe,{scale:scale,backgroundColor:'#FDFBF7',useCORS:true,allowTaint:false,
           logging:false,removeContainer:true,imageTimeout:3500,
           ignoreElements:pdfIgnoreOutside(probe)});
       }catch(e){ done(); return; }
@@ -3390,7 +3397,7 @@ function renderPageOnce(page,scale){
     function bad(e){ if(done) return; done=true; clearTimeout(tmr); rej(e||new Error('page render')); }
     var opts={
       scale:scale,
-      backgroundColor:'#F6F1E7',
+      backgroundColor:'#FDFBF7',
       useCORS:true,
       allowTaint:false,
       logging:false,

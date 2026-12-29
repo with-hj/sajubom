@@ -3519,7 +3519,7 @@ DEEP.divorce=function(R,c,input,name){
   h+='<li>이 관계에서 <b>내가 잃은 것이 나인지 상대인지.</b></li>';
   h+='<li>지금 결정하면 <b>1년 뒤의 내가 고마워할까.</b></li>';
   h+='</ul>';
-  h+='<p class="disc-sm" style="margin-top:8px;font-size:12px;color:#8B96A4">이 분석은 명리 상징을 관계의 언어로 옮긴 참고입니다. 이혼·별거 결정의 근거가 아닙니다.</p>';
+  h+='<p class="disc-sm" style="margin-top:8px;font-size:12px;color:#8F867A">이 분석은 명리 상징을 관계의 언어로 옮긴 참고입니다. 이혼·별거 결정의 근거가 아닙니다.</p>';
   return fdWrap('divorce','부부 갈등·이혼수 · 심층 분석',h);
 };
 
@@ -3535,7 +3535,7 @@ DEEP.pregnancy=function(R,c,input,name){
   h+='<li>아이의 자리(책상·침대)는 '+EL_DEEP[c.yongEl].dir+' 방향으로. 행운의 색은 '+EL_DEEP[c.yongEl].color+', 숫자는 '+EL_NUM[c.yongEl]+'.</li>';
   h+='<li>두 사람의 역할을 미리 나눠두세요. 이 사주는 혼자 다 감당하려는 습관이 있어요.</li>';
   h+='</ul>';
-  h+='<p class="disc-sm" style="margin-top:8px;font-size:12px;color:#8B96A4">의학적 진단·임신 계획의 근거가 아닙니다. 실제 계획은 산부인과 상담과 몸의 상태를 우선하세요.</p>';
+  h+='<p class="disc-sm" style="margin-top:8px;font-size:12px;color:#8F867A">의학적 진단·임신 계획의 근거가 아닙니다. 실제 계획은 산부인과 상담과 몸의 상태를 우선하세요.</p>';
   return fdWrap('pregnancy','임신·출산 타이밍 · 심층 분석',h);
 };
 
@@ -3595,7 +3595,7 @@ DEEP.money=function(R,c,input,name){
   h+='<li>사람이 권하는 상품은 <b>서류</b>로 확인하세요. 이 사주는 정이 앞서 계산이 흐려집니다.</li>';
   h+='<li>수입이 늘어난 달에는 <b>늘어난 절반</b>을 먼저 떼어두세요. 그릇이 그대로 커집니다.</li>';
   h+='</ul>';
-  h+='<p class="disc-sm" style="margin-top:8px;font-size:12px;color:#8B96A4">투자 판단의 근거가 아닌 명리 참고 해석입니다.</p>';
+  h+='<p class="disc-sm" style="margin-top:8px;font-size:12px;color:#8F867A">투자 판단의 근거가 아닌 명리 참고 해석입니다.</p>';
   return fdWrap('money','재물·투자운 · 심층 분석',h);
 };
 
