@@ -1522,7 +1522,7 @@ function patternPage(){
   h+='</div>';
   var body=secLabel('00','READING · 반복하는 세 장면')+
     '<h1>지금 당신이 <span class="accent">반복하는 패턴</span></h1>'+
-    '<p class="lead">같은 장면이 다른 사람에게, 다른 해에 또 나온다면 그건 성격이 아니라 사주의 구조입니다. 관계 · 돈·일 · 감정 — 세 자리만 먼저 짚습니다.</p>'+
+    '<p class="lead">같은 장면이 다른 사람에게, 다른 해에 또 나온다면 그건 성격이 아니라 사주의 구조입니다. '+readerName()+'의 여덟 글자에서 나온 관계 · 돈·일 · 감정 — 세 자리만 먼저 짚습니다.</p>'+
     h+
     '<p class="small pat-note">반복되는 장면을 알아차리는 것만으로 절반은 달라집니다. 세부 처방은 9장(관계) · 10~11장(돈과 일) · 14장(건강)에 더 적어 두었습니다.</p>';
   push(page('BEFORE READING · PATTERNS',body,{spread:true}));
