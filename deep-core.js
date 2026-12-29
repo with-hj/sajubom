@@ -253,8 +253,10 @@ function buildDeep(R){
   var sals=[];
   var base=0, brs=[R.yIdx%12,R.mIdx%12,R.dBranch];
   if(R.hIdxP!=null) brs.push(R.hIdxP%12);
+  /* v101 · 삼합 기준 자리 — 예전에는 한자(申子辰)를 한글 '신자진'과 비교해 늘 3(해묘미)이 되어
+     일지가 신자진·사유축·인오술인 사주는 도화·역마·화개가 통째로 어긋났다. 한글 지지로 비교한다. */
   var samBase=(function(b){
-    var h=BR_HAN[b];
+    var h=BR_KO[b];
     if('신자진'.indexOf(h)>=0) return 0;
     if('사유축'.indexOf(h)>=0) return 1;
     if('인오술'.indexOf(h)>=0) return 2;

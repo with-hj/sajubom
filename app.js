@@ -1000,6 +1000,8 @@ function renderResult(R,input){
   h+='<div class="rh-meta">'+meta+'<br>'+R.y+'년 '+R.m+'월 '+R.d+'일 '+(input.cal==='lunar'?'음력':'양력')+' · '+(R.hasTime?solarNote(R,input):'시간 모름(시주 제외)')+'</div>';
   h+='</div>';
 
+  /* v101 · 단편 첫 화면 훅 — 이 테마에 맞는 결론 2~3줄을 맨 위에 먼저 보여준다 */
+  if(window.THEME_HOOK){ try{ var _hk=window.THEME_HOOK(input.tab,R,c,input,name); if(_hk) h+=_hk; }catch(ex){ if(window.console) console.error(ex); } }
   h+='<div class="res-sum fade-in"><p><b>'+esc(name)+'</b> 님의 사주 여덟 글자는 <b>'+S.eightChars(R)+'</b>입니다. 그중 나를 대표하는 글자는 <b>'+S.STEM_KO[R.dStem]+'('+S.STEM_HAN[R.dStem]+')</b>, 곧 <b>'+S.STEM_KO[R.dStem]+S.BR_KO[R.dBranch]+'('+S.STEM_HAN[R.dStem]+S.BR_HAN[R.dBranch]+')일주</b>입니다.</p>';
   h+='<p>다섯 기운 가운데 <b>'+S.EL_KO[c.mostI]+'('+S.EL_HAN[c.mostI]+')</b>'+S.josaP(S.EL_KO[c.mostI],'이가')+' 가장 넉넉하고 <b>'+S.EL_KO[c.leastI]+'('+S.EL_HAN[c.leastI]+')</b>'+S.josaP(S.EL_KO[c.leastI],'이가')+' 가장 적습니다. 그래서 <b>'+S.EL_KO[c.yongEl]+'('+S.EL_HAN[c.yongEl]+')</b>의 기운을 생활에서 조금씩 채우면 마음이 편해집니다.</p>';
   h+='<p>타고난 성향은 <b>'+S.DAY_MASTER[R.dStem][0]+'</b>이고, 여덟 글자에서 가장 두터운 힘은 <b>'+plainGroup(c.topGrp)+'</b>입니다. 그 힘은 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>로 드러납니다.</p>';

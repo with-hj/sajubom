@@ -394,3 +394,66 @@ mark.hl-key{
   #bookScrub .scrub-thumb{right:2px;width:15px;height:44px}
   #bookScrub .scrub-tip{max-width:min(230px,64vw)}
 }
+
+/* =====================================================================
+   v101 · 여는 두 쪽(「당신을 읽는 5줄」·「반복하는 세 장면」) + 장 도입 쪽
+   — 한지 톤·연한 베이지 테두리만 쓴다(진한 검정 테두리 금지).
+   ===================================================================== */
+#wl2-book .l5{display:flex;flex-direction:column;margin:0 0 2.4mm}
+#wl2-book .l5-i{display:flex;gap:3.4mm;padding:1.8mm 0;border-bottom:1px dashed rgba(221,208,184,.95)}
+#wl2-book .l5-i:first-child{padding-top:0}
+#wl2-book .l5-i:last-child{border-bottom:0}
+#wl2-book .l5-n{flex:0 0 auto;width:9.4mm;height:9.4mm;border-radius:50%;background:#F5E9D2;color:#B0672E;
+  font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;margin-top:.4mm;box-shadow:inset 0 0 0 1px rgba(224,100,42,.28)}
+#wl2-book .l5-c{flex:1 1 auto;min-width:0}
+#wl2-book .l5-k{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10.2px;
+  letter-spacing:.14em;color:#B0672E;font-weight:800;margin-bottom:.5mm}
+#wl2-book .l5-t{margin:0 0 1.1mm !important;font-size:var(--fs) !important;line-height:1.8 !important;color:#232A36}
+#wl2-book .l5-e{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:9.8px;
+  line-height:1.55;color:#8B7B63;letter-spacing:0;word-break:keep-all}
+#wl2-book.pg.tight .l5-i,#wl2-book .pg.tight .l5-i{padding:1.6mm 0}
+#wl2-book .pg.tight .l5-t{line-height:1.72 !important}
+
+#wl2-book .pat{display:flex;flex-direction:column;gap:3mm;margin:0 0 1.6mm}
+#wl2-book .pat-c{border:1px solid #E3D5BC;border-radius:11px;background:#FFFDF8;padding:3.8mm 4.6mm 3.4mm;
+  box-shadow:0 2px 8px rgba(90,68,36,.05)}
+#wl2-book .pat-h{display:flex;align-items:baseline;gap:2.4mm;margin-bottom:1.4mm}
+#wl2-book .pat-no{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:10px;font-weight:800;letter-spacing:.16em;color:#C08A4E}
+#wl2-book .pat-k{font-family:'Nanum Myeongjo','Noto Serif KR',serif;font-size:calc(var(--fs) * 1.26);font-weight:800;color:#2D2218;letter-spacing:-.01em}
+#wl2-book .pat-en{font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:8.6px;letter-spacing:.2em;color:#A6967C;font-weight:700}
+#wl2-book .pat-t{margin:0 0 1.8mm !important;font-size:var(--fs) !important;line-height:1.8 !important;color:#232A36}
+#wl2-book .pat-e{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10px;line-height:1.6;
+  color:#6E6353;background:#F7F1E4;border-radius:8px;padding:1.7mm 2.6mm;word-break:keep-all}
+#wl2-book .pat-e b{color:#B0672E;font-weight:800;letter-spacing:.08em;margin-right:1.4mm}
+
+/* 장 도입 쪽 */
+#wl2-book .ch-open-bd{justify-content:flex-start;padding-bottom:14px}
+#wl2-book .pg.ch-open .pg-ft{margin-top:0}
+#wl2-book .co-art{margin:0;border-radius:12px;overflow:hidden;border:1px solid #E3D5BC;background:#F4EDDD;
+  box-shadow:0 6px 20px rgba(90,68,36,.13)}
+#wl2-book .co-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#wl2-book .co-bubble{position:relative;align-self:center;max-width:136mm;margin:7.5mm 0 0;padding:3.2mm 6mm 3.4mm;
+  background:#FFFDF7;border:1px solid #E0D2B8;border-radius:16px;box-shadow:0 3px 10px rgba(90,68,36,.07);text-align:center}
+#wl2-book .co-bubble::before{content:'';position:absolute;left:50%;top:-6.5px;width:11px;height:11px;margin-left:-5.5px;
+  background:#FFFDF7;border-left:1px solid #E0D2B8;border-top:1px solid #E0D2B8;transform:rotate(45deg)}
+#wl2-book .co-who{display:block;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:9.2px;
+  letter-spacing:.22em;color:#B98B4E;font-weight:800;margin-bottom:.6mm}
+#wl2-book .co-bubble p{margin:0 !important;font-family:'Nanum Myeongjo','Noto Serif KR',serif;
+  font-size:calc(var(--fs) * 1.06);line-height:1.6;color:#2D2218;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
+#wl2-book .co-tt{margin-top:auto;padding-top:9mm}
+#wl2-book .co-no{display:block;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;font-size:11px;
+  letter-spacing:.32em;color:#E0642A;font-weight:800;margin-bottom:2.2mm}
+#wl2-book .co-tt h1{margin:0 0 2.4mm;font-size:calc(var(--fs) * 2.05);line-height:1.32;color:#2D2218;font-weight:800;letter-spacing:-.02em}
+#wl2-book .co-sub{margin:0;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;
+  font-size:calc(var(--fs) * .92);color:#6E6353;letter-spacing:0;line-height:1.6}
+@media screen and (max-width:820px){
+  #wl2-book:not(.pdf-shot) .co-tt h1{font-size:27px}
+  #wl2-book:not(.pdf-shot) .co-tt{padding-top:14mm}
+  #wl2-book:not(.pdf-shot) .co-sub{margin-bottom:10px}
+  #wl2-book:not(.pdf-shot) .co-art{border-radius:12px}
+  #wl2-book:not(.pdf-shot) .l5-e,#wl2-book:not(.pdf-shot) .pat-e{font-size:11px}
+}
+
+#wl2-book .pg p.l5-note,#wl2-book .pg p.pat-note{margin:0 !important;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:calc(var(--fs) * .82) !important;line-height:1.6 !important;color:#8B7B63;letter-spacing:0}

@@ -1142,6 +1142,15 @@ B.coreSections=[summaryPage,introPage,tocPages,chartPage,elPage,godPage,salsPage
 /* ---------------- 모바일 가독성 : A4 한 장에 맞춰 본문 크기 미세 조정 ---------------- */
 function fitPages(host){
   if(!host) return;
+  /* v101 · PDF(.pdf-shot)와 같은 조판 규칙으로 재고 줄인다.
+     예전에는 폰 화면 규칙(표 글씨 13.5px·좁은 칸 여백)으로 재어서, 표가 있는 지면이
+     PDF에서는 더 커져 지면 아래가 잘렸다. 재는 동안만 .pdf-shot을 붙였다 뗀다. */
+  var _ownPdf=!host.classList.contains('pdf-shot');
+  if(_ownPdf) host.classList.add('pdf-shot');
+  try{ fitPagesInner(host); }
+  finally{ if(_ownPdf) host.classList.remove('pdf-shot'); }
+}
+function fitPagesInner(host){
   var pages=host.querySelectorAll('.pg');
   for(var i=0;i<pages.length;i++){
     var p=pages[i];
@@ -1175,6 +1184,13 @@ function fitPages(host){
         fs-=0.25; guard++;
         p.style.setProperty('--fs',fs.toFixed(2)+'px');
       }
+      /* v101 · 13.5px에서도 넘치는 지면(표·목록이 많은 장)은 PDF에서 아래가 잘렸다.
+         마지막으로 12.1px까지 조금 더 줄여 지면 안에 들어오게 한다(폰 화면은 15.5px 고정). */
+      guard=0;
+      while(over()>1 && fs>12.1 && guard<12){
+        fs-=0.25; guard++;
+        p.style.setProperty('--fs',fs.toFixed(2)+'px');
+      }
     }
     /* 남는 여백이 지면의 1/4 이하일 때만 문단 사이에 나눠 채운다.
        목차처럼 여백이 크게 남는 지면은 위에서부터 쌓아 사이가 벌어지지 않게 한다. */
@@ -1198,16 +1214,370 @@ function fitPages(host){
   }
 }
 
+/* =====================================================================
+   v101 · 여는 두 쪽 — 「당신을 읽는 5줄」·「지금 당신이 반복하는 패턴」
+   표지 바로 뒤 2·3쪽. 원국(일간·일주·강약·십성·용신·합충·공망·대운)을
+   근거로 한 문장씩만 꺼내, 첫 세 쪽에서 “와, 이거 나네”가 나오게 한다.
+   ===================================================================== */
+function readerName(){
+  var n=String(B.name||'').trim();
+  if(!n||n==='고객'||n==='당신') return '당신';
+  return esc(n)+' 님';
+}
+function strengthPick(R){ return R.strength==='강'?'강한 편':(R.strength==='약'?'약한 편':'고른 편'); }
+
+var L5_STEM=[
+ '시작한 일은 끝을 봐야 직성이 풀리는 사람',      /* 갑 */
+ '돌아가는 길도 택해서 살아남는 사람',            /* 을 */
+ '밝아야 나도 주변도 살아나는 사람',             /* 병 */
+ '작은 불씨를 오래 지켜 내는 사람',              /* 정 */
+ '한 번 자리 잡으면 쉽게 무너지지 않는 사람',     /* 무 */
+ '주변을 챙기다 정작 자기 몫이 밀리는 사람',      /* 기 */
+ '끊어야 할 때 칼같이 끊는 사람',                /* 경 */
+ '기준이 서야 마음이 놓이는 사람',               /* 신 */
+ '넓게 받아들이고 크게 흘려보내는 사람',          /* 임 */
+ '조용히 스며들어 오래 남는 사람'                /* 계 */
+];
+var L5_BRANCH=[
+ '머릿속에 남에게 안 보여주는 방이 하나 있고, 결정은 거기서 조용히 내려요',        /* 자 */
+ '느린 대답은 무관심이 아니라 확인하는 시간이에요',                             /* 축 */
+ '몸이 먼저 움직이고, 멈춰 있으면 초조해져요',                                 /* 인 */
+ '싫다는 말 대신 살짝 비켜서는 방식으로 선을 그어요',                            /* 묘 */
+ '결정을 미루는 동안 머릿속에서 경우의 수를 열 개는 굴려요',                      /* 진 */
+ '호불호가 확실해서, 마음이 가면 표정부터 달라져요',                             /* 사 */
+ '에너지가 넘칠 때는 주변까지 환해지고, 지칠 때도 급격해요',                      /* 오 */
+ '틈틈이 챙겨 두었다가 필요할 때 조용히 꺼내 주는 편이에요',                      /* 미 */
+ '생각보다 행동이 빨라서, 말이 결론을 따라가는 편이에요',                         /* 신 */
+ '마음에 걸리는 건 그냥 넘기지 못하는 편이에요',                                /* 유 */
+ '지키겠다고 정한 것은 남이 뭐라 해도 잘 안 바꿔요',                             /* 술 */
+ '넓게 다 받아주면서, 정작 자기 속은 마지막까지 안 열어요'                        /* 해 */
+];
+var L5_STR={
+ '강':'타고난 힘이 세서, 그 힘을 쏟아낼 자리를 정해 두지 못하면 조급함으로 돌아와요',
+ '중':'힘은 고른데 저울질이 길어져, 결정이 한 박자 늦는 순간이 있어요',
+ '약':'혼자 버티기보다 기댈 곳을 먼저 만들어 두어야 오래 가는 사주예요'
+};
+var L5_GRP=[
+ '내 힘으로 밀고 나가는 기운이 {n}개 — 남에게 기대는 대신, 결정권을 내 손에 두려는 쪽이에요',
+ '밖으로 만들어 내보내는 기운이 {n}개 — 안에 담아 두면 답답하고, 꺼내야 숨이 트여요',
+ '현실을 숫자로 바꾸는 기운이 {n}개 — 꿈보다 조건과 결과가 눈에 보여야 움직여요',
+ '나를 규율하고 자리에 앉히는 기운이 {n}개 — 규칙이 나를 지켜줄 때도, 옥죌 때도 있어요',
+ '배우고 품어 두는 기운이 {n}개 — 머릿속에 쌓아 두고 꺼내는 데 오래 걸려요'
+];
+var L5_GOD={
+ '비견':'그 독립심 때문에 도움을 청할 타이밍을 놓쳐요',
+ '겁재':'사람과 함께 판을 키우다 계산이 흐려지는 순간이 와요',
+ '식신':'편한 쪽으로 흐르면 하던 일이 슬그머니 멈춰요',
+ '상관':'말이 결론보다 먼저 나가서, 맞는 말도 상처로 남아요',
+ '편재':'들어오는 규모만 보고 나가는 속도를 늦춰요',
+ '정재':'안전한 것에 오래 머물다 기회를 놓쳐요',
+ '편관':'혼자 안고 버티다 어느 날 몸부터 신호를 보내요',
+ '정관':'형식과 자리에 매달려 알맹이를 놓칠 때가 있어요',
+ '편인':'생각만 길어지고 실행이 한 박자 늦어요',
+ '정인':'확신이 설 때까지 기다리다 시기를 놓쳐요'
+};
+var L5_HID={
+ '관성':'자격을 따고 자리를 맡는 쪽이, 겉모습과 달리 당신의 두 번째 이름이 됩니다',
+ '재성':'수입의 두 번째 줄은 그 숨은 돈의 감각에서 열립니다',
+ '인성':'자격·문서·배움이 뒤에서 당신을 받쳐 줍니다',
+ '식상':'만들어 꺼내는 재능이 숨어 있어서, 결과물을 보여주는 순간 달라집니다',
+ '비겁':'결정의 순간에 혼자 버티는 뿌리가 속에 있습니다'
+};
+var L5_LACK=[
+ '새로 시작하고 뻗어 나가는 힘이 비어 있어서, 계획보다 첫걸음이 늦어요',
+ '표현하고 드러내는 온기가 비어 있어서, 속은 뜨거운데 밖으로 잘 안 나와요',
+ '중심을 잡아 두는 땅이 비어 있어서, 한곳에 오래 머무는 감각이 약해요',
+ '기준을 세우고 마무리하는 힘이 비어 있어서, 시작은 많은데 거두는 데가 늦어요',
+ '받아들이고 쉬어 가는 힘이 비어 있어서, 쉬지 못하고 마음이 마를 때가 있어요'
+];
+var L5_YONG=[
+ '새 일을 열고 배우는 쪽으로 움직일 때 막힌 것이 풀립니다',
+ '밖으로 드러내고 사람 앞에 설 때 숨이 트입니다',
+ '생활의 규칙과 자리를 정할 때 마음이 놓입니다',
+ '결정을 미루지 않고 끝을 맺는 쪽에 운이 붙습니다',
+ '비우고 흘려보내고 쉴 때 다음이 열립니다'
+];
+var L5_DAEUN={
+ '비견':'스스로 결정하고 내 힘으로 서는 10년',
+ '겁재':'판이 넓어지고 사람이 늘어나는 10년',
+ '식신':'좋아하는 일이 밥이 되는 10년',
+ '상관':'재능과 말이 밖으로 나가는 10년',
+ '편재':'큰 돈이 도는 판을 보는 10년',
+ '정재':'채워 쌓는 쪽에 힘이 실리는 10년',
+ '편관':'책임과 압박을 견디며 단단해지는 10년',
+ '정관':'자리와 이름이 붙는 10년',
+ '편인':'혼자 깊이 파고드는 10년',
+ '정인':'배우고 품으며 정리하는 10년'
+};
+var L5_REL={
+ '충':'{a}와 {b}가 <mark class="hl-key">정면으로 부딪히는 자리</mark>예요 — 가까울수록 말이 세지고, 떨어져 있을 때 오히려 사이가 편해져요',
+ '형':'{a}·{b}에 <mark class="hl-key">얽힘(형)</mark>이 걸려 있어요 — 맡은 일이 한 번에 끝나지 않고 두 번 정리해야 하는 자리가 되풀이돼요',
+ '원진':'{a}와 {b} 사이에 <mark class="hl-key">이유 없이 서운해지는 자리(원진)</mark>가 있어요 — 가까워질수록 말 한마디에 마음이 먼저 식어요',
+ '해':'{a}와 {b} 사이에 <mark class="hl-key">말이 오해로 번지는 자리(해)</mark>가 있어요 — 설명할수록 더 꼬일 때가 있어요',
+ '파':'{a}와 {b}에 <mark class="hl-key">끊김(파)</mark>이 걸려 있어요 — 하던 일이 끝물에서 끊겨 다시 잇는 일이 반복돼요',
+ '동일':'{a}와 {b}에 <mark class="hl-key">같은 글자가 겹쳐</mark> 있어요 — 같은 주제가 두 번, 다른 무대에서 다시 옵니다',
+ '삼합':'세 자리가 <mark class="hl-key">한 방향으로 모인 삼합</mark>이에요 — 한번 꽂히면 무섭게 파고드는 힘이 있어요',
+ '방합':'세 자리가 <mark class="hl-key">같은 계절로 모인 방합</mark>이에요 — 한쪽으로 쏠리는 힘이 커서 장점과 고집이 함께 커요',
+ '육합':'{a}와 {b}가 <mark class="hl-key">서로 묶여 있는 육합</mark>이에요 — 사람을 거칠 때 막힌 일이 풀립니다'
+};
+
+var L5_GMPOS={'년주':'태어난 해 자리','월주':'태어난 달 자리','일주':'나의 자리','시주':'태어난 시간 자리'};
+var L5_RELW={'충':'부딪힘','형':'얽힘','파':'끊김','해':'어긋남','원진':'서운함','동일':'겹침','육합':'어울림','삼합':'큰 어울림','방합':'한쪽으로 모임'};
+function l5GmWords(d){
+  var out=[]; d.gmHits.forEach(function(x){ var w=L5_GMPOS[x.pos]||x.pos; if(out.indexOf(w)<0) out.push(w); });
+  return out.join('·');
+}
+function l5SalNames(d){
+  var out=[]; d.sals.forEach(function(s){ if(out.indexOf(s.name)<0) out.push(s.name); });
+  return out.join('·');
+}
+
+/* ---------- 2쪽 · 당신을 읽는 5줄 ---------- */
+function l5RepeatSentence(R,d){
+  var cnt={}; d.branchRels.forEach(function(r){ cnt[r.type]=(cnt[r.type]||0)+1; });
+  var order=['충','형','원진','해','파','동일','삼합','방합','육합'];
+  var pick=null;
+  for(var i=0;i<order.length&&!pick;i++){ if(cnt[order[i]]) pick=order[i]; }
+  var out='';
+  if(pick){
+    var r=d.branchRels.filter(function(x){return x.type===pick;})[0];
+    var tpl=L5_REL[pick]||'';
+    out=tpl.replace(/\{a\}/g,POS_SOFT[r.a]||r.a).replace(/\{b\}/g,POS_SOFT[r.b]||r.b)+'.';
+  } else {
+    out='네 기둥이 서로 부딪히지도 얽히지도 않아요 — 간섭이 적은 대신, 결정의 속도는 스스로 정해야 합니다.';
+  }
+  if(d.gmHits.length){
+    out+=' 그리고 '+l5GmWords(d)+'가 비어 있어요(공망) — 그 자리의 일은 늦게 채워지는 대신, 한 번 채워지면 오래 남습니다.';
+  }
+  return out;
+}
+function fiveLineBody(){
+  var R=B.R,c=B.c,d=DD();
+  var ORD=['비겁','식상','재성','관성','인성'];
+  /* 01 타고난 온도 */
+  var t1='<p class="l5-t">'+L5_STEM[R.dStem]+'이에요. 그런데 '+L5_BRANCH[R.dBranch]+' — <mark class="hl-key">'+L5_STR[R.strength]+'</mark>.</p>';
+  var e1='근거 · 일간 '+stemS(R.dStem)+' · '+gzP(R.dStem,R.dBranch)+'일주 · 기운은 '+strengthPick(R);
+  /* 02 가장 두터운 힘 */
+  var tg=c.topGrp, gn=c.grp[tg], tgod=c.topGodInGrp;
+  var t2a=L5_GRP[ORD.indexOf(tg)].replace('{n}',String(gn));
+  var t2b='그 안에서 가장 센 별은 '+tgod+' — <mark class="hl-key">'+L5_GOD[tgod]+'</mark>.';
+  var hg=null, hn=0;
+  ['관성','재성','인성','식상','비겁'].forEach(function(k){ var h=(c.hid&&c.hid.grp)?c.hid.grp[k]:0; if(c.grp[k]===0&&h>0&&h>hn){ hg=k; hn=h; } });
+  var t2c='';
+  if(hg) t2c='그런데 겉에 하나도 없던 '+grpC(hg).name+' '+hn+'개가 속에 숨어 있어요 — '+L5_HID[hg]+'.';
+  else {
+    var sg=ORD.slice().sort(function(a,b){ return (c.grp[b]-c.grp[a])||(ORD.indexOf(a)-ORD.indexOf(b)); }).filter(function(k){ return k!==tg; })[0];
+    t2c='두 번째로 두터운 쪽은 '+grpC(sg).name+'('+grpC(sg).keys+') '+c.grp[sg]+'개 — 이 기운이 뒤를 받쳐요.';
+  }
+  var t2='<p class="l5-t">'+t2a+'. '+t2b+' '+t2c+'</p>';
+  var e2='근거 · 가장 두터운 갈래 '+tg+' '+gn+'개 · 그 안의 별 '+tgod+' '+c.gc[tgod]+'개'+(hg?' · 속에 숨은 '+hg+' '+hn+'개':'');
+  /* 03 비어 있는 기운 */
+  var leasts=[]; for(var i=0;i<5;i++) if(R.count[i]===R.count[c.leastI]) leasts.push(i);
+  var le=leasts[0];
+  var leTxt=leasts.map(function(i){ return elK(i); }).join('·');
+  var t3='<p class="l5-t">'+(R.count[le]===0?('겉에 '+leTxt+' 한 개도 없어요. '):('가장 얇은 기운은 '+leTxt+' '+R.pct[le].toFixed(1)+'%예요. '))+
+    L5_LACK[le]+'. 그래서 이 사주가 채워야 할 기운은 '+elK(c.yongEl)+' — <mark class="hl-key">'+L5_YONG[c.yongEl]+'</mark>.</p>';
+  var hy=S.mod(c.yongEl+4,5);
+  var e3='근거 · 가장 얇은 기운 '+leTxt+' '+R.pct[le].toFixed(1)+'% · 채울 기운 '+elK(c.yongEl)+' · 받쳐 줄 기운 '+elK(hy);
+  /* 04 되풀이되는 자리 */
+  var t4='<p class="l5-t">'+l5RepeatSentence(R,d)+'</p>';
+  var relWords=d.branchRels.length?d.branchRels.map(function(r){return (L5_RELW[r.type]||r.type)+'('+(POS_SOFT[r.a]||r.a)+'·'+(POS_SOFT[r.b]||r.b)+')';}).join(' · '):'없음';
+  var gmW=d.gmHits.length?l5GmWords(d):'없음';
+  var salW=d.sals.length?l5SalNames(d):'없음';
+  var e4='근거 · 자리 사이 '+relWords+' · 비어 있는 자리 '+(d.gmHits.length?('('+gmW+')'):'없음')+' · 타고난 표시 '+salW;
+  /* 05 지금의 10년 */
+  var cur=R.daeun[R.curDaeun], nxt=R.daeun[R.curDaeun+1];
+  var cg=S.tenGod(R.dStem,cur.idx%10), ng=nxt?S.tenGod(R.dStem,nxt.idx%10):null;
+  var t5='<p class="l5-t">지금은 '+cur.from+'~'+cur.to+'세, '+gzP(cur.idx%10,cur.idx%12)+' — <mark class="hl-key">'+(L5_DAEUN[cg]||'')+'</mark>이에요. 지금 '+R.age+'세는 그중 '+(R.age-cur.from+1)+'년 차입니다.'+
+    (nxt?(' 다음은 '+nxt.from+'~'+nxt.to+'세 '+gzP(nxt.idx%10,nxt.idx%12)+' — '+(L5_DAEUN[ng]||'')+'으로 이어집니다.'):'')+'</p>';
+  var e5='근거 · 지금 '+cur.from+'~'+cur.to+'세 '+gzP(cur.idx%10,cur.idx%12)+' '+cg+(nxt?' · 다음 '+nxt.from+'~'+nxt.to+'세 '+gzP(nxt.idx%10,nxt.idx%12)+' '+ng:'');
+  var rows=[
+    ['01','타고난 온도',t1,e1],
+    ['02','가장 두터운 힘',t2,e2],
+    ['03','비어 있는 기운',t3,e3],
+    ['04','되풀이되는 자리',t4,e4],
+    ['05','지금의 10년',t5,e5]
+  ];
+  var h='<div class="l5">';
+  rows.forEach(function(r){
+    h+='<div class="l5-i"><div class="l5-n">'+r[0]+'</div><div class="l5-c"><div class="l5-k">'+r[1]+'</div>'+r[2]+'<div class="l5-e">'+r[3]+'</div></div></div>';
+  });
+  return h+'</div>';
+}
+function fiveLinePage(){
+  var who=readerName();
+  var body=secLabel('00','READING · 먼저 읽는 다섯 줄')+
+    '<h1>당신을 읽는 <span class="accent">5줄</span></h1>'+
+    '<p class="lead">'+who+'의 여덟 글자에서 가장 먼저 튀어나오는 것만 다섯 문장으로 꺼냈습니다. 하나라도 “어, 이거 나네” 싶은 줄이 있으면 이 책은 제 몫을 다한 셈입니다.</p>'+
+    fiveLineBody()+
+    '<p class="small l5-note">다섯 줄은 차례로 타고난 결 · 가장 센 힘 · 채울 기운 · 되풀이되는 자리 · 지금의 10년입니다. 2장과 8~11장, 15장에서 같은 근거를 더 자세히 풉니다.</p>';
+  push(page('BEFORE READING · 5 LINES',body,{spread:true}));
+}
+
+/* ---------- 3쪽 · 지금 당신이 반복하는 패턴 (관계 / 돈·일 / 감정) ---------- */
+function patRelation(R,c,d){
+  var tg=c.topGodInGrp;
+  var PAT={
+   '비견':'편한 사이라고 속을 다 털어놓기보다, 내 자리를 존중받아야 마음이 열려요 — 무시당했다고 느끼면 말없이 멀어져요.',
+   '겁재':'사람이 많아질수록 힘이 나요 — 다만 함께한 일에서 몫이 흐려지면 그때부터 마음이 식어요.',
+   '식신':'한없이 챙겨 주고 편하게 해 주다가도, 그게 당연해지면 말없이 거리를 둬요.',
+   '상관':'처음엔 상대 기분을 다 맞춰 주다가도, 선이 넘어가면 그 자리에서 말로 끝내는 편이에요.',
+   '편재':'사람을 만나는 속도가 빠르고, 조건이 맞지 않으면 미련 없이 정리해요.',
+   '정재':'관계도 천천히 확인하고 오래 가는 쪽 — 조건을 먼저 재 보느라 마음을 늦게 보여줘요.',
+   '편관':'부딪히는 상대에게 오히려 끌리고, 편안한 사람에게는 예의만 유지하는 편이에요.',
+   '정관':'예의와 선을 분명히 해서, 선을 넘은 사람과는 조용히 멀어져요.',
+   '편인':'한 번 여운이 남으면 오래 생각하게 돼요 — 사람을 볼 때 겉보다 속을 오래 살펴요.',
+   '정인':'먼저 다가가기보다 상대가 다가오기를 기다리다, 마음을 다 안다고 여기고 말을 아껴요.'
+  };
+  var pat=PAT[tg]||PAT['비견'];
+  var s2='';
+  var salOf=function(k){ return d.sals.filter(function(s){ return s.key===k; })[0]||null; };
+  var hw=salOf('hwagae'), dh=salOf('dohwa');
+  if(hw) s2='화개가 '+(POS_POS[hw.pos]||hw.pos)+'에 붙어 있어서, 사람들 틈에서도 한 발 물러나 혼자 숨을 돌릴 시간이 꼭 필요해요.';
+  else if(c.grp['비겁']===0) s2='겉에 “내 편” 기운이 0개예요 — 곁에 사람이 있어도 속을 다 나눠주기까지 오래 걸려요.';
+  else if(c.grp['인성']>=3) s2='혼자 정리할 시간이 없으면 예민해져서, 곁에 사람이 있어도 속은 따로 문을 닫아요.';
+  else if(c.grp['식상']>=3) s2='표현의 기운이 두터워서, 기분이 오르면 말이 먼저 나가고 곧 후회해요.';
+  else if(c.grp['재성']>=3) s2='현실의 기운이 두터워서, 사람을 볼 때 조건과 셈이 먼저 나와요.';
+  else if(c.grp['관성']>=3) s2='자리와 규칙의 기운이 두터워서, 관계에서도 예의와 선을 분명히 하는 편이에요.';
+  else if(dh) s2='도화가 '+(POS_POS[dh.pos]||dh.pos)+'에 붙어 있어 사람이 먼저 다가오는데, 그 호감을 인연으로 바꾸는 데는 서툴러요.';
+  else if(c.grp['비겁']>=2) s2='“내 편” 기운이 '+c.grp['비겁']+'개라, 맞춰 주기만 하는 관계에서는 숨이 막혀요.';
+  else s2='표현보다 시간으로 마음을 확인하는 편이라, 연락이 뜸한 사람을 먼저 멀어졌다고 느껴요.';
+  var cnt={}; d.branchRels.forEach(function(r){ cnt[r.type]=(cnt[r.type]||0)+1; });
+  var relW=Object.keys(cnt).map(function(k){ return (L5_RELW[k]||k)+' '+cnt[k]; }).join('·');
+  var basis=['일주 '+gzP(R.dStem,R.dBranch), '가장 두터운 쪽 '+c.topGrp+' '+c.grp[c.topGrp]+'개('+tg+' '+c.gc[tg]+'개)'];
+  if(c.grp['비겁']===0) basis.push('내 편 기운 0개');
+  if(relW) basis.push(relW);
+  if(d.gmHits.length) basis.push('비어 있는 자리 '+l5GmWords(d));
+  if(d.sals.length) basis.push('표시 '+l5SalNames(d));
+  return {pat:pat+' '+s2, basis:basis.join(' · ')};
+}
+function patMoney(R,c,d){
+  var pat='', why='';
+  var je=c.gc['정재']||0, py=c.gc['편재']||0, jae=(c.grp['재성']||0);
+  var hj=(c.hid&&c.hid.grp)?(c.hid.grp['재성']||0):0;
+  if(jae===0){
+    pat='돈이 없는 게 아니라, 돈의 자리가 겉에 없어요 — 월급·성과로 따라오는 돈보다 내가 만든 것과 자리에서 따라오는 돈이에요.';
+    why='재성 0'+(hj>0?'(숨은 '+hj+')':'');
+  } else if(jae>=3){
+    pat='버는 문도 여러 개지만 새는 문도 여러 개예요 — 특히 사람을 위한 계산에서 손해를 감수하는 순간에 돈이 빠져나가요.';
+    why='재성 '+jae+'개(정재 '+je+'·편재 '+py+')';
+  } else if(py>=2){
+    pat='큰 판을 보고 움직이는 눈이 있어요 — 다만 들어오는 규모만 보고 나가는 속도를 놓치는 순간에 돈이 샙니다.';
+    why='편재 '+py+'개';
+  } else if(je>=2){
+    pat='꾸준히 쌓는 쪽이 몸에 맞아요 — 다만 안전한 곳에 오래 머물다 큰 기회를 놓칠 때가 있어요.';
+    why='정재 '+je+'개';
+  } else {
+    pat='돈의 문은 하나예요 — 재성이 1개라 들어오는 길은 좁지만, 관리 하나만 붙잡으면 새지 않아요.';
+    why='재성 1개('+(je?'정재':'편재')+')';
+  }
+  var s2='';
+  if(c.grp['식상']>=2 && jae===0) s2='그리고 표현의 기운이 '+c.grp['식상']+'개라, 만들어 꺼낼 때 값이 붙어요.';
+  else if(c.grp['식상']>=2) s2='재능을 밖으로 꺼낼 때 가격이 붙어요 — 묻어 두면 아무도 값을 매기지 못해요.';
+  else if(c.grp['인성']>=3) s2='배우고 정리한 것을 값으로 바꾸는 데가 늦어요 — 머릿속에 쌓아 둔 것을 한 번은 꺼내 보여주세요.';
+  else if(c.grp['관성']===0&&(c.hid&&c.hid.grp&&c.hid.grp['관성']>0)) s2='겉에는 자리 기운이 없지만 속에 '+c.hid.grp['관성']+'개 숨어 있어서, 자격·계약·직함이 뒤에서 받쳐 줄 때 돈이 커져요.';
+  else if(c.grp['비겁']>=2) s2='내 이름을 걸고 하는 일이 맞아요 — 함께하면 판은 커지지만 몫은 글로 남겨야 해요.';
+  else s2='기록으로 남기는 습관 하나가 수입의 속도를 바꿔요.';
+  var s2b=(jae===0&&hj>0)?('그런데 속에 숨은 돈의 기운이 '+hj+'개 — 한 우물의 결과가 자산으로 붙는 쪽이에요.'):'';
+  var cur=R.daeun[R.curDaeun], cg=S.tenGod(R.dStem,cur.idx%10);
+  var s3='';
+  if(S.GOD_GROUP[cg]==='재성') s3=' 지금은 '+cur.from+'~'+cur.to+'세 — 돈의 흐름이 도는 10년이라, 벌이보다 새는 곳을 먼저 막아야 해요.';
+  var cm=null; try{ cm=S.careerMap(R); }catch(e){}
+  var basis=['재성 '+jae+'개(정재 '+je+'·편재 '+py+')'+(hj?' · 숨은 재성 '+hj:'')];
+  basis.push('식상 '+c.grp['식상']+' · 인성 '+c.grp['인성']+' · 관성 '+c.grp['관성']);
+  if(cm&&cm.domain) basis.push('결이 맞는 영역 '+cm.domain);
+  return {pat:pat+' '+s2+' '+s2b+s3, basis:basis.join(' · ')};
+}
+function patEmotion(R,c,d){
+  var pat='', why='';
+  if(R.strength==='약'){ pat='에너지가 떨어지면 말보다 생각이 먼저 꼬여요 — 결정을 미루다 혼자 밤에 결론을 내려 버리는 패턴이 반복돼요.'; why='기운 약한 편'; }
+  else if(R.strength==='강'){ pat='기운이 넘쳐서 답답할 때 말이 세지거나 몸이 먼저 굳어요 — 밖으로 풀 곳을 하나 정해 두지 않으면 잠부터 얕아져요.'; why='기운 강한 편'; }
+  else { pat='저울질이 길어 결정을 미뤄 놓고, 그 일로 스스로에게 화가 나요.'; why='기운 고른 편'; }
+  var s2=[
+    '생각과 계획이 먼저 달려가서, 몸이 못 따라오면 조급해져요.',
+    '감정이 얼굴에 먼저 올라와서, 열이 오르면 말이 앞서고 곧 후회해요.',
+    '챙길 것이 늘고 남의 일까지 떠안아서, 정작 내 몫이 뒤로 밀려요.',
+    '기준이 서지 않으면 불안해서, 남을 재단하는 말이 먼저 나가요.',
+    '받아들이느라 속이 무거워지고, 결론을 못 내린 채 밤을 새워요.'
+  ][R.dayEl];
+  var leasts=[]; for(var i=0;i<5;i++) if(R.count[i]===R.count[c.leastI]) leasts.push(i);
+  var leTxt=leasts.map(function(i){ return elK(i); }).join('·');
+  var basis=['기운은 '+strengthPick(R)+' · 일간 '+stemS(R.dStem), '가장 얇은 기운 '+leTxt+' '+R.pct[c.leastI].toFixed(1)+'%'];
+  if(S.GOD_GROUP[c.topGodInGrp]==='인성') basis.push('숨 고르는 방식 — 혼자 정리');
+  return {pat:pat+' '+s2, basis:basis.join(' · ')};
+}
+function patternPage(){
+  var R=B.R,c=B.c,d=DD();
+  var cards=[
+    ['관계','RELATIONSHIP',patRelation(R,c,d)],
+    ['돈·일','WORK & MONEY',patMoney(R,c,d)],
+    ['감정','EMOTION',patEmotion(R,c,d)]
+  ];
+  var h='<div class="pat">';
+  cards.forEach(function(k,i){
+    h+='<div class="pat-c"><div class="pat-h"><span class="pat-no">0'+(i+1)+'</span><span class="pat-k">'+k[0]+'</span><span class="pat-en">'+k[1]+'</span></div>'+
+      '<p class="pat-t">'+k[2].pat+'</p>'+
+      '<div class="pat-e"><b>사주 근거</b> '+k[2].basis+'</div></div>';
+  });
+  h+='</div>';
+  var body=secLabel('00','READING · 반복하는 세 장면')+
+    '<h1>지금 당신이 <span class="accent">반복하는 패턴</span></h1>'+
+    '<p class="lead">같은 장면이 다른 사람에게, 다른 해에 또 나온다면 그건 성격이 아니라 사주의 구조입니다. 관계 · 돈·일 · 감정 — 세 자리만 먼저 짚습니다.</p>'+
+    h+
+    '<p class="small pat-note">반복되는 장면을 알아차리는 것만으로 절반은 달라집니다. 세부 처방은 9장(관계) · 10~11장(돈과 일) · 14장(건강)에 더 적어 두었습니다.</p>';
+  push(page('BEFORE READING · PATTERNS',body,{spread:true}));
+}
+
+/* ---------- 장 도입 쪽 — 수묵담채 삽화 + 이름을 부르는 말풍선 한마디 ---------- */
+var CH_OPENERS={
+ summary:   {img:'ch-intro',     label:'01 / SUMMARY',    say:'{who}, 첫 장은 이 사주의 큰 그림부터 보여드릴게요.'},
+ personality:{img:'ch-nature',   label:'08 / PERSONALITY',say:'{who}, 이제 당신이 어떤 사람인지 한 겹씩 열어 볼게요.'},
+ relations: {img:'ch-relations', label:'09 / RELATIONS',  say:'{who}, 사람 사이에서 되풀이되는 장면부터 짚어 볼게요.'},
+ wealth:    {img:'ch-wealth',    label:'10 / WEALTH',     say:'{who}, 돈이 들어오는 문과 새는 곳을 같이 봅니다.'},
+ career:    {img:'ch-career',    label:'11 / CAREER',     say:'{who}, 어떤 자리에서 오래 버틸 수 있는지 찾아볼게요.'},
+ love:      {img:'ch-relations', label:'12 / LOVE',       say:'{who}, 좋아할 때의 당신과 오래 가는 방식을 봅니다.'},
+ family:    {img:'ch-relations', label:'13 / FAMILY',     say:'{who}, 가족 안에서 맡게 되는 자리를 조용히 살펴볼게요.'},
+ daeun:     {img:'ch-daeun',     label:'15 / DAEWOON',    say:'{who}, 이제 10년씩 끊어 볼게요.'},
+ sewoon:    {img:'ch-daeun',     label:'16 / SEWOON',     say:'{who}, 앞으로 다섯 해를 한 해씩 펼쳐 볼게요.'},
+ calendar:  {img:'ch-newyear',   label:'17 / CALENDAR',   say:'{who}, 2027년 열두 달을 달력처럼 펼쳐드릴게요.'},
+ finale:    {img:'ch-spring',    label:'19 / FINALE',     say:'{who}, 이 사주의 봄날이 언제 오는지 마지막으로 정리해 볼게요.'},
+ review:    {img:'ch-spring',    label:'20 / REVIEW',     say:'{who}, 이제 읽은 것을 확인하고 책을 덮을 준비를 해요.'}
+};
+function chapterOpenPage(ch,o){
+  var who=readerName();
+  var say=o.say.replace(/\{who\}/g,who);
+  var body='<figure class="co-art"><img src="./assets/chapter/'+o.img+'.jpg?v=101" alt=""></figure>'+
+    '<div class="co-bubble"><span class="co-who">사주봄</span><p>'+say+'</p></div>'+
+    '<div class="co-tt"><span class="co-no">'+ch.no+'</span><h1>'+ch.title+'</h1><p class="co-sub">'+ch.sub+'</p></div>';
+  return '<section class="pg ch-open"><div class="pg-hd"><span class="l">사주봄 · LIFE SAJU REPORT</span><span class="r">'+o.label+'</span></div>'+
+    '<div class="pg-bd ch-open-bd">'+body+'</div>'+
+    '<div class="pg-ft"><span>사주봄 · 인생사주 리포트</span><span class="pn">__PN__</span></div></section>';
+}
+function insertChapterOpeners(){
+  var targets=B.chapters.filter(function(ch){ return !!CH_OPENERS[ch.key]; });
+  targets.sort(function(a,b){ return b.page-a.page; });
+  targets.forEach(function(ch){
+    var o=CH_OPENERS[ch.key], oldPage=ch.page;
+    B.pages.splice(oldPage-1,0,chapterOpenPage(ch,o));
+    B.chapters.forEach(function(c2){ if(c2.page>=oldPage) c2.page++; });
+    ch.page=oldPage;   /* 도입 쪽이 그 장의 첫 쪽 */
+  });
+}
+
 /* ---------------- build ---------------- */
 B.build=function(R,input,name){
   B.pages=[];B.chapters=[];B.R=R;B.c=S.chartCtx(R);B.input=input;B.name=name||'고객';
+  /* v101 · 1쪽 표지 → 2쪽 당신을 읽는 5줄 → 3쪽 반복하는 패턴 → 4~5쪽 목차 → 6쪽 서문 */
   B.pages.push(coverPage());
-  introPage();
+  fiveLinePage();
+  patternPage();
   var tocStart=B.pages.length;
   B.pages.push('__TOC1__');B.pages.push('__TOC2__');
+  introPage();
   summaryPage();chartPage();relationPage();elPage();godPage();salsPage();strengthPage();
   pillarPages();pillarRepeatPage();personalityPages();relationPages();moneyPages();docuPages();careerPages();lovePages();familyPages();healthPages();
   if(window.BOOKM&&window.BOOKM.sections) window.BOOKM.sections();
+  insertChapterOpeners();
   var html=B.pages.join('');
   var total=B.pages.length;
   html=html.replace('__TOT__',String(total));
