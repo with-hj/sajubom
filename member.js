@@ -1,12 +1,15 @@
 /* =========================================================================
-   사주봄 — v92 · 카카오 로그인 · 1:1 문의 · 리포트 발송 대기 계산
+   사주봄 — v110 · 카카오 로그인(리다이렉트) · 1:1 문의 · 리포트 발송 대기 계산
    -------------------------------------------------------------------------
    config.js 의 kakao.jsKey 와 supabase.url/anonKey 가 채워지면 카카오 로그인이
    켜진다. 비어 있으면 로그인 없이 예전처럼 이 기기 저장 모드로 동작한다.
 
-   - 로그인: 카카오 JS SDK(카카오계정) → Edge Function `kakao-login` 이 토큰을
-     검증하고 회원(profiles)을 만들고 돌려준다. 돌려받은 회원 정보는 이 기기에
-     남겨 두고, 결제 화면이 미로그인 상태면 #loginModal 게이트를 먼저 띄운다.
+   - 로그인: 카카오 JS SDK v2 `Kakao.Auth.authorize({ redirectUri, state })` 로
+     카카오 동의 화면으로 이동 → 돌아온 ?code= 를 Edge Function `kakao-login` 이
+     (REST API 키로) access_token 으로 바꾸고 회원(sajubom_members)을 만들고 돌려준다.
+     돌려받은 회원 정보는 이 기기에 남겨 두고, 결제 화면이 미로그인 상태면
+     #loginModal 게이트를 먼저 띄운다. 로그인 전에 결제하던 화면(테마 결과·리포트
+     신청)은 의도를 sessionStorage 에 남겨 두었다가 돌아왔을 때 이어서 연다.
    - 문의: Edge Function `submit-inquiry` 로 이메일·내용을 보낸다. 서버가 없으면
      폼 아래 안내로 복사할 수 있게 대신해 준다.
    - 발송 대기: 인생사주 리포트는 결제 후 30분(설정값) 뒤 열린다.
@@ -22,6 +25,8 @@ var KAKAO_KEY = String((C.kakao && C.kakao.jsKey) || '');
 var WAIT_MIN = Number(C.reportWaitMinutes || 30);
 var WAIT_MS = WAIT_MIN * 60000;
 var MKEY = 'sajubom_member_v1';
+var KSTATE_KEY = 'sajubom_kakao_state_v1';
+var KINTENT_KEY = 'sajubom_login_intent_v1';
 
 function $(s,r){ try{ return (r||document).querySelector(s); }catch(e){ return null; } }
 function $$(s,r){ try{ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }catch(e){ return []; } }
@@ -108,37 +113,108 @@ function loadKakao(){
   });
   return kakaoLoading;
 }
+function redirectURI(){
+  var u=String(C.siteUrl||'').trim() || 'https://with-hj.github.io/sajubom/';
+  if(u.charAt(u.length-1)!=='/') u+='/';
+  return u;
+}
+function saveIntent(kind, extra){
+  try{
+    var o={kind:kind||'general', at:Date.now()};
+    if(extra&&typeof extra==='object'){ for(var k in extra){ if(extra.hasOwnProperty(k)) o[k]=extra[k]; } }
+    sessionStorage.setItem(KINTENT_KEY, JSON.stringify(o));
+  }catch(e){}
+}
+function takeIntent(){
+  try{ var raw=sessionStorage.getItem(KINTENT_KEY); sessionStorage.removeItem(KINTENT_KEY); return raw?JSON.parse(raw):null; }catch(e){ return null; }
+}
+/* v110 · 카카오 JS SDK v2 는 리다이렉트 방식만 남아 있다 (Kakao.Auth.login 은 v1 API 로 제거됨) */
 function kakaoLogin(){
   if(!kakaoConfigured()) return Promise.reject(new Error('not_configured'));
   return loadKakao().then(function(K){
-    return new Promise(function(res,rej){
-      try{
-        K.Auth.login({
-          scope:'profile_nickname,account_email',
-          success:function(a){ res(a); },
-          fail:function(e){ rej(e||new Error('kakao_login_cancelled')); }
-        });
-      }catch(e){ rej(e); }
-    });
-  }).then(function(a){
-    var token=(a&&(a.access_token||a.accessToken))||'';
-    if(!token) throw new Error('카카오 토큰을 받지 못했습니다.');
-    return fetch(SB_URL+'/functions/v1/kakao-login',{method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+SB_KEY,'apikey':SB_KEY},
-      body:JSON.stringify({accessToken:token})});
-  }).then(function(r){
+    if(!K||!K.Auth||typeof K.Auth.authorize!=='function') throw new Error('카카오 SDK를 사용할 수 없습니다.');
+    var st='sj'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+    try{ sessionStorage.setItem(KSTATE_KEY, st); }catch(e){}
+    saveIntent(gateIntent, gateExtra);
+    K.Auth.authorize({ redirectUri:redirectURI(), state:st });
+    /* 카카오 동의 화면으로 이동한다 — 이 페이지는 곧 내려가고, 돌아오면 handleKakaoReturn 이 마무리한다 */
+    return new Promise(function(){});
+  });
+}
+function parseQuery(q){
+  var out={};
+  String(q||'').replace(/^\?/,'').split('&').forEach(function(kv){
+    if(!kv) return;
+    var i=kv.indexOf('='); if(i<0) return;
+    try{ out[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' ')); }catch(e){}
+  });
+  return out;
+}
+function cleanAuthURL(search){
+  var keep=[];
+  String(search||'').replace(/^\?/,'').split('&').forEach(function(kv){
+    if(!kv) return;
+    var k=kv.split('=')[0];
+    if(k==='code'||k==='state'||k==='error'||k==='error_description'||k==='error_code') return;
+    keep.push(kv);
+  });
+  var h=''; try{ h=location.hash||''; }catch(e){}
+  return location.pathname+(keep.length?'?'+keep.join('&'):'')+h;
+}
+function restoreIntent(intent, mem){
+  var run=function(){
+    try{ if(window.SJ_REFRESH_MP) window.SJ_REFRESH_MP(); }catch(e){}
+    try{ if(typeof window.SJ_AFTER_LOGIN==='function') window.SJ_AFTER_LOGIN(intent, mem); }catch(e){}
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(run,40); });
+  else setTimeout(run,40);
+}
+function loginReturnFail(msg, intent){
+  toast(msg);
+  restoreIntent(intent, null);   /* 로그인에 실패해도 보던 화면으로 되돌려 결제를 다시 시도할 수 있게 한다 */
+}
+/* 카카오에서 ?code=·?error= 를 달고 돌아왔을 때 — 주소를 바로 정리하고 로그인을 마무리한다 */
+function handleKakaoReturn(){
+  var q=''; try{ q=location.search||''; }catch(e){ return false; }
+  if(!/[?&](code|error)=/.test(q)) return false;
+  var p=parseQuery(q), code=p.code||'', err=p.error||'';
+  if(!code&&!err) return false;
+  var saved=''; try{ saved=sessionStorage.getItem(KSTATE_KEY)||''; sessionStorage.removeItem(KSTATE_KEY); }catch(e){}
+  var intent=takeIntent();
+  if(!saved && !intent) return false;   /* 우리가 시작한 로그인이 아니면 건드리지 않는다 */
+  try{ history.replaceState(null,'',cleanAuthURL(q)); }catch(e){}
+  if(err){
+    var em=/access_denied|denied|cancel/i.test(err)?'카카오 로그인이 취소되었습니다.':'카카오 로그인에 실패했습니다. ('+err+')';
+    loginReturnFail(em, intent); return true;
+  }
+  if(saved && p.state && saved!==p.state){
+    loginReturnFail('로그인 요청 확인에 실패했습니다. 다시 시도해 주세요.', intent); return true;
+  }
+  toast('카카오 로그인 확인 중…');
+  fetch(SB_URL+'/functions/v1/kakao-login',{method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+SB_KEY,'apikey':SB_KEY},
+    body:JSON.stringify({code:code, redirect_uri:redirectURI()})})
+  .then(function(r){
     return r.text().then(function(t){
       var d={}; try{ d=t?JSON.parse(t):{}; }catch(e){ d={raw:t}; }
-      if(!r.ok){ throw new Error(d.error||d.message||('로그인 서버 오류 '+r.status)); }
+      if(!r.ok) throw new Error(d.error||d.message||('로그인 서버 오류 '+r.status));
       if(!d||!d.member||!d.member.id) throw new Error('회원 정보를 받지 못했습니다.');
-      setMember(d.member);
       return d.member;
     });
+  })
+  .then(function(mem){
+    setMember(mem);
+    toast((mem.nickname||'회원')+' 님, 로그인되었습니다.');
+    restoreIntent(intent, mem);
+  })
+  .catch(function(e){
+    loginReturnFail('로그인하지 못했습니다: '+((e&&e.message)||'잠시 후 다시 시도해 주세요.'), intent);
   });
+  return true;
 }
 
 /* ---------------- 로그인 게이트 모달 ---------------- */
-var gateCb=null;
+var gateCb=null, gateIntent='general', gateExtra=null;
 function syncGateUI(){
   var m=$('#loginModal'); if(!m) return;
   var note=$('#lgGateNote'), kbtn=$('#lgGateKakao'), sub=$('#lgGateSub');
@@ -152,8 +228,10 @@ function syncGateUI(){
     if(note) note.hidden=true;
   }
 }
-function openLoginModal(onDone){
+function openLoginModal(onDone, intent, extra){
   gateCb=(typeof onDone==='function')?onDone:null;
+  gateIntent=intent||'general';
+  gateExtra=extra||null;
   var m=$('#loginModal'); if(!m) { if(gateCb){ var cb=gateCb; gateCb=null; cb(); } return; }
   syncGateUI();
   m.classList.add('on'); m.setAttribute('aria-hidden','false');
@@ -164,12 +242,12 @@ function closeLoginModal(){
   var m=$('#loginModal'); if(!m) return;
   m.classList.remove('on'); m.setAttribute('aria-hidden','true');
   if(!$('.mpmodal.on') && !$('#adminSheet.on') && !$('#drawer.on')) document.body.classList.remove('lock');
-  gateCb=null;
+  gateCb=null; gateIntent='general'; gateExtra=null;
 }
 /* 로그인 전이면 게이트를 먼저 띄우고, 로그인(또는 설정 없음)이면 그대로 진행 */
-function requireLogin(cb){
+function requireLogin(cb, intent, extra){
   if(isLoggedIn() || !kakaoConfigured()){ try{ cb&&cb(); }catch(e){} return true; }
-  openLoginModal(function(){ try{ cb&&cb(); }catch(e){} });
+  openLoginModal(function(){ try{ cb&&cb(); }catch(e){} }, intent, extra);
   return false;
 }
 
@@ -253,12 +331,13 @@ function cleanOrders(list){
 
 /* ---------------- 바인딩 ---------------- */
 function init(){
+  try{ handleKakaoReturn(); }catch(e){ if(window.console) console.error('kakaoReturn',e); }
   document.addEventListener('click',function(e){
     var t=e.target; if(!t||!t.closest) return;
     var lo=t.closest('[data-mp-logout]');
     if(lo){ logout(); try{ if(window.SJ_REFRESH_MP) window.SJ_REFRESH_MP(); }catch(err){} return; }
     var li=t.closest('[data-mp-login]');
-    if(li){ openLoginModal(function(){ try{ if(window.SJ_REFRESH_MP) window.SJ_REFRESH_MP(); }catch(err){} }); return; }
+    if(li){ openLoginModal(function(){ try{ if(window.SJ_REFRESH_MP) window.SJ_REFRESH_MP(); }catch(err){} }, 'mypage'); return; }
   });
   var m=$('#loginModal');
   if(m){

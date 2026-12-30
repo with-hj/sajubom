@@ -29,7 +29,7 @@
 window.SAJUBOM_CONFIG = {
 
   /* ---- 사이트 ---- */
-  version: '109',
+  version: '110',
   brandName: '사주봄',
   siteUrl: 'https://with-hj.github.io/sajubom/',
 
@@ -81,7 +81,7 @@ window.SAJUBOM_CONFIG = {
      Edge Function(kakao-login)을 배포하면 결제 전 ‘1초 카카오 로그인’ 게이트가 켜진다.
      비워 두면 로그인 없이 예전처럼 기기 저장 모드로 동작한다. */
   kakao: {
-    jsKey: ''   /* v109 임시 비활성 — JS SDK v2에는 Kakao.Auth.login이 없어(SDK v1 API) 로그인 불가·결제 게이트 막힘. authorize 리다이렉트 플로우+REST 키 토큰 교환 준비 후 재활성. 기존 키: 앱 1693697 JavaScript 키 */
+    jsKey: '2545dd03eb7d28fc986c886135435922'   /* 카카오 앱 1693697 JavaScript 키 — v110: JS SDK v2 리다이렉트 로그인(authorize) + Edge Function kakao-login 이 REST 키로 코드→토큰 교환 */
   },
 
   /* ---- 인생사주 리포트 발송 대기(분) — 결제 후 이 시간이 지나면 웹 열람 열림 ---- */

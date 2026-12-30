@@ -1589,7 +1589,7 @@ function onThemePay(el){
   if(c.err){ payErr(el,c.err); if(c.focus){ try{ c.focus(); }catch(e){} } return; }
   saveContact(c.email,c.phone);
   if(!ADMIN_OK&&window.SJ_MEMBER&&window.SJ_MEMBER.configured()&&!window.SJ_MEMBER.isLoggedIn()){
-    window.SJ_MEMBER.openLoginModal(function(){ onThemePay(el); });
+    window.SJ_MEMBER.openLoginModal(function(){ onThemePay(el); }, 'theme');
     return;
   }
   var inp=state.input||{};
@@ -1698,6 +1698,42 @@ function handlePayReturn(){
     }
   }
 }
+/* v110 · 카카오(리다이렉트) 로그인에서 돌아왔을 때, 로그인 전에 결제하던 화면을 이어서 연다.
+   member.js 가 로그인을 마치면(또는 실패하면) intent 와 회원(또는 null)을 넘겨 부른다.
+   - theme : 마지막 입력(wlh_last_input)으로 결과를 다시 그리고, 로그인 성공이면 결제 창을 연다
+   - life  : 로그인 전에 만들어 둔 주문(pendingOrder)으로 결제 확인 단계(#pdfPay)를 다시 연다 */
+window.SJ_AFTER_LOGIN=function(intent, member){
+  if(!intent||!intent.kind||intent.kind==='general') return false;
+  if(Date.now()-(intent.at||0) > 30*60*1000) return false;   /* 30분이 지난 요청은 무시 */
+  if(intent.kind==='mypage'){
+    /* 마이페이지에서 카카오 로그인을 하러 갔다 돌아온 경우 — 로그인 성공이면 마이페이지를 다시 연다 */
+    try{ if(member){ openMyPage(); return true; } }catch(e){}
+    return false;
+  }
+  if(intent.kind==='theme'){
+    var raw=null; try{ raw=sessionStorage.getItem('wlh_last_input'); }catch(e){}
+    if(!raw) return false;
+    try{
+      var o=JSON.parse(raw), inp=o.inp; if(!inp) return false;
+      inp.ctx=inp.ctx||{};
+      var R=S.computeSaju(inp); inp.ctx.R=R;
+      state.R=R; state.input=inp; state.theme=o.theme||inp.theme; state.tab=o.tab||inp.tab;
+      renderResult(R,inp);
+      if(member) setTimeout(function(){ try{ openPayGate(); }catch(e){} }, 400);
+      return true;
+    }catch(e){ if(window.console) console.error('loginReturn theme',e); return false; }
+  }
+  if(intent.kind==='life'){
+    var ord=intent.order||null; if(!ord) return false;
+    try{
+      pendingOrder=ord; showPayStep(ord);
+      setTimeout(function(){ try{ var el=$('#pdfPay'); if(el){ var y=el.getBoundingClientRect().top+window.pageYOffset-120; window.scrollTo({top:y<0?0:y,behavior:'smooth'}); } }catch(e){} }, 250);
+      return true;
+    }
+    catch(e){ if(window.console) console.error('loginReturn life',e); return false; }
+  }
+  return false;
+};
 /* 테마별 페이월 문구 — 흐려진 문장 뒤에 무엇이 있는지 구체적으로 말해 준다 */
 var PW_HOOK={
   /* 탭별 — 같은 테마라도 묻는 것이 다르다 */
@@ -2121,7 +2157,7 @@ function onLifePay(host){
   if(c.err){ payErr(host,c.err); if(c.focus){ try{ c.focus(); }catch(e){} } return; }
   o.email=c.email; o.phone=c.phone; saveContact(c.email,c.phone);
   if(window.SJ_MEMBER&&window.SJ_MEMBER.configured()&&!window.SJ_MEMBER.isLoggedIn()){
-    window.SJ_MEMBER.openLoginModal(function(){ onLifePay(host); });
+    window.SJ_MEMBER.openLoginModal(function(){ onLifePay(host); }, 'life', {order:o});
     return;
   }
   startPay({

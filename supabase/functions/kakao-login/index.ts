@@ -1,17 +1,24 @@
 /* =========================================================================
-   사주봄 — 카카오 로그인 (Supabase Edge Function)  ·  v92
+   사주봄 — 카카오 로그인 (Supabase Edge Function)  ·  v110
    -------------------------------------------------------------------------
    들어오는 요청(POST, JSON)
-     { accessToken: "카카오 JS SDK 로 받은 access_token" }
+     (A) 인가 코드 방식 — 카카오 JS SDK v2 리다이렉트 로그인
+         { code: "카카오가 돌려준 인가 코드", redirect_uri: "https://with-hj.github.io/sajubom/" }
+     (B) 액세스 토큰 방식 — 예전(JS SDK v1) 호환
+         { accessToken: "카카오 access_token" }
 
    하는 일
-     1) 카카오 API(https://kapi.kakao.com/v2/user/me)로 그 토큰이 진짜인지 확인
+     (A) code 를 https://kauth.kakao.com/oauth/token 에서 access_token 으로 바꾼다
+         (KAKAO_REST_API_KEY · KAKAO_CLIENT_SECRET 사용, redirect_uri 는 허용 목록만)
+     (B) 받은 access_token 으로 https://kapi.kakao.com/v2/user/me 를 불러 프로필을 확인한다
      2) sajubom_members 에 카카오 회원을 만들거나(있으면 갱신) 돌려준다
-     3) { ok: true, member: { id, nickname, email, provider, created_at } }
+     3) { ok: true, member: { id, kakao_id, nickname, email, provider, created_at } }
 
    필요한 시크릿
-     (기본 SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY 만 있으면 된다)
-     KAKAO_REST_API_KEY  (선택) 카카오앱 키 — 있으면 토큰 검증 응답을 한 번 더 확인한다
+     SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY (기본 제공)
+     KAKAO_REST_API_KEY    카카오 앱 1693697 Default REST API 키
+     KAKAO_CLIENT_SECRET   (있으면) REST API 키에 켜 둔 클라이언트 시크릿
+     SITE_URL              (있으면) 허용할 redirect_uri 기본값
 
    ※ client(anon) 키로는 이 함수만 부를 수 있고, 테이블은 service_role 만 만진다.
    ========================================================================= */
@@ -25,12 +32,62 @@ const CORS: Record<string, string> = {
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
 const KAKAO_REST_KEY = Deno.env.get('KAKAO_REST_API_KEY') || '';
+const KAKAO_CLIENT_SECRET = Deno.env.get('KAKAO_CLIENT_SECRET') || '';
+
+/* 사주봄이 쓰는 redirect_uri 만 허용한다 (카카오 콘솔에 등록한 값과 같아야 한다) */
+function allowedRedirects(): string[] {
+  const list = [
+    'https://with-hj.github.io/sajubom/',
+    'https://with-hj.github.io/sajubom/index.html',
+  ];
+  const site = (Deno.env.get('SITE_URL') || '').trim();
+  if (site) {
+    const u = site.replace(/\/+$/, '') + '/';
+    if (!list.includes(u)) list.push(u);
+  }
+  return list;
+}
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' },
   });
+}
+
+/* 인가 코드 → 액세스 토큰 */
+async function exchangeCode(code: string, redirectUri: string): Promise<{ token?: string; error?: string; status?: number }> {
+  if (!KAKAO_REST_KEY) return { error: '서버에 카카오 REST API 키가 설정되지 않았습니다.', status: 500 };
+  const form = new URLSearchParams();
+  form.set('grant_type', 'authorization_code');
+  form.set('client_id', KAKAO_REST_KEY);
+  form.set('redirect_uri', redirectUri);
+  form.set('code', code);
+  if (KAKAO_CLIENT_SECRET) form.set('client_secret', KAKAO_CLIENT_SECRET);
+
+  let r: Response;
+  try {
+    r = await fetch('https://kauth.kakao.com/oauth/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8' },
+      body: form.toString(),
+    });
+  } catch (e) {
+    return { error: `카카오 토큰 서버에 연결하지 못했습니다: ${String((e as Error)?.message || e)}`, status: 502 };
+  }
+  const text = await r.text();
+  let d: Record<string, any> = {};
+  try { d = JSON.parse(text); } catch { /* noop */ }
+  if (!r.ok || !d.access_token) {
+    const codeName = String(d.error_code || d.error || '');
+    let hint = '카카오 로그인 코드가 만료되었거나 이미 사용되었습니다. 다시 시도해 주세요.';
+    if (/KOE303/.test(codeName)) hint = '카카오 리다이렉트 URI 가 등록값과 맞지 않습니다.';
+    else if (/KOE010|KOE101|KOE102/.test(codeName)) hint = '카카오 앱 키·클라이언트 시크릿 설정을 확인해 주세요.';
+    else if (/KOE320|invalid_grant/.test(codeName)) hint = '카카오 로그인 코드가 만료되었거나 이미 사용되었습니다. 다시 시도해 주세요.';
+    const tail = d.error_description ? ` (${String(d.error_description).slice(0, 120)})` : '';
+    return { error: `${hint}${codeName ? ' [' + codeName + ']' : ''}${tail}`, status: 401 };
+  }
+  return { token: String(d.access_token) };
 }
 
 Deno.serve(async (req) => {
@@ -40,8 +97,22 @@ Deno.serve(async (req) => {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: 'JSON 본문이 필요합니다.' }, 400); }
 
-  const accessToken = String(body.accessToken || '').trim();
-  if (!accessToken) return json({ error: '카카오 accessToken 이 없습니다.' }, 400);
+  const code = String(body.code || '').trim();
+  let accessToken = String(body.accessToken || '').trim();
+
+  /* 0) 인가 코드가 들어오면 액세스 토큰으로 바꾼다 */
+  if (!accessToken) {
+    if (!code) return json({ error: '카카오 인가 코드(code)가 없습니다.' }, 400);
+    const redirects = allowedRedirects();
+    let redirectUri = String(body.redirect_uri || body.redirectUri || '').trim();
+    if (!redirectUri) redirectUri = redirects[0];
+    if (!redirects.includes(redirectUri)) {
+      return json({ error: '허용되지 않은 redirect_uri 입니다.' }, 400);
+    }
+    const ex = await exchangeCode(code, redirectUri);
+    if (!ex.token) return json({ error: ex.error || '카카오 토큰 교환에 실패했습니다.' }, ex.status || 401);
+    accessToken = ex.token;
+  }
 
   /* 1) 카카오 토큰 검증 + 프로필 조회 */
   let me: Record<string, any>;
