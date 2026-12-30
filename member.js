@@ -81,9 +81,15 @@ function accountHTML(){
   if(m){
     var prov=normProvider(m.provider);
     var nm=m.nickname||(providerLabel(prov)+' 회원');
-    var ch=String(nm).slice(0,1);
+    var ch=esc(String(nm).slice(0,1));
+    var pic=String(m.profile_image||m.avatar_url||m.picture||m.profileImage||m.avatar||'').trim();
+    var hasPic=/^https?:\/\//.test(pic);
+    /* v113 · 프로필 사진 — 동그란 사진, 못 불러오면 첫 글자 원으로 */
+    var av=hasPic
+      ? '<span class="av av-'+prov+' has-pic" aria-hidden="true"><span class="mp-ini">'+ch+'</span><img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has-pic\');this.remove()"></span>'
+      : '<span class="av av-'+prov+'" aria-hidden="true">'+ch+'</span>';
     return '<div class="mp-acct">'+
-      '<span class="av av-'+prov+'" aria-hidden="true">'+esc(ch)+'</span>'+
+      av+
       '<span class="who"><b>'+esc(nm)+' <span class="pv-label pv-'+prov+'">'+esc(providerLabel(prov))+'</span></b>'+
       '<span>'+esc(m.email||'이메일 없음')+'</span></span>'+
       '<button type="button" class="auth-btn ghost" data-mp-logout>로그아웃</button>'+

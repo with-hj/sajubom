@@ -138,6 +138,14 @@ Deno.serve(async (req) => {
   const nickname = String(profile?.nickname || me?.properties?.nickname || '카카오 회원').slice(0, 40);
   const email = String(account?.email || '').slice(0, 160) || null;
 
+  /* v113 · 프로필 사진 — account.profile 보다 me.properties 를 우선하되 둘 다 확인, http 는 https 로 */
+  let profileImage = String(
+    profile?.thumbnail_image_url || profile?.profile_image_url ||
+    me?.properties?.thumbnail_image || me?.properties?.profile_image || '',
+  ).trim();
+  if (profileImage.startsWith('http://')) profileImage = 'https://' + profileImage.slice(7);
+  if (!/^https:\/\//.test(profileImage)) profileImage = '';
+
   /* 2) 회원 upsert */
   const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
   const now = new Date().toISOString();
@@ -146,14 +154,16 @@ Deno.serve(async (req) => {
 
   let row: Record<string, any> | null = null;
   if (existing) {
+    const upd: Record<string, any> = { nickname, email: email || existing.email, last_login_at: now };
+    if (profileImage) upd.profile_image = profileImage;
     const { data, error } = await db.from('sajubom_members')
-      .update({ nickname, email: email || existing.email, last_login_at: now })
+      .update(upd)
       .eq('id', existing.id).select('*').single();
     if (error) return json({ error: `회원 정보를 갱신하지 못했습니다: ${error.message}` }, 500);
     row = data;
   } else {
     const { data, error } = await db.from('sajubom_members')
-      .insert({ kakao_id: kakaoId, nickname, email, provider: 'kakao', last_login_at: now })
+      .insert({ kakao_id: kakaoId, nickname, email, provider: 'kakao', last_login_at: now, profile_image: profileImage || null })
       .select('*').single();
     if (error) return json({ error: `회원을 만들지 못했습니다: ${error.message}` }, 500);
     row = data;
@@ -164,6 +174,7 @@ Deno.serve(async (req) => {
     member: {
       id: row!.id, kakao_id: row!.kakao_id, nickname: row!.nickname,
       email: row!.email || '', provider: row!.provider || 'kakao', created_at: row!.created_at,
+      profile_image: row!.profile_image || '',
     },
   });
 });

@@ -115,6 +115,7 @@ create table if not exists public.sajubom_members (
   nickname      text not null default '',
   email         text,
   provider      text not null default 'kakao',
+  profile_image text,                               -- v113 · 카카오·네이버·구글 프로필 사진 주소
   created_at    timestamptz not null default now(),
   last_login_at timestamptz
 );

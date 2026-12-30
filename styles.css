@@ -1229,9 +1229,13 @@ body.dr-open{overflow:hidden}
 /* 내 계정 영역 */
 .mp-acct{display:flex;align-items:center;gap:11px;padding:12px 13px;margin:0 0 14px;
   border:1px solid rgba(196,166,112,.45);border-radius:14px;background:rgba(255,253,248,.82)}
-.mp-acct .av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+.mp-acct .av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
   background:linear-gradient(180deg,#F7E7C2,#DDBB7E);border:1px solid rgba(196,166,112,.7);
   font-family:var(--serif);font-size:16px;font-weight:700;color:#5A4220}
+/* v113 · 프로필 사진 — 동그란 사진(#E5D9C5 얇은 테두리), 못 불러오면 첫 글자 원 유지 */
+.mp-acct .av.has-pic,.mp-acct .av.has-pic.av-kakao,.mp-acct .av.has-pic.av-naver,.mp-acct .av.has-pic.av-google{border-color:#E5D9C5;background:#FBF3E4}
+.mp-acct .av .mp-ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.mp-acct .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .mp-acct .who{flex:1;min-width:0}
 .mp-acct .who b{display:block;font-family:var(--serif);font-size:15px;font-weight:700;color:#2E2317;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2176,11 +2180,14 @@ span.mnw{display:inline;font-size:inherit;color:inherit;font-weight:inherit;font
 }
 .drawer .dra-av{
   width:38px;height:38px;flex:0 0 38px;border-radius:50%;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:center;justify-content:center;position:relative;
   background:#FEE500;border:1px solid #E6D28A;
   font-family:var(--serif);font-size:15px;font-weight:700;color:#3A1C1C;line-height:1;
 }
-.drawer .dra-av img{width:100%;height:100%;object-fit:cover;display:block}
+/* v113 · 프로필 사진 — 동그란 사진(#E5D9C5 얇은 테두리), 못 불러오면 첫 글자 원 유지 */
+.drawer .dra-av.has-pic,.drawer .dra-av.has-pic.p-kakao,.drawer .dra-av.has-pic.p-naver,.drawer .dra-av.has-pic.p-google{border-color:#E5D9C5;background:#FBF3E4}
+.drawer .dra-av .dra-ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.drawer .dra-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .drawer .dra-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .drawer .dra-nm{
   display:block;font-size:13.5px;font-weight:700;line-height:1.35;color:#2E2317;

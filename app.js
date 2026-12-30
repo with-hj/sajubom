@@ -1828,7 +1828,7 @@ function upsellMarkup(theme,tab){
     '<p class="pp">'+upsellLine(theme,tab)+'<br>당신 인생의 봄날이 담긴 이야기를<br>한 권의 리포트로 만나보세요.</p>'+
     '<div class="up-price"><em>인생을 담은 책</em><b>'+won(PRICE.life)+'</b></div>'+
     '<p class="up-aux"><span class="ua-main">정가 <s>'+won(PRICE.lifeList)+'</s> → <b>'+won(PRICE.lifeSale)+'</b></span><span class="ua-sub">방금 보신 테마 금액 자동 할인</span></p>'+
-    '<div class="up-list"><span>약 90쪽 PDF</span><span>평생 대운·5년 흐름</span><span>성격·재물·연애·직업</span><span>2027 월별 캘린더</span></div>'+
+    '<div class="up-list"><span>약 80쪽 PDF</span><span>평생 대운·5년 흐름</span><span>성격·재물·연애·직업</span><span>2027 월별 캘린더</span></div>'+
     '<button type="button" class="btn btn-gold btn-block" data-theme-upgrade><span class="btn-lbl">📜 '+won(PRICE.life)+'으로 인생사주 리포트 받기</span></button>'+
     '<p class="small">방금 입력한 사주 정보 그대로 이어집니다</p>';
 }
@@ -3611,11 +3611,13 @@ function drAuthHTML(){
     var prov=(mem.provider==='naver'||mem.provider==='google')?mem.provider:'kakao';
     var nm=mem.nickname||((M&&M.providerLabel)?M.providerLabel(prov)+' 회원':'회원');
     var em=String(mem.email||'').trim();
-    var pic=String(mem.profile_image||mem.profileImage||mem.avatar||mem.thumb||'').trim();
+    var pic=String(mem.profile_image||mem.avatar_url||mem.picture||mem.profileImage||mem.avatar||'').trim();
     var hasPic=/^https?:\/\//.test(pic);
+    var ini=esc(String(nm).slice(0,1));
+    /* v113 · 프로필 사진 — 동그란 사진, 못 불러오면(깨진 이미지) 조용히 첫 글자 원으로 */
     var av=hasPic
-      ? '<span class="dra-av p-'+prov+'"><img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer"></span>'
-      : '<span class="dra-av p-'+prov+'" aria-hidden="true">'+esc(String(nm).slice(0,1))+'</span>';
+      ? '<span class="dra-av p-'+prov+' has-pic" aria-hidden="true"><span class="dra-ini">'+ini+'</span><img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'has-pic\');this.remove()"></span>'
+      : '<span class="dra-av p-'+prov+'" aria-hidden="true">'+ini+'</span>';
     return '<div class="dra-me">'+
       '<button type="button" class="dra-id" data-dra-me aria-label="마이페이지 열기">'+av+
         '<span class="dra-info"><b class="dra-nm">'+esc(nm)+' 님</b>'+

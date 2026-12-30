@@ -132,6 +132,11 @@ Deno.serve(async (req) => {
   const email = String(me?.email || '').slice(0, 160) || null;
   const nickname = String(me?.name || (email ? email.split('@')[0] : '') || '구글 회원').slice(0, 40);
 
+  /* v113 · 프로필 사진 — me.picture, http 는 https 로 */
+  let profileImage = String(me?.picture || '').trim();
+  if (profileImage.startsWith('http://')) profileImage = 'https://' + profileImage.slice(7);
+  if (!/^https:\/\//.test(profileImage)) profileImage = '';
+
   /* 3) 회원 upsert (카카오 로그인과 같은 sajubom_members 표) */
   const db = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
   const now = new Date().toISOString();
@@ -140,14 +145,16 @@ Deno.serve(async (req) => {
 
   let row: Record<string, any> | null = null;
   if (existing) {
+    const upd: Record<string, any> = { nickname: nickname || existing.nickname, email: email || existing.email, provider: 'google', last_login_at: now };
+    if (profileImage) upd.profile_image = profileImage;
     const { data, error } = await db.from('sajubom_members')
-      .update({ nickname: nickname || existing.nickname, email: email || existing.email, provider: 'google', last_login_at: now })
+      .update(upd)
       .eq('id', existing.id).select('*').single();
     if (error) return json({ error: `회원 정보를 갱신하지 못했습니다: ${error.message}` }, 500);
     row = data;
   } else {
     const { data, error } = await db.from('sajubom_members')
-      .insert({ kakao_id: googleId, nickname, email, provider: 'google', last_login_at: now })
+      .insert({ kakao_id: googleId, nickname, email, provider: 'google', last_login_at: now, profile_image: profileImage || null })
       .select('*').single();
     if (error) return json({ error: `회원을 만들지 못했습니다: ${error.message}` }, 500);
     row = data;
@@ -158,6 +165,7 @@ Deno.serve(async (req) => {
     member: {
       id: row!.id, kakao_id: row!.kakao_id, nickname: row!.nickname,
       email: row!.email || '', provider: row!.provider || 'google', created_at: row!.created_at,
+      profile_image: row!.profile_image || '',
     },
   });
 });

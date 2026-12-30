@@ -368,7 +368,7 @@ function introPage(){
    '<p>사주는 미래를 정해둔 예언이 아닙니다. 태어난 순간의 하늘을 여덟 글자로 적어둔 <b>기록</b>이고, 그 기록은 “이 사람이 어떤 조건에서 잘 자라고, 어디서 먼저 지치는가”를 알려줍니다.</p>'+
    '<p>'+esc(B.name)+' 님의 여덟 글자는 <b>'+S.eightChars(R)+'</b>입니다. 그중 나를 대표하는 중심 글자는 '+stemS(R.dStem)+S.josaP(S.STEM_KO[R.dStem],'이가')+'고, 그 위에 '+brS(R.dBranch)+S.josaP(S.BR_KO[R.dBranch],'이가')+' 앉아 <b>'+S.ILJU[R.dIdx][0]+'</b>의 결을 만듭니다. 가장 넉넉한 기운은 '+elS(c.mostI)+', 가장 적은 기운은 '+elS(c.leastI)+'입니다.</p>'+
    '<p class="lead" style="font-size:15px">이 책은 사주를 한 번도 배운 적 없는 분을 위해 썼습니다. 어려운 용어는 쓰지 않았고, 쓰더라도 바로 옆에 생활의 말로 풀어 두었습니다.</p>'+
-   '<p>읽는 순서는 이렇습니다. <b>1장 총평</b>에서 이 사람의 요약을 먼저 보고, <b>2장부터 5장</b>은 여덟 글자·다섯 기운·시기별 네 기둥·12운성을 한눈에 보는 내 사주 원국입니다. <b>6장부터 12장</b>까지는 성격·관계·재물·직업·사랑·가족·건강이고, <b>13장부터 15장</b>은 시간의 지도(평생 10년 → 향후 5년 → 2027년 12개월)입니다. <b>16장부터 19장</b>은 개운 처방과 봄날, 30일 실천 가이드입니다. 급하면 <b>13장(평생의 10년 지도)</b>과 <b>15장(2027년 12개월)</b>부터 펼치셔도 좋습니다.</p>'+
+   '<p>읽는 순서는 이렇습니다. <b>1장 총평</b>에서 이 사람의 요약을 먼저 보고, <b>2장부터 5장</b>은 여덟 글자·다섯 기운·시기별 네 기둥·12운성을 한눈에 보는 내 사주 원국입니다. <b>6장부터 13장</b>까지는 성격·관계·재물·문서와 부동산·직업·사랑·가족·건강이고, <b>14장부터 16장</b>은 시간의 지도(평생 10년 → 향후 5년 → 2027년 12개월)입니다. <b>17장부터 20장</b>은 개운 처방과 봄날, 맺음말, 30일 실천 가이드입니다. 급하면 <b>14장(평생의 10년 지도)</b>과 <b>16장(2027년 12개월)</b>부터 펼치셔도 좋습니다.</p>'+
    '<p>읽는 동안 세 가지 질문을 마음에 두시면 좋습니다. “나는 어떤 조건에서 힘이 나는가”, “나는 어떤 상황에서 먼저 지치는가”, “지금 내가 미루고 있는 결정은 무엇인가”. 이 책의 모든 장은 이 세 질문에 서로 다른 각도에서 답하는 글입니다. 그래서 한 번에 다 읽지 않아도 괜찮습니다.</p>'+
    callout('이 책을 읽는 방법','<p>여기 적힌 문장은 정답이 아니라 <b>질문</b>입니다. “내가 왜 이 자리에서 지치는지”, “왜 같은 관계를 반복하는지”에 대한 하나의 설명으로 읽어주세요. 맞지 않는 문장은 넘기시면 됩니다. 마음에 걸리는 장부터 펼치는 것이 가장 좋은 읽기입니다.</p>')+
    '<p class="small">※ 본 책자는 사주명리 상징을 생활의 언어로 옮긴 참고 해석입니다. 의학적 진단, 법률·투자 판단을 대신하지 않습니다.</p>';
@@ -770,7 +770,7 @@ function moneyPages(){
     '<p class="lead">돈 이야기는 늘 두 갈래입니다. 얼마를 버느냐, 그리고 얼마를 남기느냐. 이 사주는 후자에서 갈립니다.</p>'+
     '<p>돈의 기운은 <b>'+(jeong+pyeon)+'개</b>(쌓는 돈 '+jeong+' · 도는 돈 '+pyeon+')입니다. '+(pyeon>jeong?'변동형 수입에 강하고 큰 판을 보는 눈이 있습니다.':(jeong>pyeon?'고정형 수입에 강하고 관리에 능합니다.':'고정과 변동이 반반이라 균형 잡힌 운영이 맞습니다.'))+'</p>'+
     '<p>재성이 놓인 자리는 '+(jaeWhere.length?jaeWhere.join(', '):'천간·지지 본기에 뚜렷하지 않음')+'입니다.'+(jaeHidTxt?' 품고 있는 기운에도 재성이 '+S.hid(R,'재성')+'개('+jaeHidTxt+') 숨어 있습니다.':'')+' 어느 기둥에 있느냐가 돈의 성질을 정합니다 — 년주는 자라온 환경, 월주는 직업, 일주는 내 손, 시주는 말년과 자녀입니다.</p>'+
-    '<p>중심 글자의 힘과 필요한 기운은 <b>3장(다섯 기운)</b>과 <b>16장(개운 처방)</b>에서 이미 봤으니, 여기서는 돈에만 적용합니다.</p>'+
+    '<p>중심 글자의 힘과 필요한 기운은 <b>3장(다섯 기운)</b>과 <b>17장(개운 처방)</b>에서 이미 봤으니, 여기서는 돈에만 적용합니다.</p>'+
     '<table><tr><th>구분</th><th>이 사주의 결</th></tr>'+
     '<tr><td class="k">그릇</td><td>'+(S.WEALTH_VESSEL_GOD[c.topGodInGrp]||'성실함이 그대로 재산이 되는 구조')+'</td></tr>'+
     '<tr><td class="k">새는 곳</td><td>'+(S.WEALTH_LEAK_GOD[c.topGodInGrp]||'사람을 통한 지출에서 계산이 흐려집니다.')+'</td></tr>'+
@@ -813,8 +813,8 @@ function moneyPages(){
 /* ---------------- 7장 커리어 ---------------- */
 function docuPages(){
   var R=B.R,c=B.c,w=S.docu(R),d=S.deep(R);
-  chapter('docu','08-1','문서와 부동산','계약·등기·매매의 문');
-  push(page('08 / DOCUMENT',secLabel('08-1','(5) 문서와 부동산 — 취득의 문')+'<h1>문서와 부동산<br><span class="accent">취득의 문</span></h1>'+
+  chapter('docu','09','문서와 부동산','계약·등기·매매의 문');
+  push(page('09 / DOCUMENT',secLabel('09','(5) 문서와 부동산 — 취득의 문')+'<h1>문서와 부동산<br><span class="accent">취득의 문</span></h1>'+
     '<p class="lead">집과 계약은 인생에서 몇 번뿐인 큰 결정입니다. 그 몇 번을 어디서 결정하느냐가 10년의 재산을 바꿉니다.</p>'+
     '<p>문서는 돈의 크기와 다른 축입니다. <b>문서·계약</b>, <b>명의·절차</b>, <b>실물·자금</b> 세 가지가 서로 받쳐주는지, 그중 하나가 비어 있는지로 봅니다.</p>'+
     '<p><b>취득 지수 '+w.score+'/100 · '+w.grade+'</b> — 인성 '+w.inCnt+(S.hid(R,'인성')?' (숨은 '+S.hid(R,'인성')+')':'')+' · 관성 '+w.gwanCnt+(S.hid(R,'관성')?' (숨은 '+S.hid(R,'관성')+')':'')+' · 재성 '+w.jaeCnt+(S.hid(R,'재성')?' (숨은 '+S.hid(R,'재성')+')':'')+' · 토(土) '+w.toCnt+'</p>'+
@@ -826,7 +826,7 @@ function docuPages(){
     '<p>'+S.gongmangText(R,'docu')+'</p>'+
     '<table><tr><th>취득 방식</th><th>적합도</th></tr>'+w.types.map(function(t){ return '<tr><td class="k">'+t.label+'</td><td>'+t.s+'점 — '+t.why+'</td></tr>'; }).join('')+'</table>'+
     callout('결론','<p>이 사주는 <b>'+w.types[0].label+'</b>'+S.josaP(w.types[0].label.slice(-1),'이가')+' 가장 잘 맞고, 그다음이 <b>'+w.types[1].label+'</b>입니다. '+(w.types[0].k==='jeonse'?'큰 빚을 지는 매수보다 안전한 계약에서 힘을 냅니다.':(w.types[0].k==='live'?'사는 순간 명의와 생활이 함께 정리되는 구조입니다.':(w.types[0].k==='cheong'?'공적 절차와 서류에서 이기는 구조입니다.':'돌아가는 현금을 다루는 감각이 있는 구조입니다.')))+'</p>'),{spread:true}));
-  push(page('08 / DOCUMENT',secLabel('08-1','(6) 시기와 함정')+'<h1>언제,<br><span class="accent">무엇을 조심할까</span></h1>'+
+  push(page('09 / DOCUMENT',secLabel('09','(6) 시기와 함정')+'<h1>언제,<br><span class="accent">무엇을 조심할까</span></h1>'+
     '<p class="lead">시기는 <b>인성(문서)·관성(명의)·재성(자금)</b>이 세운으로 들어오는 해와, <b>지지가 내 기둥과 합·충</b>을 이루는 해로 좁힙니다.</p>'+
     /* v94 · 점수 순 상위 3개만 자르던 목록을 다음 다섯 해(2027→2031) 전부 연도순으로 — 빠지는 해 없이 */
     '<ul>'+(w.next5||[]).map(function(y){
@@ -844,7 +844,7 @@ function docuPages(){
     '<p>피할 달은 '+w.badMonths.map(function(m){ return '<b>'+m.y+'.'+n2(m.m)+'</b>'; }).join(', ')+'입니다. '+(w.badMonths[0].why.length?w.badMonths[0].why.join('·')+'이라 그 달의 계약은 뒤에서 흔들립니다.':'')+'</p>',
     {spread:true}));
   /* v51 · 확인 목록과 실행 순서는 따로 한 장 — 한 지면에 몰아넣어 글씨를 줄이던 자리 */
-  push(page('08 / DOCUMENT',secLabel('08-1','(7) 계약 전 확인 목록')+'<h1>계약 전<br><span class="accent">확인 목록</span></h1>'+
+  push(page('09 / DOCUMENT',secLabel('09','(7) 계약 전 확인 목록')+'<h1>계약 전<br><span class="accent">확인 목록</span></h1>'+
     '<p class="lead">서명하기 전에 이 목록을 소리 내어 읽어보세요. 이 사주에게 계약은 <b>기억</b>이 아니라 <b>종이</b>로 남겨야 하는 일입니다.</p>'+
     '<h3>계약·대출에서 조심할 것</h3><ul>'+w.traps.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul>'+
     '<h3>실행 순서</h3><ol><li>자금과 대출 한도를 먼저 숫자로 확정 — 상환액이 월 소득의 30%를 넘기지 않기</li><li>명의(단독·공동)와 등기 순서를 종이에 적기</li><li>잔금일·접수일·특약을 한 사람이 아닌 두 사람이 확인</li><li>이사와 계약을 같은 달에 몰지 않기</li></ol>'+
@@ -862,9 +862,9 @@ function careerWindow(R){
 }
 
 function careerPages(){
-  chapter('career','09','직업과 커리어','천직·직군·이직·조건');
+  chapter('career','10','직업과 커리어','천직·직군·이직·조건');
   var R=B.R,c=B.c,cm=S.careerMap(R),d=S.deep(R);
-  push(page('09 / CAREER',secLabel('09','CAREER · 직업')+'<h1>천직의<br><span class="accent">방향</span></h1>'+
+  push(page('10 / CAREER',secLabel('10','CAREER · 직업')+'<h1>천직의<br><span class="accent">방향</span></h1>'+
     '<p class="lead">일은 두 번 고릅니다. 처음은 먹고살기 위해, 두 번째는 나답게 살기 위해. 이 장은 두 번째 선택을 위한 글입니다.</p>'+
     '<p>'+cm.why+'</p>'+
     '<table><tr><th>일간</th><th>결이 맞는 영역</th></tr><tr><td class="k">'+stemS(R.dStem)+'</td><td>'+cm.domain+'</td></tr></table>'+
@@ -875,18 +875,18 @@ function careerPages(){
     '<h3>이 사주가 일에서 지치는 순간</h3><p>'+DM_ALT[R.dStem].drain+'. 이 감각이 2주 이상 이어지면 그것은 게으름이 아니라 <b>자리의 문제</b>입니다.</p>'+
     '<h3>인정받는 시기</h3><p>'+careerWindow(R)+'</p>',{spread:true}));
   /* v97 · 숨은 천직 — 품은 기운과 흐름이 여는 직무, 합격운 */
-  push(page('09 / CAREER',secLabel('09','CAREER · 직업 (1-b) · 숨은 기운')+'<h1>숨은 천직과<br><span class="accent">합격운</span></h1>'+
+  push(page('10 / CAREER',secLabel('10','CAREER · 직업 (1-b) · 숨은 기운')+'<h1>숨은 천직과<br><span class="accent">합격운</span></h1>'+
     '<p class="lead">겉으로 크게 보이는 직업만 전부가 아닙니다. 안에 품고 있는 기운과 지금 흐르는 10년이 무엇을 열어 주는지 봅니다.</p>'+
     S.careerHidden(R),{spread:true}));
   var gy=[];
   for(var i=0;i<R.seun.length;i++){ var g=S.tenGod(R.dStem,R.seun[i].idx%10); if(S.GOD_GROUP[g]==='관성') gy.push(R.seun[i].year+'년('+g+')'); }
-  push(page('09 / CAREER',secLabel('09','CAREER · 직업 (2)')+'<h1>옮길까,<br><span class="accent">남을까</span></h1>'+
+  push(page('10 / CAREER',secLabel('10','CAREER · 직업 (2)')+'<h1>옮길까,<br><span class="accent">남을까</span></h1>'+
     '<p class="lead">'+S.orgStandText(R,c)+'</p>'+
     '<p>이직의 문은 <b>자리와 책임의 기운</b>이 그해로 들어오는 때 열립니다. '+(gy.length?('앞으로 5년 중 <b>'+gy.join(', ')+'</b>이 그 해입니다.'):'앞으로 5년에는 그 문이 뚜렷하지 않아, 지금은 준비의 시기입니다.')+'</p>'+
     '<h3>퇴사 판단 기준</h3><ol><li>생활비 6개월이 확보되었는가</li><li>그만두는 이유가 <b>사람</b>인가 <b>일</b>인가 — 사람 때문이라면 옮겨도 반복될 수 있습니다</li><li>다음 자리에서 내 '+S.GOD_KEY[c.topGodInGrp]+'이 쓰이는가</li></ol>'+
     '<h3>남기로 했다면</h3><p>6개월 안에 <b>하나</b>를 바꾸세요. 업무 범위, 보고 방식, 근무 시간 중 하나입니다. 아무것도 바뀌지 않으면 1년 뒤 같은 자리에서 같은 고민을 합니다.</p>'+
     callout('한 줄','<p>퇴사는 <b>감정</b>이 아니라 <b>숫자</b>로 결정하세요. 이 사주는 감정이 앞서면 6개월 계산을 건너뜁니다.</p>'),{spread:true}));
-  push(page('09 / CAREER',secLabel('09','CAREER · 직업 (3)')+'<h1>일의<br><span class="accent">조건</span></h1>'+
+  push(page('10 / CAREER',secLabel('10','CAREER · 직업 (3)')+'<h1>일의<br><span class="accent">조건</span></h1>'+
     '<p class="lead">이 사주는 연봉만 보고 자리를 고르면 1년 안에 지칩니다. 시간과 관계가 맞아야 오래 갑니다.</p>'+
     '<table><tr><th>조건</th><th>이 사주에게</th></tr>'+
     '<tr><td class="k">시간</td><td>'+(c.grp['인성']>=3?'혼자 정리하는 시간이 보장되어야 합니다. 회의가 많은 자리는 소모가 큽니다.':'속도가 분명한 자리가 맞습니다. 마감이 흐릿한 조직에서는 에너지가 새어 나갑니다.')+'</td></tr>'+
@@ -895,7 +895,7 @@ function careerPages(){
     '<tr><td class="k">역할</td><td>'+S.WORK_BY_GRP[c.topGrp]+'</td></tr></table>'+
     '<h3>협상의 순서</h3><ol><li>원하는 숫자를 먼저 말하기</li><li>근거는 시장가와 내가 만든 결과 두 가지로만</li><li>양보는 한 번만</li></ol>'+
     '<p>이 사주는 조건을 말할 때 감정이 섞입니다. 협상 전에 <b>세 줄</b>로 적어가세요. 적은 사람은 흔들리지 않습니다.</p>',{spread:true}));
-  push(page('09 / CAREER',secLabel('09','CAREER · 직업 (4)')+'<h1>5년의<br><span class="accent">자리</span></h1>'+
+  push(page('10 / CAREER',secLabel('10','CAREER · 직업 (4)')+'<h1>5년의<br><span class="accent">자리</span></h1>'+
     '<table><tr><th>해</th><th>간지</th><th>십성</th><th>일의 결</th></tr>'+
     (function(){var h='';for(var i=0;i<R.seun.length;i++){var sn=R.seun[i],g=S.tenGod(R.dStem,sn.idx%10);h+='<tr><td class="k">'+sn.year+'</td><td>'+gzP(sn.idx%10,sn.idx%12)+'</td><td>'+g+'</td><td style="font-size:12px">'+godC(g).work+'</td></tr>';}return h;})()+'</table>'+
     '<h3>이 5년의 순서</h3><ul><li><b>1년차</b> — 실력을 정리하고 기록으로 남기기</li><li><b>2~3년차</b> — 자리 또는 이름을 하나 얻기</li><li><b>4~5년차</b> — 얻은 자리에서 사람을 만들기</li></ul>'+
@@ -906,16 +906,16 @@ function careerPages(){
 /* ---------------- 8장 사랑·결혼 ---------------- */
 function lovePages(){
   var married=C_marry();
-  chapter('love','10',married?'사랑과 결혼생활':'사랑과 결혼','사랑의 결·배우자·유지');
+  chapter('love','11',married?'사랑과 결혼생활':'사랑과 결혼','사랑의 결·배우자·유지');
   var R=B.R,c=B.c;
-  push(page('10 / LOVE',secLabel('10','LOVE · 사랑')+'<h1>사랑할 때의<br><span class="accent">결</span></h1>'+
+  push(page('11 / LOVE',secLabel('11','LOVE · 사랑')+'<h1>사랑할 때의<br><span class="accent">결</span></h1>'+
     '<p class="lead">좋아하는 마음에도 모양이 있습니다. 어떤 사람은 먼저 다가가고, 어떤 사람은 상대가 다가올 때까지 기다립니다. 이 사주는 어느 쪽인지 봅니다.</p>'+
     '<p>이 사주는 좋아할 때 <b>'+S.GOD_KEY[c.topGodInGrp]+'</b>으로 다가갑니다. '+S.loveSignal(R,c)+'</p>'+
     '<h3>사랑의 언어</h3><p>'+S.LOVE_LANG[R.dayEl]+'</p>'+
     '<h3>끌리는 사람</h3><p>'+S.LOVE_ATTRACT[R.dayEl]+'</p>'+
     '<h3>오래 가는 사람</h3><p>'+S.LOVE_FIT[R.dayEl]+'</p>'+
     '<p>'+(married?'이 사주는 <b>끌림</b>과 <b>맞음</b>이 다를 수 있습니다. 이미 함께라면 오래 가는 쪽은 맞음입니다.':'이 사주는 <b>끌림</b>으로 시작해 <b>맞음</b>으로 결정해야 오래 갑니다.')+'</p>',{spread:true}));
-  push(page('10 / LOVE',secLabel('10','LOVE · 사랑 2')+'<h1>반복되는<br><span class="accent">장면</span></h1>'+
+  push(page('11 / LOVE',secLabel('11','LOVE · 사랑 2')+'<h1>반복되는<br><span class="accent">장면</span></h1>'+
     '<p class="lead">'+(married?'마음이 반복해서 걸리는 자리는 취향이 아니라 구조입니다.':'연애 패턴은 취향이 아니라 구조입니다.')+' 이 사주는 나의 자리 '+brS(R.dBranch)+'에서 그 이유를 찾습니다.</p>'+
     '<p>'+brC(R.dBranch).love+'</p>'+
     '<h3>반복하는 실수</h3><p>'+S.LOVE_MISTAKE_GOD[c.topGodInGrp]+'</p>'+
@@ -923,7 +923,7 @@ function lovePages(){
     '<h3>끊는 세 가지</h3><ul><li><b>사흘 규칙</b> — 흔들린 일은 사흘 뒤에 결론</li><li><b>한 문장</b> — 하고 싶은 말을 한 문장으로 적기</li><li><b>한 번</b> — 연락은 한 번만</li></ul>'+
     '<p>이 사주에게 사랑은 <b>표현의 연습</b>입니다. 마음이 커질수록 표현이 줄어드는 습관을 알아차리는 것만으로 절반이 달라집니다.</p>',{spread:true}));
   // 결혼 (context-aware)
-  var head=married?secLabel('10','MARRIAGE · 결혼생활')+'<h1>부부 사이의<br><span class="accent">결</span></h1>':secLabel('10','MARRIAGE · 결혼')+'<h1>결혼의 문과<br><span class="accent">조건</span></h1>';
+  var head=married?secLabel('11','MARRIAGE · 결혼생활')+'<h1>부부 사이의<br><span class="accent">결</span></h1>':secLabel('11','MARRIAGE · 결혼')+'<h1>결혼의 문과<br><span class="accent">조건</span></h1>';
   var lead=married?'<p class="lead">이미 결혼생활 안에 있는 사주입니다. 이 장은 배우자를 고르는 법이 아니라 <b>오래 가는 방식</b>을 다룹니다.</p>':'<p class="lead">아직 결혼 전이라면 이 장은 배우자를 고르는 기준과 시기를 다룹니다.</p>';
   var star=(B.input.gender==='f')?'관성':'재성';
   var ys=[]; for(var i2=0;i2<R.seun.length;i2++){ var g2=S.tenGod(R.dStem,R.seun[i2].idx%10); if(S.GOD_GROUP[g2]===star) ys.push(R.seun[i2].year+'년('+g2+')'); }
@@ -936,13 +936,13 @@ function lovePages(){
   var checkBody=married
     ? '<p>살림의 돈·집·역할 분담 — 세 가지가 정리되어 있을 때 큰 결정이 흔들리지 않습니다. '+S.MARR_MONEY_GRP[c.topGrp]+'</p>'
     : '<p>생활비·거주지·역할 — 세 가지가 정리되지 않으면 마음이 커도 결정이 흔들립니다. '+S.MARR_MONEY_GRP[c.topGrp]+'</p>';
-  push(page('10 / MARRIAGE',head+lead+
+  push(page('11 / MARRIAGE',head+lead+
     '<h3>배우자궁</h3><p>나의 자리 '+brS(R.dBranch)+'는 <b>'+S.SPOUSE[R.dBranch]+'</b>을 가리킵니다. '+brC(R.dBranch).spouse+' 유형이 이 자리에 앉기 때문에, 그런 사람 앞에서 표정이 편해집니다.</p>'+
     '<h3>'+doorH+'</h3>'+doorP+
     '<h3>생활 리듬</h3><p>'+S.MARR_HABIT_BR[R.dBranch]+'</p>'+
     '<h3>정서 온도</h3><p>'+S.MARR_TEMP[R.dayEl]+'</p>'+
     callout(checkTitle,checkBody),{spread:true}));
-  push(page('10 / MARRIAGE',secLabel('10','MARRIAGE · 관계의 유지')+'<h1>오래 가는<br><span class="accent">방식</span></h1>'+
+  push(page('11 / MARRIAGE',secLabel('11','MARRIAGE · 관계의 유지')+'<h1>오래 가는<br><span class="accent">방식</span></h1>'+
     '<p class="lead">'+brC(R.dBranch).marry+'</p>'+
     '<h3>부딪히는 지점</h3><p>부딪히는 지점은 '+EL_CITE[R.dayEl].clash+'입니다. 감정이 올라온 그 자리에서 말하지 않고, 하루 뒤에 한 문장으로 시작하세요.</p>'+
     '<h3>화해의 순서</h3><ol><li>24시간은 중요한 말을 미루기</li><li>먼저 한 문장만 꺼내기</li><li>상대의 말을 끝까지 듣고 되풀이해 확인하기</li></ol>'+
@@ -987,11 +987,11 @@ function pregWindow(R,c){
 
 /* ---------------- 9장 가족·자녀 ---------------- */
 function familyPages(){
-  chapter('family','11','가족과 자녀','자녀성·관계·10년');
+  chapter('family','12','가족과 자녀','자녀성·관계·10년');
   var R=B.R,c=B.c;
   var hasKid=(B.input.ctx&&B.input.ctx.kid)==='have';
   var cc=null; try{ cc=S.childChart(B.input); }catch(e){}
-  push(page('11 / FAMILY',secLabel('11','FAMILY · 가족')+'<h1>가족 안에서의<br><span class="accent">자리</span></h1>'+
+  push(page('12 / FAMILY',secLabel('12','FAMILY · 가족')+'<h1>가족 안에서의<br><span class="accent">자리</span></h1>'+
     '<p class="lead">가족은 고르지 못하는 관계입니다. 그래서 오히려 더 정확하게 읽어야 합니다. 이 장은 아이와 부모 사이의 자리를 다룹니다.</p>'+
     '<p>'+(hasKid?'이미 아이가 있는 사주입니다. 아이와의 관계, 부모로서의 결을 다룹니다.':'앞으로 맞이할 가족의 결을 미리 보는 내용입니다.')+'</p>'+
     '<h3>자녀성</h3><p>이 사주의 자녀성은 '+elK(S.mod(R.dayEl+1,5))+'입니다. '+S.CHILD_NATURE_EL[S.mod(R.dayEl+1,5)]+'</p>'+
@@ -1012,7 +1012,7 @@ function familyPages(){
       });
       kidTbl+='</table>';
     }
-    push(page('11 / FAMILY',secLabel('11','PREGNANCY · 임신 준비')+'<h1>아이를 맞는<br><span class="accent">때와 띠</span></h1>'+
+    push(page('12 / FAMILY',secLabel('12','PREGNANCY · 임신 준비')+'<h1>아이를 맞는<br><span class="accent">때와 띠</span></h1>'+
       '<p class="lead">이 사주는 화(火) '+x.f+' · 수(水) '+x.w+'의 구조입니다. '+(x.f>=x.w+2?'열이 먼저 오르는 사주라 <b>몸을 식히는 시간</b>이 중요합니다.':(x.w>=x.f+2?'물이 강해 몸이 차기 쉬운 사주라 <b>몸을 데우는 시간</b>이 중요합니다.':'물과 불이 고른 편이라 계절에 따라 흔들립니다.'))+'</p>'+
       '<h3>아이가 들어오는 해 — 띠와 열리는 운</h3>'+
       (kidTbl||'<p>앞으로 6년 안에는 자녀의 문이 뚜렷하게 서는 해가 없습니다. 이때는 몸과 생활의 조건을 먼저 세우는 쪽이 맞습니다.</p>')+
@@ -1021,13 +1021,13 @@ function familyPages(){
       '<h3>명리와 의학의 경계</h3><p>사주는 몸의 리듬과 시기를 보여줄 뿐 임신 가능성이나 건강을 진단하지 않습니다. 실제 계획은 산부인과 상담과 검사 결과를 먼저 두세요.</p>'+
       callout('준비의 순서','<p>아이가 들어오는 해의 띠를 가족이 같이 확인 → 비워둘 달은 일정을 비우기 → 배우자와 역할 하나씩 나누기. 특히 이 사주는 <b>혼자 다 감당하려는 습관</b>이 있어, 한 가지는 반드시 배우자에게 맡기세요.</p>'),{spread:true}));
   } else {
-    push(page('11 / FAMILY',secLabel('11','CHILD · 자녀와의 관계')+'<h1>아이와의<br><span class="accent">거리</span></h1>'+
+    push(page('12 / FAMILY',secLabel('12','CHILD · 자녀와의 관계')+'<h1>아이와의<br><span class="accent">거리</span></h1>'+
       '<p class="lead">'+(cc?'아이의 일주는 '+gzP(cc.R.dStem,cc.R.dBranch)+'입니다. ':'')+'이 사주는 아이에게 <b>'+S.EL_PERSON[R.dayEl]+'</b> 같은 인상을 줍니다.</p>'+
       '<h3>아이에게 해야 할 말</h3><ul><li>“너는 네 속도로 자라도 괜찮아.”</li><li>“오늘 끝까지 해본 것이 제일 좋았어.”</li><li>“네가 말해줘서 고마워.”</li></ul>'+
       '<h3>조심할 것</h3><p>이 사주는 '+S.GOD_KEY[c.topGodInGrp]+'이 강해 아이를 가르치려는 마음이 앞섭니다. 가르침이 길어지면 아이는 닫힙니다. <b>질문 하나</b>로 끝내세요.</p>'+
       '<h3>부부의 역할</h3><p>역할을 반으로 나누되, 한 달에 한 번은 서로 바꿔보세요. 아이가 두 사람을 다르게 보지 않습니다.</p>',{spread:true}));
   }
-  push(page('11 / FAMILY',secLabel('11','FAMILY · 가족의 시간')+'<h1>가족의<br><span class="accent">10년</span></h1>'+
+  push(page('12 / FAMILY',secLabel('12','FAMILY · 가족의 시간')+'<h1>가족의<br><span class="accent">10년</span></h1>'+
     '<p class="lead">가족의 흐름도 대운을 탑니다. 이 사주는 아래 구간에서 가족의 역할이 달라집니다.</p>'+
     '<table><colgroup><col style="width:14%"><col style="width:24%"><col></colgroup><tr><th>나이</th><th>기운</th><th>가족의 결</th></tr>'+
     (function(){var h='';R.daeun.forEach(function(d){var g=S.tenGod(R.dStem,d.idx%10),grp=S.GOD_GROUP[g];
@@ -1038,9 +1038,9 @@ function familyPages(){
 
 /* ---------------- 10장 건강 ---------------- */
 function healthPages(){
-  chapter('health','12','건강과 체질','체질·계절·처방');
+  chapter('health','13','건강과 체질','체질·계절·처방');
   var R=B.R,c=B.c;
-  push(page('12 / HEALTH',secLabel('12','HEALTH · 건강')+'<h1>몸의<br><span class="accent">체질</span></h1>'+
+  push(page('13 / HEALTH',secLabel('13','HEALTH · 건강')+'<h1>몸의<br><span class="accent">체질</span></h1>'+
     '<p class="lead">몸은 거짓말을 하지 않습니다. 다만 늘 조용히 말하다가, 어느 날 크게 말합니다. 이 장은 그 조용한 신호를 먼저 읽는 법입니다.</p>'+
     '<p>이 사주의 중심 글자는 '+stemS(R.dStem)+S.josaP(S.STEM_KO[R.dStem],'이가')+'고, 가장 적은 기운은 '+elK(c.leastI)+'입니다. 그 기운이 비면 '+S.EL_DEEP[c.leastI].organ+' 쪽이 먼저 예민해지고, '+S.EL_DEEP[c.leastI].part+'에서 신호가 옵니다.</p>'+
     '<table><tr><th>오행</th><th>장부</th><th>먼저 신호가 오는 곳</th></tr>'+
@@ -1048,7 +1048,7 @@ function healthPages(){
     '<tr><td class="k">'+elK(c.mostI)+'</td><td>'+S.EL_DEEP[c.mostI].organ+'</td><td>'+S.EL_DEEP[c.mostI].part+' (넘치는 쪽)</td></tr></table>'+
     '<h3>체질의 결</h3><p>이 사주는 '+elK(R.dayEl)+'이 바탕이라, '+EL_CITE[R.dayEl].over+'. 그래서 '+S.EL_DEEP[R.dayEl].part+' 쪽이 가장 먼저 신호를 보냅니다.</p>'+
     '<p>'+S.SEASON_RHYTHM[c.leastI][0]+'에 몸이 먼저 반응합니다. 그 계절에는 일정을 20% 먼저 비워두세요.</p>',{spread:true}));
-  push(page('12 / HEALTH',secLabel('12','HEALTH · 건강 2')+'<h1>계절과<br><span class="accent">몸의 달력</span></h1>'+
+  push(page('13 / HEALTH',secLabel('13','HEALTH · 건강 2')+'<h1>계절과<br><span class="accent">몸의 달력</span></h1>'+
     '<p class="lead">오행의 계절은 몸의 계절이기도 합니다. 이 사주는 아래 시기에 먼저 피로가 옵니다.</p>'+
     '<table><tr><th>계절</th><th>몸의 결</th><th>이 사주에게</th></tr>'+
     '<tr><td class="k">봄 2~4월</td><td>간·눈·근육</td><td>'+(c.leastI===0?'가장 조심할 계절 — 결단이 늦고 눈이 피로합니다':'새 일을 시작하기 좋은 계절')+'</td></tr>'+
@@ -1056,7 +1056,7 @@ function healthPages(){
     '<tr><td class="k">환절기 8~9월</td><td>소화·피부</td><td>'+(c.leastI===2?'가장 조심할 계절 — 소화와 피부가 예민해집니다':'식사 시간을 고정하세요')+'</td></tr>'+
     '<tr><td class="k">가을 10~11월</td><td>코·기관지·피부</td><td>'+(c.leastI===3?'가장 조심할 계절 — 기관지가 건조해집니다':'정리와 결단에 좋은 계절')+'</td></tr>'+
     '<tr><td class="k">겨울 12~1월</td><td>허리·골반·방광</td><td>'+(c.leastI===4?'가장 조심할 계절 — 허리와 손발이 시립니다':'몸을 데우고 안으로 모으는 계절')+'</td></tr></table>'+
-    '<p>'+S.SEASON_RHYTHM[c.leastI][0]+'에 몸이 먼저 반응하고, 그 계절에는 일정을 20% 먼저 비워두세요. 색·음식·공간까지 묶은 처방은 <b>16장</b>에 한 번만 적어 두었습니다.</p>'+
+    '<p>'+S.SEASON_RHYTHM[c.leastI][0]+'에 몸이 먼저 반응하고, 그 계절에는 일정을 20% 먼저 비워두세요. 색·음식·공간까지 묶은 처방은 <b>17장</b>에 한 번만 적어 두었습니다.</p>'+
     callout('한 줄','<p>이 사주의 몸은 <b>'+S.EL_DEEP[c.leastI].part+'</b>에서 먼저 신호를 보냅니다. 그 부위가 불편하면 다른 것을 미루고 잠부터 챙기세요.</p>')+
     '<p class="note">※ 본 장은 사주 상징을 생활 습관으로 옮긴 참고 내용입니다. 진단과 치료는 의료기관의 몫입니다.</p>',{spread:true}));
 
@@ -1335,7 +1335,7 @@ function fiveLinePage(){
     '<h1>당신을 읽는 <span class="accent">5줄</span></h1>'+
     '<p class="lead">'+who+'의 여덟 글자에서 가장 먼저 튀어나오는 것만 다섯 문장으로 꺼냈습니다. 하나라도 “어, 이거 나네” 싶은 줄이 있으면 이 책은 제 몫을 다한 셈입니다.</p>'+
     fiveLineBody()+
-    '<p class="small l5-note">다섯 줄은 차례로 타고난 결 · 가장 센 힘 · 채울 기운 · 되풀이되는 자리 · 지금의 10년입니다. 2장(여덟 글자)·3장(다섯 기운)·6장(성격)·13장(평생 10년)·16장(개운 처방)에서 같은 근거를 더 자세히 풉니다.</p>';
+    '<p class="small l5-note">다섯 줄은 차례로 타고난 결 · 가장 센 힘 · 채울 기운 · 되풀이되는 자리 · 지금의 10년입니다. 2장(여덟 글자)·3장(다섯 기운)·6장(성격)·14장(평생 10년)·17장(개운 처방)에서 같은 근거를 더 자세히 풉니다.</p>';
   push(page('BEFORE READING · 5 LINES',body,{spread:true}));
 }
 
@@ -1449,7 +1449,7 @@ function patternPage(){
     '<h1>지금 당신이 <span class="accent">반복하는 패턴</span></h1>'+
     '<p class="lead">같은 장면이 다른 사람에게, 다른 해에 또 나온다면 그건 성격이 아니라 사주의 구조입니다. '+readerName()+'의 여덟 글자에서 나온 관계 · 돈·일 · 감정 — 세 자리만 먼저 짚습니다.</p>'+
     h+
-    '<p class="small pat-note">반복되는 장면을 알아차리는 것만으로 절반은 달라집니다. 세부 처방은 7장(관계) · 8~9장(재물과 일) · 12장(건강)에 더 적어 두었습니다.</p>';
+    '<p class="small pat-note">반복되는 장면을 알아차리는 것만으로 절반은 달라집니다. 세부 처방은 7장(관계) · 8~10장(재물·문서·일) · 13장(건강)에 더 적어 두었습니다.</p>';
   push(page('BEFORE READING · PATTERNS',body,{spread:true}));
 }
 
@@ -1499,8 +1499,8 @@ function insertChapterOpeners(){
 /* ---------------- 목차 4단 그룹 (v105) ---------------- */
 var TOC_STAGES=[
   {id:'s1', label:'1단 · 한눈에 + 내 사주 원국', note:'총평 → 여덟 글자 관계 → 다섯 기운 → 시기별 네 기둥 → 12운성', keys:['summary','eightRel','fiveGods','fourTimes','stage12']},
-  {id:'s2', label:'2단 · 내 인생', note:'성격 → 관계 → 재물 → 직업 → 사랑 → 가족·자녀 → 건강', keys:['personality','relations','wealth','docu','career','love','family','health']},
-  {id:'s3', label:'3단 · 시간의 흐름', note:'10년 → 5년 → 2027년 12달, 차례로 줌인', keys:['daeun','sewoon','calendar']},
+  {id:'s2', label:'2단 · 내 인생', note:'성격 → 관계 → 재물 → 문서·부동산 → 직업 → 사랑 → 가족·자녀 → 건강', keys:['personality','relations','wealth','docu','career','love','family','health']},
+  {id:'s3', label:'3단 · 시간의 흐름', note:'10년 → 5년 → 2027년 열두 달, 차례로 들여다보기', keys:['daeun','sewoon','calendar']},
   {id:'s4', label:'4단 · 마무리', note:'개운 처방 → 봄날 → 맺음말 → 30일 실천', keys:['remedy','finale','review','appendix2']}
 ];
 function tocStageOf(key){
