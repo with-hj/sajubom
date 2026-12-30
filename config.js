@@ -29,7 +29,7 @@
 window.SAJUBOM_CONFIG = {
 
   /* ---- 사이트 ---- */
-  version: '110',
+  version: '111',
   brandName: '사주봄',
   siteUrl: 'https://with-hj.github.io/sajubom/',
 

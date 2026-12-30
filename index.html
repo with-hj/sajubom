@@ -34,10 +34,10 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Yeon+Sung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="./styles.css?v=106">
+<link rel="stylesheet" href="./styles.css?v=111">
 <link rel="stylesheet" href="./book.css?v=105">
 <!-- v88 · 구매자 설정 — 이 한 파일만 고치면 상호·사업자·가격·결제·DB가 바뀐다 (config.js) -->
-<script src="./config.js?v=110"></script>
+<script src="./config.js?v=111"></script>
 <script>
 /* config.js 값으로 제목·검색·공유 카드 문구를 화면 그리기 전에 채운다 */
 (function(){try{
@@ -593,6 +593,7 @@
     <button type="button" class="dr-x" id="drClose" aria-label="메뉴 닫기">✕</button>
   </div>
   <div class="dr-bd">
+    <div class="dr-auth" id="drAuth"></div>
     <nav class="dr-nav" aria-label="주요 메뉴">
       <button type="button" class="dr-link" data-dr="home">홈</button>
       <button type="button" class="dr-link" data-dr="life">인생사주 리포트<i class="dr-best" aria-hidden="true">BEST</i></button>
@@ -666,10 +667,9 @@
       <button type="button" class="mp-x" id="lgGateClose" aria-label="로그인 창 닫기">✕</button>
     </div>
     <div class="mp-bd">
-      <div class="g-k" aria-hidden="true">K</div>
-      <p class="g-t" id="lgGateT">구매하신 사주를<br><b>언제든 다시 보실 수 있어요</b></p>
-      <p class="g-s" id="lgGateSub" hidden><b>1초 카카오 로그인</b> 후 이어갈게요</p>
-      <button type="button" class="g-kakao" id="lgGateKakao">카카오 로그인 준비 중</button>
+      <div class="g-k" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#3A1C1C" d="M12 3C6.48 3 2 6.48 2 10.8c0 2.74 1.62 5.14 4.1 6.54l-.9 3.3c-.08.3.26.54.52.37l3.88-2.6c.78.13 1.58.19 2.4.19 5.52 0 10-3.48 10-7.8S17.52 3 12 3z"/></svg></div>
+      <p class="g-t" id="lgGateT">로그인하면 언제든 다시 볼 수 있어요</p>
+      <button type="button" class="g-kakao" id="lgGateKakao">카카오로 시작하기</button>
       <p class="g-note" id="lgGateNote" hidden>지금은 로그인 없이 바로 결제·열람할 수 있어요.</p>
       <button type="button" class="g-x" id="lgGateSkip">나중에 하기</button>
     </div>
@@ -1052,8 +1052,8 @@
 <script src="./content-daeun10.js?v=105"></script>
 <script src="./book.js?v=106"></script>
 <script src="./book-more.js?v=105"></script>
-<script src="./member.js?v=110"></script>
+<script src="./member.js?v=111"></script>
 <script src="./theme-hooks.js?v=105"></script>
-<script src="./app.js?v=110"></script>
+<script src="./app.js?v=111"></script>
 </body>
 </html>

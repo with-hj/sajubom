@@ -67,7 +67,7 @@ function setMember(m){
   try{ if(m) localStorage.setItem(MKEY,JSON.stringify(m)); else localStorage.removeItem(MKEY); }catch(e){}
 }
 function isLoggedIn(){ return !!getMember(); }
-function logout(){ setMember(null); toast('로그아웃되었습니다.'); }
+function logout(){ setMember(null); toast('로그아웃되었습니다.'); try{ if(window.SJ_REFRESH_DRAWER) window.SJ_REFRESH_DRAWER(); }catch(e){} }
 function accountHTML(){
   var m=getMember();
   if(m){
@@ -129,8 +129,9 @@ function takeIntent(){
   try{ var raw=sessionStorage.getItem(KINTENT_KEY); sessionStorage.removeItem(KINTENT_KEY); return raw?JSON.parse(raw):null; }catch(e){ return null; }
 }
 /* v110 · 카카오 JS SDK v2 는 리다이렉트 방식만 남아 있다 (Kakao.Auth.login 은 v1 API 로 제거됨) */
-function kakaoLogin(){
+function kakaoLogin(intent, extra){
   if(!kakaoConfigured()) return Promise.reject(new Error('not_configured'));
+  if(intent){ gateIntent=intent; gateExtra=extra||null; }
   return loadKakao().then(function(K){
     if(!K||!K.Auth||typeof K.Auth.authorize!=='function') throw new Error('카카오 SDK를 사용할 수 없습니다.');
     var st='sj'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
@@ -223,8 +224,8 @@ function syncGateUI(){
     if(sub) sub.hidden=true;
     if(note){ note.hidden=false; note.textContent='지금은 로그인 없이 바로 결제·열람할 수 있어요.'; }
   } else {
-    if(kbtn){ kbtn.disabled=false; kbtn.textContent='카카오로 1초 로그인'; }
-    if(sub) sub.hidden=false;
+    if(kbtn){ kbtn.disabled=false; kbtn.textContent='카카오로 시작하기'; }
+    if(sub) sub.hidden=true;
     if(note) note.hidden=true;
   }
 }
@@ -372,7 +373,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
 window.SJ_MEMBER={
   configured:kakaoConfigured, serverOn:SERVER_ON, waitMinutes:WAIT_MIN,
-  get:getMember, isLoggedIn:isLoggedIn, logout:logout, login:kakaoLogin,
+  get:getMember, isLoggedIn:isLoggedIn, logout:logout, login:function(intent, extra){ return kakaoLogin(intent, extra); },
   accountHTML:accountHTML, requireLogin:requireLogin,
   openLoginModal:openLoginModal, closeLoginModal:closeLoginModal,
   submitInquiry:submitInquiry, copyText:copyText, toast:toast,

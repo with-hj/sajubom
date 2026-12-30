@@ -1710,6 +1710,11 @@ window.SJ_AFTER_LOGIN=function(intent, member){
     try{ if(member){ openMyPage(); return true; } }catch(e){}
     return false;
   }
+  if(intent.kind==='drawer'){
+    /* 서랍에서 카카오 로그인을 하러 갔다 돌아온 경우 — 서랍 카드를 로그인 정보로 바꿔 둔다 */
+    try{ if(window.SJ_REFRESH_DRAWER) window.SJ_REFRESH_DRAWER(); }catch(e){}
+    return !!member;
+  }
   if(intent.kind==='theme'){
     var raw=null; try{ raw=sessionStorage.getItem('wlh_last_input'); }catch(e){}
     if(!raw) return false;
@@ -3595,9 +3600,45 @@ function drSetAcc(li,open){
     subs.style.height='0px';
   }
 }
+/* v111 · 서랍 맨 위 로그인 배너 — 로그아웃: 카카오로 시작하기 / 로그인: 닉네임·이메일·로그아웃만 */
+var DRA_KAKAO_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#3A1C1C" d="M12 3C6.48 3 2 6.48 2 10.8c0 2.74 1.62 5.14 4.1 6.54l-.9 3.3c-.08.3.26.54.52.37l3.88-2.6c.78.13 1.58.19 2.4.19 5.52 0 10-3.48 10-7.8S17.52 3 12 3z"/></svg>';
+function drAuthHTML(){
+  var M=window.SJ_MEMBER||null;
+  var mem=(M&&M.get)?M.get():null;
+  if(mem){
+    var nm=mem.nickname||'카카오 회원';
+    var em=String(mem.email||'').trim();
+    var pic=String(mem.profile_image||mem.profileImage||mem.avatar||mem.thumb||'').trim();
+    var hasPic=/^https?:\/\//.test(pic);
+    var av=hasPic
+      ? '<span class="dra-av"><img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer"></span>'
+      : '<span class="dra-av" aria-hidden="true">'+esc(String(nm).slice(0,1))+'</span>';
+    return '<div class="dra-me">'+
+      '<button type="button" class="dra-id" data-dra-me aria-label="마이페이지 열기">'+av+
+        '<span class="dra-info"><b class="dra-nm">'+esc(nm)+' 님</b>'+
+        (em?'<span class="dra-em">'+esc(em)+'</span>':'')+'</span>'+
+      '</button>'+
+      '<button type="button" class="dra-out" data-dra-out>로그아웃</button>'+
+    '</div>';
+  }
+  var on=!!(M&&M.configured&&M.configured());
+  return '<div class="dra-card">'+
+    '<span class="dra-kico" aria-hidden="true">'+DRA_KAKAO_SVG+'</span>'+
+    '<p class="dra-t">로그인하면 언제든 다시 볼 수 있어요</p>'+
+    (on
+      ? '<button type="button" class="dra-k" data-dra-login>카카오로 시작하기</button>'
+      : '<button type="button" class="dra-k" disabled>카카오 로그인 준비 중</button>')+
+  '</div>';
+}
+function refreshDrawerAuth(){
+  var box=$('#drAuth'); if(!box) return;
+  box.innerHTML=drAuthHTML();
+}
+window.SJ_REFRESH_DRAWER=refreshDrawerAuth;
 function openDrawer(){
   var dr=$('#drawer'), veil=$('#drVeil'), mb=$('#menuBtn');
   if(!dr) return;
+  refreshDrawerAuth();
   drFocus=document.activeElement;
   if(veil){ veil.classList.add('on'); veil.setAttribute('aria-hidden','false'); }
   dr.classList.add('on'); dr.setAttribute('aria-hidden','false');
@@ -3886,6 +3927,30 @@ function initDrawer(){
   mb.addEventListener('click',function(){ openDrawer(); });
   if($('#drClose')) $('#drClose').addEventListener('click',function(){ closeDrawer(); });
   if(veil) veil.addEventListener('click',function(){ closeDrawer(); });
+  var dra=$('#drAuth');
+  if(dra) dra.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var M=window.SJ_MEMBER||null;
+    if(t.closest('[data-dra-me]')){ closeDrawer(false); openMyPage(); return; }
+    if(t.closest('[data-dra-out]')){
+      if(M&&M.logout) M.logout();
+      refreshDrawerAuth();
+      try{ if(window.SJ_REFRESH_MP) window.SJ_REFRESH_MP(); }catch(x){}
+      return;
+    }
+    if(t.closest('[data-dra-login]')){
+      if(!M||!M.configured||!M.configured()) return;
+      var btn=t.closest('[data-dra-login]');
+      var old=btn.textContent; btn.disabled=true; btn.textContent='카카오로 이동 중…';
+      M.login('drawer').catch(function(err){
+        btn.disabled=false; btn.textContent=old;
+        var msg=(err&&err.message)||'';
+        if(/cancel|취소|closed/i.test(msg)) return;
+        if(M.toast) M.toast('로그인하지 못했습니다: '+(msg||'잠시 후 다시 시도해 주세요.'));
+      });
+      return;
+    }
+  });
   $$('.dr-link').forEach(function(b){
     b.addEventListener('click',function(){ drGo(b.getAttribute('data-dr')); });
   });
