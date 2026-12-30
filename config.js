@@ -29,7 +29,7 @@
 window.SAJUBOM_CONFIG = {
 
   /* ---- 사이트 ---- */
-  version: '105',
+  version: '108',
   brandName: '사주봄',
   siteUrl: 'https://with-hj.github.io/sajubom/',
 
@@ -72,8 +72,8 @@ window.SAJUBOM_CONFIG = {
 
   /* ---- Supabase (주문·매출·회원 DB) — 비워 두면 이 기기 저장 모드로 동작 ---- */
   supabase: {
-    url: '',                             /* 예: https://abcdefgh.supabase.co */
-    anonKey: ''                          /* 예: eyJhbGciOiJIUzI1NiIs... (anon public key) */
+    url: 'https://llmheszmnqzvyteufafy.supabase.co',   /* sajuzoo 프로젝트 공용 (테이블은 sajubom_* 로 분리) */
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsbWhlc3ptbnF6dnl0ZXVmYWZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDUwNTUsImV4cCI6MjExMjc4MTA1NX0.waKuFJ4cFkR80NtR83BPhO0ytS_q41Z3be95HCmX4x8'   /* anon public key */
   },
 
   /* ---- 카카오 로그인 (JS SDK) ----
@@ -81,7 +81,7 @@ window.SAJUBOM_CONFIG = {
      Edge Function(kakao-login)을 배포하면 결제 전 ‘1초 카카오 로그인’ 게이트가 켜진다.
      비워 두면 로그인 없이 예전처럼 기기 저장 모드로 동작한다. */
   kakao: {
-    jsKey: ''                            /* 예: 카카오 Developers > JavaScript 키 (35자리) */
+    jsKey: '2545dd03eb7d28fc986c886135435922'   /* 카카오 Developers 앱 1693697 JavaScript 키 */
   },
 
   /* ---- 인생사주 리포트 발송 대기(분) — 결제 후 이 시간이 지나면 웹 열람 열림 ---- */
