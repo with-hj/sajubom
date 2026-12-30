@@ -34,10 +34,10 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Yeon+Sung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="./styles.css?v=111">
+<link rel="stylesheet" href="./styles.css?v=112">
 <link rel="stylesheet" href="./book.css?v=105">
 <!-- v88 · 구매자 설정 — 이 한 파일만 고치면 상호·사업자·가격·결제·DB가 바뀐다 (config.js) -->
-<script src="./config.js?v=111"></script>
+<script src="./config.js?v=112"></script>
 <script>
 /* config.js 값으로 제목·검색·공유 카드 문구를 화면 그리기 전에 채운다 */
 (function(){try{
@@ -620,7 +620,7 @@
       <button type="button" class="mp-x" id="mpClose" aria-label="마이페이지 닫기">✕</button>
     </div>
     <div class="mp-bd" id="mpBody"></div>
-    <p class="mp-note">카카오 로그인 연결 전에는 이 기기의 구매 내역만 보입니다.</p>
+    <p class="mp-note">로그인 전에는 이 기기의 구매 내역만 보입니다.</p>
   </div>
 </div>
 
@@ -659,17 +659,21 @@
   </div>
 </div>
 
-<!-- ================= v99 · 카카오 로그인 안내 (결제 전) ================= -->
+<!-- ================= v112 · 간편 로그인 3종(카카오·네이버·구글) 안내 (결제 전) ================= -->
 <div class="mpmodal lg-gate" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="lgGateT" aria-hidden="true">
   <div class="mpbox">
     <div class="mp-hd">
-      <h3 id="lgGateH">카카오 로그인</h3>
+      <h3 id="lgGateH">로그인</h3>
       <button type="button" class="mp-x" id="lgGateClose" aria-label="로그인 창 닫기">✕</button>
     </div>
     <div class="mp-bd">
-      <div class="g-k" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#3A1C1C" d="M12 3C6.48 3 2 6.48 2 10.8c0 2.74 1.62 5.14 4.1 6.54l-.9 3.3c-.08.3.26.54.52.37l3.88-2.6c.78.13 1.58.19 2.4.19 5.52 0 10-3.48 10-7.8S17.52 3 12 3z"/></svg></div>
       <p class="g-t" id="lgGateT">로그인하면 언제든 다시 볼 수 있어요</p>
-      <button type="button" class="g-kakao" id="lgGateKakao">카카오로 시작하기</button>
+      <p class="g-lab"><span>간편 로그인</span></p>
+      <div class="g-row" role="group" aria-label="간편 로그인">
+        <button type="button" class="g-pill kakao" data-login-provider="kakao" aria-label="카카오로 로그인"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#3A1C1C" d="M12 3C6.48 3 2 6.48 2 10.8c0 2.74 1.62 5.14 4.1 6.54l-.9 3.3c-.08.3.26.54.52.37l3.88-2.6c.78.13 1.58.19 2.4.19 5.52 0 10-3.48 10-7.8S17.52 3 12 3z"/></svg></button>
+        <button type="button" class="g-pill naver" data-login-provider="naver" aria-label="네이버로 로그인"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#FFFFFF" d="M5 4h4.6L15 13.4V4h4v16h-4.6L9 10.6V20H5z"/></svg></button>
+        <button type="button" class="g-pill google" data-login-provider="google" aria-label="구글로 로그인"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></button>
+      </div>
       <p class="g-note" id="lgGateNote" hidden>지금은 로그인 없이 바로 결제·열람할 수 있어요.</p>
       <button type="button" class="g-x" id="lgGateSkip">나중에 하기</button>
     </div>
@@ -1052,8 +1056,8 @@
 <script src="./content-daeun10.js?v=105"></script>
 <script src="./book.js?v=106"></script>
 <script src="./book-more.js?v=105"></script>
-<script src="./member.js?v=111"></script>
+<script src="./member.js?v=112"></script>
 <script src="./theme-hooks.js?v=105"></script>
-<script src="./app.js?v=111"></script>
+<script src="./app.js?v=112"></script>
 </body>
 </html>

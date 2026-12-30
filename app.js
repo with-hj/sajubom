@@ -3600,19 +3600,22 @@ function drSetAcc(li,open){
     subs.style.height='0px';
   }
 }
-/* v111 · 서랍 맨 위 로그인 배너 — 로그아웃: 카카오로 시작하기 / 로그인: 닉네임·이메일·로그아웃만 */
-var DRA_KAKAO_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#3A1C1C" d="M12 3C6.48 3 2 6.48 2 10.8c0 2.74 1.62 5.14 4.1 6.54l-.9 3.3c-.08.3.26.54.52.37l3.88-2.6c.78.13 1.58.19 2.4.19 5.52 0 10-3.48 10-7.8S17.52 3 12 3z"/></svg>';
+/* v112 · 서랍 맨 위 로그인 배너 — 로그아웃: '간편 로그인' + 카카오·네이버·구글 알약 아이콘 3개 / 로그인: 닉네임·이메일·로그아웃만 */
+var DRA_KAKAO_SVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#3A1C1C" d="M12 3C6.48 3 2 6.48 2 10.8c0 2.74 1.62 5.14 4.1 6.54l-.9 3.3c-.08.3.26.54.52.37l3.88-2.6c.78.13 1.58.19 2.4.19 5.52 0 10-3.48 10-7.8S17.52 3 12 3z"/></svg>';
+var DRA_NAVER_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#FFFFFF" d="M5 4h4.6L15 13.4V4h4v16h-4.6L9 10.6V20H5z"/></svg>';
+var DRA_GOOGLE_SVG='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 function drAuthHTML(){
   var M=window.SJ_MEMBER||null;
   var mem=(M&&M.get)?M.get():null;
   if(mem){
-    var nm=mem.nickname||'카카오 회원';
+    var prov=(mem.provider==='naver'||mem.provider==='google')?mem.provider:'kakao';
+    var nm=mem.nickname||((M&&M.providerLabel)?M.providerLabel(prov)+' 회원':'회원');
     var em=String(mem.email||'').trim();
     var pic=String(mem.profile_image||mem.profileImage||mem.avatar||mem.thumb||'').trim();
     var hasPic=/^https?:\/\//.test(pic);
     var av=hasPic
-      ? '<span class="dra-av"><img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer"></span>'
-      : '<span class="dra-av" aria-hidden="true">'+esc(String(nm).slice(0,1))+'</span>';
+      ? '<span class="dra-av p-'+prov+'"><img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer"></span>'
+      : '<span class="dra-av p-'+prov+'" aria-hidden="true">'+esc(String(nm).slice(0,1))+'</span>';
     return '<div class="dra-me">'+
       '<button type="button" class="dra-id" data-dra-me aria-label="마이페이지 열기">'+av+
         '<span class="dra-info"><b class="dra-nm">'+esc(nm)+' 님</b>'+
@@ -3621,13 +3624,18 @@ function drAuthHTML(){
       '<button type="button" class="dra-out" data-dra-out>로그아웃</button>'+
     '</div>';
   }
-  var on=!!(M&&M.configured&&M.configured());
+  function pill(p, svg, label){
+    var ok=!!(M&&M.providerReady&&M.providerReady(p));
+    return '<button type="button" class="dra-pill '+p+'" data-dra-login="'+p+'" aria-label="'+label+'"'+(ok?'':' disabled')+'>'+svg+'</button>';
+  }
   return '<div class="dra-card">'+
-    '<span class="dra-kico" aria-hidden="true">'+DRA_KAKAO_SVG+'</span>'+
     '<p class="dra-t">로그인하면 언제든 다시 볼 수 있어요</p>'+
-    (on
-      ? '<button type="button" class="dra-k" data-dra-login>카카오로 시작하기</button>'
-      : '<button type="button" class="dra-k" disabled>카카오 로그인 준비 중</button>')+
+    '<p class="dra-lab"><span>간편 로그인</span></p>'+
+    '<div class="dra-row" role="group" aria-label="간편 로그인">'+
+      pill('kakao', DRA_KAKAO_SVG, '카카오로 로그인')+
+      pill('naver', DRA_NAVER_SVG, '네이버로 로그인')+
+      pill('google', DRA_GOOGLE_SVG, '구글로 로그인')+
+    '</div>'+
   '</div>';
 }
 function refreshDrawerAuth(){
@@ -3939,14 +3947,15 @@ function initDrawer(){
       return;
     }
     if(t.closest('[data-dra-login]')){
-      if(!M||!M.configured||!M.configured()) return;
       var btn=t.closest('[data-dra-login]');
-      var old=btn.textContent; btn.disabled=true; btn.textContent='카카오로 이동 중…';
-      M.login('drawer').catch(function(err){
-        btn.disabled=false; btn.textContent=old;
+      var prov=btn.getAttribute('data-dra-login')||'kakao';
+      if(!M||!M.providerReady||!M.providerReady(prov)) return;
+      btn.disabled=true; btn.classList.add('is-busy');
+      M.login(prov, 'drawer').catch(function(err){
+        btn.disabled=false; btn.classList.remove('is-busy');
         var msg=(err&&err.message)||'';
         if(/cancel|취소|closed/i.test(msg)) return;
-        if(M.toast) M.toast('로그인하지 못했습니다: '+(msg||'잠시 후 다시 시도해 주세요.'));
+        if(M.toast) M.toast((M.providerLabel?M.providerLabel(prov):'')+' 로그인을 시작하지 못했습니다: '+(msg||'잠시 후 다시 시도해 주세요.'));
       });
       return;
     }

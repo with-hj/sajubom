@@ -2211,3 +2211,71 @@ span.mnw{display:inline;font-size:inherit;color:inherit;font-weight:inherit;font
 @media screen and (max-width:370px){
   .lg-gate .g-t{font-size:14.5px}
 }
+
+/* =====================================================================
+   v112 · 간편 로그인 3종(카카오·네이버·구글) — 서랍 카드 + 결제 전 로그인 모달
+   — '간편 로그인' 라벨 아래 알약 아이콘 3개 나란히 / 진한 검정 테두리 금지
+   ===================================================================== */
+.drawer .dra-card{gap:9px;padding:14px 12px 13px}
+.drawer .dra-t{font-size:12.5px;font-weight:600;line-height:1.4;color:#4A3826;letter-spacing:-.02em;white-space:nowrap}
+.drawer .dra-lab,
+.lg-gate .g-lab{
+  display:flex;align-items:center;gap:8px;width:100%;margin:0;box-sizing:border-box;
+  font-family:var(--sans);font-size:11px;font-weight:600;line-height:1.2;
+  color:#9A8A72;letter-spacing:.02em;text-align:center;white-space:nowrap;
+}
+.drawer .dra-lab:before,.drawer .dra-lab:after,
+.lg-gate .g-lab:before,.lg-gate .g-lab:after{
+  content:'';flex:1;height:1px;background:#E9DFCE;
+}
+.drawer .dra-row,
+.lg-gate .g-row{
+  display:flex;align-items:center;gap:10px;width:100%;
+}
+.drawer .dra-pill,
+.lg-gate .g-pill{
+  flex:1 1 0;min-width:0;height:44px;padding:0;margin:0;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:999px;border:1px solid transparent;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease,filter .12s ease,opacity .12s ease;
+}
+.drawer .dra-pill svg,
+.lg-gate .g-pill svg{display:block;width:20px;height:20px;pointer-events:none}
+.drawer .dra-pill.kakao,
+.lg-gate .g-pill.kakao{background:#FEE500;border-color:#F3DC00;box-shadow:0 2px 6px rgba(190,150,0,.14)}
+.drawer .dra-pill.naver,
+.lg-gate .g-pill.naver{background:#03C75A;border-color:#03C75A;box-shadow:0 2px 6px rgba(3,140,70,.14)}
+.drawer .dra-pill.google,
+.lg-gate .g-pill.google{background:#FFFFFF;border-color:#E6DDD0;box-shadow:0 2px 6px rgba(120,90,50,.06)}
+.drawer .dra-pill.naver svg,
+.lg-gate .g-pill.naver svg{width:22px;height:22px}
+.drawer .dra-pill.kakao svg,
+.lg-gate .g-pill.kakao svg{width:22px;height:22px}
+.drawer .dra-pill:active,
+.lg-gate .g-pill:active{transform:scale(.97);filter:brightness(.97)}
+.drawer .dra-pill[disabled],
+.lg-gate .g-pill[disabled]{opacity:.4;box-shadow:none}
+.drawer .dra-pill.is-busy,
+.lg-gate .g-pill.is-busy{opacity:.6}
+
+/* 로그인 후 서랍 아바타 — 제공자별 옅은 색 */
+.drawer .dra-av.p-kakao{background:#FEE500;border-color:#E6D28A;color:#3A1C1C}
+.drawer .dra-av.p-naver{background:#E3F6EA;border-color:#BFE3CC;color:#1E6B3E}
+.drawer .dra-av.p-google{background:#F6EFE2;border-color:#E5D9C5;color:#4A3826}
+
+/* 마이페이지 계정 영역 — 제공자 표시 */
+.mp-acct .who b .pv-label{font-size:10px;font-weight:600;color:#9A7B3E}
+.mp-acct .av.av-naver{background:linear-gradient(180deg,#EAF8EF,#CDEAD8);border-color:#BFE3CC;color:#1E6B3E}
+.mp-acct .av.av-google{background:linear-gradient(180deg,#FBF6EC,#EDE2CF);border-color:#E5D9C5;color:#4A3826}
+
+/* 결제 전 로그인 모달 — 3아이콘 행 */
+.lg-gate .mp-bd{padding:20px 22px 18px}
+.lg-gate .g-t{margin:0 0 12px;font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.5;color:#2E2317;letter-spacing:-.02em;white-space:nowrap}
+.lg-gate .g-lab{margin:0 0 13px;font-size:11.5px}
+.lg-gate .g-row{margin:0 0 2px}
+.lg-gate .g-pill{height:46px}
+.lg-gate .g-x{margin-top:12px;width:100%;padding:10px;border:0;background:transparent;font-size:12.5px;color:#8A7A63}
+@media screen and (max-width:370px){
+  .lg-gate .g-t{font-size:14.5px}
+}

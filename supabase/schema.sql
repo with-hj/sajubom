@@ -106,7 +106,9 @@ create index if not exists sajubom_orders_member_idx on public.sajubom_orders(me
 create index if not exists sajubom_orders_due_idx on public.sajubom_orders(product_type, status, sent_at)
   where product_type = 'life' and sent_at is null;
 
--- 2) 회원 — 카카오 로그인(kakao-login Edge Function)이 만든다
+-- 2) 회원 — 카카오·네이버·구글 로그인(kakao-login / naver-login / google-login Edge Function)이 만든다
+--    v112: kakao_id 열에는 카카오 회원번호 또는 'naver:{네이버 id}' · 'google:{구글 sub}' 가 들어가고,
+--    제공자는 provider 열('kakao' | 'naver' | 'google')로 구분한다.
 create table if not exists public.sajubom_members (
   id            uuid primary key default gen_random_uuid(),
   kakao_id      text unique not null,

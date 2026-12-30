@@ -29,7 +29,7 @@
 window.SAJUBOM_CONFIG = {
 
   /* ---- 사이트 ---- */
-  version: '111',
+  version: '112',
   brandName: '사주봄',
   siteUrl: 'https://with-hj.github.io/sajubom/',
 
@@ -76,12 +76,18 @@ window.SAJUBOM_CONFIG = {
     anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsbWhlc3ptbnF6dnl0ZXVmYWZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDUwNTUsImV4cCI6MjExMjc4MTA1NX0.waKuFJ4cFkR80NtR83BPhO0ytS_q41Z3be95HCmX4x8'   /* anon public key */
   },
 
-  /* ---- 카카오 로그인 (JS SDK) ----
-     kakao.jsKey 에 카카오 JavaScript 키를 넣고, supabase.url·anonKey 와 함께
-     Edge Function(kakao-login)을 배포하면 결제 전 ‘1초 카카오 로그인’ 게이트가 켜진다.
-     비워 두면 로그인 없이 예전처럼 기기 저장 모드로 동작한다. */
+  /* ---- 간편 로그인 3종 (카카오 · 네이버 · 구글) ----
+     supabase.url·anonKey 와 함께 아래 키들을 넣고 Edge Function
+     (kakao-login / naver-login / google-login)을 배포하면 결제 전 간편 로그인 게이트가 켜진다.
+     셋 다 비워 두면 로그인 없이 예전처럼 기기 저장 모드로 동작한다. */
   kakao: {
-    jsKey: '2545dd03eb7d28fc986c886135435922'   /* 카카오 앱 1693697 JavaScript 키 — v110: JS SDK v2 리다이렉트 로그인(authorize) + Edge Function kakao-login 이 REST 키로 코드→토큰 교환 */
+    jsKey: '2545dd03eb7d28fc986c886135435922'   /* 카카오 앱 1693697 JavaScript 키 — JS SDK v2 리다이렉트 로그인(authorize) + Edge Function kakao-login 이 REST 키로 코드→토큰 교환 */
+  },
+  naver: {
+    clientId: 'l6owZeHN72mEFHcZrsHo'            /* 네이버 개발자센터 앱 Client ID — Edge Function naver-login 이 시크릿으로 코드→토큰 교환 */
+  },
+  google: {
+    clientId: '88704390618-tqsqomvd0u0k77afnvi5lnopeq4o4erm.apps.googleusercontent.com'   /* Google Cloud OAuth 클라이언트 sajubom-web — Edge Function google-login 이 시크릿으로 코드→토큰 교환 */
   },
 
   /* ---- 인생사주 리포트 발송 대기(분) — 결제 후 이 시간이 지나면 웹 열람 열림 ---- */
