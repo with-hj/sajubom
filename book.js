@@ -682,12 +682,12 @@ function stage12ModernPage(){
     (strongest?' 가장 힘이 센 자리는 <b>'+strongest.nm+' — “'+((MOD12[strongest.st]||{}).t||strongest.st)+'”</b>입니다.':'');
   var ref=ST.map(function(s,i){ return s+(ST12_HAN[i]?'('+ST12_HAN[i]+')':''); }).join(' · ')+' — 기운이 태어나 자라고 잠드는 열두 단계';
   var body=secLabel('05','TWELVE STAGES · 12운성')+
-    '<h1>12운성 · <span class="accent">내 네 자리</span> 현대어</h1>'+
+    '<h1>12운성</h1>'+
     '<p class="lead">사람의 기운은 태어나 자라고, 정점을 찍은 뒤 다시 잠드는 열두 단계를 돕니다. 어려운 한자 이름 대신, 내 네 자리가 지금 어떤 계절을 지나는지 쉬운 말로 적었습니다.</p>'+
     h+
     '<p class="stc-sum">'+sum+'</p>'+
     '<p class="stc-ref"><b>열두 단계 참고</b> '+ref+'</p>';
-  chapter('stage12','05','12운성 · 내 네 자리 현대어','내 네 자리가 앉은 열두 단계의 현대어');
+  chapter('stage12','05','12운성','내 네 자리가 앉은 열두 단계 에너지 흐름');
   push(page('05 / 12 STAGES',body,{spread:true}));
 }
 
